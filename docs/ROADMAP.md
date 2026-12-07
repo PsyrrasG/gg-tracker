@@ -47,12 +47,12 @@ loads the project context.
 
 ---
 
-## Stage 1: ggstats core and tests
+## Stage 1: gg-tracker-stats core and tests
 
 **Goal:** a typed, well-tested stats engine with a CLI.
 
 **Deliverables**
-- [ ] `packages/ggstats` package (src layout) with Pydantic v2 models for matches,
+- [ ] `packages/gg-tracker-stats` package (src layout, import `gg_tracker_stats`) with Pydantic v2 models for matches,
       team stats and league overviews
 - [ ] `fetch`: download season CSVs per league using httpx, with timeouts, a
       local cache and polite rate-limiting. Validate rows at the boundary.
@@ -68,11 +68,11 @@ loads the project context.
 - [ ] `backtest`: compare the "due after a blank" heuristic against
       season-average baselines, using proper scoring (for example Brier or log loss)
       and calibration. Output a reproducible summary.
-- [ ] Typer CLI with `ggstats fetch | build | backtest`
+- [ ] Typer CLI with `gg-tracker fetch | build | backtest`
 - [ ] Tests: pytest unit tests on small fixture CSVs, plus Hypothesis
       property tests for invariants. mypy `--strict` and ruff clean.
 
-**Done when:** `uv run pytest` passes, and `ggstats build` produces JSON for all 4
+**Done when:** `uv run pytest` passes, and `gg-tracker build` produces JSON for all 4
 leagues and the backtest summary.
 
 ---
@@ -117,7 +117,7 @@ leagues and the backtest summary.
 
 ## Stage 4: MCP server and tool evals
 
-**Goal:** expose ggstats to Claude and other MCP clients, safely.
+**Goal:** expose the gg-tracker stats to Claude and other MCP clients, safely.
 
 **Deliverables**
 - [ ] `apps/mcp`: Python MCP server built on the official `mcp` SDK, using the stdio transport

@@ -20,7 +20,7 @@
 
 ## Checklist
 
-- [ ] PR title follows Conventional Commits (e.g. `feat(ggstats): …`)
+- [ ] PR title follows Conventional Commits (e.g. `feat(stats): …`)
 - [ ] Tests added or updated for every change
 - [ ] Docs updated if needed (ROADMAP, ADR, dev log)
 - [ ] No secrets, tokens or `.env` files committed

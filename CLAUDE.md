@@ -28,7 +28,8 @@ Premier League, La Liga, Serie A and Bundesliga.
 ## Repo layout (monorepo)
 
 ```
-packages/ggstats/     Python stats engine + Typer CLI (fetch / build / backtest)
+packages/gg-tracker-stats/   Python stats engine (import gg_tracker_stats) + Typer CLI
+                      `gg-tracker` (fetch / build / backtest)
 apps/web/             React + TS + Vite static site (GitHub Pages), reads static JSON
 apps/mcp/             Python MCP server (official `mcp` SDK, stdio), read-only tools
                       over our public JSON; published to PyPI later
@@ -39,13 +40,13 @@ docs/adr/             Architecture Decision Records (NNNN-title.md)
 docs/how-this-was-built.md   Dev log
 ```
 
-There is **no always-on backend**. Data flows like this: CSV, then ggstats build,
+There is **no always-on backend**. Data flows like this: CSV, then `gg-tracker build`,
 then static JSON, which the web app and the MCP server read. A hosted MCP server
 in Docker is an optional later stage.
 
 ## Stack
 
-**Python** (`packages/ggstats`, `apps/mcp`)
+**Python** (`packages/gg-tracker-stats`, `apps/mcp`)
 - uv for environments, dependencies and the lockfile. Python 3.13.
 - ruff for lint and format, mypy `--strict`.
 - pytest + Hypothesis.
@@ -71,10 +72,10 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
 | Format (CI: check)   | `uv run ruff format .` (CI: `uv run ruff format --check .`) |
 | Type-check (strict via config) | `uv run mypy packages` |
 | Python tests         | `uv run pytest`                 |
-| Tests with coverage  | `uv run pytest --cov=ggstats`   |
-| Fetch CSVs           | `uv run ggstats fetch` *(to be added)* |
-| Build JSON           | `uv run ggstats build` *(to be added)* |
-| Run backtest         | `uv run ggstats backtest` *(to be added)* |
+| Tests with coverage  | `uv run pytest --cov=gg_tracker_stats` |
+| Fetch CSVs           | `uv run gg-tracker fetch` *(to be added)* |
+| Build JSON           | `uv run gg-tracker build` *(to be added)* |
+| Run backtest         | `uv run gg-tracker backtest` *(to be added)* |
 | Export JSON Schema / gen TS types | *to be added*      |
 | Web install / dev    | `pnpm install && pnpm dev` *(to be added)* |
 | Web tests / build    | `pnpm test && pnpm build` *(to be added)* |
@@ -94,14 +95,16 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
   run lengths sum to matches played, and goals for in a league equal goals against.
 - The JSON output carries a `schema_version`. Bump it on breaking changes.
 - TS: `strict` on, no `any`, and components get Testing Library tests.
+- Workspace packages are named `gg-tracker-*`. Check that a name is free on PyPI before
+  you create a package; this guards against dependency confusion (ADR-0002).
 
 ## Git workflow
 
 - Branches: `feat/…`, `fix/…`, `chore/…`, `docs/…`, all from `main`.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/),
-  for example `feat(ggstats): add GG run lengths`.
+  for example `feat(stats): add GG run lengths`.
 - `main` is protected. Changes go in by PR with **squash merge**, and CI must pass.
-- Tags such as `ggstats-v0.1.0` and `mcp-v0.1.0` trigger releases.
+- Tags such as `gg-tracker-stats-v0.1.0` and `mcp-v0.1.0` trigger releases.
 
 ## Working rules for Claude
 

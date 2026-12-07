@@ -1,5 +1,5 @@
 [project]
-name = "ggstats"
+name = "gg-tracker-stats"
 version = "0.1.0"
 description = "Football GG/NG and goals statistics engine for gg-tracker."
 license = "MIT"
