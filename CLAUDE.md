@@ -62,14 +62,16 @@ schema. Never hand-edit the generated types.
 
 ## Commands
 
-Tooling doesn't exist yet. Fill these in as each piece lands.
+Run from the repo root. Fill in the *to be added* rows as each piece lands.
 
 | Task                 | Command                         |
 |----------------------|---------------------------------|
-| Install Python deps  | `uv sync` *(to be added)*       |
-| Lint / format        | `uv run ruff check . && uv run ruff format .` *(to be added)* |
-| Type-check           | `uv run mypy --strict` *(to be added)* |
-| Python tests         | `uv run pytest` *(to be added)* |
+| Install Python deps  | `uv sync`                       |
+| Lint                 | `uv run ruff check .`           |
+| Format (CI: check)   | `uv run ruff format .` (CI: `uv run ruff format --check .`) |
+| Type-check (strict via config) | `uv run mypy packages` |
+| Python tests         | `uv run pytest`                 |
+| Tests with coverage  | `uv run pytest --cov=ggstats`   |
 | Fetch CSVs           | `uv run ggstats fetch` *(to be added)* |
 | Build JSON           | `uv run ggstats build` *(to be added)* |
 | Run backtest         | `uv run ggstats backtest` *(to be added)* |
