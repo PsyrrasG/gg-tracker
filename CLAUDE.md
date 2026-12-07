@@ -122,6 +122,18 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
 - Follow the honesty principle above in all generated text, including reports and
   tool descriptions.
 
+## Claude Code setup
+
+**Permissions** (`.claude/settings.json`, committed): tests, ruff, mypy, `uv sync` and
+read-only git (plus `git switch`/`git add`) run without a prompt. Reading `.env*` and
+`~/.ssh`, force-push, push to `main`, `rm -rf` and curl/wget piped to a shell are denied.
+Personal overrides go in `.claude/settings.local.json` (gitignored).
+
+**Hooks** (`.claude/hooks/`, stdlib Python): `guard_bash.py` (PreToolUse) blocks sudo,
+`rm -rf`, force-push, push to `main` and curl-to-shell, and tells Claude why.
+`format_python.py` (PostToolUse) runs ruff format and `ruff check --fix` on each edited
+`.py` file and reports anything unfixable. Hook tests run as part of `uv run pytest`.
+
 ## Docs
 
 - **ADRs** (`docs/adr/NNNN-short-title.md`): write one for any significant

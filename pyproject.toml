@@ -48,7 +48,7 @@ warn_unreachable = true
 # --- pytest -------------------------------------------------------------------
 
 [tool.pytest.ini_options]
-testpaths = ["packages"]
+testpaths = ["packages", ".claude/hooks/tests"]
 addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
 xfail_strict = true
 
