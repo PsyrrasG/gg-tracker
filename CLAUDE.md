@@ -1,0 +1,130 @@
+# CLAUDE.md — gg-tracker
+
+Always-loaded project context. Keep it short; the full stage plan lives in
+[docs/ROADMAP.md](docs/ROADMAP.md).
+
+## What this is
+
+**gg-tracker** is a football analytics portfolio project for the top 4 leagues:
+Premier League, La Liga, Serie A and Bundesliga.
+
+- **Per team:** home/away goals for and against per match, GG/NG runs
+  (GG = both teams score, NG = not), last-5 results, and scoring/conceding droughts.
+- **Per league:** GG %, goals per match, over 2.5 %, longest and average GG/NG runs,
+  and GG % by matchday.
+- **Data:** free CSVs from [football-data.co.uk](https://www.football-data.co.uk/).
+  Always credit them on the site, in the README and in the MCP server's docs.
+
+## Honesty principle (non-negotiable)
+
+- Our backtest showed that **"a team is due a goal after a blank" predicts nothing**,
+  while **season averages do** carry signal. Present this plainly.
+- Never describe droughts, streaks or runs as predictive, and never write
+  copy, tool descriptions or reports that suggest a team is "due".
+- Every user-facing doc or page includes a short **responsible-gambling note**: this
+  is descriptive statistics, not betting advice. Gamble only what you can afford to
+  lose, and link to support such as BeGambleAware.
+
+## Repo layout (monorepo)
+
+```
+packages/ggstats/     Python stats engine + Typer CLI (fetch / build / backtest)
+apps/web/             React + TS + Vite static site (GitHub Pages), reads static JSON
+apps/mcp/             Python MCP server (official `mcp` SDK, stdio), read-only tools
+                      over our public JSON; published to PyPI later
+.github/workflows/    CI on PRs, scheduled data update, Pages deploy,
+                      Claude Code Action (owner-triggered), weekly report job
+docs/ROADMAP.md       Stage-by-stage plan
+docs/adr/             Architecture Decision Records (NNNN-title.md)
+docs/how-this-was-built.md   Dev log
+```
+
+There is **no always-on backend**. Data flows like this: CSV, then ggstats build,
+then static JSON, which the web app and the MCP server read. A hosted MCP server
+in Docker is an optional later stage.
+
+## Stack
+
+**Python** (`packages/ggstats`, `apps/mcp`)
+- uv for environments, dependencies and the lockfile. Python 3.13.
+- ruff for lint and format, mypy `--strict`.
+- pytest + Hypothesis.
+- Pydantic v2 models, httpx for HTTP.
+
+**JavaScript** (`apps/web`)
+- pnpm, Vite, React, TypeScript (strict).
+- TanStack Table, Recharts, Tailwind.
+- Vitest + Testing Library.
+
+**Contract:** the Pydantic models are the single source of truth for the JSON
+output. JSON Schema is exported from them, and TS types are generated from that
+schema. Never hand-edit the generated types.
+
+## Commands
+
+Tooling doesn't exist yet. Fill these in as each piece lands.
+
+| Task                 | Command                         |
+|----------------------|---------------------------------|
+| Install Python deps  | `uv sync` *(to be added)*       |
+| Lint / format        | `uv run ruff check . && uv run ruff format .` *(to be added)* |
+| Type-check           | `uv run mypy --strict` *(to be added)* |
+| Python tests         | `uv run pytest` *(to be added)* |
+| Fetch CSVs           | `uv run ggstats fetch` *(to be added)* |
+| Build JSON           | `uv run ggstats build` *(to be added)* |
+| Run backtest         | `uv run ggstats backtest` *(to be added)* |
+| Export JSON Schema / gen TS types | *to be added*      |
+| Web install / dev    | `pnpm install && pnpm dev` *(to be added)* |
+| Web tests / build    | `pnpm test && pnpm build` *(to be added)* |
+| Run MCP server       | *to be added*                   |
+
+## Code conventions
+
+- Python: full type hints, clean under `mypy --strict`, with no bare `Any` and no
+  `type: ignore` unless a comment says why.
+- Keep stats functions pure, taking match data in and returning results. Keep
+  I/O (httpx, file writes) at the edges.
+- httpx calls set explicit timeouts and a generic User-Agent. Cache downloaded
+  CSVs and be polite to football-data.co.uk.
+- Validate external data (CSV rows) through Pydantic models at the boundary, and
+  fail loudly on schema drift.
+- Use Hypothesis property tests for stats invariants, for example: GG% + NG% = 100,
+  run lengths sum to matches played, and goals for in a league equal goals against.
+- The JSON output carries a `schema_version`. Bump it on breaking changes.
+- TS: `strict` on, no `any`, and components get Testing Library tests.
+
+## Git workflow
+
+- Branches: `feat/…`, `fix/…`, `chore/…`, `docs/…`, all from `main`.
+- Commits follow [Conventional Commits](https://www.conventionalcommits.org/),
+  for example `feat(ggstats): add GG run lengths`.
+- `main` is protected. Changes go in by PR with **squash merge**, and CI must pass.
+- Tags such as `ggstats-v0.1.0` and `mcp-v0.1.0` trigger releases.
+
+## Working rules for Claude
+
+- **Plan before large changes.** Outline the approach first for anything
+  multi-file or architectural.
+- **Tests come with every change.** Test-first is preferred. Never leave a change untested.
+- **Never commit to `main`. Never force-push.** Work on a feature branch.
+- **Never commit secrets** such as `.env` files, tokens or API keys. Secrets live in
+  GitHub Actions secrets only.
+- **Least privilege.** The MCP server and any agent stay **read-only**: no
+  writes, no shell, no network beyond fetching our public JSON. Workflow
+  `permissions:` are minimal and set per job.
+- **Ask before adding a new dependency**, Python or JS, and say why it's needed.
+- **Prefer small, focused PRs.** One concern per PR.
+- **Cost limit:** everything must run on the owner's Claude Pro plan and the free
+  GitHub tiers (Actions, Pages, GHCR). No paid APIs, no paid hosting, no
+  always-on servers.
+- Follow the honesty principle above in all generated text, including reports and
+  tool descriptions.
+
+## Docs
+
+- **ADRs** (`docs/adr/NNNN-short-title.md`): write one for any significant
+  decision such as architecture, a new dependency category, or data-storage choices.
+  Use the format Context, Decision, Consequences.
+- **Dev log** (`docs/how-this-was-built.md`): add a short entry per stage or
+  notable PR. Cover what was built, how Claude Code was used, and what went wrong.
+- Keep `docs/ROADMAP.md` current. Tick off deliverables as they land.

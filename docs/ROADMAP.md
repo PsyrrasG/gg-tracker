@@ -1,0 +1,199 @@
+# gg-tracker roadmap
+
+A stage-by-stage plan for **gg-tracker**. It provides football GG/NG and goals analytics for the
+Premier League, La Liga, Serie A and Bundesliga, through a Python stats engine, a
+static React site, an MCP server and Claude Code agents.
+
+Project context and working rules for Claude are in [../CLAUDE.md](../CLAUDE.md).
+
+## Goals
+
+- **Useful, honest stats.** Per-team and per-league GG/NG, goals and over 2.5
+  figures, built from public data.
+- **Honest about prediction.** Our backtest shows that "a team is due a goal after a
+  blank" has no predictive value, while season averages do. The site and
+  reports say so plainly.
+- **Showcase modern tooling.** A typed Python package, a static web app, an MCP
+  server, CI/CD and a scheduled AI agent that has guardrails and human approval.
+- **Zero running cost.** Everything fits the owner's Claude Pro plan and the free
+  GitHub tiers. No always-on backend.
+
+> **Data credit:** match data comes from
+> [football-data.co.uk](https://www.football-data.co.uk/), used with thanks.
+>
+> **Responsible gambling:** gg-tracker shows descriptive statistics, not betting
+> advice. Past results do not guarantee future outcomes. If you bet, only stake
+> what you can afford to lose. For help, visit
+> [BeGambleAware](https://www.begambleaware.org/) or a local support service.
+
+---
+
+## Stage 0: Setup and Claude Code config
+
+**Goal:** a clean monorepo skeleton and a well-configured Claude Code setup.
+
+**Deliverables**
+- [ ] `CLAUDE.md` and `docs/ROADMAP.md`
+- [ ] `.claude/settings.json` with a project permission allowlist for safe read-only
+      and test commands, and deny rules for force-push, `.env` and secrets
+- [ ] `.gitignore` for Python, Node, `.env` and data caches
+- [ ] uv workspace root (`pyproject.toml`) and pnpm workspace (`pnpm-workspace.yaml`)
+- [ ] `docs/adr/0001-monorepo-static-architecture.md`
+- [ ] `docs/how-this-was-built.md` with its first dev-log entry
+- [ ] Branch protection on `main`: PRs required, squash merge only, status checks
+
+**Done when:** the repo has its skeleton, `main` is protected, and Claude Code
+loads the project context.
+
+---
+
+## Stage 1: ggstats core and tests
+
+**Goal:** a typed, well-tested stats engine with a CLI.
+
+**Deliverables**
+- [ ] `packages/ggstats` package (src layout) with Pydantic v2 models for matches,
+      team stats and league overviews
+- [ ] `fetch`: download season CSVs per league using httpx, with timeouts, a
+      local cache and polite rate-limiting. Validate rows at the boundary.
+- [ ] Per-team stats:
+  - [ ] Home and away goals for and against, per match and on average
+  - [ ] GG/NG flags per match, current GG/NG run, and the last-5 results
+  - [ ] Scoring and conceding droughts (current and longest)
+- [ ] League overviews:
+  - [ ] GG %, goals per match, over 2.5 %
+  - [ ] Longest and average GG and NG runs
+  - [ ] GG % by matchday
+- [ ] `build`: write versioned static JSON (`schema_version`) plus exported JSON Schema
+- [ ] `backtest`: compare the "due after a blank" heuristic against
+      season-average baselines, using proper scoring (for example Brier or log loss)
+      and calibration. Output a reproducible summary.
+- [ ] Typer CLI with `ggstats fetch | build | backtest`
+- [ ] Tests: pytest unit tests on small fixture CSVs, plus Hypothesis
+      property tests for invariants. mypy `--strict` and ruff clean.
+
+**Done when:** `uv run pytest` passes, and `ggstats build` produces JSON for all 4
+leagues and the backtest summary.
+
+---
+
+## Stage 2: GitHub Actions data pipeline
+
+**Goal:** automated quality gates and data refresh.
+
+**Deliverables**
+- [ ] `ci.yml`: runs on PRs and does ruff, mypy, pytest, and later web lint and tests,
+      with uv and pnpm caching
+- [ ] `data-update.yml`: on a schedule after matchdays and on manual dispatch.
+      Fetch, build, then open a PR with the refreshed JSON. It needs minimal
+      `permissions:` and never pushes to `main` directly.
+- [ ] Decide where the JSON lives (committed under `data/` or a release asset)
+      and record the choice in an ADR
+- [ ] Schema-drift guard: CI fails if the exported JSON Schema changes without
+      a `schema_version` bump
+
+**Done when:** a scheduled run produces a reviewable data PR, and CI blocks bad PRs.
+
+---
+
+## Stage 3: React site on GitHub Pages
+
+**Goal:** a fast static site that presents the stats honestly.
+
+**Deliverables**
+- [ ] `apps/web`: Vite, React, TypeScript (strict), and Tailwind
+- [ ] TS types generated from the JSON Schema, with a check that they are current
+- [ ] League overview page: KPIs, a GG % by matchday chart (Recharts), and run stats
+- [ ] Team pages: home/away tables (TanStack Table), GG/NG runs, last 5, droughts
+- [ ] "Does a blank mean a goal is due?" page that presents the backtest result plainly
+- [ ] Footer crediting football-data.co.uk, plus the responsible-gambling note
+- [ ] Vitest and Testing Library tests for key components
+- [ ] `pages.yml`: build and deploy to GitHub Pages on merge to `main`
+- [ ] Basic accessibility: keyboard navigation, chart alt text and summaries, contrast
+
+**Done when:** the site is live on Pages and shows current data for all 4 leagues.
+
+---
+
+## Stage 4: MCP server and tool evals
+
+**Goal:** expose ggstats to Claude and other MCP clients, safely.
+
+**Deliverables**
+- [ ] `apps/mcp`: Python MCP server built on the official `mcp` SDK, using the stdio transport
+- [ ] Read-only tools (provisional): `list_leagues`, `league_overview`,
+      `team_stats`, `gg_runs`, `compare_teams`, `backtest_summary`
+- [ ] Reads only our public JSON over HTTPS, with no other network access, no
+      file writes and no shell. Inputs are validated with Pydantic.
+- [ ] Tool descriptions follow the honesty principle: no "due" language
+- [ ] Tool evals: a scripted set of questions with expected tool calls and grounded
+      answers, run locally and in CI where feasible
+- [ ] Packaged and published to PyPI, released by a tag such as `mcp-v*`
+- [ ] README section on install and config for Claude Desktop and Claude Code
+
+**Done when:** `uvx gg-tracker-mcp` (or similar) works in Claude, and the evals pass.
+
+---
+
+## Stage 5: Weekly report agent
+
+**Goal:** a scheduled AI-written weekly round-up that stays grounded and gets human review.
+
+**Deliverables**
+- [ ] `weekly-report.yml`: a scheduled Claude Code Action that authenticates
+      with the owner's subscription token from an Actions secret. Interactive
+      `@claude` triggers are limited to the repo owner.
+- [ ] The agent runs read-only, with tools restricted to reading JSON and
+      writing only the report file on its branch
+- [ ] **Grounding check:** a script verifies that every number in the report matches
+      the JSON. The job fails if any number is not grounded.
+- [ ] **Cost and usage logging:** record turns and duration (and tokens if
+      exposed) per run, and cap max turns
+- [ ] **Human approval:** the report arrives as a PR and is published only on merge
+- [ ] Report template that includes the honesty note and the responsible-gambling note
+
+**Done when:** a weekly run opens a grounded report PR within Pro-plan limits.
+
+---
+
+## Stage 6: Optional hosted MCP server
+
+**Goal:** an optional remote deployment of the MCP server.
+
+**Deliverables**
+- [ ] Dockerfile (slim, non-root user) and a streamable HTTP transport option
+- [ ] Image published to GHCR from a tag
+- [ ] Threat model and notes covering rate limits, no secrets, and read-only behaviour
+- [ ] Hosting only if it stays free. Otherwise ship the image and document self-hosting.
+
+**Done when:** the image runs locally with `docker run` and passes the same evals.
+
+---
+
+## Stage 7: Polish
+
+**Goal:** make the project presentable as a portfolio piece.
+
+**Deliverables**
+- [ ] README: overview, screenshots, architecture diagram, quick start,
+      data credit, honesty and backtest summary, responsible-gambling note
+- [ ] `SECURITY.md`: secrets handling, least-privilege workflows, how to report issues
+- [ ] Demo GIF or short video of the site and the MCP server in Claude
+- [ ] Final pass on the dev log and the ADRs
+
+**Done when:** a newcomer can understand, run and trust the project from the README.
+
+---
+
+## Non-goals
+
+- No always-on backend, database or paid hosting.
+- No betting tips, odds recommendations or "due a goal" predictions.
+- No scraping beyond football-data.co.uk's published CSVs.
+
+## Open questions
+
+- Where the JSON lives: committed in the repo, a data branch, or a release asset (Stage 2 ADR).
+- How many past seasons to include, balancing history depth against JSON size.
+- The exact MCP tool set and naming, finalized in Stage 4.
+- Whether the hosted MCP server (Stage 6) is worth doing at all.
