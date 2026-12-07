@@ -9,7 +9,7 @@ resolution-markers = [
 [manifest]
 members = [
     "gg-tracker",
-    "ggstats",
+    "gg-tracker-stats",
 ]
 
 [[package]]
@@ -186,7 +186,7 @@ name = "gg-tracker"
 version = "0.0.0"
 source = { virtual = "." }
 dependencies = [
-    { name = "ggstats" },
+    { name = "gg-tracker-stats" },
 ]
 
 [package.dev-dependencies]
@@ -199,7 +199,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "ggstats", editable = "packages/ggstats" }]
+requires-dist = [{ name = "gg-tracker-stats", editable = "packages/gg-tracker-stats" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -211,9 +211,9 @@ dev = [
 ]
 
 [[package]]
-name = "ggstats"
+name = "gg-tracker-stats"
 version = "0.1.0"
-source = { editable = "packages/ggstats" }
+source = { editable = "packages/gg-tracker-stats" }
 
 [[package]]
 name = "hypothesis"

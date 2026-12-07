@@ -9,6 +9,10 @@ updates:
     groups:
       uv-minor-patch:
         update-types: ["minor", "patch"]
+    ignore:
+      # Workspace members resolve locally and never from PyPI (see docs/adr/0002).
+      # All members are named gg-tracker*: the root, gg-tracker-stats and the future MCP package.
+      - dependency-name: "gg-tracker*"
 
   - package-ecosystem: "github-actions"
     directory: "/"

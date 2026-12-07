@@ -41,7 +41,7 @@ jobs:
         run: uv run mypy packages
 
       - name: Tests (pytest + coverage)
-        run: uv run pytest --cov=ggstats --cov-report=term
+        run: uv run pytest --cov=gg_tracker_stats --cov-report=term
 
       - name: Coverage summary
         if: always()

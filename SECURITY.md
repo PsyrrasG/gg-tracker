@@ -27,6 +27,10 @@ reports within a week and will keep you updated until the issue is resolved.
 - **Pinned actions:** every third-party GitHub Action is pinned to a full commit SHA with
   a version comment. Dependabot keeps the pins and Python dependencies up to date
   (`uv.lock` is committed and CI installs with `uv sync --locked`).
+- **No dependency confusion:** every workspace package has a unique `gg-tracker-*` name
+  that was checked as free on PyPI before it was created. Workspace packages always resolve
+  from the local workspace, and Dependabot ignores them, so a public package with the same
+  name can't replace them (see [ADR-0002](docs/adr/0002-rename-ggstats-to-gg-tracker-stats.md)).
 - **Read-only MCP server and agents** *(planned)*: the MCP server exposes read-only tools
   over our public JSON only, with no writes, no shell and no network access beyond
   fetching that JSON. Any Claude Code Action job is owner-triggered and runs with minimal
