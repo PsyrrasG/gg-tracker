@@ -33,14 +33,17 @@ Project context and working rules for Claude are in [../CLAUDE.md](../CLAUDE.md)
 **Goal:** a clean monorepo skeleton and a well-configured Claude Code setup.
 
 **Deliverables**
-- [ ] `CLAUDE.md` and `docs/ROADMAP.md`
-- [ ] `.claude/settings.json` with a project permission allowlist for safe read-only
+- [x] `CLAUDE.md` and `docs/ROADMAP.md`
+- [x] `.claude/settings.json` with a project permission allowlist for safe read-only
       and test commands, and deny rules for force-push, `.env` and secrets
-- [ ] `.gitignore` for Python, Node, `.env` and data caches
-- [ ] uv workspace root (`pyproject.toml`) and pnpm workspace (`pnpm-workspace.yaml`)
-- [ ] `docs/adr/0001-monorepo-static-architecture.md`
-- [ ] `docs/how-this-was-built.md` with its first dev-log entry
-- [ ] Branch protection on `main`: PRs required, squash merge only, status checks
+- [x] `.gitignore` for Python, Node, `.env` and data caches
+- [x] uv workspace root (`pyproject.toml`)
+- [ ] pnpm workspace (`pnpm-workspace.yaml`), *moved to Stage 3 to land with `apps/web`*
+- [x] `docs/adr/0001-static-site-build-time-computation.md`
+- [x] `docs/how-this-was-built.md` with its first dev-log entry
+- [x] Branch protection on `main`: PRs required, squash merge only, status checks
+      (ruleset `protect-main` requires the `python` check; squash-only is set in the
+      repo settings)
 
 **Done when:** the repo has its skeleton, `main` is protected, and Claude Code
 loads the project context.
@@ -102,6 +105,7 @@ leagues and the backtest summary.
 
 **Deliverables**
 - [ ] `apps/web`: Vite, React, TypeScript (strict), and Tailwind
+- [ ] pnpm workspace (`pnpm-workspace.yaml`), moved here from Stage 0
 - [ ] TS types generated from the JSON Schema, with a check that they are current
 - [ ] League overview page: KPIs, a GG % by matchday chart (Recharts), and run stats
 - [ ] Team pages: home/away tables (TanStack Table), GG/NG runs, last 5, droughts
