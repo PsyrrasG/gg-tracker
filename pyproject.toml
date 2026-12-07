@@ -1,0 +1,62 @@
+[project]
+name = "gg-tracker"
+version = "0.0.0"
+description = "Workspace root for gg-tracker (not a distributable package)."
+requires-python = ">=3.13"
+# Depend on workspace members so `uv sync` installs them (editable) into the root env.
+dependencies = ["ggstats"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[tool.uv.sources]
+ggstats = { workspace = true }
+
+# --- ruff ---------------------------------------------------------------------
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+src = ["packages/*/src", "packages/*/tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["ggstats"]
+
+# --- mypy ---------------------------------------------------------------------
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unreachable = true
+
+# --- pytest -------------------------------------------------------------------
+
+[tool.pytest.ini_options]
+testpaths = ["packages", ".claude/hooks/tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
+xfail_strict = true
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.170.32",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
