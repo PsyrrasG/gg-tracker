@@ -3,8 +3,8 @@
 - **Status:** Accepted
 - **Date:** 2026-12-07
 
-> ADR-0001 (monorepo and static architecture) is listed in the roadmap but not written
-> yet. Its number stays reserved.
+> Related: [ADR-0001](0001-static-site-build-time-computation.md) (static site,
+> build-time computation).
 
 ## Context
 
