@@ -130,9 +130,12 @@ read-only git (plus `git switch`/`git add`) run without a prompt. Reading `.env*
 Personal overrides go in `.claude/settings.local.json` (gitignored).
 
 **Hooks** (`.claude/hooks/`, stdlib Python): `guard_bash.py` (PreToolUse) blocks sudo,
-`rm -rf`, force-push, push to `main` and curl-to-shell, and tells Claude why.
-`format_python.py` (PostToolUse) runs ruff format and `ruff check --fix` on each edited
-`.py` file and reports anything unfixable. Hook tests run as part of `uv run pytest`.
+`rm -rf`, force-push, push to `main` and curl-to-shell, and tells Claude why. It
+understands quotes and heredocs (quoted text is data, not a command) and still checks
+`$( )`, backticks, `bash -c` and `eval`. `format_python.py` (PostToolUse) runs ruff
+format and `ruff check --fix` on each edited `.py` file (`uv run --no-sync`). It blocks
+only on real lint findings; if ruff can't run, it reports that without blocking.
+Hook tests run as part of `uv run pytest`.
 
 ## Docs
 
