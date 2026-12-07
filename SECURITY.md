@@ -38,7 +38,9 @@ reports within a week and will keep you updated until the issue is resolved.
 - **Claude Code guardrails:** `.claude/settings.json` deny rules block reading `.env*` and
   `~/.ssh`, force-push, pushing to `main`, `rm -rf` and piping curl/wget to a shell. The
   `guard_bash.py` PreToolUse hook enforces the same rules (plus `sudo`) and explains why a
-  command was blocked. The hooks have their own tests.
+  command was blocked. It parses quotes and heredocs, so quoted text isn't mistaken for a
+  command, and it still inspects command substitutions, `bash -c` scripts and `eval`. The
+  hooks have their own tests.
 - **Validated input data** *(planned)*: CSV rows from football-data.co.uk are validated
   through Pydantic models at the boundary and fail loudly on schema drift.
 
