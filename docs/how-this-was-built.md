@@ -237,6 +237,45 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 <!-- Your own reflections on step 1.3. -->
 
+### Step 1.4: league statistics (2026-12-08)
+
+#### What was built
+
+- `stats/league.py`: `league_overview(matches)` returns matches, last date, GG %,
+  goals per match, over 2.5 %, home win / draw / away win %, and for GG and NG runs the
+  longest length, the team(s) holding it and the average run length over all teams.
+  `gg_by_matchday(matches)` returns matches, GG count, GG %, teams done and whether
+  each matchday is complete.
+- `stats/team.py` now exposes `runs()` and `chronological()`, shared by both modules.
+  Team stats take their current run from `runs()` too.
+- ADR-0003 records how matchdays are derived (the later of the two teams' game
+  numbers) and where that differs from official rounds.
+
+#### How Claude Code was used
+
+- **Numbers checked before tests:** a throwaway script recomputed every figure in the
+  brief from the snapshot for all four leagues. The brief said to stop and show the
+  matches if any disagreed; none did.
+- **Test-first:** unit tests, snapshot regression tests for all four leagues and
+  Hypothesis property tests (H + D + A = 100, percentages in range, matchday matches
+  sum to the total, longest run ≥ average, complete matchdays form a prefix, no gaps
+  in matchday numbers) were seen failing before `league.py` existed.
+
+#### What went wrong
+
+1. **Tests for an impossible case.** Claude first wrote two tests for a matchday with
+   no matches, then worked out that one can't exist: the first match in which any team
+   plays its n-th game always lands on matchday n. One draft assertion was even
+   written so it could never fail (`… or …`). Both tests were replaced before any code
+   ran, and the no-gaps fact became a property test and part of ADR-0003.
+2. **Derived matchdays aren't official rounds.** In the La Liga snapshot, postponed
+   games give some matchdays 8, 9, 11 or 12 matches. Totals still add up; ADR-0003
+   documents the limit instead of hiding it.
+
+#### My notes
+
+<!-- Your own reflections on step 1.4. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used
