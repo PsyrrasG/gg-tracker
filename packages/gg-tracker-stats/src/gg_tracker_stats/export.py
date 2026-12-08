@@ -9,7 +9,7 @@ line endings, teams sorted by name, and a generated_at that the caller passes in
 
 Regenerate the committed schemas with:
 
-    uv run python -m gg_tracker_stats.export schemas
+    uv run gg-tracker schemas
 
 Data source: football-data.co.uk (https://www.football-data.co.uk/).
 """
@@ -17,7 +17,6 @@ Data source: football-data.co.uk (https://www.football-data.co.uk/).
 import datetime as dt
 import json
 import os
-import sys
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Annotated, Final, Literal
@@ -43,7 +42,6 @@ __all__ = [
     "TeamStats",
     "VenueStats",
     "export_site",
-    "main",
     "render",
     "schema_documents",
     "write_schemas",
@@ -307,18 +305,3 @@ def write_schemas(out_dir: str | os.PathLike[str]) -> list[Path]:
         path.write_bytes(text.encode("utf-8"))
         paths.append(path)
     return paths
-
-
-def main(argv: Sequence[str] | None = None) -> int:
-    """Regenerate the schemas: python -m gg_tracker_stats.export [DIR] (default: schemas)."""
-    args = list(sys.argv[1:] if argv is None else argv)
-    if len(args) > 1:
-        print("usage: python -m gg_tracker_stats.export [DIR]", file=sys.stderr)
-        return 2
-    for path in write_schemas(args[0] if args else "schemas"):
-        print(f"wrote {path}")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

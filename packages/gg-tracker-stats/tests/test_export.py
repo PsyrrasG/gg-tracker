@@ -15,7 +15,6 @@ from gg_tracker_stats.export import (
     IndexFile,
     LeagueFile,
     export_site,
-    main,
     schema_documents,
     write_schemas,
 )
@@ -28,7 +27,7 @@ EXPECTED = TESTS / "fixtures" / "expected"
 SCHEMAS = Path(__file__).resolve().parents[3] / "schemas"
 GENERATED_AT = datetime(2026, 12, 8, tzinfo=UTC)
 SEASON = "2026-27"
-REGENERATE = "uv run python -m gg_tracker_stats.export schemas"
+REGENERATE = "uv run gg-tracker schemas"
 
 FILES = ["index.json", *(f"leagues/{league.value}.json" for league in League)]
 SCHEMA_FOR = {"index.json": "index.schema.json"} | {
@@ -246,13 +245,6 @@ def test_invalid_input_is_rejected(tmp_path: Path) -> None:
         export_site({League.E0: [m(0, "A", "B", 1, 0)]}, "2025-26", tmp_path, GENERATED_AT)
     with pytest.raises(ValueError, match="at least one league"):
         export_site({}, SEASON, tmp_path, GENERATED_AT)
-
-
-def test_main_regenerates_schemas(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    assert main([str(tmp_path)]) == 0
-    assert sorted(p.name for p in tmp_path.iterdir()) == sorted(schema_documents())
-    assert "wrote" in capsys.readouterr().out
-    assert main(["a", "b"]) == 2
 
 
 def test_schema_type_names_are_the_agreed_contract_names() -> None:

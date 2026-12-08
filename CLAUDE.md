@@ -73,10 +73,11 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
 | Type-check (strict via config) | `uv run mypy packages` |
 | Python tests         | `uv run pytest`                 |
 | Tests with coverage  | `uv run pytest --cov=gg_tracker_stats` |
-| Fetch CSVs           | `uv run gg-tracker fetch` *(to be added)* |
-| Build JSON           | `uv run gg-tracker build` *(to be added)* |
-| Run backtest         | `uv run gg-tracker backtest` *(to be added)* |
-| Export JSON Schema   | `uv run python -m gg_tracker_stats.export schemas` (writes `schemas/`) |
+| Slow real-data tests | `uv run pytest --run-slow` (downloads 64 CSVs; never in CI) |
+| Fetch CSVs           | `uv run gg-tracker fetch [--seasons 2627 \| 1011-2526] [--league E0 ...]` (caches in `data/raw/`) |
+| Build JSON           | `uv run gg-tracker build [--season 2627] [--out site-data]` |
+| Run backtest         | `uv run gg-tracker backtest --rule docs/examples/rule-season-averages.json [--seasons 1011-2526] [--json]` |
+| Export JSON Schema   | `uv run gg-tracker schemas` (writes `schemas/`) |
 | Gen TS types         | *to be added*                   |
 | Web install / dev    | `pnpm install && pnpm dev` *(to be added)* |
 | Web tests / build    | `pnpm test && pnpm build` *(to be added)* |
