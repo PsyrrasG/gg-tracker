@@ -149,6 +149,55 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 <!-- Your own reflections on step 1.1. -->
 
+### Step 1.2: downloading season data (2026-12-08)
+
+#### What was built
+
+- `fetch.py`: `fetch_season(season, leagues, dest_dir)` downloads each league's CSV to
+  `data/raw/{season}/{code}.csv` with httpx and returns one result per league
+  (downloaded, not modified or failed). It is polite to a free service:
+  - a 30s timeout and an identifying User-Agent on every request
+  - conditional requests: `If-Modified-Since` comes from the saved file's mtime, a 304
+    keeps the file, and the mtime is set from the server's `Last-Modified`
+  - a 1s pause between files
+  - up to 3 retries with exponential backoff (1s, 2s, 4s), only on network errors and
+    5xx responses, using a hand-written loop with no retry library
+  - atomic writes: download to a temp file, sync it to disk, then rename it into place
+- `data/raw/` is gitignored, and `.gitattributes` stops git rewriting line endings in
+  test fixtures.
+- `tests/fixtures/snapshot_2026-12-03/`: the real 2026-27 CSVs for all four leagues
+  (500 matches), cut at 2026-12-03, with a README crediting football-data.co.uk. Tests
+  pin the match counts and the cutoff.
+- httpx is now a runtime dependency (approved up front). All tests use
+  `httpx.MockTransport`, so the suite never touches the network.
+
+#### How Claude Code was used
+
+- **Test-first again:** the tests covered 200, 304, retry then success, 404 without a
+  retry and a dropped connection mid-download, and failed before `fetch.py` existed.
+- **Injected side effects:** `fetch_season` takes an optional `client` and `sleep`, so
+  tests check retry timing exactly (`[1.0, 2.0, 4.0]`) without waiting.
+- **One real run, then checks:** the 2026-27 download was loaded through
+  `load_matches` (539 matches, no errors) before the snapshot was cut. The snapshot
+  script copies lines byte for byte, and each file was checked to be an exact prefix of
+  its download.
+
+#### What went wrong
+
+1. **The real run failed on a redirect.** Every request got a `302` from
+   `www.football-data.co.uk` to `football-data.co.uk`, and httpx doesn't follow
+   redirects by default. Rather than turn on redirect-following (which would let the
+   client be sent to any host), `BASE_URL` now uses the canonical host, and any future
+   redirect fails loudly and names its target. MockTransport tests could never have
+   caught this; it needed one real request.
+2. **Downloaded files were private (0600).** `tempfile.mkstemp` always creates
+   owner-only files, and the rename keeps that mode. Found by looking at `ls -la` after
+   the real run, and fixed test-first: the file is now set to 0644 before the rename.
+
+#### My notes
+
+<!-- Your own reflections on step 1.2. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used

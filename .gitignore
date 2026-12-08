@@ -52,3 +52,6 @@ desktop.ini
 
 # --- Claude Code (personal settings only; .claude/settings.json is shared) ---
 .claude/settings.local.json
+
+# Downloaded football-data.co.uk CSVs (gg-tracker fetch); never committed
+data/raw/
