@@ -276,6 +276,56 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 <!-- Your own reflections on step 1.4. -->
 
+### Step 1.5: backtesting (2026-12-08)
+
+#### What was built
+
+- `backtest.py`: JSON-serialisable rules (`Rule`, `SideRule`, `StreakRange`) with
+  strict average thresholds (`gf_per_match_above`, `ga_per_match_above`), inclusive
+  streak ranges, an NG-run minimum and a choice of all-match or same-venue records.
+  `evaluate_season` judges each match on the teams' earlier matches only, and
+  `run_backtest` reports selected, hits, hit rate, Wilson 95 % interval, baseline over
+  the same eligible matches and break-even odds, overall and per league and season.
+- Team records come straight from `stats.team.team_stats`, so the backtest and the
+  published stats can't disagree.
+- An optional slow test (`pytest --run-slow`, never in CI) fetches 2010-11 to 2025-26
+  for all four leagues and reproduces the earlier analysis: baseline 53.4 % GG on
+  19,997 eligible matches, and "both teams > 1.5 GF and > 0.5 GA" 59.8 % on 2,116.
+- ADR-0004 records the methodology, the reference figures and what the backtest can't
+  tell you (odds, limits, multiple testing, drift).
+
+#### How Claude Code was used
+
+- **Plan mode first.** Claude wrote a plan and asked two questions before any code: whether
+  records come from all matches or same-venue ones (answer: configurable per rule), and
+  whether thresholds are `>` or `≥` (answer: strict, with the fields renamed to say so).
+- **Hand-worked tests.** The main unit test carries a comment table of every match with
+  both teams' records before kick-off, and the hit rate, baseline, break-even odds and
+  Wilson interval worked out by hand.
+- **No look-ahead as a property.** Hypothesis appends strictly later matches to a
+  generated season and checks every earlier decision is unchanged.
+- **Checking the claim, not assuming it.** With the real data cached, Claude also ran
+  four "after a blank" rules. All sat at or just below the 53.4 % baseline with
+  intervals overlapping it; only the season-average rule cleared it. The figures went
+  into ADR-0004.
+
+#### What went wrong
+
+1. **Hand arithmetic slips.** The first Wilson interval for 1 of 2 in the worked
+   example used a wrong square root (0.57867 instead of 0.60423), and one goals-against
+   figure in the comment table was off by one. Both were recomputed and fixed before
+   the tests ran.
+2. **An over-strict test.** "Input order doesn't matter" compared decisions as a list,
+   but two same-day matches with no kickoff time keep their input order, so reversing
+   the input swapped them. Each match's decision was identical, so the test now
+   compares per match.
+3. **The roadmap item is bigger than the brief.** It also asks for Brier or log loss
+   and calibration. It was split instead of ticked; that part is still to do.
+
+#### My notes
+
+<!-- Your own reflections on step 1.5. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used

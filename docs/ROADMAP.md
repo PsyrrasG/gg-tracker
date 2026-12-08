@@ -71,6 +71,9 @@ loads the project context.
 - [ ] `backtest`: compare the "due after a blank" heuristic against
       season-average baselines, using proper scoring (for example Brier or log loss)
       and calibration. Output a reproducible summary.
+  - [x] Point-in-time rule backtest: hit rate, Wilson 95 % interval, baseline,
+        break-even odds, by league and season (ADR-0004)
+  - [ ] Proper scoring (Brier or log loss) and calibration of probability forecasts
 - [ ] Typer CLI with `gg-tracker fetch | build | backtest`
 - [ ] Tests: pytest unit tests on small fixture CSVs, plus Hypothesis
       property tests for invariants. mypy `--strict` and ruff clean.

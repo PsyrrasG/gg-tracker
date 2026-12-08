@@ -51,6 +51,9 @@ warn_unreachable = true
 testpaths = ["packages", ".claude/hooks/tests"]
 addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
 xfail_strict = true
+markers = [
+    "slow: downloads real data; skipped unless pytest gets --run-slow (never run in CI)",
+]
 
 [dependency-groups]
 dev = [
