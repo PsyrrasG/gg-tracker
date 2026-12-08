@@ -68,6 +68,9 @@ loads the project context.
   - [x] Longest and average GG and NG runs
   - [x] GG % by matchday (derived matchdays, see ADR-0003)
 - [ ] `build`: write versioned static JSON (`schema_version`) plus exported JSON Schema
+  - [x] `export_site` writes `index.json` and `leagues/{code}.json`, and the schemas
+        are generated into `schemas/` with golden-file, schema and drift tests (ADR-0005)
+  - [ ] `gg-tracker build` CLI command (with the Typer CLI)
 - [ ] `backtest`: compare the "due after a blank" heuristic against
       season-average baselines, using proper scoring (for example Brier or log loss)
       and calibration. Output a reproducible summary.

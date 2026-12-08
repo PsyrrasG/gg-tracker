@@ -326,6 +326,55 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 <!-- Your own reflections on step 1.5. -->
 
+### Step 1.6: JSON export and schema (2026-12-08)
+
+#### What was built
+
+- `export.py`: `export_site(matches_by_league, season, out_dir, generated_at)` writes
+  `index.json` (schema version, season, generated time, source credit and the
+  responsible-gambling note, plus one entry per league) and `leagues/{code}.json`
+  (overview, GG % by matchday, and every team's all, home and away stats).
+- Dedicated export models named for the contract: `IndexFile`, `LeagueIndexEntry`,
+  `LeagueFile`, `LeagueOverview`, `MatchdayStats`, `TeamStats`, `VenueStats`, `Run`,
+  `RunRecord`, `LastMatch`. They copy from the internal models by field name, so an
+  internal rename fails loudly instead of quietly changing the files.
+- `schemas/index.schema.json` and `schemas/league.schema.json` (Draft 2020-12),
+  generated from the models, committed, and regenerated with
+  `uv run python -m gg_tracker_stats.export schemas`.
+- Golden files for the 2026-12-03 snapshot in `tests/fixtures/expected/`.
+- ADR-0005 covers the data contract. `jsonschema` and `types-jsonschema` were added
+  as dev-only dependencies, approved up front.
+
+#### How Claude Code was used
+
+- **Plan mode with three questions:** whether to add `jsonschema` (yes, dev-only),
+  where the schemas live (repo root) and what form `schema_version` takes (integer 1).
+- **Tests:** byte-for-byte golden files, validation of every file with an independent
+  validator, negative schema checks (wrong version, missing field, extra field), a
+  schema drift test that names the regenerate command, determinism with shuffled
+  input, and unit tests for key order, full-precision floats, UTF-8, `\n` and the
+  UTC `Z` timestamp.
+- **Golden files reviewed by a person.** The code generated them, so they prove
+  nothing until checked. Claude showed the Premier League file next to the figures
+  already pinned in `test_team.py` and `test_league.py`, and committed it only after
+  approval.
+
+#### What went wrong
+
+1. **Untyped dependency.** `mypy --strict` failed on `import jsonschema` because it
+   ships without type hints. The choice between the typeshed stubs and a mypy override
+   went back to the owner: `types-jsonschema` was added (dev-only).
+2. **Contract names leaked from Python.** The first schemas used class names like
+   `ViewOut` and `TeamOut`, which would have become the TypeScript type names. Claude
+   flagged this during review, and the owner chose new names before anything depended
+   on them. The drift test failed straight after the rename, as intended. The golden
+   data files didn't change, since type names appear only in the schemas. A new test
+   pins the names.
+
+#### My notes
+
+<!-- Your own reflections on step 1.6. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used

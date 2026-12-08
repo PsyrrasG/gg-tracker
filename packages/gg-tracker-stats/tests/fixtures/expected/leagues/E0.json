@@ -1,0 +1,1736 @@
+{
+  "schema_version": 1,
+  "league": {
+    "code": "E0",
+    "name": "Premier League"
+  },
+  "season": "2026-27",
+  "overview": {
+    "matches": 130,
+    "last_date": "2026-12-03",
+    "gg_pct": 50.76923076923077,
+    "goals_per_match": 2.753846153846154,
+    "over25_pct": 48.46153846153846,
+    "home_win_pct": 43.07692307692308,
+    "draw_pct": 28.46153846153846,
+    "away_win_pct": 28.46153846153846,
+    "gg_runs": {
+      "kind": "GG",
+      "longest": 5,
+      "holders": [
+        "Fulham",
+        "Ipswich"
+      ],
+      "average": 1.9130434782608696
+    },
+    "ng_runs": {
+      "kind": "NG",
+      "longest": 10,
+      "holders": [
+        "Brighton"
+      ],
+      "average": 1.9104477611940298
+    }
+  },
+  "gg_by_matchday": [
+    {
+      "matchday": 1,
+      "matches": 10,
+      "gg": 4,
+      "gg_pct": 40.0,
+      "teams_done": 20,
+      "teams": 20,
+      "complete": true
+    },
+    {
+      "matchday": 2,
+      "matches": 10,
+      "gg": 6,
+      "gg_pct": 60.0,
+      "teams_done": 20,
+      "teams": 20,
+      "complete": true
+    },
+    {
+      "matchday": 3,
+      "matches": 10,
+      "gg": 6,
+      "gg_pct": 60.0,
+      "teams_done": 20,
+      "teams": 20,
+      "complete": true
+    },
+    {
+      "matchday": 4,
+      "matches": 10,
+      "gg": 5,
+      "gg_pct": 50.0,
+      "teams_done": 20,
+      "teams": 20,
+      "complete": true
+    },
+    {
+      "matchday": 5,
+      "matches": 10,
+      "gg": 4,
+      "gg_pct": 40.0,
+      "teams_done": 20,
+      "teams": 20,
+      "complete": true
+    },
+    {
+      "matchday": 6,
+      "matches": 10,
+      "gg": 8,
+      "gg_pct": 80.0,
+      "teams_done": 20,
+      "teams": 20,
+      "complete": true
+    },
+    {
+      "matchday": 7,
+      "matches": 10,
+      "gg": 4,
+      "gg_pct": 40.0,
+      "teams_done": 20,
+      "teams": 20,
+      "complete": true
+    },
+    {
+      "matchday": 8,
+      "matches": 10,
+      "gg": 3,
+      "gg_pct": 30.0,
+      "teams_done": 20,
+      "teams": 20,
+      "complete": true
+    },
+    {
+      "matchday": 9,
+      "matches": 10,
+      "gg": 3,
+      "gg_pct": 30.0,
+      "teams_done": 20,
+      "teams": 20,
+      "complete": true
+    },
+    {
+      "matchday": 10,
+      "matches": 10,
+      "gg": 6,
+      "gg_pct": 60.0,
+      "teams_done": 20,
+      "teams": 20,
+      "complete": true
+    },
+    {
+      "matchday": 11,
+      "matches": 10,
+      "gg": 4,
+      "gg_pct": 40.0,
+      "teams_done": 20,
+      "teams": 20,
+      "complete": true
+    },
+    {
+      "matchday": 12,
+      "matches": 10,
+      "gg": 6,
+      "gg_pct": 60.0,
+      "teams_done": 20,
+      "teams": 20,
+      "complete": true
+    },
+    {
+      "matchday": 13,
+      "matches": 10,
+      "gg": 7,
+      "gg_pct": 70.0,
+      "teams_done": 20,
+      "teams": 20,
+      "complete": true
+    }
+  ],
+  "teams": [
+    {
+      "team": "Arsenal",
+      "all": {
+        "matches": 13,
+        "gg": 5,
+        "ng": 8,
+        "goals_for": 20,
+        "goals_against": 10,
+        "goals_for_per_match": 1.5384615384615385,
+        "goals_against_per_match": 0.7692307692307693,
+        "gg_pct": 38.46153846153846,
+        "current_run": {
+          "kind": "GG",
+          "length": 3
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "GG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 6,
+        "gg": 3,
+        "ng": 3,
+        "goals_for": 12,
+        "goals_against": 4,
+        "goals_for_per_match": 2.0,
+        "goals_against_per_match": 0.6666666666666666,
+        "gg_pct": 50.0,
+        "current_run": {
+          "kind": "GG",
+          "length": 1
+        },
+        "last5": [
+          "GG",
+          "NG",
+          "NG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "away": {
+        "matches": 7,
+        "gg": 2,
+        "ng": 5,
+        "goals_for": 8,
+        "goals_against": 6,
+        "goals_for_per_match": 1.1428571428571428,
+        "goals_against_per_match": 0.8571428571428571,
+        "gg_pct": 28.571428571428573,
+        "current_run": {
+          "kind": "GG",
+          "length": 2
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "NG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "last_match": {
+        "date": "2026-12-02",
+        "opponent": "Brentford",
+        "venue": "away",
+        "goals_for": 1,
+        "goals_against": 1
+      }
+    },
+    {
+      "team": "Aston Villa",
+      "all": {
+        "matches": 13,
+        "gg": 8,
+        "ng": 5,
+        "goals_for": 18,
+        "goals_against": 20,
+        "goals_for_per_match": 1.3846153846153846,
+        "goals_against_per_match": 1.5384615384615385,
+        "gg_pct": 61.53846153846154,
+        "current_run": {
+          "kind": "GG",
+          "length": 2
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "NG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 7,
+        "gg": 5,
+        "ng": 2,
+        "goals_for": 8,
+        "goals_against": 8,
+        "goals_for_per_match": 1.1428571428571428,
+        "goals_against_per_match": 1.1428571428571428,
+        "gg_pct": 71.42857142857143,
+        "current_run": {
+          "kind": "GG",
+          "length": 1
+        },
+        "last5": [
+          "GG",
+          "NG",
+          "GG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "away": {
+        "matches": 6,
+        "gg": 3,
+        "ng": 3,
+        "goals_for": 10,
+        "goals_against": 12,
+        "goals_for_per_match": 1.6666666666666667,
+        "goals_against_per_match": 2.0,
+        "gg_pct": 50.0,
+        "current_run": {
+          "kind": "GG",
+          "length": 2
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "NG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "last_match": {
+        "date": "2026-12-02",
+        "opponent": "Everton",
+        "venue": "home",
+        "goals_for": 2,
+        "goals_against": 1
+      }
+    },
+    {
+      "team": "Bournemouth",
+      "all": {
+        "matches": 13,
+        "gg": 7,
+        "ng": 6,
+        "goals_for": 20,
+        "goals_against": 15,
+        "goals_for_per_match": 1.5384615384615385,
+        "goals_against_per_match": 1.1538461538461537,
+        "gg_pct": 53.84615384615385,
+        "current_run": {
+          "kind": "NG",
+          "length": 1
+        },
+        "last5": [
+          "NG",
+          "GG",
+          "NG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 1,
+        "no_concede_streak": 1
+      },
+      "home": {
+        "matches": 7,
+        "gg": 2,
+        "ng": 5,
+        "goals_for": 9,
+        "goals_against": 4,
+        "goals_for_per_match": 1.2857142857142858,
+        "goals_against_per_match": 0.5714285714285714,
+        "gg_pct": 28.571428571428573,
+        "current_run": {
+          "kind": "NG",
+          "length": 5
+        },
+        "last5": [
+          "NG",
+          "NG",
+          "NG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 1,
+        "no_concede_streak": 4
+      },
+      "away": {
+        "matches": 6,
+        "gg": 5,
+        "ng": 1,
+        "goals_for": 11,
+        "goals_against": 11,
+        "goals_for_per_match": 1.8333333333333333,
+        "goals_against_per_match": 1.8333333333333333,
+        "gg_pct": 83.33333333333333,
+        "current_run": {
+          "kind": "GG",
+          "length": 2
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "NG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "last_match": {
+        "date": "2026-12-02",
+        "opponent": "Brighton",
+        "venue": "home",
+        "goals_for": 0,
+        "goals_against": 0
+      }
+    },
+    {
+      "team": "Brentford",
+      "all": {
+        "matches": 13,
+        "gg": 7,
+        "ng": 6,
+        "goals_for": 25,
+        "goals_against": 12,
+        "goals_for_per_match": 1.9230769230769231,
+        "goals_against_per_match": 0.9230769230769231,
+        "gg_pct": 53.84615384615385,
+        "current_run": {
+          "kind": "GG",
+          "length": 1
+        },
+        "last5": [
+          "GG",
+          "NG",
+          "NG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 7,
+        "gg": 3,
+        "ng": 4,
+        "goals_for": 15,
+        "goals_against": 4,
+        "goals_for_per_match": 2.142857142857143,
+        "goals_against_per_match": 0.5714285714285714,
+        "gg_pct": 42.857142857142854,
+        "current_run": {
+          "kind": "GG",
+          "length": 1
+        },
+        "last5": [
+          "GG",
+          "NG",
+          "NG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "away": {
+        "matches": 6,
+        "gg": 4,
+        "ng": 2,
+        "goals_for": 10,
+        "goals_against": 8,
+        "goals_for_per_match": 1.6666666666666667,
+        "goals_against_per_match": 1.3333333333333333,
+        "gg_pct": 66.66666666666667,
+        "current_run": {
+          "kind": "NG",
+          "length": 2
+        },
+        "last5": [
+          "NG",
+          "NG",
+          "GG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 1
+      },
+      "last_match": {
+        "date": "2026-12-02",
+        "opponent": "Arsenal",
+        "venue": "home",
+        "goals_for": 1,
+        "goals_against": 1
+      }
+    },
+    {
+      "team": "Brighton",
+      "all": {
+        "matches": 13,
+        "gg": 2,
+        "ng": 11,
+        "goals_for": 26,
+        "goals_against": 10,
+        "goals_for_per_match": 2.0,
+        "goals_against_per_match": 0.7692307692307693,
+        "gg_pct": 15.384615384615385,
+        "current_run": {
+          "kind": "NG",
+          "length": 10
+        },
+        "last5": [
+          "NG",
+          "NG",
+          "NG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 3,
+        "no_concede_streak": 1
+      },
+      "home": {
+        "matches": 6,
+        "gg": 1,
+        "ng": 5,
+        "goals_for": 15,
+        "goals_against": 2,
+        "goals_for_per_match": 2.5,
+        "goals_against_per_match": 0.3333333333333333,
+        "gg_pct": 16.666666666666668,
+        "current_run": {
+          "kind": "NG",
+          "length": 4
+        },
+        "last5": [
+          "NG",
+          "NG",
+          "NG",
+          "NG",
+          "GG"
+        ],
+        "no_score_streak": 1,
+        "no_concede_streak": 0
+      },
+      "away": {
+        "matches": 7,
+        "gg": 1,
+        "ng": 6,
+        "goals_for": 11,
+        "goals_against": 8,
+        "goals_for_per_match": 1.5714285714285714,
+        "goals_against_per_match": 1.1428571428571428,
+        "gg_pct": 14.285714285714286,
+        "current_run": {
+          "kind": "NG",
+          "length": 6
+        },
+        "last5": [
+          "NG",
+          "NG",
+          "NG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 2,
+        "no_concede_streak": 1
+      },
+      "last_match": {
+        "date": "2026-12-02",
+        "opponent": "Bournemouth",
+        "venue": "away",
+        "goals_for": 0,
+        "goals_against": 0
+      }
+    },
+    {
+      "team": "Chelsea",
+      "all": {
+        "matches": 13,
+        "gg": 8,
+        "ng": 5,
+        "goals_for": 24,
+        "goals_against": 24,
+        "goals_for_per_match": 1.8461538461538463,
+        "goals_against_per_match": 1.8461538461538463,
+        "gg_pct": 61.53846153846154,
+        "current_run": {
+          "kind": "GG",
+          "length": 3
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "GG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 7,
+        "gg": 5,
+        "ng": 2,
+        "goals_for": 16,
+        "goals_against": 13,
+        "goals_for_per_match": 2.2857142857142856,
+        "goals_against_per_match": 1.8571428571428572,
+        "gg_pct": 71.42857142857143,
+        "current_run": {
+          "kind": "GG",
+          "length": 2
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "NG",
+          "NG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "away": {
+        "matches": 6,
+        "gg": 3,
+        "ng": 3,
+        "goals_for": 8,
+        "goals_against": 11,
+        "goals_for_per_match": 1.3333333333333333,
+        "goals_against_per_match": 1.8333333333333333,
+        "gg_pct": 50.0,
+        "current_run": {
+          "kind": "GG",
+          "length": 1
+        },
+        "last5": [
+          "GG",
+          "NG",
+          "NG",
+          "NG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "last_match": {
+        "date": "2026-12-02",
+        "opponent": "Crystal Palace",
+        "venue": "home",
+        "goals_for": 2,
+        "goals_against": 1
+      }
+    },
+    {
+      "team": "Coventry",
+      "all": {
+        "matches": 13,
+        "gg": 5,
+        "ng": 8,
+        "goals_for": 15,
+        "goals_against": 24,
+        "goals_for_per_match": 1.1538461538461537,
+        "goals_against_per_match": 1.8461538461538463,
+        "gg_pct": 38.46153846153846,
+        "current_run": {
+          "kind": "NG",
+          "length": 2
+        },
+        "last5": [
+          "NG",
+          "NG",
+          "GG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 1
+      },
+      "home": {
+        "matches": 7,
+        "gg": 3,
+        "ng": 4,
+        "goals_for": 12,
+        "goals_against": 11,
+        "goals_for_per_match": 1.7142857142857142,
+        "goals_against_per_match": 1.5714285714285714,
+        "gg_pct": 42.857142857142854,
+        "current_run": {
+          "kind": "NG",
+          "length": 1
+        },
+        "last5": [
+          "NG",
+          "GG",
+          "GG",
+          "NG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 1
+      },
+      "away": {
+        "matches": 6,
+        "gg": 2,
+        "ng": 4,
+        "goals_for": 3,
+        "goals_against": 13,
+        "goals_for_per_match": 0.5,
+        "goals_against_per_match": 2.1666666666666665,
+        "gg_pct": 33.333333333333336,
+        "current_run": {
+          "kind": "NG",
+          "length": 1
+        },
+        "last5": [
+          "NG",
+          "GG",
+          "GG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 1,
+        "no_concede_streak": 0
+      },
+      "last_match": {
+        "date": "2026-12-01",
+        "opponent": "Ipswich",
+        "venue": "home",
+        "goals_for": 2,
+        "goals_against": 0
+      }
+    },
+    {
+      "team": "Crystal Palace",
+      "all": {
+        "matches": 13,
+        "gg": 8,
+        "ng": 5,
+        "goals_for": 15,
+        "goals_against": 32,
+        "goals_for_per_match": 1.1538461538461537,
+        "goals_against_per_match": 2.4615384615384617,
+        "gg_pct": 61.53846153846154,
+        "current_run": {
+          "kind": "GG",
+          "length": 4
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "GG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 6,
+        "gg": 5,
+        "ng": 1,
+        "goals_for": 9,
+        "goals_against": 16,
+        "goals_for_per_match": 1.5,
+        "goals_against_per_match": 2.6666666666666665,
+        "gg_pct": 83.33333333333333,
+        "current_run": {
+          "kind": "GG",
+          "length": 2
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "NG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "away": {
+        "matches": 7,
+        "gg": 3,
+        "ng": 4,
+        "goals_for": 6,
+        "goals_against": 16,
+        "goals_for_per_match": 0.8571428571428571,
+        "goals_against_per_match": 2.2857142857142856,
+        "gg_pct": 42.857142857142854,
+        "current_run": {
+          "kind": "GG",
+          "length": 2
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "NG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "last_match": {
+        "date": "2026-12-02",
+        "opponent": "Chelsea",
+        "venue": "away",
+        "goals_for": 1,
+        "goals_against": 2
+      }
+    },
+    {
+      "team": "Everton",
+      "all": {
+        "matches": 13,
+        "gg": 6,
+        "ng": 7,
+        "goals_for": 14,
+        "goals_against": 17,
+        "goals_for_per_match": 1.0769230769230769,
+        "goals_against_per_match": 1.3076923076923077,
+        "gg_pct": 46.15384615384615,
+        "current_run": {
+          "kind": "GG",
+          "length": 2
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "NG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 6,
+        "gg": 3,
+        "ng": 3,
+        "goals_for": 9,
+        "goals_against": 6,
+        "goals_for_per_match": 1.5,
+        "goals_against_per_match": 1.0,
+        "gg_pct": 50.0,
+        "current_run": {
+          "kind": "GG",
+          "length": 2
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "NG",
+          "NG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "away": {
+        "matches": 7,
+        "gg": 3,
+        "ng": 4,
+        "goals_for": 5,
+        "goals_against": 11,
+        "goals_for_per_match": 0.7142857142857143,
+        "goals_against_per_match": 1.5714285714285714,
+        "gg_pct": 42.857142857142854,
+        "current_run": {
+          "kind": "GG",
+          "length": 1
+        },
+        "last5": [
+          "GG",
+          "NG",
+          "NG",
+          "NG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "last_match": {
+        "date": "2026-12-02",
+        "opponent": "Aston Villa",
+        "venue": "away",
+        "goals_for": 1,
+        "goals_against": 2
+      }
+    },
+    {
+      "team": "Fulham",
+      "all": {
+        "matches": 13,
+        "gg": 9,
+        "ng": 4,
+        "goals_for": 13,
+        "goals_against": 16,
+        "goals_for_per_match": 1.0,
+        "goals_against_per_match": 1.2307692307692308,
+        "gg_pct": 69.23076923076923,
+        "current_run": {
+          "kind": "GG",
+          "length": 5
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "GG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 6,
+        "gg": 5,
+        "ng": 1,
+        "goals_for": 8,
+        "goals_against": 10,
+        "goals_for_per_match": 1.3333333333333333,
+        "goals_against_per_match": 1.6666666666666667,
+        "gg_pct": 83.33333333333333,
+        "current_run": {
+          "kind": "GG",
+          "length": 2
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "NG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "away": {
+        "matches": 7,
+        "gg": 4,
+        "ng": 3,
+        "goals_for": 5,
+        "goals_against": 6,
+        "goals_for_per_match": 0.7142857142857143,
+        "goals_against_per_match": 0.8571428571428571,
+        "gg_pct": 57.142857142857146,
+        "current_run": {
+          "kind": "GG",
+          "length": 3
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "GG",
+          "NG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "last_match": {
+        "date": "2026-12-03",
+        "opponent": "Tottenham",
+        "venue": "away",
+        "goals_for": 1,
+        "goals_against": 1
+      }
+    },
+    {
+      "team": "Hull",
+      "all": {
+        "matches": 13,
+        "gg": 7,
+        "ng": 6,
+        "goals_for": 17,
+        "goals_against": 14,
+        "goals_for_per_match": 1.3076923076923077,
+        "goals_against_per_match": 1.0769230769230769,
+        "gg_pct": 53.84615384615385,
+        "current_run": {
+          "kind": "GG",
+          "length": 2
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "NG",
+          "NG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 7,
+        "gg": 4,
+        "ng": 3,
+        "goals_for": 10,
+        "goals_against": 6,
+        "goals_for_per_match": 1.4285714285714286,
+        "goals_against_per_match": 0.8571428571428571,
+        "gg_pct": 57.142857142857146,
+        "current_run": {
+          "kind": "GG",
+          "length": 1
+        },
+        "last5": [
+          "GG",
+          "NG",
+          "GG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "away": {
+        "matches": 6,
+        "gg": 3,
+        "ng": 3,
+        "goals_for": 7,
+        "goals_against": 8,
+        "goals_for_per_match": 1.1666666666666667,
+        "goals_against_per_match": 1.3333333333333333,
+        "gg_pct": 50.0,
+        "current_run": {
+          "kind": "GG",
+          "length": 1
+        },
+        "last5": [
+          "GG",
+          "NG",
+          "NG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "last_match": {
+        "date": "2026-12-02",
+        "opponent": "Nott'm Forest",
+        "venue": "home",
+        "goals_for": 1,
+        "goals_against": 1
+      }
+    },
+    {
+      "team": "Ipswich",
+      "all": {
+        "matches": 13,
+        "gg": 9,
+        "ng": 4,
+        "goals_for": 17,
+        "goals_against": 26,
+        "goals_for_per_match": 1.3076923076923077,
+        "goals_against_per_match": 2.0,
+        "gg_pct": 69.23076923076923,
+        "current_run": {
+          "kind": "NG",
+          "length": 1
+        },
+        "last5": [
+          "NG",
+          "GG",
+          "NG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 1,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 6,
+        "gg": 5,
+        "ng": 1,
+        "goals_for": 8,
+        "goals_against": 9,
+        "goals_for_per_match": 1.3333333333333333,
+        "goals_against_per_match": 1.5,
+        "gg_pct": 83.33333333333333,
+        "current_run": {
+          "kind": "GG",
+          "length": 4
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "GG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "away": {
+        "matches": 7,
+        "gg": 4,
+        "ng": 3,
+        "goals_for": 9,
+        "goals_against": 17,
+        "goals_for_per_match": 1.2857142857142858,
+        "goals_against_per_match": 2.4285714285714284,
+        "gg_pct": 57.142857142857146,
+        "current_run": {
+          "kind": "NG",
+          "length": 2
+        },
+        "last5": [
+          "NG",
+          "NG",
+          "GG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 2,
+        "no_concede_streak": 0
+      },
+      "last_match": {
+        "date": "2026-12-01",
+        "opponent": "Coventry",
+        "venue": "away",
+        "goals_for": 0,
+        "goals_against": 2
+      }
+    },
+    {
+      "team": "Leeds",
+      "all": {
+        "matches": 13,
+        "gg": 6,
+        "ng": 7,
+        "goals_for": 17,
+        "goals_against": 11,
+        "goals_for_per_match": 1.3076923076923077,
+        "goals_against_per_match": 0.8461538461538461,
+        "gg_pct": 46.15384615384615,
+        "current_run": {
+          "kind": "NG",
+          "length": 2
+        },
+        "last5": [
+          "NG",
+          "NG",
+          "GG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 1,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 6,
+        "gg": 3,
+        "ng": 3,
+        "goals_for": 10,
+        "goals_against": 3,
+        "goals_for_per_match": 1.6666666666666667,
+        "goals_against_per_match": 0.5,
+        "gg_pct": 50.0,
+        "current_run": {
+          "kind": "NG",
+          "length": 2
+        },
+        "last5": [
+          "NG",
+          "NG",
+          "GG",
+          "NG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 2
+      },
+      "away": {
+        "matches": 7,
+        "gg": 3,
+        "ng": 4,
+        "goals_for": 7,
+        "goals_against": 8,
+        "goals_for_per_match": 1.0,
+        "goals_against_per_match": 1.1428571428571428,
+        "gg_pct": 42.857142857142854,
+        "current_run": {
+          "kind": "NG",
+          "length": 1
+        },
+        "last5": [
+          "NG",
+          "GG",
+          "NG",
+          "NG",
+          "GG"
+        ],
+        "no_score_streak": 1,
+        "no_concede_streak": 0
+      },
+      "last_match": {
+        "date": "2026-12-02",
+        "opponent": "Man City",
+        "venue": "away",
+        "goals_for": 0,
+        "goals_against": 2
+      }
+    },
+    {
+      "team": "Liverpool",
+      "all": {
+        "matches": 13,
+        "gg": 6,
+        "ng": 7,
+        "goals_for": 21,
+        "goals_against": 12,
+        "goals_for_per_match": 1.6153846153846154,
+        "goals_against_per_match": 0.9230769230769231,
+        "gg_pct": 46.15384615384615,
+        "current_run": {
+          "kind": "GG",
+          "length": 2
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "NG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 7,
+        "gg": 2,
+        "ng": 5,
+        "goals_for": 10,
+        "goals_against": 7,
+        "goals_for_per_match": 1.4285714285714286,
+        "goals_against_per_match": 1.0,
+        "gg_pct": 28.571428571428573,
+        "current_run": {
+          "kind": "GG",
+          "length": 1
+        },
+        "last5": [
+          "GG",
+          "NG",
+          "NG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "away": {
+        "matches": 6,
+        "gg": 4,
+        "ng": 2,
+        "goals_for": 11,
+        "goals_against": 5,
+        "goals_for_per_match": 1.8333333333333333,
+        "goals_against_per_match": 0.8333333333333334,
+        "gg_pct": 66.66666666666667,
+        "current_run": {
+          "kind": "GG",
+          "length": 3
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "GG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "last_match": {
+        "date": "2026-12-02",
+        "opponent": "Sunderland",
+        "venue": "home",
+        "goals_for": 2,
+        "goals_against": 1
+      }
+    },
+    {
+      "team": "Man City",
+      "all": {
+        "matches": 13,
+        "gg": 8,
+        "ng": 5,
+        "goals_for": 26,
+        "goals_against": 16,
+        "goals_for_per_match": 2.0,
+        "goals_against_per_match": 1.2307692307692308,
+        "gg_pct": 61.53846153846154,
+        "current_run": {
+          "kind": "NG",
+          "length": 1
+        },
+        "last5": [
+          "NG",
+          "GG",
+          "GG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 1
+      },
+      "home": {
+        "matches": 7,
+        "gg": 4,
+        "ng": 3,
+        "goals_for": 14,
+        "goals_against": 8,
+        "goals_for_per_match": 2.0,
+        "goals_against_per_match": 1.1428571428571428,
+        "gg_pct": 57.142857142857146,
+        "current_run": {
+          "kind": "NG",
+          "length": 1
+        },
+        "last5": [
+          "NG",
+          "GG",
+          "NG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 1
+      },
+      "away": {
+        "matches": 6,
+        "gg": 4,
+        "ng": 2,
+        "goals_for": 12,
+        "goals_against": 8,
+        "goals_for_per_match": 2.0,
+        "goals_against_per_match": 1.3333333333333333,
+        "gg_pct": 66.66666666666667,
+        "current_run": {
+          "kind": "GG",
+          "length": 3
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "GG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "last_match": {
+        "date": "2026-12-02",
+        "opponent": "Leeds",
+        "venue": "home",
+        "goals_for": 2,
+        "goals_against": 0
+      }
+    },
+    {
+      "team": "Man United",
+      "all": {
+        "matches": 13,
+        "gg": 7,
+        "ng": 6,
+        "goals_for": 15,
+        "goals_against": 29,
+        "goals_for_per_match": 1.1538461538461537,
+        "goals_against_per_match": 2.230769230769231,
+        "gg_pct": 53.84615384615385,
+        "current_run": {
+          "kind": "GG",
+          "length": 1
+        },
+        "last5": [
+          "GG",
+          "NG",
+          "NG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 6,
+        "gg": 3,
+        "ng": 3,
+        "goals_for": 10,
+        "goals_against": 15,
+        "goals_for_per_match": 1.6666666666666667,
+        "goals_against_per_match": 2.5,
+        "gg_pct": 50.0,
+        "current_run": {
+          "kind": "NG",
+          "length": 1
+        },
+        "last5": [
+          "NG",
+          "GG",
+          "NG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 1,
+        "no_concede_streak": 0
+      },
+      "away": {
+        "matches": 7,
+        "gg": 4,
+        "ng": 3,
+        "goals_for": 5,
+        "goals_against": 14,
+        "goals_for_per_match": 0.7142857142857143,
+        "goals_against_per_match": 2.0,
+        "gg_pct": 57.142857142857146,
+        "current_run": {
+          "kind": "GG",
+          "length": 1
+        },
+        "last5": [
+          "GG",
+          "NG",
+          "NG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "last_match": {
+        "date": "2026-12-02",
+        "opponent": "Newcastle",
+        "venue": "away",
+        "goals_for": 1,
+        "goals_against": 2
+      }
+    },
+    {
+      "team": "Newcastle",
+      "all": {
+        "matches": 13,
+        "gg": 8,
+        "ng": 5,
+        "goals_for": 18,
+        "goals_against": 19,
+        "goals_for_per_match": 1.3846153846153846,
+        "goals_against_per_match": 1.4615384615384615,
+        "gg_pct": 61.53846153846154,
+        "current_run": {
+          "kind": "GG",
+          "length": 1
+        },
+        "last5": [
+          "GG",
+          "NG",
+          "GG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 7,
+        "gg": 5,
+        "ng": 2,
+        "goals_for": 10,
+        "goals_against": 10,
+        "goals_for_per_match": 1.4285714285714286,
+        "goals_against_per_match": 1.4285714285714286,
+        "gg_pct": 71.42857142857143,
+        "current_run": {
+          "kind": "GG",
+          "length": 2
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "NG",
+          "NG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "away": {
+        "matches": 6,
+        "gg": 3,
+        "ng": 3,
+        "goals_for": 8,
+        "goals_against": 9,
+        "goals_for_per_match": 1.3333333333333333,
+        "goals_against_per_match": 1.5,
+        "gg_pct": 50.0,
+        "current_run": {
+          "kind": "NG",
+          "length": 1
+        },
+        "last5": [
+          "NG",
+          "GG",
+          "NG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 1
+      },
+      "last_match": {
+        "date": "2026-12-02",
+        "opponent": "Man United",
+        "venue": "home",
+        "goals_for": 2,
+        "goals_against": 1
+      }
+    },
+    {
+      "team": "Nott'm Forest",
+      "all": {
+        "matches": 13,
+        "gg": 7,
+        "ng": 6,
+        "goals_for": 13,
+        "goals_against": 18,
+        "goals_for_per_match": 1.0,
+        "goals_against_per_match": 1.3846153846153846,
+        "gg_pct": 53.84615384615385,
+        "current_run": {
+          "kind": "GG",
+          "length": 2
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "NG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 6,
+        "gg": 2,
+        "ng": 4,
+        "goals_for": 6,
+        "goals_against": 6,
+        "goals_for_per_match": 1.0,
+        "goals_against_per_match": 1.0,
+        "gg_pct": 33.333333333333336,
+        "current_run": {
+          "kind": "GG",
+          "length": 2
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "NG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "away": {
+        "matches": 7,
+        "gg": 5,
+        "ng": 2,
+        "goals_for": 7,
+        "goals_against": 12,
+        "goals_for_per_match": 1.0,
+        "goals_against_per_match": 1.7142857142857142,
+        "gg_pct": 71.42857142857143,
+        "current_run": {
+          "kind": "GG",
+          "length": 1
+        },
+        "last5": [
+          "GG",
+          "NG",
+          "NG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "last_match": {
+        "date": "2026-12-02",
+        "opponent": "Hull",
+        "venue": "away",
+        "goals_for": 1,
+        "goals_against": 1
+      }
+    },
+    {
+      "team": "Sunderland",
+      "all": {
+        "matches": 13,
+        "gg": 5,
+        "ng": 8,
+        "goals_for": 9,
+        "goals_against": 21,
+        "goals_for_per_match": 0.6923076923076923,
+        "goals_against_per_match": 1.6153846153846154,
+        "gg_pct": 38.46153846153846,
+        "current_run": {
+          "kind": "GG",
+          "length": 1
+        },
+        "last5": [
+          "GG",
+          "NG",
+          "NG",
+          "NG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 6,
+        "gg": 0,
+        "ng": 6,
+        "goals_for": 2,
+        "goals_against": 6,
+        "goals_for_per_match": 0.3333333333333333,
+        "goals_against_per_match": 1.0,
+        "gg_pct": 0.0,
+        "current_run": {
+          "kind": "NG",
+          "length": 6
+        },
+        "last5": [
+          "NG",
+          "NG",
+          "NG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 1,
+        "no_concede_streak": 0
+      },
+      "away": {
+        "matches": 7,
+        "gg": 5,
+        "ng": 2,
+        "goals_for": 7,
+        "goals_against": 15,
+        "goals_for_per_match": 1.0,
+        "goals_against_per_match": 2.142857142857143,
+        "gg_pct": 71.42857142857143,
+        "current_run": {
+          "kind": "GG",
+          "length": 1
+        },
+        "last5": [
+          "GG",
+          "NG",
+          "GG",
+          "NG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "last_match": {
+        "date": "2026-12-02",
+        "opponent": "Liverpool",
+        "venue": "away",
+        "goals_for": 1,
+        "goals_against": 2
+      }
+    },
+    {
+      "team": "Tottenham",
+      "all": {
+        "matches": 13,
+        "gg": 4,
+        "ng": 9,
+        "goals_for": 15,
+        "goals_against": 12,
+        "goals_for_per_match": 1.1538461538461537,
+        "goals_against_per_match": 0.9230769230769231,
+        "gg_pct": 30.76923076923077,
+        "current_run": {
+          "kind": "GG",
+          "length": 1
+        },
+        "last5": [
+          "GG",
+          "NG",
+          "NG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 7,
+        "gg": 3,
+        "ng": 4,
+        "goals_for": 10,
+        "goals_against": 7,
+        "goals_for_per_match": 1.4285714285714286,
+        "goals_against_per_match": 1.0,
+        "gg_pct": 42.857142857142854,
+        "current_run": {
+          "kind": "GG",
+          "length": 1
+        },
+        "last5": [
+          "GG",
+          "NG",
+          "NG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "away": {
+        "matches": 6,
+        "gg": 1,
+        "ng": 5,
+        "goals_for": 5,
+        "goals_against": 5,
+        "goals_for_per_match": 0.8333333333333334,
+        "goals_against_per_match": 0.8333333333333334,
+        "gg_pct": 16.666666666666668,
+        "current_run": {
+          "kind": "NG",
+          "length": 3
+        },
+        "last5": [
+          "NG",
+          "NG",
+          "NG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 1
+      },
+      "last_match": {
+        "date": "2026-12-03",
+        "opponent": "Fulham",
+        "venue": "home",
+        "goals_for": 1,
+        "goals_against": 1
+      }
+    }
+  ]
+}

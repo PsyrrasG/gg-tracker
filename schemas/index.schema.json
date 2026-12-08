@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PsyrrasG/gg-tracker/blob/main/schemas/index.schema.json",
+  "$defs": {
+    "League": {
+      "description": "The four leagues we track, keyed by their football-data.co.uk division code.",
+      "enum": [
+        "E0",
+        "SP1",
+        "I1",
+        "D1"
+      ],
+      "title": "League",
+      "type": "string"
+    },
+    "LeagueIndexEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/League"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "matches": {
+          "description": "Played matches in the league file.",
+          "minimum": 1,
+          "title": "Matches",
+          "type": "integer"
+        },
+        "last_date": {
+          "description": "Date of the latest match included.",
+          "format": "date",
+          "title": "Last Date",
+          "type": "string"
+        },
+        "file": {
+          "description": "Path of the league file, relative to index.json.",
+          "title": "File",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "matches",
+        "last_date",
+        "file"
+      ],
+      "title": "LeagueIndexEntry",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "const": "football-data.co.uk",
+          "default": "football-data.co.uk",
+          "title": "Name",
+          "type": "string"
+        },
+        "url": {
+          "const": "https://www.football-data.co.uk/",
+          "default": "https://www.football-data.co.uk/",
+          "title": "Url",
+          "type": "string"
+        },
+        "credit": {
+          "default": "Match data comes from football-data.co.uk, which publishes it for free. Many thanks.",
+          "title": "Credit",
+          "type": "string"
+        },
+        "note": {
+          "default": "This is descriptive statistics, not betting advice. Past results, streaks and runs do not tell you what will happen next. If you bet, only stake what you can afford to lose. For help, visit BeGambleAware: https://www.begambleaware.org/",
+          "description": "Responsible-gambling note.",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "title": "Source",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "index.json: what was exported, when, and from where.",
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "season": {
+      "description": "Season such as \"2026-27\".",
+      "title": "Season",
+      "type": "string"
+    },
+    "generated_at": {
+      "description": "When the files were built, in UTC.",
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/Source",
+      "default": {
+        "name": "football-data.co.uk",
+        "url": "https://www.football-data.co.uk/",
+        "credit": "Match data comes from football-data.co.uk, which publishes it for free. Many thanks.",
+        "note": "This is descriptive statistics, not betting advice. Past results, streaks and runs do not tell you what will happen next. If you bet, only stake what you can afford to lose. For help, visit BeGambleAware: https://www.begambleaware.org/"
+      }
+    },
+    "leagues": {
+      "items": {
+        "$ref": "#/$defs/LeagueIndexEntry"
+      },
+      "title": "Leagues",
+      "type": "array"
+    }
+  },
+  "required": [
+    "season",
+    "generated_at",
+    "leagues"
+  ],
+  "title": "IndexFile",
+  "type": "object"
+}

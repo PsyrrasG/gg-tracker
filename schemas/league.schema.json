@@ -1,0 +1,477 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PsyrrasG/gg-tracker/blob/main/schemas/league.schema.json",
+  "$defs": {
+    "LastMatch": {
+      "additionalProperties": false,
+      "description": "A team's most recent match, from that team's side.",
+      "properties": {
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "opponent": {
+          "title": "Opponent",
+          "type": "string"
+        },
+        "venue": {
+          "$ref": "#/$defs/Venue"
+        },
+        "goals_for": {
+          "minimum": 0,
+          "title": "Goals For",
+          "type": "integer"
+        },
+        "goals_against": {
+          "minimum": 0,
+          "title": "Goals Against",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "date",
+        "opponent",
+        "venue",
+        "goals_for",
+        "goals_against"
+      ],
+      "title": "LastMatch",
+      "type": "object"
+    },
+    "League": {
+      "description": "The four leagues we track, keyed by their football-data.co.uk division code.",
+      "enum": [
+        "E0",
+        "SP1",
+        "I1",
+        "D1"
+      ],
+      "title": "League",
+      "type": "string"
+    },
+    "LeagueOverview": {
+      "additionalProperties": false,
+      "properties": {
+        "matches": {
+          "minimum": 1,
+          "title": "Matches",
+          "type": "integer"
+        },
+        "last_date": {
+          "format": "date",
+          "title": "Last Date",
+          "type": "string"
+        },
+        "gg_pct": {
+          "description": "Percentage from 0 to 100.",
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Gg Pct",
+          "type": "number"
+        },
+        "goals_per_match": {
+          "title": "Goals Per Match",
+          "type": "number"
+        },
+        "over25_pct": {
+          "description": "Share of matches with three or more goals, 0 to 100.",
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Over25 Pct",
+          "type": "number"
+        },
+        "home_win_pct": {
+          "description": "Percentage from 0 to 100.",
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Home Win Pct",
+          "type": "number"
+        },
+        "draw_pct": {
+          "description": "Percentage from 0 to 100.",
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Draw Pct",
+          "type": "number"
+        },
+        "away_win_pct": {
+          "description": "Percentage from 0 to 100.",
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Away Win Pct",
+          "type": "number"
+        },
+        "gg_runs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RunRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "None if no GG match has been played."
+        },
+        "ng_runs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RunRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "None if no NG match has been played."
+        }
+      },
+      "required": [
+        "matches",
+        "last_date",
+        "gg_pct",
+        "goals_per_match",
+        "over25_pct",
+        "home_win_pct",
+        "draw_pct",
+        "away_win_pct",
+        "gg_runs",
+        "ng_runs"
+      ],
+      "title": "LeagueOverview",
+      "type": "object"
+    },
+    "LeagueRef": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/League",
+          "description": "football-data.co.uk division code."
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "name"
+      ],
+      "title": "LeagueRef",
+      "type": "object"
+    },
+    "MatchdayStats": {
+      "additionalProperties": false,
+      "description": "GG figures for one matchday, derived from each team's game numbers (ADR-0003).",
+      "properties": {
+        "matchday": {
+          "minimum": 1,
+          "title": "Matchday",
+          "type": "integer"
+        },
+        "matches": {
+          "minimum": 1,
+          "title": "Matches",
+          "type": "integer"
+        },
+        "gg": {
+          "minimum": 0,
+          "title": "Gg",
+          "type": "integer"
+        },
+        "gg_pct": {
+          "description": "Percentage from 0 to 100.",
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Gg Pct",
+          "type": "number"
+        },
+        "teams_done": {
+          "description": "Teams that have played at least this many games.",
+          "minimum": 0,
+          "title": "Teams Done",
+          "type": "integer"
+        },
+        "teams": {
+          "minimum": 1,
+          "title": "Teams",
+          "type": "integer"
+        },
+        "complete": {
+          "description": "True when every team has played this many games.",
+          "title": "Complete",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "matchday",
+        "matches",
+        "gg",
+        "gg_pct",
+        "teams_done",
+        "teams",
+        "complete"
+      ],
+      "title": "MatchdayStats",
+      "type": "object"
+    },
+    "Outcome": {
+      "description": "Whether both teams scored in a match.",
+      "enum": [
+        "GG",
+        "NG"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "Run": {
+      "additionalProperties": false,
+      "description": "An unbroken stretch of matches with the same GG/NG outcome.",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/Outcome"
+        },
+        "length": {
+          "minimum": 1,
+          "title": "Length",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "length"
+      ],
+      "title": "Run",
+      "type": "object"
+    },
+    "RunRecord": {
+      "additionalProperties": false,
+      "description": "League-wide summary of every team's runs of one outcome this season.",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/Outcome"
+        },
+        "longest": {
+          "minimum": 1,
+          "title": "Longest",
+          "type": "integer"
+        },
+        "holders": {
+          "description": "Teams with a run of the longest length, sorted.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Holders",
+          "type": "array"
+        },
+        "average": {
+          "description": "Mean run length over all runs of this kind.",
+          "title": "Average",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "longest",
+        "holders",
+        "average"
+      ],
+      "title": "RunRecord",
+      "type": "object"
+    },
+    "TeamStats": {
+      "additionalProperties": false,
+      "properties": {
+        "team": {
+          "title": "Team",
+          "type": "string"
+        },
+        "all": {
+          "$ref": "#/$defs/VenueStats"
+        },
+        "home": {
+          "$ref": "#/$defs/VenueStats"
+        },
+        "away": {
+          "$ref": "#/$defs/VenueStats"
+        },
+        "last_match": {
+          "$ref": "#/$defs/LastMatch"
+        }
+      },
+      "required": [
+        "team",
+        "all",
+        "home",
+        "away",
+        "last_match"
+      ],
+      "title": "TeamStats",
+      "type": "object"
+    },
+    "Venue": {
+      "enum": [
+        "home",
+        "away"
+      ],
+      "title": "Venue",
+      "type": "string"
+    },
+    "VenueStats": {
+      "additionalProperties": false,
+      "description": "A team's figures over all, home or away matches. Averages are None with no matches.",
+      "properties": {
+        "matches": {
+          "minimum": 0,
+          "title": "Matches",
+          "type": "integer"
+        },
+        "gg": {
+          "minimum": 0,
+          "title": "Gg",
+          "type": "integer"
+        },
+        "ng": {
+          "minimum": 0,
+          "title": "Ng",
+          "type": "integer"
+        },
+        "goals_for": {
+          "minimum": 0,
+          "title": "Goals For",
+          "type": "integer"
+        },
+        "goals_against": {
+          "minimum": 0,
+          "title": "Goals Against",
+          "type": "integer"
+        },
+        "goals_for_per_match": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Goals For Per Match"
+        },
+        "goals_against_per_match": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Goals Against Per Match"
+        },
+        "gg_pct": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Share of matches that were GG, 0 to 100.",
+          "title": "Gg Pct"
+        },
+        "current_run": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Run"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "last5": {
+          "description": "Up to five latest outcomes, newest first.",
+          "items": {
+            "$ref": "#/$defs/Outcome"
+          },
+          "title": "Last5",
+          "type": "array"
+        },
+        "no_score_streak": {
+          "description": "Latest consecutive matches without scoring.",
+          "minimum": 0,
+          "title": "No Score Streak",
+          "type": "integer"
+        },
+        "no_concede_streak": {
+          "description": "Latest consecutive matches without conceding.",
+          "minimum": 0,
+          "title": "No Concede Streak",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "matches",
+        "gg",
+        "ng",
+        "goals_for",
+        "goals_against",
+        "goals_for_per_match",
+        "goals_against_per_match",
+        "gg_pct",
+        "current_run",
+        "last5",
+        "no_score_streak",
+        "no_concede_streak"
+      ],
+      "title": "VenueStats",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "leagues/{code}.json: one league's season so far.",
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "league": {
+      "$ref": "#/$defs/LeagueRef"
+    },
+    "season": {
+      "title": "Season",
+      "type": "string"
+    },
+    "overview": {
+      "$ref": "#/$defs/LeagueOverview"
+    },
+    "gg_by_matchday": {
+      "items": {
+        "$ref": "#/$defs/MatchdayStats"
+      },
+      "title": "Gg By Matchday",
+      "type": "array"
+    },
+    "teams": {
+      "description": "Every team in the league, sorted by name.",
+      "items": {
+        "$ref": "#/$defs/TeamStats"
+      },
+      "title": "Teams",
+      "type": "array"
+    }
+  },
+  "required": [
+    "league",
+    "season",
+    "overview",
+    "gg_by_matchday",
+    "teams"
+  ],
+  "title": "LeagueFile",
+  "type": "object"
+}
