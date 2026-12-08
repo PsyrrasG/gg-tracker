@@ -60,9 +60,9 @@ loads the project context.
 - [ ] `fetch`: download season CSVs per league using httpx, with timeouts, a
       local cache and polite rate-limiting. Validate rows at the boundary.
 - [ ] Per-team stats:
-  - [ ] Home and away goals for and against, per match and on average
-  - [ ] GG/NG flags per match, current GG/NG run, and the last-5 results
-  - [ ] Scoring and conceding droughts (current and longest)
+  - [x] Home and away goals for and against, per match and on average
+  - [x] GG/NG flags per match, current GG/NG run, and the last-5 results
+  - [ ] Scoring and conceding droughts (current and longest); current done, longest to do
 - [ ] League overviews:
   - [ ] GG %, goals per match, over 2.5 %
   - [ ] Longest and average GG and NG runs
