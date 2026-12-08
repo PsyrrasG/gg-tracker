@@ -76,7 +76,8 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
 | Fetch CSVs           | `uv run gg-tracker fetch` *(to be added)* |
 | Build JSON           | `uv run gg-tracker build` *(to be added)* |
 | Run backtest         | `uv run gg-tracker backtest` *(to be added)* |
-| Export JSON Schema / gen TS types | *to be added*      |
+| Export JSON Schema   | `uv run python -m gg_tracker_stats.export schemas` (writes `schemas/`) |
+| Gen TS types         | *to be added*                   |
 | Web install / dev    | `pnpm install && pnpm dev` *(to be added)* |
 | Web tests / build    | `pnpm test && pnpm build` *(to be added)* |
 | Run MCP server       | *to be added*                   |
