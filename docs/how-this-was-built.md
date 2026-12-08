@@ -198,6 +198,45 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 <!-- Your own reflections on step 1.2. -->
 
+### Step 1.3: team statistics (2026-12-08)
+
+#### What was built
+
+- `stats/team.py`: `league_team_stats(matches)` and `team_stats(matches, team)` return
+  Pydantic `TeamStats` with three views (all, home, away). Each view has matches,
+  GG/NG counts, goals for and against (totals and per match), `gg_pct` (0 to 100), the
+  current GG/NG run, the last 5 outcomes (newest first), and the current no-score and
+  no-concede streaks. `last_match` gives the opponent, venue and score from the team's
+  side.
+- One shared `_view_stats` function computes all three views. Matches are sorted by
+  date, then kickoff time. Floats keep full precision, and a view with no matches has
+  `None` averages rather than a made-up zero.
+
+#### How Claude Code was used
+
+- **Test-first:** unit tests, regression tests on the 2026-12-03 snapshot (Arsenal and
+  Brighton, every view) and Hypothesis property tests were written and seen failing
+  before `team.py` existed.
+- **Hand-checked expected numbers:** before writing code, Claude listed both teams'
+  13 matches from the snapshot and checked each expected figure by hand. The brief said
+  to stop and show the matches if any number disagreed; none did.
+- **Properties:** GG + NG = matches, home + away = all, runs, streaks and last-5 stay
+  within matches played, and each team's goals for equal what its opponents conceded.
+  Whole-number totals were added to the models so these checks are exact, not float
+  comparisons.
+
+#### What went wrong
+
+1. **Unit ambiguity.** The brief gave `gg_pct` as "5/13", but CLAUDE.md's
+   "GG% + NG% = 100" implies a percentage. It is stored from 0 to 100 and flagged for
+   review rather than chosen silently.
+2. **Droughts are half done.** Current streaks landed; the longest streak in a season
+   is still open on the roadmap.
+
+#### My notes
+
+<!-- Your own reflections on step 1.3. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used
