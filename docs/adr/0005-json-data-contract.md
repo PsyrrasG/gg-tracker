@@ -76,7 +76,7 @@ with shuffled input.
 `schemas/index.schema.json` and `schemas/league.schema.json` (JSON Schema Draft
 2020-12) are generated from the export models and committed at the repo root, where
 every workspace member can reach them. Regenerate them with
-`uv run python -m gg_tracker_stats.export schemas`.
+`uv run gg-tracker schemas`.
 
 - A drift test fails if the committed schemas differ from what the models produce.
 - Every exported file is validated against its schema with `jsonschema`, a dev-only

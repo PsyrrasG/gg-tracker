@@ -375,6 +375,59 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 <!-- Your own reflections on step 1.6. -->
 
+### Step 1.7: the gg-tracker CLI (2026-12-09)
+
+#### What was built
+
+- `cli.py`: a Typer app installed as the `gg-tracker` console script, with thin
+  wrappers over the library.
+  - `fetch [--seasons 2627 | 1011-2526] [--league …] [--data-dir]`
+  - `build [--season] [--data-dir] [--out site-data]`
+  - `backtest --rule FILE [--seasons] [--data-dir] [--json]`
+  - `schemas [--out]`, which replaces `python -m gg_tracker_stats.export schemas`.
+- The default season is the current one (a season starts on 1 July). `backtest`
+  defaults to 1011 through the last completed season, so a season in progress is
+  never included.
+- Errors go to stderr with exit 1 and say what to do next, for example
+  "run `gg-tracker fetch --seasons 2526` first". Usage errors exit 2.
+- `docs/examples/` holds two rule files (season averages, after a blank) and a
+  README. `site-data/` is gitignored until Stage 2 decides where published JSON lives.
+- Typer was added as a runtime dependency, approved in the brief. Version 0.29 no
+  longer needs click; it brings rich, shellingham, markdown-it-py and mdurl.
+
+#### How Claude Code was used
+
+- **Plan mode, two questions:** whether `fetch` should accept a season range (yes; the
+  owner chose `--seasons` for both `fetch` and `backtest`, with `--season` for `build`)
+  and whether to gitignore `site-data/` (yes).
+- **Tests on the existing contract:** `gg-tracker build` on the snapshot must
+  reproduce the step 1.6 golden files byte for byte. `backtest --json` must equal a
+  direct `run_backtest` call. No test touches the network: `_http_client`, `_sleep`,
+  `_today` and `_now` are module-level seams that tests patch.
+- **Real runs:** `fetch` got 304s for the cached season. `build` exported data up to
+  2026-12-07. `backtest` on 16 cached seasons reproduced step 1.5 exactly: 59.8 % on
+  2,116 matches for the season-averages rule, and 52.6 % on 6,050 after a blank.
+
+#### What went wrong
+
+1. **Two-digit seasons wrap around a century.** football-data's codes start at 9394
+   (1993-94), so `9900-0001` has to count up from 1999. Season codes now read 90–99 as
+   the 1900s. This came up while writing the range parser, before any data was
+   affected.
+2. **The roadmap's done-when doesn't match.** Stage 1 says `gg-tracker build` produces
+   "the backtest summary", but the summary comes from `gg-tracker backtest`, and
+   `build` writes only the site JSON. Claude flagged it rather than rewording it. The
+   owner reworded "Done when" to match the commands and moved the idea of a
+   `backtest.json` written by `build` to Stage 3, where the "Does a blank mean a goal
+   is due?" page will need it.
+3. **The backtest edge is not steady.** The per-season table shows the season-averages
+   rule below its baseline in 2011-12 (43.1 %) and 2022-23 (52.3 %). The total hides
+   that, which is why the CLI always prints the breakdown.
+
+#### My notes
+
+<!-- Your own reflections on step 1.7. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used

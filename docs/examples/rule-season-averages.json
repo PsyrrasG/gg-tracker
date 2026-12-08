@@ -1,0 +1,13 @@
+{
+  "min_matches_played": 5,
+  "view": "all",
+  "home": {
+    "gf_per_match_above": 1.5,
+    "ga_per_match_above": 0.5
+  },
+  "away": {
+    "gf_per_match_above": 1.5,
+    "ga_per_match_above": 0.5
+  },
+  "target": "GG"
+}

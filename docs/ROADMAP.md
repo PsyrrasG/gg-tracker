@@ -68,23 +68,23 @@ loads the project context.
   - [x] GG %, goals per match, over 2.5 %
   - [x] Longest and average GG and NG runs
   - [x] GG % by matchday (derived matchdays, see ADR-0003)
-- [ ] `build`: write versioned static JSON (`schema_version`) plus exported JSON Schema
+- [x] `build`: write versioned static JSON (`schema_version`) plus exported JSON Schema
   - [x] `export_site` writes `index.json` and `leagues/{code}.json`, and the schemas
         are generated into `schemas/` with golden-file, schema and drift tests (ADR-0005)
-  - [ ] `gg-tracker build` CLI command (with the Typer CLI)
-- [ ] `backtest`: compare the "due after a blank" heuristic against
+  - [x] `gg-tracker build` CLI command
+- [x] `backtest`: compare the "due after a blank" heuristic against
       season-average baselines. Output a reproducible summary.
   - [x] Point-in-time rule backtest: hit rate, Wilson 95 % interval, baseline,
         break-even odds, by league and season (ADR-0004)
-  - [ ] `gg-tracker backtest` CLI command writing the reproducible summary
-        (with the Typer CLI)
+  - [x] `gg-tracker backtest` CLI command: text table or `--json` (the result carries
+        its rule), with example rules in `docs/examples/`
   - Proper scoring and calibration moved to [Later / ideas](#later--ideas)
-- [ ] Typer CLI with `gg-tracker fetch | build | backtest`
+- [x] Typer CLI with `gg-tracker fetch | build | backtest` (plus `schemas`)
 - [x] Tests: pytest unit tests on small fixture CSVs, plus Hypothesis
       property tests for invariants. mypy `--strict` and ruff clean.
 
-**Done when:** `uv run pytest` passes, and `gg-tracker build` produces JSON for all 4
-leagues and the backtest summary.
+**Done when:** `uv run pytest` passes, `gg-tracker build` writes the site JSON for all 4
+leagues, and `gg-tracker backtest` prints the backtest summary (text, or `--json`).
 
 ---
 
@@ -118,6 +118,10 @@ leagues and the backtest summary.
 - [ ] League overview page: KPIs, a GG % by matchday chart (Recharts), and run stats
 - [ ] Team pages: home/away tables (TanStack Table), GG/NG runs, last 5, droughts
 - [ ] "Does a blank mean a goal is due?" page that presents the backtest result plainly
+  - [ ] `backtest.json` for that page: `gg-tracker build` also writes a backtest
+        summary for fixed rules (for example the two in `docs/examples/`). An additive
+        change to the data contract (ADR-0005), so `schema_version` stays 1; the
+        schema and golden files are regenerated. Idea noted in step 1.7.
 - [ ] Footer crediting football-data.co.uk, plus the responsible-gambling note
 - [ ] Vitest and Testing Library tests for key components
 - [ ] `pages.yml`: build and deploy to GitHub Pages on merge to `main`
