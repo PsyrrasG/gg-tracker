@@ -1,0 +1,2 @@
+# Test fixtures are byte-exact copies of downloaded data (BOM, CRLF): never convert them.
+packages/*/tests/fixtures/** -text
