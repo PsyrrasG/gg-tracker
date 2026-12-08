@@ -63,10 +63,10 @@ loads the project context.
   - [x] Home and away goals for and against, per match and on average
   - [x] GG/NG flags per match, current GG/NG run, and the last-5 results
   - [ ] Scoring and conceding droughts (current and longest); current done, longest to do
-- [ ] League overviews:
-  - [ ] GG %, goals per match, over 2.5 %
-  - [ ] Longest and average GG and NG runs
-  - [ ] GG % by matchday
+- [x] League overviews:
+  - [x] GG %, goals per match, over 2.5 %
+  - [x] Longest and average GG and NG runs
+  - [x] GG % by matchday (derived matchdays, see ADR-0003)
 - [ ] `build`: write versioned static JSON (`schema_version`) plus exported JSON Schema
 - [ ] `backtest`: compare the "due after a blank" heuristic against
       season-average baselines, using proper scoring (for example Brier or log loss)

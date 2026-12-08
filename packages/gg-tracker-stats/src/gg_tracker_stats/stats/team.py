@@ -24,7 +24,9 @@ __all__ = [
     "TeamStats",
     "Venue",
     "ViewStats",
+    "chronological",
     "league_team_stats",
+    "runs",
     "team_stats",
 ]
 
@@ -119,7 +121,7 @@ def team_stats(matches: Sequence[Match], team: str) -> TeamStats:
     Matches are ordered by date, then kickoff time (a missing kickoff sorts first).
     """
     _check_one_league_season(matches)
-    results = [_result(m, team) for m in _chronological(matches) if team in _sides(m)]
+    results = [_result(m, team) for m in chronological(matches) if team in _sides(m)]
     if not results:
         raise ValueError(f"no matches for team {team!r}")
     last = results[-1]
@@ -148,10 +150,7 @@ def _view_stats(results: Sequence[_Result]) -> ViewStats:
     gg = outcomes.count(Outcome.GG)
     goals_for = sum(r.goals_for for r in results)
     goals_against = sum(r.goals_against for r in results)
-    current_run = None
-    if outcomes:
-        kind = outcomes[0]
-        current_run = Run(kind=kind, length=_leading(outcomes, lambda o: o is kind))
+    all_runs = runs([r.outcome for r in results])
     return ViewStats(
         matches=played,
         gg=gg,
@@ -161,7 +160,7 @@ def _view_stats(results: Sequence[_Result]) -> ViewStats:
         goals_for_per_match=goals_for / played if played else None,
         goals_against_per_match=goals_against / played if played else None,
         gg_pct=100 * gg / played if played else None,
-        current_run=current_run,
+        current_run=all_runs[-1] if all_runs else None,
         last5=outcomes[:5],
         no_score_streak=_leading(newest_first, lambda r: r.goals_for == 0),
         no_concede_streak=_leading(newest_first, lambda r: r.goals_against == 0),
@@ -178,7 +177,19 @@ def _leading[T](items: Sequence[T], keep: Callable[[T], bool]) -> int:
     return count
 
 
-def _chronological(matches: Sequence[Match]) -> list[Match]:
+def runs(outcomes: Sequence[Outcome]) -> list[Run]:
+    """Split outcomes (oldest first) into unbroken runs of the same outcome, in order."""
+    found: list[Run] = []
+    for outcome in outcomes:
+        if found and found[-1].kind is outcome:
+            found[-1] = Run(kind=outcome, length=found[-1].length + 1)
+        else:
+            found.append(Run(kind=outcome, length=1))
+    return found
+
+
+def chronological(matches: Sequence[Match]) -> list[Match]:
+    """Matches ordered by date, then kickoff time (a missing kickoff sorts first)."""
     return sorted(matches, key=lambda m: (m.date, m.kickoff or dt.time.min))
 
 
