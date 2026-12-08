@@ -102,6 +102,55 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 ---
 
+## Stage 1: gg-tracker-stats core (in progress)
+
+### Step 1.1: data models and CSV loading (2026-12-08)
+
+#### What was built
+
+- `models.py`:
+  - `League`, a string enum of the football-data.co.uk division codes (`E0`, `SP1`,
+    `I1`, `D1`) with display names
+  - `Match`, an immutable Pydantic v2 model that rejects unknown fields and checks
+    the season (`"2024-25"`), team names and half-time vs full-time goals
+  - `total_goals` and `is_gg` helpers on `Match`
+- `loader.py`:
+  - `load_matches(path, league, season)` reads a season CSV with the stdlib `csv`
+    module and uses only the columns it needs
+  - it accepts `dd/mm/yyyy` and `dd/mm/yy` dates and skips unplayed rows
+  - it raises a `MatchDataError` that names the file, line, column, value and fixture
+  - a missing required column fails straight away, as schema drift
+- Hand-made fixtures:
+  - one covers an unplayed match, a two-digit year, a missing kickoff time, a missing
+    half-time score and a blank padding row
+  - another holds a malformed row
+- 128 tests with 100% coverage of `gg_tracker_stats`. Hypothesis property tests cover
+  `is_gg` and `total_goals`, plus a lossless CSV round trip.
+- Pydantic is the first runtime dependency (approved up front).
+
+#### How Claude Code was used
+
+- **Test-first, with a review gate:** Claude wrote the tests and fixtures, ran them to
+  confirm they failed only because the modules were missing, and listed the design
+  choices the tests fix (field names, season format, which columns are required, how
+  errors look). Implementation started only after approval.
+- **Coverage as a check, not a goal:** the coverage report found one branch with no
+  test (a well-formed but impossible time like `25:00`), so a test case was added for it.
+
+#### What went wrong
+
+- The format hook blocked the first draft of `models.py` on ruff's `SIM102` (nested
+  `if`). This is the hook working as intended: the finding was real and fixed straight
+  away.
+- A small trap avoided: a Pydantic field named `date` annotated with `date` clashes with
+  the type name, so the models import `datetime as dt` and annotate `dt.date`.
+
+#### My notes
+
+<!-- Your own reflections on step 1.1. -->
+
+---
+
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used
 with thanks. gg-tracker shows descriptive statistics, not betting advice. If you bet,
 only stake what you can afford to lose. For help, visit
