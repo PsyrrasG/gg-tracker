@@ -27,5 +27,7 @@ def test_snapshot_has_no_match_after_cutoff(league: League) -> None:
 
 def test_snapshot_readme_credits_the_source() -> None:
     readme = (SNAPSHOT / "README.md").read_text(encoding="utf-8")
-    assert "football-data.co.uk" in readme
+    # The full credit link, not a bare hostname: a bare `"host" in text` check is the
+    # pattern CodeQL flags as incomplete URL sanitization (py/incomplete-url-substring-...).
+    assert "[football-data.co.uk](https://www.football-data.co.uk/)" in readme
     assert "BeGambleAware" in readme
