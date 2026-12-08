@@ -55,14 +55,15 @@ loads the project context.
 **Goal:** a typed, well-tested stats engine with a CLI.
 
 **Deliverables**
-- [ ] `packages/gg-tracker-stats` package (src layout, import `gg_tracker_stats`) with Pydantic v2 models for matches,
+- [x] `packages/gg-tracker-stats` package (src layout, import `gg_tracker_stats`) with Pydantic v2 models for matches,
       team stats and league overviews
-- [ ] `fetch`: download season CSVs per league using httpx, with timeouts, a
+- [x] `fetch`: download season CSVs per league using httpx, with timeouts, a
       local cache and polite rate-limiting. Validate rows at the boundary.
-- [ ] Per-team stats:
+- [x] Per-team stats:
   - [x] Home and away goals for and against, per match and on average
   - [x] GG/NG flags per match, current GG/NG run, and the last-5 results
-  - [ ] Scoring and conceding droughts (current and longest); current done, longest to do
+  - [x] Current scoring and conceding droughts (no-score and no-concede streaks).
+        Longest droughts moved to [Later / ideas](#later--ideas)
 - [x] League overviews:
   - [x] GG %, goals per match, over 2.5 %
   - [x] Longest and average GG and NG runs
@@ -72,13 +73,14 @@ loads the project context.
         are generated into `schemas/` with golden-file, schema and drift tests (ADR-0005)
   - [ ] `gg-tracker build` CLI command (with the Typer CLI)
 - [ ] `backtest`: compare the "due after a blank" heuristic against
-      season-average baselines, using proper scoring (for example Brier or log loss)
-      and calibration. Output a reproducible summary.
+      season-average baselines. Output a reproducible summary.
   - [x] Point-in-time rule backtest: hit rate, Wilson 95 % interval, baseline,
         break-even odds, by league and season (ADR-0004)
-  - [ ] Proper scoring (Brier or log loss) and calibration of probability forecasts
+  - [ ] `gg-tracker backtest` CLI command writing the reproducible summary
+        (with the Typer CLI)
+  - Proper scoring and calibration moved to [Later / ideas](#later--ideas)
 - [ ] Typer CLI with `gg-tracker fetch | build | backtest`
-- [ ] Tests: pytest unit tests on small fixture CSVs, plus Hypothesis
+- [x] Tests: pytest unit tests on small fixture CSVs, plus Hypothesis
       property tests for invariants. mypy `--strict` and ruff clean.
 
 **Done when:** `uv run pytest` passes, and `gg-tracker build` produces JSON for all 4
@@ -194,6 +196,17 @@ leagues and the backtest summary.
 **Done when:** a newcomer can understand, run and trust the project from the README.
 
 ---
+
+## Later / ideas
+
+Not planned for now. Kept here so they aren't lost; pick one up by moving it into a stage.
+
+- **Longest scoring and conceding droughts** per team in a season (moved from Stage 1
+  on 2026-12-09). The current streaks are done; this would add the season's longest.
+- **Proper scoring and calibration for the backtest** (moved from Stage 1 on
+  2026-12-09): Brier score or log loss and calibration of probability forecasts,
+  comparing "due after a blank" with season averages as probabilities rather than
+  selection rules.
 
 ## Non-goals
 
