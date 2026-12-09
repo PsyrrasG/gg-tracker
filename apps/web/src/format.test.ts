@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
-import type { LastMatch, Run } from "../../types/generated.ts";
 import {
+  averageRun,
   formatUpdated,
+  leagueGoalsPerMatch,
+  leaguePct,
   MISSING,
   opponentLabel,
   perMatch,
@@ -9,6 +11,7 @@ import {
   scoreLabel,
   wholePct,
 } from "./format.ts";
+import type { LastMatch, Run } from "./types/generated.ts";
 
 describe("format", () => {
   it("shows goals per match with one decimal", () => {
@@ -24,6 +27,20 @@ describe("format", () => {
     expect(wholePct(16.666666666666668)).toBe("17");
     expect(wholePct(100)).toBe("100");
     expect(wholePct(null)).toBe(MISSING);
+  });
+
+  it("gives league figures more precision than team figures", () => {
+    expect(leaguePct(50.76923076923077)).toBe("50.8");
+    expect(leaguePct(48.46153846153846)).toBe("48.5");
+    expect(leaguePct(100)).toBe("100.0");
+    expect(leagueGoalsPerMatch(2.753846153846154)).toBe("2.75");
+    expect(leagueGoalsPerMatch(3)).toBe("3.00");
+    expect(averageRun(1.9130434782608696)).toBe("1.9");
+    expect([leaguePct(null), leagueGoalsPerMatch(null), averageRun(null)]).toEqual([
+      MISSING,
+      MISSING,
+      MISSING,
+    ]);
   });
 
   it("labels the last match from the team's side", () => {

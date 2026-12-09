@@ -1,12 +1,19 @@
 import type { SortingState } from "@tanstack/react-table";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { useLoaderData, useSearchParams } from "react-router";
 import { LeagueTabs } from "../components/LeagueTabs.tsx";
+import { ChartPlaceholder } from "../components/overview/ChartPlaceholder.tsx";
+import { OverviewPanel } from "../components/overview/OverviewPanel.tsx";
 import { SORTABLE_IDS } from "../components/team-table/columns.tsx";
-import { formatUpdated } from "../components/team-table/format.ts";
 import { parseSort, sortToSearch } from "../components/team-table/sorting.ts";
 import { TeamTable } from "../components/team-table/TeamTable.tsx";
 import type { LeaguePageData } from "../data/loader.ts";
+import { formatUpdated } from "../format.ts";
+
+// Recharts is most of the bundle; load it in its own chunk so the table doesn't wait.
+const MatchdayChart = lazy(() =>
+  import("../components/overview/MatchdayChart.tsx").then((m) => ({ default: m.MatchdayChart })),
+);
 
 /** A league's team table, with the sort kept in the URL (?sort=…&dir=…). */
 export function LeaguePage() {
@@ -38,6 +45,17 @@ export function LeaguePage() {
         </p>
       </div>
       <LeagueTabs leagues={index.leagues} />
+      <div className="grid gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <OverviewPanel overview={league.overview} />
+        <Suspense fallback={<ChartPlaceholder />}>
+          {/* Keyed by league: a fresh chart, so no tooltip carries over between leagues. */}
+          <MatchdayChart
+            key={league.league.code}
+            days={league.gg_by_matchday}
+            seasonPct={league.overview.gg_pct}
+          />
+        </Suspense>
+      </div>
       <TeamTable
         leagueName={league.league.name}
         teams={league.teams}

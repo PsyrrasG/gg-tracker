@@ -125,7 +125,10 @@ only when the data changed), and CI blocks bad PRs.
 - [x] pnpm workspace (`pnpm-workspace.yaml`), moved here from Stage 0
 - [x] TS types generated from the JSON Schema (`pnpm gen:types`), with a check that
       they are current (`pnpm check:types`, in CI and in the tests)
-- [ ] League overview page: KPIs, a GG % by matchday chart (Recharts), and run stats
+- [x] League overview (step 3.4): KPIs, a GG % by matchday chart (Recharts), and run
+      stats. It sits above the team table on each league page rather than on a page
+      of its own; incomplete matchdays are hatched, and the chart has a text summary
+      and a "Show data" table.
 - [ ] Team pages: home/away tables (TanStack Table), GG/NG runs, last 5, droughts
   - [x] League team table (step 3.3): `#/league/:code` with league tabs, all/home/away
         GG/NG columns, runs, last 5, "in a row without…" counts and the last match;
@@ -136,7 +139,8 @@ only when the data changed), and CI blocks bad PRs.
         summary for fixed rules (for example the two in `docs/examples/`). An additive
         change to the data contract (ADR-0005), so `schema_version` stays 1; the
         schema and golden files are regenerated. Idea noted in step 1.7.
-- [ ] Footer crediting football-data.co.uk, plus the responsible-gambling note
+- [x] Footer crediting football-data.co.uk, plus the responsible-gambling note (live
+      since step 3.1)
 - [ ] Vitest and Testing Library tests for key components
 - [x] `pages.yml` (step 3.2): build `apps/web`, copy the `data` branch into
       `dist/data/`, deploy to https://psyrrasg.github.io/gg-tracker/, then smoke-check

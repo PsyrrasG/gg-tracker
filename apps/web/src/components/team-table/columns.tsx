@@ -10,9 +10,9 @@ import {
   rowSortingFeature,
   tableFeatures,
 } from "@tanstack/react-table";
+import { opponentLabel, perMatch, runKey, scoreLabel, wholePct } from "../../format.ts";
 import type { TeamStats, VenueStats } from "../../types/generated.ts";
 import { Last5Chips, RunPill, StreakValue } from "./cells.tsx";
-import { opponentLabel, perMatch, runKey, scoreLabel, wholePct } from "./format.ts";
 import { compareNumbers, compareText, DEFAULT_SORT_ID, orUndefined } from "./sorting.ts";
 
 export type ColumnMeta = {

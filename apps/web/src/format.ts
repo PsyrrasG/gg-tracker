@@ -1,8 +1,16 @@
 /**
- * Display helpers for the team table. Values stay at full precision in the data and
- * for sorting; only what is shown is rounded.
+ * Display helpers shared by the team table and the league overview. Values stay at
+ * full precision in the data and for sorting; only what is shown is rounded.
+ *
+ * Precision follows the size of the sample behind a number:
+ * - Team figures (the table) and single matchdays rest on about 5 to 20 matches, so
+ *   extra digits would only be noise: percentages are whole, goals per match 1 decimal.
+ * - League figures rest on 100+ matches, and small differences matter when comparing
+ *   leagues: GG % and over 2.5 % get 1 decimal, goals per match 2 decimals. Home win,
+ *   draw and away win stay whole, so the three read as a quick split.
+ * - Average run lengths get 1 decimal everywhere.
  */
-import type { LastMatch, Run } from "../../types/generated.ts";
+import type { LastMatch, Run } from "./types/generated.ts";
 
 /** Shown for a value that doesn't exist yet, such as an average over 0 matches. */
 export const MISSING = "–";
@@ -15,6 +23,21 @@ export function perMatch(value: number | null): string {
 /** A percentage as a whole number: 38.46… → "38". */
 export function wholePct(value: number | null): string {
   return value === null ? MISSING : String(Math.round(value));
+}
+
+/** A league-wide percentage (GG %, over 2.5 %) with one decimal: 50.769… → "50.8". */
+export function leaguePct(value: number | null): string {
+  return value === null ? MISSING : value.toFixed(1);
+}
+
+/** League goals per match with two decimals: 2.7538… → "2.75". */
+export function leagueGoalsPerMatch(value: number | null): string {
+  return value === null ? MISSING : value.toFixed(2);
+}
+
+/** An average run length with one decimal: 1.913… → "1.9". */
+export function averageRun(value: number | null): string {
+  return value === null ? MISSING : value.toFixed(1);
 }
 
 /**
