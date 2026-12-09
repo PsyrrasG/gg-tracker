@@ -101,6 +101,49 @@ every workspace member can reach them. Regenerate them with
   their own folders, and the backtest summary will be added as a new file. Neither is
   a breaking change.
 
+## Amendment 1 (2026-12-09): a CI guard for breaking changes
+
+The original decision says when `schema_version` must go up, but nothing enforced it.
+From step 2.2, `scripts/schema_guard.py` runs in `ci.yml` on every pull request. It
+compares each `schemas/*.json` on the PR with the same file on the base branch, and
+fails if the change is breaking and the file's `schema_version` const did not increase.
+
+**Breaking** (needs a bump):
+
+- a schema file or a property removed (a rename is a removal plus a new property);
+- a type changed, including a value becoming nullable or no longer nullable;
+- an enum narrowed, including a changed `const` (its old value is no longer allowed);
+- a property becoming required: an optional one made required, or a new property
+  added as required. Files written to the old schema would not have it.
+
+**Allowed without a bump:** new optional properties (in Pydantic, a field with a
+default), new `$defs`, new schema files, and changes to titles, descriptions or
+defaults. The guard also fails if `schema_version` goes down or disappears.
+
+The rule is "files valid under the old schema stay valid under the new one, and no
+field a reader relies on disappears or changes type". It is checked structurally,
+following `$ref`s and nullable `anyOf`s the way Pydantic writes them, with no extra
+dependency.
+
+### Consequences of the amendment
+
+- **New export fields need a default** to count as additive. A new field without
+  one is required in the schema, so it needs a bump. In practice: add it with a
+  default, or bump on purpose.
+- **Known gaps, allowed on purpose:** an enum widened (a new league code, say) or a
+  required field made optional passes. Old files still validate, but a reader that
+  switches over every enum value or assumes the field is present could break. Review
+  these by hand; the PR diff of `schemas/` shows them.
+- **`additionalProperties: false` vs "readers ignore unknown fields".** The schemas
+  reject unknown properties, so a reader that validates live data against a *pinned
+  old copy* of a schema would reject an additive change. The web app (Stage 3) uses
+  generated TypeScript types and doesn't validate at runtime, so extra fields are
+  harmless there, and `update-data.yml` validates with the schemas from the same
+  commit that built the data. The MCP
+  server (Stage 4) ships separately, so it must validate leniently, for example by
+  allowing extra properties or by checking only `schema_version`. This is to be
+  decided in its ADR.
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used

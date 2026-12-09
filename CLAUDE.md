@@ -33,8 +33,9 @@ packages/gg-tracker-stats/   Python stats engine (import gg_tracker_stats) + Typ
 apps/web/             React + TS + Vite static site (GitHub Pages), reads static JSON
 apps/mcp/             Python MCP server (official `mcp` SDK, stdio), read-only tools
                       over our public JSON; published to PyPI later
-scripts/              Standalone tools for workflows (publish_data.py: validate the
-                      JSON, sync it onto the data branch); tests in scripts/tests/
+scripts/              Standalone tools for workflows: publish_data.py (validate the
+                      JSON, sync the data branch), schema_guard.py (breaking-change
+                      check), pipeline_issue.py (failure issue); tests in scripts/tests/
 .github/workflows/    CI on PRs, scheduled data update (update-data.yml), Pages deploy,
                       Claude Code Action (owner-triggered), weekly report job
 docs/ROADMAP.md       Stage-by-stage plan
@@ -51,7 +52,9 @@ branch** (`index.json`, `leagues/*.json`, `README.md`; no code), never on `main`
 `update-data.yml` writes it on Mon, Tue and Fri at 06:17 UTC and commits only when the data
 really changed. Raw CSVs (`data/raw/`) and local builds (`site-data/`) are gitignored.
 Run it manually with `gh workflow run update-data.yml` (add `-f dry_run=true` to build
-and commit without pushing), then `gh run watch`.
+and commit without pushing), then `gh run watch`. A failed run opens one issue labelled
+`data-pipeline`, and the next successful run closes it. To test that without touching
+the data, pass `-f simulate_failure=true`.
 
 ## Stack
 
@@ -88,6 +91,7 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
 | Run backtest         | `uv run gg-tracker backtest --rule docs/examples/rule-season-averages.json [--seasons 1011-2526] [--json]` |
 | Export JSON Schema   | `uv run gg-tracker schemas` (writes `schemas/`) |
 | Validate site JSON   | `uv run python scripts/publish_data.py validate site-data` |
+| Schema guard (CI on PRs) | `uv run python scripts/schema_guard.py [--base origin/main]` |
 | Update data branch   | `gh workflow run update-data.yml [-f dry_run=true]` |
 | Gen TS types         | *to be added*                   |
 | Web install / dev    | `pnpm install && pnpm dev` *(to be added)* |

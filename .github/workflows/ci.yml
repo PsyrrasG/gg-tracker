@@ -22,6 +22,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # Full history so the schema guard can read the PR's base branch.
+          fetch-depth: 0
 
       - name: Set up uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -39,6 +41,12 @@ jobs:
 
       - name: Type-check (mypy --strict)
         run: uv run mypy packages scripts
+
+      - name: Schema guard (breaking changes need a schema_version bump)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: uv run python scripts/schema_guard.py --base "origin/${BASE_REF}"
 
       - name: Tests (pytest + coverage)
         run: uv run pytest --cov=gg_tracker_stats --cov-report=term
