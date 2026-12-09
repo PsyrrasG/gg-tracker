@@ -93,18 +93,20 @@ leagues, and `gg-tracker backtest` prints the backtest summary (text, or `--json
 **Goal:** automated quality gates and data refresh.
 
 **Deliverables**
-- [ ] `ci.yml`: runs on PRs and does ruff, mypy, pytest, and later web lint and tests,
-      with uv and pnpm caching
+- [x] `ci.yml`: runs on PRs and does ruff, mypy, pytest, with uv caching (web lint,
+      tests and pnpm caching moved to Stage 3, with `apps/web`)
 - [x] `update-data.yml` (step 2.1): Mon, Tue and Fri at 06:17 UTC and on manual dispatch
       (with a `dry_run` option). Fetch, build and validate against `schemas/`, then
       commit to the `data` branch only on real changes. Read-only build job;
       `contents: write` only on the publish job. Never touches `main`.
 - [x] Decide where the JSON lives: an orphan `data` branch
       ([ADR-0006](adr/0006-data-branch.md)), not `main` or a release asset
-- [ ] Call the Pages deploy from `update-data.yml` via `workflow_call` (pushes made
-      with `GITHUB_TOKEN` don't trigger workflows), once `pages.yml` exists in Stage 3
-- [ ] Schema-drift guard: CI fails if the exported JSON Schema changes without
-      a `schema_version` bump
+- [x] Schema-drift guard (step 2.2): `scripts/schema_guard.py` in `ci.yml` fails a PR
+      whose schema change is breaking without a `schema_version` bump
+      (ADR-0005, amendment 1)
+- [x] Failure visibility (step 2.2): a failed `update-data.yml` run opens one
+      `data-pipeline` issue (or comments on the open one); the next successful run
+      comments and closes it. `issues: write` only on the `report` job.
 
 **Done when:** a scheduled run publishes validated JSON to the `data` branch (a commit
 only when the data changed), and CI blocks bad PRs.
@@ -129,6 +131,10 @@ only when the data changed), and CI blocks bad PRs.
 - [ ] Footer crediting football-data.co.uk, plus the responsible-gambling note
 - [ ] Vitest and Testing Library tests for key components
 - [ ] `pages.yml`: build and deploy to GitHub Pages on merge to `main`
+- [ ] Call the Pages deploy from `update-data.yml` via `workflow_call` after a data
+      push (pushes made with `GITHUB_TOKEN` don't trigger workflows; ADR-0006).
+      Moved here from Stage 2.
+- [ ] `ci.yml`: web lint and tests, with pnpm caching (moved here from Stage 2)
 - [ ] Basic accessibility: keyboard navigation, chart alt text and summaries, contrast
 
 **Done when:** the site is live on Pages and shows current data for all 4 leagues.

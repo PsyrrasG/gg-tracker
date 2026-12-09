@@ -5,6 +5,9 @@
 # publish: copy the JSON onto the `data` branch and push, but only if it really
 #          changed (not just generated_at). Has contents: write, and runs only the
 #          stdlib script scripts/publish_data.py on the runner's system Python.
+# report:  after every run that wasn't cancelled, open (or comment on) one issue
+#          labelled data-pipeline on failure, and close it when a run succeeds
+#          (scripts/pipeline_issue.py). The only job with issues: write.
 #
 # Pushes made with GITHUB_TOKEN don't trigger other workflows, so a later Pages
 # deploy must be called from here with workflow_call (see ADR-0006).
@@ -19,6 +22,10 @@ on:
     inputs:
       dry_run:
         description: "Build, validate and commit locally, but don't push"
+        type: boolean
+        default: false
+      simulate_failure:
+        description: "Test only: fail the build at once, to test the failure issue"
         type: boolean
         default: false
 
@@ -36,6 +43,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Simulate a failure (test only)
+        if: inputs.simulate_failure
+        run: |
+          echo "::error::simulate_failure=true: failing on purpose to test the data-pipeline issue"
+          exit 1
+
       - name: Check out main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -160,3 +173,36 @@ jobs:
         if: steps.commit.outputs.committed == 'true' && env.DRY_RUN != 'true'
         working-directory: data
         run: git push origin HEAD:refs/heads/data
+
+  report:
+    name: report
+    needs: [build, publish]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read # check out the script
+      actions: read # read which step failed
+      issues: write # open, comment on and close the data-pipeline issue
+    steps:
+      - name: Check out main (report script)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: scripts
+
+      - name: Open, update or close the data-pipeline issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOME: ${{ needs.build.result == 'success' && needs.publish.result == 'success' && 'success' || 'failure' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+          SIMULATED: ${{ inputs.simulate_failure || false }}
+        run: |
+          flags=()
+          [ "$DRY_RUN" = true ] && flags+=(--dry-run)
+          [ "$SIMULATED" = true ] && flags+=(--simulated)
+          python3 -I scripts/pipeline_issue.py --outcome "$OUTCOME" \
+            --repo "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --run-url "$RUN_URL" \
+            --event "$GITHUB_EVENT_NAME" "${flags[@]}" | tee -a "$GITHUB_STEP_SUMMARY"

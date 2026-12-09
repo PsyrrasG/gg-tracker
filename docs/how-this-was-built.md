@@ -479,6 +479,54 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 <!-- Your own reflections on step 2.1. -->
 
+### Step 2.2: data guards (2026-12-09)
+
+#### What was built
+
+- **Schema guard:** `scripts/schema_guard.py` compares `schemas/*.json` with the PR's
+  base branch and fails on a breaking change made without a `schema_version` bump.
+  Breaking means a property or file removed, a type changed (nullability included),
+  an enum or const narrowed, or a property becoming required. It runs in `ci.yml` on
+  pull requests (the checkout now fetches full history). The rule is recorded in
+  ADR-0005 as amendment 1. 27 tests.
+- **Failure issue:** a new `report` job in `update-data.yml` runs after every run that
+  wasn't cancelled. On failure it opens an issue labelled `data-pipeline` with the
+  run link and the failing `job > step`, or comments on the open one. The next
+  successful run, but not a dry run, comments and closes it. Only this job has
+  `issues: write` (plus `actions: read` to see which step failed). The logic is in
+  `scripts/pipeline_issue.py`, with 20 tests and a fake `gh`.
+- **`simulate_failure` input:** fails the build at once, so the alert can be tested
+  without touching the data.
+- The roadmap now ticks all of Stage 2. The Pages `workflow_call` and the web parts of
+  `ci.yml` moved to Stage 3.
+
+#### How Claude Code was used
+
+- The schemas were inspected first. Pydantic writes only local `$ref`s, nullable
+  `anyOf`s, `enum` and `const`, so a small structural comparer was enough and no
+  JSON-Schema-diff dependency was needed.
+- The guard's tests change a Pydantic-shaped schema one edit at a time, once for
+  every breaking kind and every additive kind. A further test removes a nested field
+  from the real `league.schema.json`.
+
+#### What went wrong
+
+1. **A rename is two findings, not one.** The first test expected a renamed field to
+   be reported as just "removed". The guard also reported the new name as a new
+   required property, which is correct, so the test now expects both.
+2. **The contract contradicted itself.** ADR-0005 says readers ignore unknown fields,
+   but every schema object has `additionalProperties: false`. A consumer that
+   validates against a pinned old schema would reject an additive change. That is
+   recorded in the amendment, and it applies to the MCP server, which ships on its
+   own.
+3. **Spec gaps made explicit.** Widening an enum or making a field optional passes,
+   because old files still validate, but either change can break a reader. They are
+   listed as known gaps for review by hand, not hidden.
+
+#### My notes
+
+<!-- Your own reflections on step 2.2. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used
