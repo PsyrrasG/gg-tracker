@@ -1,12 +1,18 @@
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import config, { resolveDataPath } from "./vite.config.ts";
+import { dataUrl } from "./src/data/loader.ts";
+import config, { DATA_PREFIX, resolveDataPath } from "./vite.config.ts";
 
 const root = path.resolve("/srv/fixtures");
 
 describe("vite config", () => {
   it("serves the site under /gg-tracker/ for GitHub Pages (ADR-0007)", () => {
     expect(config.base).toBe("/gg-tracker/");
+  });
+
+  it("serves dev data where the production loader looks for it", () => {
+    expect(DATA_PREFIX).toBe("/gg-tracker/data/");
+    expect(dataUrl("index.json", config.base)).toBe(`${DATA_PREFIX}index.json`);
   });
 });
 

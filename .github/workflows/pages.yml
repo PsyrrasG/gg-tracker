@@ -1,0 +1,135 @@
+# Build the site and deploy it to GitHub Pages with the published data (ADR-0006,
+# ADR-0007): https://psyrrasg.github.io/gg-tracker/
+#
+# build:  build apps/web from main, check out the orphan `data` branch and copy its
+#         JSON into dist/data/ (scripts/stage_site_data.py), upload the Pages artifact.
+#         Read-only token.
+# deploy: deploy the artifact, then smoke-check the live data/index.json. The only
+#         job with pages: write and id-token: write.
+#
+# Triggers: site changes on main, a manual run, and update-data.yml (workflow_call)
+# after it pushes new data. A GITHUB_TOKEN push can't trigger a workflow itself.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/web/**"
+      - "schemas/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".node-version"
+      - "scripts/stage_site_data.py"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  # One deploy at a time; a queued deploy waits rather than cancelling one in flight.
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      schema_version: ${{ steps.stage.outputs.schema_version }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Set up pnpm (version from packageManager)
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Set up Node (version from .node-version)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build site
+        run: pnpm build
+
+      - name: Check the data branch exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh api "repos/${GITHUB_REPOSITORY}/branches/data" --silent; then
+            echo "::error title=No data branch::The data branch doesn't exist yet. Run update-data.yml first (gh workflow run update-data.yml)."
+            exit 1
+          fi
+
+      - name: Check out data branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: data
+          path: data-branch
+          persist-credentials: false
+
+      - name: Copy data into the site
+        id: stage
+        run: |
+          if ! python3 -I scripts/stage_site_data.py data-branch apps/web/dist \
+              --schemas schemas --github-output; then
+            echo "::error title=Data not staged::See the error above. The site was not deployed."
+            exit 1
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: apps/web/dist
+
+  deploy:
+    name: deploy
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write # deploy to Pages
+      id-token: write # verify the deployment's origin (OIDC), required by deploy-pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: Smoke check the live site
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          EXPECTED: ${{ needs.build.outputs.schema_version }}
+        run: |
+          index="${PAGE_URL%/}/data/index.json?run=${GITHUB_RUN_ID}"
+          for attempt in $(seq 1 18); do
+            if body=$(curl -fsS --max-time 15 "$index") \
+                && echo "$body" | jq -e --argjson v "$EXPECTED" '.schema_version == $v' >/dev/null; then
+              curl -fsS --max-time 15 -o /dev/null "${PAGE_URL}"
+              season=$(echo "$body" | jq -r '.season')
+              generated=$(echo "$body" | jq -r '.generated_at')
+              echo "Live: ${PAGE_URL} (season ${season}, data generated ${generated}, schema_version ${EXPECTED})"
+              {
+                echo "### Deployed ${PAGE_URL}"
+                echo "Season ${season}, data generated ${generated}, schema_version ${EXPECTED}."
+              } >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "Attempt ${attempt}: ${index} not ready yet; retrying in 10s"
+            sleep 10
+          done
+          echo "::error title=Smoke check failed::${index} did not serve schema_version ${EXPECTED} within 3 minutes."
+          exit 1

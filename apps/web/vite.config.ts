@@ -21,8 +21,11 @@ export const DEV_DATA_DIR = path.resolve(
  * Map a request path under `${BASE}data/` to a file in `root`, or null if it is not a
  * data request or would escape `root` (for example `..` or an encoded `%2e%2e`).
  */
+/** Where the site reads its data: the same path in development and on Pages. */
+export const DATA_PREFIX = `${BASE}data/`;
+
 export function resolveDataPath(urlPath: string, root: string): string | null {
-  const prefix = `${BASE}data/`;
+  const prefix = DATA_PREFIX;
   if (!urlPath.startsWith(prefix)) return null;
   let relative: string;
   try {
@@ -47,7 +50,7 @@ function devData(root: string = DEV_DATA_DIR): Plugin {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const urlPath = (req.url ?? "").split("?")[0] ?? "";
-        if (!urlPath.startsWith(`${BASE}data/`)) return next();
+        if (!urlPath.startsWith(DATA_PREFIX)) return next();
         const file = resolveDataPath(urlPath, root);
         const notFound = () => {
           res.statusCode = 404;

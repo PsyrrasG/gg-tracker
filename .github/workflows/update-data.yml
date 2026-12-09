@@ -9,8 +9,9 @@
 #          labelled data-pipeline on failure, and close it when a run succeeds
 #          (scripts/pipeline_issue.py). The only job with issues: write.
 #
-# Pushes made with GITHUB_TOKEN don't trigger other workflows, so a later Pages
-# deploy must be called from here with workflow_call (see ADR-0006).
+# deploy-site: after a real push (not a dry run, not "no changes"), call pages.yml
+#          with workflow_call to redeploy the site with the new data. A push made
+#          with GITHUB_TOKEN can't trigger pages.yml itself (ADR-0006, amendment 1).
 name: Update data
 
 on:
@@ -87,6 +88,8 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write # push to the data branch only
+    outputs:
+      pushed: ${{ steps.push.outcome == 'success' }}
     env:
       DRY_RUN: ${{ inputs.dry_run || false }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -170,13 +173,26 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Push to data branch
+        id: push
         if: steps.commit.outputs.committed == 'true' && env.DRY_RUN != 'true'
         working-directory: data
         run: git push origin HEAD:refs/heads/data
 
+  deploy-site:
+    name: deploy-site
+    needs: publish
+    if: needs.publish.outputs.pushed == 'true'
+    permissions:
+      contents: read
+      pages: write # granted to pages.yml's deploy job
+      id-token: write # deploy-pages verifies the deployment with OIDC
+    # Job-level reusable workflow: GitHub resolves ./ from this same commit, not from
+    # a runner's workspace, so nothing a step checks out can change what runs.
+    uses: ./.github/workflows/pages.yml # zizmor: ignore[self-repository]
+
   report:
     name: report
-    needs: [build, publish]
+    needs: [build, publish, deploy-site]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -195,7 +211,8 @@ jobs:
       - name: Open, update or close the data-pipeline issue
         env:
           GH_TOKEN: ${{ github.token }}
-          OUTCOME: ${{ needs.build.result == 'success' && needs.publish.result == 'success' && 'success' || 'failure' }}
+          # deploy-site is skipped when nothing was pushed; only a failed deploy counts.
+          OUTCOME: ${{ needs.build.result == 'success' && needs.publish.result == 'success' && needs.deploy-site.result != 'failure' && 'success' || 'failure' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           DRY_RUN: ${{ inputs.dry_run || false }}
           SIMULATED: ${{ inputs.simulate_failure || false }}

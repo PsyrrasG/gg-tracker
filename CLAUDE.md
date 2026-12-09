@@ -36,7 +36,8 @@ apps/mcp/             Python MCP server (official `mcp` SDK, stdio), read-only t
                       over our public JSON; published to PyPI later
 scripts/              Standalone tools for workflows: publish_data.py (validate the
                       JSON, sync the data branch), schema_guard.py (breaking-change
-                      check), pipeline_issue.py (failure issue); tests in scripts/tests/
+                      check), pipeline_issue.py (failure issue), stage_site_data.py
+                      (copy data into the site build); tests in scripts/tests/
 .github/workflows/    CI on PRs, scheduled data update (update-data.yml), Pages deploy,
                       Claude Code Action (owner-triggered), weekly report job
 docs/ROADMAP.md       Stage-by-stage plan
@@ -56,6 +57,13 @@ Run it manually with `gh workflow run update-data.yml` (add `-f dry_run=true` to
 and commit without pushing), then `gh run watch`. A failed run opens one issue labelled
 `data-pipeline`, and the next successful run closes it. To test that without touching
 the data, pass `-f simulate_failure=true`.
+
+**The live site** is https://psyrrasg.github.io/gg-tracker/, deployed by `pages.yml`. It
+reads `/gg-tracker/data/`, which is copied from the `data` branch at deploy time; in
+development the same path serves the golden fixtures. Deploys run on site changes
+pushed to `main` and after each real data push (`update-data.yml` → `workflow_call`).
+To redeploy by hand: `gh workflow run pages.yml`, then `gh run watch`. The deploy
+smoke-checks the live `data/index.json`.
 
 ## Stack
 
@@ -100,6 +108,7 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
 | Web install / dev    | `pnpm install && pnpm dev` (http://localhost:5173/gg-tracker/) |
 | Web lint / types     | `pnpm lint` (Biome; fix: `pnpm --filter gg-tracker-web format`) and `pnpm typecheck` |
 | Web tests / build    | `pnpm test && pnpm build` |
+| Deploy site (Pages)  | `gh workflow run pages.yml` (live: https://psyrrasg.github.io/gg-tracker/) |
 | Run MCP server       | *to be added*                   |
 
 ## Code conventions
