@@ -1,0 +1,92 @@
+import { describe, expect, it, vi } from "vitest";
+import { golden, stubFetch } from "../test-utils.ts";
+import { DataError, dataUrl, loadIndex, loadLeague, SCHEMA_VERSION } from "./loader.ts";
+
+async function failure(promise: Promise<unknown>): Promise<DataError> {
+  const error: unknown = await promise.then(
+    () => undefined,
+    (e: unknown) => e,
+  );
+  expect(error).toBeInstanceOf(DataError);
+  return error as DataError;
+}
+
+describe("loadIndex", () => {
+  it("loads the golden index from the data folder", async () => {
+    const fetchMock = stubFetch(golden("index.json"));
+    const index = await loadIndex();
+    // BASE_URL is "/" under Vitest; vite.config.test.ts pins the real base path.
+    expect(fetchMock).toHaveBeenCalledWith(`${import.meta.env.BASE_URL}data/index.json`, {});
+    expect(dataUrl("index.json")).toMatch(/\/data\/index\.json$/);
+    expect(index.schema_version).toBe(SCHEMA_VERSION);
+    expect(index.leagues.map((l) => l.code)).toEqual(["E0", "SP1", "I1", "D1"]);
+  });
+
+  it("reports a missing file as an http error", async () => {
+    stubFetch("Not found", 404);
+    const error = await failure(loadIndex());
+    expect(error.kind).toBe("http");
+    expect(error.message).toContain("404");
+  });
+
+  it("reports bad JSON as a parse error", async () => {
+    stubFetch("{not json");
+    expect((await failure(loadIndex())).kind).toBe("parse");
+  });
+
+  it("reports a JSON array as a parse error", async () => {
+    stubFetch("[]");
+    expect((await failure(loadIndex())).kind).toBe("parse");
+  });
+
+  it("rejects another schema_version", async () => {
+    const index = JSON.parse(golden("index.json")) as Record<string, unknown>;
+    stubFetch(JSON.stringify({ ...index, schema_version: 2 }));
+    const error = await failure(loadIndex());
+    expect(error.kind).toBe("version");
+    expect(error.message).toContain("schema_version 2");
+  });
+
+  it("rejects an index without a leagues list", async () => {
+    stubFetch(JSON.stringify({ schema_version: SCHEMA_VERSION }));
+    expect((await failure(loadIndex())).kind).toBe("parse");
+  });
+
+  it("reports an unreachable server as a network error", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        throw new TypeError("fetch failed");
+      }),
+    );
+    expect((await failure(loadIndex())).kind).toBe("network");
+  });
+
+  it("passes an abort through unchanged rather than as a network error", async () => {
+    const controller = new AbortController();
+    controller.abort();
+    const abort = new DOMException("aborted", "AbortError");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        throw abort;
+      }),
+    );
+    await expect(loadIndex(controller.signal)).rejects.toBe(abort);
+  });
+});
+
+describe("loadLeague", () => {
+  it("loads a league file by code", async () => {
+    const fetchMock = stubFetch(golden("leagues/E0.json"));
+    const league = await loadLeague("E0");
+    expect(fetchMock.mock.calls[0]?.[0]).toBe(dataUrl("leagues/E0.json"));
+    expect(league.league.code).toBe("E0");
+    expect(league.teams.length).toBeGreaterThan(0);
+  });
+
+  it("rejects a league file without teams", async () => {
+    stubFetch(JSON.stringify({ schema_version: SCHEMA_VERSION, gg_by_matchday: [] }));
+    expect((await failure(loadLeague("D1"))).kind).toBe("parse");
+  });
+});

@@ -1,0 +1,75 @@
+/// <reference types="vitest/config" />
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig, type Plugin } from "vite";
+
+/** Served under GitHub Pages at https://<owner>.github.io/gg-tracker/ (ADR-0007). */
+const BASE = "/gg-tracker/";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+
+/** The golden export the Python tests pin (ADR-0005): the site's data in development. */
+export const DEV_DATA_DIR = path.resolve(
+  here,
+  "../../packages/gg-tracker-stats/tests/fixtures/expected",
+);
+
+/**
+ * Map a request path under `${BASE}data/` to a file in `root`, or null if it is not a
+ * data request or would escape `root` (for example `..` or an encoded `%2e%2e`).
+ */
+export function resolveDataPath(urlPath: string, root: string): string | null {
+  const prefix = `${BASE}data/`;
+  if (!urlPath.startsWith(prefix)) return null;
+  let relative: string;
+  try {
+    relative = decodeURIComponent(urlPath.slice(prefix.length));
+  } catch {
+    return null;
+  }
+  if (!relative.endsWith(".json") || relative.includes("\0")) return null;
+  const file = path.resolve(root, relative);
+  return file.startsWith(root + path.sep) ? file : null;
+}
+
+/**
+ * Dev server only: serve the golden JSON at `${BASE}data/`. Never part of a build, so
+ * fixtures never reach dist/. In production the Pages deploy puts the `data` branch
+ * there (ADR-0006).
+ */
+function devData(root: string = DEV_DATA_DIR): Plugin {
+  return {
+    name: "gg-tracker-dev-data",
+    apply: "serve",
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const urlPath = (req.url ?? "").split("?")[0] ?? "";
+        if (!urlPath.startsWith(`${BASE}data/`)) return next();
+        const file = resolveDataPath(urlPath, root);
+        const notFound = () => {
+          res.statusCode = 404;
+          res.end("Not found");
+        };
+        if (file === null) return notFound();
+        readFile(file).then((body) => {
+          res.setHeader("Content-Type", "application/json; charset=utf-8");
+          res.setHeader("Cache-Control", "no-store");
+          res.end(body);
+        }, notFound);
+      });
+    },
+  };
+}
+
+export default defineConfig({
+  base: BASE,
+  plugins: [react(), tailwindcss(), devData()],
+  test: {
+    environment: "jsdom",
+    setupFiles: ["src/test-setup.ts"],
+    include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.ts", "*.test.ts"],
+  },
+});
