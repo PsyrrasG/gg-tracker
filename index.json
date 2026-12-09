@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "season": "2026-27",
+  "generated_at": "2026-12-09T15:48:30.761970Z",
+  "source": {
+    "name": "football-data.co.uk",
+    "url": "https://www.football-data.co.uk/",
+    "credit": "Match data comes from football-data.co.uk, which publishes it for free. Many thanks.",
+    "note": "This is descriptive statistics, not betting advice. Past results, streaks and runs do not tell you what will happen next. If you bet, only stake what you can afford to lose. For help, visit BeGambleAware: https://www.begambleaware.org/"
+  },
+  "leagues": [
+    {
+      "code": "E0",
+      "name": "Premier League",
+      "matches": 140,
+      "last_date": "2026-12-06",
+      "file": "leagues/E0.json"
+    },
+    {
+      "code": "SP1",
+      "name": "La Liga",
+      "matches": 151,
+      "last_date": "2026-12-07",
+      "file": "leagues/SP1.json"
+    },
+    {
+      "code": "I1",
+      "name": "Serie A",
+      "matches": 140,
+      "last_date": "2026-12-07",
+      "file": "leagues/I1.json"
+    },
+    {
+      "code": "D1",
+      "name": "Bundesliga",
+      "matches": 108,
+      "last_date": "2026-12-06",
+      "file": "leagues/D1.json"
+    }
+  ]
+}
