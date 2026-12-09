@@ -161,8 +161,9 @@ def test_message_for_an_update_names_season_and_date_range() -> None:
     message = commit_message(new, old, "https://example.test/run/1")
     assert message.splitlines()[0] == "chore(data): 2026-27 results 2026-12-07 to 2026-12-15"
     assert "E0 League E0: 140 -> 150 matches, last 2026-12-06 -> 2026-12-14" in message
-    assert "Workflow run: https://example.test/run/1" in message
-    assert "football-data.co.uk" in message
+    lines = message.splitlines()
+    assert "Workflow run: https://example.test/run/1" in lines
+    assert lines[-1] == "Match data from football-data.co.uk (https://www.football-data.co.uk/)."
 
 
 def test_message_for_the_first_publish() -> None:
