@@ -8,7 +8,7 @@ export function Layout() {
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-5xl px-4 py-4">
+        <div className="mx-auto max-w-screen-2xl px-4 py-4">
           <Link to="/" className="text-xl font-semibold tracking-tight">
             gg-tracker
           </Link>
@@ -17,7 +17,7 @@ export function Layout() {
           </p>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+      <main className="mx-auto w-full max-w-screen-2xl flex-1 px-4 py-8">
         <Outlet />
       </main>
       <Footer />
@@ -28,7 +28,7 @@ export function Layout() {
 export function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-white text-sm text-slate-600">
-      <div className="mx-auto max-w-5xl space-y-2 px-4 py-6">
+      <div className="mx-auto max-w-screen-2xl space-y-2 px-4 py-6">
         <p>
           Match data comes from{" "}
           <a className="underline" href="https://www.football-data.co.uk/">

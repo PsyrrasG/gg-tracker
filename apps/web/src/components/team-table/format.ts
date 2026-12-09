@@ -1,0 +1,49 @@
+/**
+ * Display helpers for the team table. Values stay at full precision in the data and
+ * for sorting; only what is shown is rounded.
+ */
+import type { LastMatch, Run } from "../../types/generated.ts";
+
+/** Shown for a value that doesn't exist yet, such as an average over 0 matches. */
+export const MISSING = "–";
+
+/** Goals per match with one decimal: 1.5384… → "1.5". */
+export function perMatch(value: number | null): string {
+  return value === null ? MISSING : value.toFixed(1);
+}
+
+/** A percentage as a whole number: 38.46… → "38". */
+export function wholePct(value: number | null): string {
+  return value === null ? MISSING : String(Math.round(value));
+}
+
+/**
+ * A run as one signed number for sorting: GG runs positive, NG runs negative.
+ * Sorting high to low gives GG longest → GG 1 → NG 1 → NG longest.
+ */
+export function runKey(run: Run | null): number | null {
+  if (run === null) return null;
+  return run.kind === "GG" ? run.length : -run.length;
+}
+
+/** "vs Brentford" at home, "@ Brentford" away. */
+export function opponentLabel(match: LastMatch): string {
+  return `${match.venue === "home" ? "vs" : "@"} ${match.opponent}`;
+}
+
+/** The score from the team's side, with an en dash: "2–1". */
+export function scoreLabel(match: LastMatch): string {
+  return `${match.goals_for}–${match.goals_against}`;
+}
+
+const updatedFormat = new Intl.DateTimeFormat("en-GB", {
+  dateStyle: "medium",
+  timeStyle: "short",
+  timeZone: "UTC",
+});
+
+/** "8 Dec 2026, 22:40 UTC" for an ISO timestamp; the raw text if it doesn't parse. */
+export function formatUpdated(iso: string): string {
+  const date = new Date(iso);
+  return Number.isNaN(date.getTime()) ? iso : `${updatedFormat.format(date)} UTC`;
+}

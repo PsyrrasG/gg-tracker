@@ -58,3 +58,6 @@ data/raw/
 
 # Site JSON from `gg-tracker build`; published copies live on the `data` branch (ADR-0006)
 site-data/
+
+# Playwright MCP screenshots and snapshots (dev only)
+.playwright-mcp/

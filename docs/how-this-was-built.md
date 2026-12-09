@@ -646,6 +646,72 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 ---
 
+### Step 3.3: the team table (2026-12-09)
+
+#### What was built
+
+- **Routes:** `#/` redirects to `#/league/E0`; `#/league/:code` shows the season,
+  "Data updated …", the league tabs and the team table. An unknown code gets a friendly
+  "no league with that code" message inside the layout. The step 3.1 list page is gone.
+- **The table** (TanStack Table v9, `components/team-table/`):
+  - Column groups in the brief's order: All matches + GG/NG, In a row without…, Home,
+    Away, Last match. For/Against show 1 decimal and GG % a whole number; sorting uses
+    the full-precision values.
+  - Runs are GG/NG pills, last 5 are small chips (newest first, with a spoken label),
+    and "in a row" counts of 1 or more are highlighted.
+  - Thick borders between groups, dashed separators before home/away "w/o", a sticky
+    team column, whole-row hover, horizontal scroll in a focusable region.
+  - A real `<table>` with a caption, `scope="colgroup|col|row"`, `aria-sort`, and
+    `<button>`s for keyboard sorting.
+- **Sort in the URL:** `?sort=<column id>&dir=asc|desc`, one column. Runs sort GG
+  longest → NG longest via a signed key. Missing values sort last both ways. Bad params
+  are dropped. League tabs keep the query. Sorting doesn't refetch the JSON
+  (`shouldRevalidate` only on a path change).
+- **Honesty note** under the table: runs and "in a row" counts describe the past; our
+  backtest found they don't predict the next match.
+- **Tests:** 71 Vitest tests. Every Arsenal and Brighton cell is checked against the
+  golden `E0.json`, plus literals; run order, nulls last, precision, URL read/write,
+  tabs and the error view.
+- **Playwright MCP** (`.mcp.json`) for visual checks, limited to the local dev ports,
+  with `browser_evaluate` and `browser_run_code_unsafe` denied.
+
+#### How Claude Code was used
+
+- **Proposed before installed.** The brief asked for the Playwright MCP proposal first;
+  the owner approved a pinned, headless, origin-limited setup with a tool allowlist.
+- **Library docs from the installed types.** TanStack Table v9 is new, so its API was
+  read from the `.d.ts` files and its sorted row model's source, not from memory. Its
+  bundled agent skills were read as reference only; the `intent install` step they
+  suggest was not run (pnpm's skills prompt stays denied).
+- **Looking at the real thing.** Screenshots at 1440, 2400 and 390 px, keyboard
+  scrolling and keyboard sorting found three things the tests couldn't:
+  1. the layout's `max-w-5xl` hid most columns even on a wide screen (now
+     `max-w-screen-2xl`);
+  2. once scrolled, the sticky team column had no edge, because a collapsed border
+     stays with the table (now an inset shadow, and the duplicate border on the first
+     group is gone);
+  3. a console warning about a missing `HydrateFallback` (now a "Loading…" fallback).
+
+#### What went wrong
+
+1. **Header placeholders.** The first header code assumed the Team header sat in the
+   top row. TanStack puts placeholders there; the fix follows its documented rule
+   (skip `rowSpan 0`, render the rest with their `rowSpan`).
+2. **Every sort click refetched both JSON files**, because a query change re-runs
+   route loaders by default. Caught by a test that counts fetches.
+3. **Getting a browser running on WSL took three tries:** the MCP server defaults to
+   Google Chrome (not installed), so it now uses `--browser chromium`; Playwright's
+   Chromium then needed system libraries, which the owner installed with `apt` (sudo
+   stays blocked for Claude).
+4. **Wrong literals in two tests** (the last team A→Z is Tottenham, not Wolves). The
+   code was right; the tests now take values from the golden file where they can.
+
+#### My notes
+
+<!-- Your own reflections on step 3.3. -->
+
+---
+
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used
 with thanks. gg-tracker shows descriptive statistics, not betting advice. If you bet,
 only stake what you can afford to lose. For help, visit

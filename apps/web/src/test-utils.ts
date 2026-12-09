@@ -17,3 +17,23 @@ export function stubFetch(body: string, status = 200) {
   vi.stubGlobal("fetch", mock);
   return mock;
 }
+
+/** Make `fetch` serve the golden files by path (".../data/leagues/E0.json"), 404 otherwise. */
+export function stubGoldenFetch() {
+  const mock = vi.fn(async (url: string, _init?: RequestInit) => {
+    const file = url.split("/data/")[1];
+    try {
+      if (!file) throw new Error("not a data URL");
+      return new Response(golden(file), { headers: { "Content-Type": "application/json" } });
+    } catch {
+      return new Response("Not found", { status: 404 });
+    }
+  });
+  vi.stubGlobal("fetch", mock);
+  return mock;
+}
+
+/** The golden league file, parsed. */
+export function goldenLeague(code: string): import("./types/generated.ts").LeagueFile {
+  return JSON.parse(golden(`leagues/${code}.json`));
+}

@@ -89,6 +89,30 @@ export async function loadIndex(signal?: AbortSignal): Promise<IndexFile> {
   return data as unknown as IndexFile;
 }
 
+/** The leagues the site covers, in tab order. */
+export const LEAGUE_CODES = ["E0", "SP1", "I1", "D1"] as const satisfies readonly League[];
+
+export function isLeague(code: string | undefined): code is League {
+  return (LEAGUE_CODES as readonly string[]).includes(code ?? "");
+}
+
+export type LeaguePageData = { index: IndexFile; league: LeagueFile };
+
+/**
+ * Data for a league page: the index (season, update time, tabs) and the league file,
+ * fetched in parallel. An unknown code throws a 404 Response for the error view.
+ */
+export async function loadLeaguePage(
+  code: string | undefined,
+  signal?: AbortSignal,
+): Promise<LeaguePageData> {
+  if (!isLeague(code)) {
+    throw new Response("No such league", { status: 404, statusText: "No such league" });
+  }
+  const [index, league] = await Promise.all([loadIndex(signal), loadLeague(code, signal)]);
+  return { index, league };
+}
+
 export async function loadLeague(code: League, signal?: AbortSignal): Promise<LeagueFile> {
   const url = dataUrl(`leagues/${code}.json`);
   const data = await fetchJson(url, signal);

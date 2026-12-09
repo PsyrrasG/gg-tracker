@@ -1,8 +1,11 @@
-import type { RouteObject } from "react-router";
+import { Navigate, type RouteObject } from "react-router";
 import { DataErrorView } from "./components/DataErrorView.tsx";
 import { Layout } from "./components/Layout.tsx";
-import { loadIndex } from "./data/loader.ts";
-import { LeaguesPage } from "./pages/LeaguesPage.tsx";
+import { loadLeaguePage } from "./data/loader.ts";
+import { LeaguePage } from "./pages/LeaguePage.tsx";
+
+/** The league shown at #/. */
+export const DEFAULT_LEAGUE = "E0";
 
 function NotFound() {
   return <p>That page doesn&apos;t exist. Pick a league from the home page.</p>;
@@ -17,11 +20,17 @@ export const routes: RouteObject[] = [
     path: "/",
     element: <Layout />,
     children: [
+      { index: true, element: <Navigate to={`/league/${DEFAULT_LEAGUE}`} replace /> },
       {
-        index: true,
-        element: <LeaguesPage />,
-        loader: ({ request }) => loadIndex(request.signal),
+        path: "league/:code",
+        element: <LeaguePage />,
+        loader: ({ params, request }) => loadLeaguePage(params.code, request.signal),
+        // Sorting only changes the query: don't refetch the JSON for that.
+        shouldRevalidate: ({ currentUrl, nextUrl, defaultShouldRevalidate }) =>
+          currentUrl.pathname !== nextUrl.pathname && defaultShouldRevalidate,
         errorElement: <DataErrorView />,
+        // Shown inside the layout while the first JSON loads.
+        hydrateFallbackElement: <p className="text-slate-600">Loading…</p>,
       },
       { path: "*", element: <NotFound /> },
     ],
