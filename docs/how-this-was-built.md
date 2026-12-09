@@ -712,6 +712,67 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 ---
 
+### Step 3.4: league overview and GG % by matchday (2026-12-10)
+
+#### What was built
+
+- **Two panels above the team table**, side by side from `md` up and stacked below:
+  - **League overview:** GG matches %, goals per match, over 2.5 %, home win · draw ·
+    away win %, and the longest and average GG and NG runs. Up to 3 tied teams are
+    named, then "+N more" (D1 has 8 teams tied on its longest NG run).
+  - **GG % by matchday:** a Recharts bar chart with a dashed line at the season GG %.
+    Incomplete matchdays are hatched with an SVG pattern and outlined, and a legend
+    explains all three marks. The tooltip reads "Matchday 14: 80% GG (8 of 10
+    matches)", plus "Not complete: 18 of 20 teams have played it" when that applies.
+- **Accessibility:** the chart's SVG has `role="img"` and a summary label
+  (matchdays, lowest and highest with their matchdays, season average, incomplete
+  matchdays). It stays focusable; the arrow keys step through bars with the same
+  tooltip, and a sky-blue focus ring matches the table. "Show data" is a `<details>`
+  with the numbers as a real table.
+- **Precision rule in `src/format.ts`** (moved there from the table, so both share it),
+  as the owner asked: league GG % and over 2.5 % to 1 decimal and goals per match to 2,
+  because they rest on 100+ matches and small differences matter between leagues.
+  Home win, draw and away win stay whole, as do team and single-matchday figures.
+- **Code-split chart:** Recharts would have doubled the bundle (364 → 786 kB). The chart
+  now loads lazily in its own chunk (418 kB) behind a same-height placeholder, so
+  the table doesn't wait for it.
+- **Tests:** 98 Vitest tests. They cover the overview KPIs against the golden E0 file,
+  D1's "+5 more", the summary for E0 and SP1 (incomplete matchdays 14 and 15), the
+  tooltip lines, the data table rows, the two hatched bars, empty states and the
+  page order.
+
+#### How Claude Code was used
+
+- **The library's own source again.** Recharts 3's `Cell` is deprecated, so its
+  type docs pointed to the `shape` prop instead. Reading `RootSurface` showed that a
+  `role` prop replaces its default `application` role but keeps `tabIndex=0`, which
+  is what lets `role="img"` and keyboard tooltips work together.
+- **A probe test before the real ones.** A throwaway test checked whether Recharts
+  renders under jsdom (it does) and found a real bug on the way.
+- **Screenshots at 1440 and 390 px**, hovering, keyboard stepping and switching leagues
+  found two things the tests couldn't (below).
+
+#### What went wrong
+
+1. **`reduce(Math.min)` gave "lowest NaN%".** `reduce` also passes the index and
+   the array, and `Math.min` of an array is `NaN`. The probe caught it before any
+   real test did; the fix wraps the call.
+2. **A tooltip followed the user between leagues.** After keyboard use on Serie A,
+   Bundesliga opened with "Matchday 3" showing. The chart now has `key={league code}`,
+   so each league gets a fresh chart.
+3. **An invisible focus ring.** Tailwind's `outline-2` takes its style from a CSS
+   variable that `outline-none` on the same element had set to `none`. The fix was
+   to drop `outline-none`, since browsers show focus rings only for keyboard focus
+   anyway.
+4. **Two tables on one page** broke the page tests' `getByRole("table")`. They now
+   find the team table by its caption.
+
+#### My notes
+
+<!-- Your own reflections on step 3.4. -->
+
+---
+
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used
 with thanks. gg-tracker shows descriptive statistics, not betting advice. If you bet,
 only stake what you can afford to lose. For help, visit

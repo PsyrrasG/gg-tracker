@@ -10,9 +10,15 @@ function renderAt(path: string) {
   return router;
 }
 
+/** The team table, once loaded (the chart's "Show data" table is another one). */
+const findTeamTable = () => screen.findByRole("table", { name: /teams, sorted by/ });
+
+/** Team names in table order. */
+const teamRows = () =>
+  within(screen.getByRole("table", { name: /teams, sorted by/ })).getAllByRole("rowheader");
+
 const firstTeams = (n: number) =>
-  screen
-    .getAllByRole("rowheader")
+  teamRows()
     .slice(0, n)
     .map((th) => th.textContent);
 
@@ -20,7 +26,7 @@ describe("LeaguePage", () => {
   it("redirects / to the Premier League table", async () => {
     stubGoldenFetch();
     const router = renderAt("/");
-    expect(await screen.findByRole("table")).toBeTruthy();
+    expect(await findTeamTable()).toBeTruthy();
     expect(router.state.location.pathname).toBe("/league/E0");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Premier League 2026-27");
     const tab = screen.getByRole("link", { name: "Premier League" });
@@ -30,17 +36,17 @@ describe("LeaguePage", () => {
   it("restores the sort from the URL", async () => {
     stubGoldenFetch();
     renderAt("/league/E0?sort=all.current_run&dir=desc");
-    await screen.findByRole("table");
+    await findTeamTable();
     const runTh = screen.getByRole("button", { name: "Sort by Current run (all)" }).closest("th");
     expect(runTh?.getAttribute("aria-sort")).toBe("descending");
     // Brighton's NG 10 is the longest NG run, so it's last when sorted high to low.
-    expect(screen.getAllByRole("rowheader").at(-1)?.textContent).toBe("Brighton");
+    expect(teamRows().at(-1)?.textContent).toBe("Brighton");
   });
 
   it("writes the sort to the URL when a header is clicked, without refetching", async () => {
     const fetchMock = stubGoldenFetch();
     const router = renderAt("/league/E0");
-    await screen.findByRole("table");
+    await findTeamTable();
     const fetches = fetchMock.mock.calls.length;
     const click = async (name: string, search: string) => {
       fireEvent.click(screen.getByRole("button", { name }));
@@ -59,14 +65,14 @@ describe("LeaguePage", () => {
   it("drops sort params it doesn't understand", async () => {
     stubGoldenFetch();
     const router = renderAt("/league/E0?sort=bogus&dir=sideways");
-    await screen.findByRole("table");
+    await findTeamTable();
     await waitFor(() => expect(router.state.location.search).toBe(""));
   });
 
   it("keeps the sort when switching league", async () => {
     stubGoldenFetch();
     const router = renderAt("/league/E0?sort=all.gg_pct&dir=desc");
-    await screen.findByRole("table");
+    await findTeamTable();
     fireEvent.click(screen.getByRole("link", { name: "La Liga" }));
     expect(await screen.findByRole("heading", { level: 1, name: /La Liga/ })).toBeTruthy();
     expect(router.state.location.pathname).toBe("/league/SP1");
@@ -82,10 +88,26 @@ describe("LeaguePage", () => {
     expect(within(screen.getByRole("contentinfo")).getByText(/not betting advice/)).toBeTruthy();
   });
 
+  it("shows the league overview and matchday chart above the team table", async () => {
+    stubGoldenFetch();
+    renderAt("/league/SP1");
+    const table = await findTeamTable();
+    const overview = screen.getByRole("region", { name: "League overview" });
+    // The chart is lazy-loaded, so wait for it.
+    const chart = await screen.findByRole("region", { name: "GG % by matchday" });
+    const precedes = (a: Node, b: Node) =>
+      Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(precedes(overview, chart) && precedes(chart, table)).toBe(true);
+    expect(within(overview).getByText("57.4%")).toBeTruthy();
+    expect(within(chart).getByRole("img").getAttribute("aria-label")).toMatch(
+      /Matchdays 14 and 15 are not complete yet/,
+    );
+  });
+
   it("says plainly that streaks are not predictions", async () => {
     stubGoldenFetch();
     renderAt("/league/E0");
-    await screen.findByRole("table");
+    await findTeamTable();
     expect(screen.getByText(/they are not predictions/)).toBeTruthy();
   });
 

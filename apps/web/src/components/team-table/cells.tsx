@@ -1,5 +1,5 @@
+import { MISSING } from "../../format.ts";
 import type { Outcome, Run } from "../../types/generated.ts";
-import { MISSING } from "./format.ts";
 
 const OUTCOME_STYLE: Record<Outcome, string> = {
   GG: "bg-emerald-100 text-emerald-900 ring-emerald-300",
