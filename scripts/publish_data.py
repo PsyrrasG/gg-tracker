@@ -1,0 +1,218 @@
+"""Check the built site JSON and copy it onto a checkout of the `data` branch (ADR-0006).
+
+    python scripts/publish_data.py validate SITE_DIR [--schemas schemas]
+    python scripts/publish_data.py sync SITE_DIR DATA_DIR --readme FILE --message-file FILE
+
+`validate` checks every file against `schemas/` (needs `jsonschema`, a dev dependency,
+so run it with `uv run`). `sync` uses only the standard library and runs on the
+runner's system Python (3.12 or newer) in the job that holds the write token. It
+copies files only when the data really changed: a rebuild that changes nothing but
+`generated_at` leaves the data branch alone, so every commit there is a real update.
+
+Match data comes from football-data.co.uk (https://www.football-data.co.uk/).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import sys
+from collections.abc import Mapping, Sequence
+from pathlib import Path
+
+INDEX = "index.json"
+LEAGUES = "leagues"
+README = "README.md"
+INDEX_SCHEMA = "index.schema.json"
+LEAGUE_SCHEMA = "league.schema.json"
+VOLATILE_INDEX_KEYS = ("generated_at",)
+
+# A JSON object as json.loads returns it. Values stay `object` so callers must check.
+JsonObject = dict[str, object]
+
+
+class DataError(Exception):
+    """The site JSON is missing, malformed or does not match its schema."""
+
+
+# --- Reading -----------------------------------------------------------------------
+
+
+def data_files(root: Path) -> list[str]:
+    """Paths of the site's JSON files under root, relative and sorted. Ignores the rest."""
+    found = [INDEX] if (root / INDEX).is_file() else []
+    leagues = root / LEAGUES
+    if leagues.is_dir():
+        found += sorted(f"{LEAGUES}/{p.name}" for p in leagues.iterdir() if p.is_file())
+    return found
+
+
+def load_object(path: Path) -> JsonObject:
+    try:
+        data: object = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise DataError(f"cannot read {path}: {exc}") from exc
+    if not isinstance(data, dict):
+        raise DataError(f"{path} is not a JSON object")
+    return {str(k): v for k, v in data.items()}
+
+
+# --- validate ------------------------------------------------------------------------
+
+
+def validate(site: Path, schemas: Path) -> list[str]:
+    """Every problem with the site JSON in `site`, or an empty list if it is all valid."""
+    from jsonschema import Draft202012Validator  # dev dependency; only `validate` needs it
+
+    if not (site / INDEX).is_file():
+        return [f"{site / INDEX} is missing"]
+    validators = {
+        name: Draft202012Validator(load_object(schemas / name))
+        for name in (INDEX_SCHEMA, LEAGUE_SCHEMA)
+    }
+    problems: list[str] = []
+    for rel in data_files(site):
+        if rel != INDEX and not rel.endswith(".json"):
+            problems.append(f"{rel}: unexpected file")
+            continue
+        try:
+            data = load_object(site / rel)
+        except DataError as exc:
+            problems.append(str(exc))
+            continue
+        validator = validators[INDEX_SCHEMA if rel == INDEX else LEAGUE_SCHEMA]
+        for error in sorted(validator.iter_errors(data), key=lambda e: list(e.path)):
+            where = "/".join(str(p) for p in error.path) or "(root)"
+            problems.append(f"{rel}: {where}: {error.message}")
+    if problems:
+        return problems
+    listed = {str(entry["file"]) for entry in _leagues(load_object(site / INDEX))}
+    present = set(data_files(site)) - {INDEX}
+    problems += [f"index.json lists {f}, which is missing" for f in sorted(listed - present)]
+    problems += [f"{f} is not listed in index.json" for f in sorted(present - listed)]
+    return problems
+
+
+# --- sync ------------------------------------------------------------------------------
+
+
+def _comparable(root: Path, rel: str) -> object:
+    """A file's content for change detection: index.json without its timestamp."""
+    if rel != INDEX:
+        return (root / rel).read_bytes()
+    index = load_object(root / rel)
+    return {k: v for k, v in index.items() if k not in VOLATILE_INDEX_KEYS}
+
+
+def has_real_changes(new: Path, old: Path, readme: Path) -> bool:
+    """True if the published data or README would change beyond `generated_at`."""
+    old_readme = old / README
+    if not old_readme.is_file() or old_readme.read_bytes() != readme.read_bytes():
+        return True
+    files = data_files(new)
+    if files != data_files(old):
+        return True
+    return any(_comparable(new, rel) != _comparable(old, rel) for rel in files)
+
+
+def _leagues(index: Mapping[str, object]) -> list[Mapping[str, object]]:
+    entries = index.get("leagues")
+    if not isinstance(entries, list):
+        raise DataError("index.json has no leagues list")
+    return [e for e in entries if isinstance(e, dict)]
+
+
+def commit_message(new_index: JsonObject, old_index: JsonObject | None, run_url: str = "") -> str:
+    """A commit message naming the season and the dates the update covers."""
+    season = str(new_index.get("season"))
+    new = {str(e["code"]): e for e in _leagues(new_index)}
+    latest = max(str(e["last_date"]) for e in new.values())
+    same_season = old_index is not None and old_index.get("season") == season
+    old = {str(e["code"]): e for e in _leagues(old_index)} if same_season and old_index else {}
+    previous = max((str(e["last_date"]) for e in old.values()), default=None)
+
+    if old_index is None:
+        subject = f"chore(data): {season} first publish, results through {latest}"
+    elif not same_season:
+        subject = f"chore(data): {season} new season, results through {latest}"
+    elif previous == latest:
+        subject = f"chore(data): {season} refresh, results still through {latest}"
+    else:
+        subject = f"chore(data): {season} results {previous} to {latest}"
+
+    lines = [subject, ""]
+    for code, entry in new.items():
+        was = old.get(code)
+        matches, last = entry["matches"], entry["last_date"]
+        if was is None:
+            lines.append(f"{code} {entry['name']}: {matches} matches, last {last}")
+        else:
+            lines.append(
+                f"{code} {entry['name']}: {was['matches']} -> {matches} matches, "
+                f"last {was['last_date']} -> {last}"
+            )
+    lines += ["", f"Generated at {new_index.get('generated_at')}."]
+    if run_url:
+        lines.append(f"Workflow run: {run_url}")
+    lines.append("Match data from football-data.co.uk (https://www.football-data.co.uk/).")
+    return "\n".join(lines) + "\n"
+
+
+def sync(new: Path, old: Path, readme: Path, run_url: str = "") -> str | None:
+    """Replace the data in `old` with `new` if it really changed. Returns the commit
+    message, or None when there is nothing to publish (and `old` is left untouched)."""
+    if not has_real_changes(new, old, readme):
+        return None
+    old_index = load_object(old / INDEX) if (old / INDEX).is_file() else None
+    message = commit_message(load_object(new / INDEX), old_index, run_url)
+    for rel in data_files(old):
+        (old / rel).unlink()
+    for rel in data_files(new):
+        target = old / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(new / rel, target)
+    shutil.copyfile(readme, old / README)
+    return message
+
+
+# --- CLI ---------------------------------------------------------------------------------
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0] if __doc__ else None)
+    commands = parser.add_subparsers(dest="command", required=True)
+    check = commands.add_parser("validate", help="Validate site JSON against the schemas.")
+    check.add_argument("site", type=Path)
+    check.add_argument("--schemas", type=Path, default=Path("schemas"))
+    copy = commands.add_parser("sync", help="Copy site JSON onto a data-branch checkout.")
+    copy.add_argument("site", type=Path)
+    copy.add_argument("data", type=Path)
+    copy.add_argument("--readme", type=Path, required=True)
+    copy.add_argument("--message-file", type=Path, required=True)
+    copy.add_argument("--run-url", default="")
+    args = parser.parse_args(argv)
+
+    try:
+        if args.command == "validate":
+            problems = validate(args.site, args.schemas)
+            for problem in problems:
+                print(f"invalid: {problem}", file=sys.stderr)
+            if problems:
+                return 1
+            print(f"{len(data_files(args.site))} files in {args.site} match {args.schemas}")
+            return 0
+        message = sync(args.site, args.data, args.readme, args.run_url)
+    except DataError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
+    if message is None:
+        print("No real changes (at most generated_at differs); nothing to publish.")
+        return 0
+    args.message_file.write_text(message, encoding="utf-8")
+    print(message, end="")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

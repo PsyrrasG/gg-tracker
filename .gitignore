@@ -56,5 +56,5 @@ desktop.ini
 # Downloaded football-data.co.uk CSVs (gg-tracker fetch); never committed
 data/raw/
 
-# Site JSON from `gg-tracker build`; where published JSON lives is a Stage 2 decision
+# Site JSON from `gg-tracker build`; published copies live on the `data` branch (ADR-0006)
 site-data/

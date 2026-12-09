@@ -1,0 +1,218 @@
+"""Tests for scripts/publish_data.py: validating site JSON and syncing the data branch."""
+
+from __future__ import annotations
+
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+
+from publish_data import DataError, commit_message, has_real_changes, main, sync, validate
+
+REPO = Path(__file__).resolve().parents[2]
+SCHEMAS = REPO / "schemas"
+GOLDEN = REPO / "packages" / "gg-tracker-stats" / "tests" / "fixtures" / "expected"
+DATA_README = REPO / "docs" / "data-branch" / "README.md"
+
+
+@pytest.fixture
+def site(tmp_path: Path) -> Path:
+    """A copy of the golden export: a real, schema-valid site directory."""
+    return Path(shutil.copytree(GOLDEN, tmp_path / "site"))
+
+
+def read(path: Path) -> dict[str, object]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert isinstance(data, dict)
+    return data
+
+
+def write(path: Path, data: dict[str, object]) -> None:
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def index(season: str, *leagues: tuple[str, int, str]) -> dict[str, object]:
+    return {
+        "season": season,
+        "generated_at": "2026-12-14T06:17:00Z",
+        "leagues": [
+            {"code": c, "name": f"League {c}", "matches": m, "last_date": d} for c, m, d in leagues
+        ],
+    }
+
+
+# --- validate --------------------------------------------------------------------------
+
+
+def test_the_golden_export_is_valid(site: Path) -> None:
+    assert validate(site, SCHEMAS) == []
+
+
+def test_a_schema_violation_is_reported_with_its_place(site: Path) -> None:
+    league = read(site / "leagues" / "E0.json")
+    league["schema_version"] = 2
+    write(site / "leagues" / "E0.json", league)
+    problems = validate(site, SCHEMAS)
+    assert len(problems) == 1
+    assert problems[0].startswith("leagues/E0.json: schema_version:")
+
+
+def test_a_missing_index_is_reported(tmp_path: Path) -> None:
+    assert validate(tmp_path, SCHEMAS) == [f"{tmp_path / 'index.json'} is missing"]
+
+
+def test_malformed_json_is_reported(site: Path) -> None:
+    (site / "leagues" / "D1.json").write_text("{not json", encoding="utf-8")
+    [problem] = validate(site, SCHEMAS)
+    assert "D1.json" in problem
+
+
+def test_files_and_index_must_agree(site: Path) -> None:
+    shutil.copyfile(site / "leagues" / "E0.json", site / "leagues" / "XX.json")
+    (site / "leagues" / "D1.json").unlink()
+    assert validate(site, SCHEMAS) == [
+        "index.json lists leagues/D1.json, which is missing",
+        "leagues/XX.json is not listed in index.json",
+    ]
+
+
+def test_unexpected_files_are_rejected(site: Path) -> None:
+    (site / "leagues" / "notes.txt").write_text("hi", encoding="utf-8")
+    assert "leagues/notes.txt: unexpected file" in validate(site, SCHEMAS)
+
+
+# --- change detection --------------------------------------------------------------------
+
+
+@pytest.fixture
+def published(site: Path, tmp_path: Path) -> Path:
+    """A data-branch checkout already holding the site's data and README."""
+    data = tmp_path / "data"
+    data.mkdir()
+    assert sync(site, data, DATA_README) is not None
+    return data
+
+
+def test_a_new_timestamp_alone_is_not_a_change(site: Path, published: Path) -> None:
+    idx = read(site / "index.json")
+    idx["generated_at"] = "2030-01-01T00:00:00Z"
+    write(site / "index.json", idx)
+    before = (published / "index.json").read_bytes()
+    assert not has_real_changes(site, published, DATA_README)
+    assert sync(site, published, DATA_README) is None
+    assert (published / "index.json").read_bytes() == before
+
+
+def test_a_changed_league_file_is_a_change(site: Path, published: Path) -> None:
+    league = read(site / "leagues" / "I1.json")
+    league["season"] = "changed"
+    write(site / "leagues" / "I1.json", league)
+    assert has_real_changes(site, published, DATA_README)
+
+
+def test_a_changed_index_field_is_a_change(site: Path, published: Path) -> None:
+    idx = read(site / "index.json")
+    idx["season"] = "2099-00"
+    write(site / "index.json", idx)
+    assert has_real_changes(site, published, DATA_README)
+
+
+def test_a_changed_readme_is_a_change(site: Path, published: Path, tmp_path: Path) -> None:
+    readme = tmp_path / "README.md"
+    readme.write_text("new text\n", encoding="utf-8")
+    assert has_real_changes(site, published, readme)
+
+
+def test_an_empty_checkout_is_a_change(site: Path, tmp_path: Path) -> None:
+    assert has_real_changes(site, tmp_path, DATA_README)
+
+
+# --- sync ----------------------------------------------------------------------------------
+
+
+def test_sync_copies_the_data_and_readme_and_drops_stale_files(site: Path, published: Path) -> None:
+    (site / "leagues" / "D1.json").unlink()
+    idx = read(site / "index.json")
+    idx["season"] = "2099-00"
+    write(site / "index.json", idx)
+    assert sync(site, published, DATA_README) is not None
+    assert not (published / "leagues" / "D1.json").exists()
+    for name in ("index.json", "leagues/E0.json"):
+        assert (published / name).read_bytes() == (site / name).read_bytes()
+    assert (published / "README.md").read_bytes() == DATA_README.read_bytes()
+
+
+def test_sync_leaves_other_files_alone(site: Path, published: Path) -> None:
+    (published / ".gitattributes").write_text("* text=auto\n", encoding="utf-8")
+    league = read(site / "leagues" / "E0.json")
+    league["season"] = "changed"
+    write(site / "leagues" / "E0.json", league)
+    assert sync(site, published, DATA_README) is not None
+    assert (published / ".gitattributes").is_file()
+
+
+# --- commit messages -------------------------------------------------------------------------
+
+
+def test_message_for_an_update_names_season_and_date_range() -> None:
+    old = index("2026-27", ("E0", 140, "2026-12-06"), ("SP1", 151, "2026-12-07"))
+    new = index("2026-27", ("E0", 150, "2026-12-14"), ("SP1", 160, "2026-12-15"))
+    message = commit_message(new, old, "https://example.test/run/1")
+    assert message.splitlines()[0] == "chore(data): 2026-27 results 2026-12-07 to 2026-12-15"
+    assert "E0 League E0: 140 -> 150 matches, last 2026-12-06 -> 2026-12-14" in message
+    assert "Workflow run: https://example.test/run/1" in message
+    assert "football-data.co.uk" in message
+
+
+def test_message_for_the_first_publish() -> None:
+    new = index("2026-27", ("E0", 140, "2026-12-06"))
+    message = commit_message(new, None)
+    assert message.startswith("chore(data): 2026-27 first publish, results through 2026-12-06\n")
+    assert "E0 League E0: 140 matches, last 2026-12-06" in message
+    assert "Workflow run" not in message
+
+
+def test_message_for_a_new_season_does_not_compare_with_the_old_one() -> None:
+    old = index("2025-26", ("E0", 380, "2026-05-24"))
+    new = index("2026-27", ("E0", 10, "2026-08-16"))
+    message = commit_message(new, old)
+    assert message.startswith("chore(data): 2026-27 new season, results through 2026-08-16\n")
+    assert "380" not in message
+
+
+def test_message_when_dates_did_not_move() -> None:
+    old = index("2026-27", ("E0", 140, "2026-12-06"))
+    new = index("2026-27", ("E0", 140, "2026-12-06"))
+    assert commit_message(new, old).startswith(
+        "chore(data): 2026-27 refresh, results still through 2026-12-06\n"
+    )
+
+
+def test_message_rejects_an_index_without_leagues() -> None:
+    with pytest.raises(DataError):
+        commit_message({"season": "2026-27"}, None)
+
+
+# --- CLI ---------------------------------------------------------------------------------------
+
+
+def test_cli_validate(site: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["validate", str(site), "--schemas", str(SCHEMAS)]) == 0
+    (site / "index.json").write_text("[]", encoding="utf-8")
+    assert main(["validate", str(site), "--schemas", str(SCHEMAS)]) == 1
+    assert "invalid:" in capsys.readouterr().err
+
+
+def test_cli_sync_writes_the_message_only_on_change(
+    site: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    data, msg = tmp_path / "data", tmp_path / "msg.txt"
+    data.mkdir()
+    args = ["sync", str(site), str(data), "--readme", str(DATA_README), "--message-file", str(msg)]
+    assert main(args) == 0
+    assert msg.read_text(encoding="utf-8").startswith("chore(data): ")
+    msg.unlink()
+    assert main(args) == 0
+    assert not msg.exists()
+    assert "nothing to publish" in capsys.readouterr().out

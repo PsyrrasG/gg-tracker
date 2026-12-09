@@ -102,7 +102,7 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 ---
 
-## Stage 1: gg-tracker-stats core (in progress)
+## Stage 1: gg-tracker-stats core
 
 ### Step 1.1: data models and CSV loading (2026-12-08)
 
@@ -427,6 +427,57 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 #### My notes
 
 <!-- Your own reflections on step 1.7. -->
+
+---
+
+## Stage 2: GitHub Actions data pipeline (in progress)
+
+### Step 2.1: the data branch and `update-data.yml` (2026-12-09)
+
+#### What was built
+
+- **ADR-0006:** the published JSON lives on an orphan `data` branch, not on `main`,
+  in a release or nowhere.
+- **`.github/workflows/update-data.yml`:** runs Mon, Tue and Fri at 06:17 UTC, and on
+  manual dispatch with a `dry_run` input. There are two jobs:
+  - `build` (read-only token): `uv sync --locked`, `gg-tracker fetch`,
+    `gg-tracker build`, validate every file against `schemas/`, then upload the files
+    as an artifact.
+  - `publish` (`contents: write`): check out `data`, or create it with
+    `git switch --orphan`, copy the files in, and commit and push as
+    `github-actions[bot]` only if something really changed.
+- **`scripts/publish_data.py`:** `validate` uses jsonschema. `sync` uses only the
+  standard library, so the job with the write token installs no dependencies. It
+  ignores `generated_at` when comparing files and writes a commit message with the
+  season, the date range and the match counts per league. There are 20 tests in
+  `scripts/tests/`, and `scripts/` is now covered by pytest, ruff and mypy (CI runs
+  `mypy packages scripts`).
+- `ci/` was added to the branch prefixes.
+
+#### How Claude Code was used
+
+- Action SHAs were looked up with `gh api` (checkout v7.0.1, setup-uv v10.4.2,
+  upload-artifact v7.0.2, download-artifact v8.0.2).
+- The workflow was checked with `actionlint` and `zizmor`. zizmor flagged the two
+  checkouts that keep credentials. They are deliberate, since the publish job has to
+  push and uploads no artifacts, so they are marked with a reason.
+- The publish job's steps were run locally on a throwaway clone with Python 3.12, the
+  runner's system Python. The first run created the orphan branch with 6 files, and
+  a rebuild that changed only `generated_at` produced no commit.
+
+#### What went wrong
+
+1. **"Commit only on real changes" isn't just `git diff`.** The export is
+   deterministic, but `generated_at` changes on every build, so a plain diff would
+   have committed three times a week for nothing. The sync step compares
+   `index.json` without that field.
+2. **The roadmap had planned a data PR.** Opening a PR for every update would need
+   a bot exception to branch protection or a person to merge it three times a week.
+   The data branch replaces that plan, and the roadmap now says so.
+
+#### My notes
+
+<!-- Your own reflections on step 2.1. -->
 
 ---
 

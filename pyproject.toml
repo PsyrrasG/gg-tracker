@@ -20,7 +20,7 @@ gg-tracker-stats = { workspace = true }
 [tool.ruff]
 target-version = "py313"
 line-length = 100
-src = ["packages/*/src", "packages/*/tests"]
+src = ["packages/*/src", "packages/*/tests", "scripts"]
 
 [tool.ruff.lint]
 select = [
@@ -36,7 +36,7 @@ select = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["gg_tracker_stats"]
+known-first-party = ["gg_tracker_stats", "publish_data"]
 
 # --- mypy ---------------------------------------------------------------------
 
@@ -44,11 +44,14 @@ known-first-party = ["gg_tracker_stats"]
 python_version = "3.13"
 strict = true
 warn_unreachable = true
+mypy_path = "scripts"
 
 # --- pytest -------------------------------------------------------------------
 
 [tool.pytest.ini_options]
-testpaths = ["packages", ".claude/hooks/tests"]
+testpaths = ["packages", "scripts", ".claude/hooks/tests"]
+# scripts/ holds standalone tools (not a package); their tests import them by name.
+pythonpath = ["scripts"]
 addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
 xfail_strict = true
 markers = [
