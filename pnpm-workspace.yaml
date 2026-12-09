@@ -1,0 +1,7 @@
+# pnpm workspace: JavaScript packages only. apps/mcp is Python (uv), so it has no
+# package.json and pnpm skips it.
+packages:
+  - apps/*
+permissions:
+  '@tanstack/react-table':
+    skills: false

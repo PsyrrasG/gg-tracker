@@ -38,7 +38,7 @@ Project context and working rules for Claude are in [../CLAUDE.md](../CLAUDE.md)
       and test commands, and deny rules for force-push, `.env` and secrets
 - [x] `.gitignore` for Python, Node, `.env` and data caches
 - [x] uv workspace root (`pyproject.toml`)
-- [ ] pnpm workspace (`pnpm-workspace.yaml`), *moved to Stage 3 to land with `apps/web`*
+- [x] pnpm workspace (`pnpm-workspace.yaml`), *moved to Stage 3; landed in step 3.1*
 - [x] `docs/adr/0001-static-site-build-time-computation.md`
 - [x] `docs/how-this-was-built.md` with its first dev-log entry
 - [x] Branch protection on `main`: PRs required, squash merge only, status checks
@@ -118,9 +118,13 @@ only when the data changed), and CI blocks bad PRs.
 **Goal:** a fast static site that presents the stats honestly.
 
 **Deliverables**
-- [ ] `apps/web`: Vite, React, TypeScript (strict), and Tailwind
-- [ ] pnpm workspace (`pnpm-workspace.yaml`), moved here from Stage 0
-- [ ] TS types generated from the JSON Schema, with a check that they are current
+- [x] `apps/web` (step 3.1): Vite, React, TypeScript (strict), Tailwind, Biome, Vitest
+      and Testing Library; hash routing under `/gg-tracker/`
+      ([ADR-0007](adr/0007-hash-routing.md)); a typed data loader that checks
+      `schema_version`, with friendly error states; a placeholder leagues page
+- [x] pnpm workspace (`pnpm-workspace.yaml`), moved here from Stage 0
+- [x] TS types generated from the JSON Schema (`pnpm gen:types`), with a check that
+      they are current (`pnpm check:types`, in CI and in the tests)
 - [ ] League overview page: KPIs, a GG % by matchday chart (Recharts), and run stats
 - [ ] Team pages: home/away tables (TanStack Table), GG/NG runs, last 5, droughts
 - [ ] "Does a blank mean a goal is due?" page that presents the backtest result plainly
@@ -134,7 +138,8 @@ only when the data changed), and CI blocks bad PRs.
 - [ ] Call the Pages deploy from `update-data.yml` via `workflow_call` after a data
       push (pushes made with `GITHUB_TOKEN` don't trigger workflows; ADR-0006).
       Moved here from Stage 2.
-- [ ] `ci.yml`: web lint and tests, with pnpm caching (moved here from Stage 2)
+- [x] `ci.yml`: a `web` job (types current, Biome, tsc, Vitest, build) with pnpm
+      caching (moved here from Stage 2)
 - [ ] Basic accessibility: keyboard navigation, chart alt text and summaries, contrast
 
 **Done when:** the site is live on Pages and shows current data for all 4 leagues.

@@ -30,7 +30,8 @@ Premier League, La Liga, Serie A and Bundesliga.
 ```
 packages/gg-tracker-stats/   Python stats engine (import gg_tracker_stats) + Typer CLI
                       `gg-tracker` (fetch / build / backtest)
-apps/web/             React + TS + Vite static site (GitHub Pages), reads static JSON
+apps/web/             React + TS + Vite static site (GitHub Pages, hash routing, ADR-0007),
+                      reads static JSON; dev serves the golden fixtures at /gg-tracker/data/
 apps/mcp/             Python MCP server (official `mcp` SDK, stdio), read-only tools
                       over our public JSON; published to PyPI later
 scripts/              Standalone tools for workflows: publish_data.py (validate the
@@ -65,9 +66,11 @@ the data, pass `-f simulate_failure=true`.
 - Pydantic v2 models, httpx for HTTP.
 
 **JavaScript** (`apps/web`)
-- pnpm, Vite, React, TypeScript (strict).
-- TanStack Table, Recharts, Tailwind.
-- Vitest + Testing Library.
+- pnpm (workspace at the root, `apps/*`), Node from `.node-version`, Vite, React,
+  React Router (hash routing), TypeScript (strict).
+- TanStack Table, Recharts, Tailwind (v4, `@tailwindcss/vite`).
+- Biome for lint and format. Vitest + Testing Library (jsdom).
+- json-schema-to-typescript generates `src/types/generated.ts` from `schemas/`.
 
 **Contract:** the Pydantic models are the single source of truth for the JSON
 output. JSON Schema is exported from them, and TS types are generated from that
@@ -93,9 +96,10 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
 | Validate site JSON   | `uv run python scripts/publish_data.py validate site-data` |
 | Schema guard (CI on PRs) | `uv run python scripts/schema_guard.py [--base origin/main]` |
 | Update data branch   | `gh workflow run update-data.yml [-f dry_run=true]` |
-| Gen TS types         | *to be added*                   |
-| Web install / dev    | `pnpm install && pnpm dev` *(to be added)* |
-| Web tests / build    | `pnpm test && pnpm build` *(to be added)* |
+| Gen TS types         | `pnpm gen:types` (from `schemas/`; CI: `pnpm check:types`) |
+| Web install / dev    | `pnpm install && pnpm dev` (http://localhost:5173/gg-tracker/) |
+| Web lint / types     | `pnpm lint` (Biome; fix: `pnpm --filter gg-tracker-web format`) and `pnpm typecheck` |
+| Web tests / build    | `pnpm test && pnpm build` |
 | Run MCP server       | *to be added*                   |
 
 ## Code conventions
@@ -112,6 +116,10 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
   run lengths sum to matches played, and goals for in a league equal goals against.
 - The JSON output carries a `schema_version`. Bump it on breaking changes.
 - TS: `strict` on, no `any`, and components get Testing Library tests.
+- Web data: always load through `src/data/loader.ts` (checks `schema_version`, throws
+  `DataError`); types come only from `src/types/generated.ts`.
+- pnpm 12 asks before a dependency may install agent skills or run scripts; the answers
+  live under `permissions:` in `pnpm-workspace.yaml`. Deny by default and ask the owner.
 - Workspace packages are named `gg-tracker-*`. Check that a name is free on PyPI before
   you create a package; this guards against dependency confusion (ADR-0002).
 

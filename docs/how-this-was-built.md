@@ -529,6 +529,72 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 ---
 
+## Stage 3: React site on GitHub Pages (in progress)
+
+### Step 3.1: scaffolding `apps/web` (2026-12-09)
+
+#### What was built
+
+- **pnpm workspace:** `pnpm-workspace.yaml` (`apps/*`), a root `package.json` with
+  `packageManager: pnpm@12.26.0` and forwarding scripts, and `.node-version` 26.14.0.
+- **`apps/web` (`gg-tracker-web`, private):**
+  - Vite 8 + React 19 + TypeScript 7 (strict, `noUncheckedIndexedAccess`,
+    `exactOptionalPropertyTypes`), Tailwind 4, Biome 2, and Vitest 5 with Testing
+    Library on jsdom.
+  - `createHashRouter` with `base: '/gg-tracker/'` (ADR-0007).
+- **Types:** `scripts/gen-types.ts` (run directly by Node 26, no tsx) merges the two
+  schemas' `$defs` and compiles them once with json-schema-to-typescript into
+  `src/types/generated.ts`, behind a do-not-edit header. `pnpm check:types` and a
+  Vitest test fail if the file is stale.
+- **Data loader:** `src/data/loader.ts` fetches `${BASE_URL}data/…`, checks the request,
+  the JSON, the top-level shape and `schema_version`, and throws `DataError` with a
+  `kind` of `network`, `http`, `parse` or `version`. `SCHEMA_VERSION` is typed from the
+  generated types, so a schema bump stops compilation until the loader is updated.
+- **Dev data:** a dev-server-only Vite plugin serves the golden fixtures at
+  `/gg-tracker/data/`. It refuses path traversal (tested with `..`, `%2e%2e` and NUL),
+  and the fixtures never reach `dist/`.
+- **Page:** a placeholder home page lists the four leagues. A layout footer is always
+  present, with the data credit and the responsible-gambling note. Each kind of error
+  has its own friendly message and a "Try again" button.
+- **CI:** a `web` job with pinned `pnpm/action-setup` v6.1.1 and `setup-node` v7.2.0,
+  which reads `.node-version` and caches pnpm. Steps: frozen install, types current,
+  Biome, tsc, Vitest, build.
+- 29 Vitest tests.
+
+#### How Claude Code was used
+
+- **Plan mode first.** The plan listed exact versions. Five packages the stack needs
+  weren't on the brief's allowlist (`@types/*`, `@testing-library/dom`,
+  `@tailwindcss/vite`, `@vitejs/plugin-react`). Claude asked about them with the
+  reason for each, and the owner approved them.
+- **Read-only lookups** for versions (`npm view`) and action SHAs (`gh api`) before
+  anything was installed.
+
+#### What went wrong
+
+1. **A dependency wanted to install agent skills.** pnpm 12 reported
+   `@tanstack/react-table` as "awaiting approval" for `skills`. The package ships a
+   `skills/` folder for coding agents. That's not needed, and it's not something a
+   dependency should add to an agent's context, so it was denied in
+   `pnpm-workspace.yaml` (`permissions:`) rather than approved.
+2. **Generated type names were noisy.** Pydantic gives every property a `title`, and
+   json-schema-to-typescript turned each one into an alias: `Matches3`, `Name2`, and a
+   `Date` type that shadowed the global `Date`. A `$ref` with a sibling `default` or
+   `description` also produced copies (`League1`, `Source1`). The generator now
+   strips property titles and `$ref` siblings, and a test checks for numbered
+   duplicates.
+3. **Vitest ignores Vite's `base`.** `import.meta.env.BASE_URL` is `/` under Vitest.
+   The loader test now builds its URL from `BASE_URL`, and a separate test pins
+   `base: '/gg-tracker/'` in the Vite config.
+4. **Tests assumed today's data.** The golden files are the 2026-12-03 snapshot (130
+   Premier League matches), not the latest build.
+
+#### My notes
+
+<!-- Your own reflections on step 3.1. -->
+
+---
+
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used
 with thanks. gg-tracker shows descriptive statistics, not betting advice. If you bet,
 only stake what you can afford to lose. For help, visit
