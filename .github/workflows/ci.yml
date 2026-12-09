@@ -38,7 +38,7 @@ jobs:
         run: uv run ruff format --check .
 
       - name: Type-check (mypy --strict)
-        run: uv run mypy packages
+        run: uv run mypy packages scripts
 
       - name: Tests (pytest + coverage)
         run: uv run pytest --cov=gg_tracker_stats --cov-report=term

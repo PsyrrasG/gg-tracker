@@ -1,0 +1,162 @@
+# Refresh the site JSON and publish it to the orphan `data` branch (ADR-0006).
+#
+# build:   fetch football-data.co.uk CSVs, build the JSON and validate it against
+#          schemas/. Read-only token; this is the only job that installs dependencies.
+# publish: copy the JSON onto the `data` branch and push, but only if it really
+#          changed (not just generated_at). Has contents: write, and runs only the
+#          stdlib script scripts/publish_data.py on the runner's system Python.
+#
+# Pushes made with GITHUB_TOKEN don't trigger other workflows, so a later Pages
+# deploy must be called from here with workflow_call (see ADR-0006).
+name: Update data
+
+on:
+  schedule:
+    # 06:17 UTC on Monday (weekend games), Tuesday (Monday games) and Friday
+    # (midweek games). Off the hour to avoid the top-of-hour rush on Actions.
+    - cron: "17 6 * * 1,2,5"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build, validate and commit locally, but don't push"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  # One run at a time; a second run waits instead of racing the push.
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Fetch CSVs (current season)
+        run: uv run gg-tracker fetch
+
+      - name: Build JSON
+        run: uv run gg-tracker build --out site-data
+
+      - name: Validate JSON against schemas/
+        run: uv run python scripts/publish_data.py validate site-data --schemas schemas
+
+      - name: Upload site JSON
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-data
+          path: site-data/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: publish
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # push to the data branch only
+    env:
+      DRY_RUN: ${{ inputs.dry_run || false }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Check out main (publish script and data README)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: main
+          persist-credentials: false
+
+      - name: Download site JSON
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site-data
+          path: site-data
+
+      - name: Does the data branch exist?
+        id: branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${GITHUB_REPOSITORY}/branches/data" --silent 2>/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "No data branch yet; this run creates it as an orphan."
+          fi
+
+      # Keeps credentials for the push; this job uploads no artifacts.
+      - name: Check out data branch # zizmor: ignore[artipacked]
+        if: steps.branch.outputs.exists == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: data
+          path: data
+
+      # Keeps credentials for the push; this job uploads no artifacts.
+      - name: Create orphan data branch (first run) # zizmor: ignore[artipacked]
+        if: steps.branch.outputs.exists != 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: data
+
+      - name: Start empty history (first run)
+        if: steps.branch.outputs.exists != 'true'
+        working-directory: data
+        # --orphan leaves no commits and removes every tracked file from main.
+        run: |
+          git switch --orphan data
+          git status --short
+
+      - name: Copy JSON onto the data branch if it really changed
+        run: |
+          python3 -I main/scripts/publish_data.py sync site-data data \
+            --readme main/docs/data-branch/README.md \
+            --message-file "$RUNNER_TEMP/commit-message.txt" \
+            --run-url "$RUN_URL"
+
+      - name: Commit
+        id: commit
+        working-directory: data
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            echo "### No data changes" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -F "$RUNNER_TEMP/commit-message.txt"
+          git show --stat --format=%B HEAD
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Data commit$([ "$DRY_RUN" = true ] && echo ' (dry run, not pushed)')"
+            echo '```'
+            git show --stat --format=%B HEAD
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Push to data branch
+        if: steps.commit.outputs.committed == 'true' && env.DRY_RUN != 'true'
+        working-directory: data
+        run: git push origin HEAD:refs/heads/data

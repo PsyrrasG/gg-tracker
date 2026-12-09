@@ -95,15 +95,19 @@ leagues, and `gg-tracker backtest` prints the backtest summary (text, or `--json
 **Deliverables**
 - [ ] `ci.yml`: runs on PRs and does ruff, mypy, pytest, and later web lint and tests,
       with uv and pnpm caching
-- [ ] `data-update.yml`: on a schedule after matchdays and on manual dispatch.
-      Fetch, build, then open a PR with the refreshed JSON. It needs minimal
-      `permissions:` and never pushes to `main` directly.
-- [ ] Decide where the JSON lives (committed under `data/` or a release asset)
-      and record the choice in an ADR
+- [x] `update-data.yml` (step 2.1): Mon, Tue and Fri at 06:17 UTC and on manual dispatch
+      (with a `dry_run` option). Fetch, build and validate against `schemas/`, then
+      commit to the `data` branch only on real changes. Read-only build job;
+      `contents: write` only on the publish job. Never touches `main`.
+- [x] Decide where the JSON lives: an orphan `data` branch
+      ([ADR-0006](adr/0006-data-branch.md)), not `main` or a release asset
+- [ ] Call the Pages deploy from `update-data.yml` via `workflow_call` (pushes made
+      with `GITHUB_TOKEN` don't trigger workflows), once `pages.yml` exists in Stage 3
 - [ ] Schema-drift guard: CI fails if the exported JSON Schema changes without
       a `schema_version` bump
 
-**Done when:** a scheduled run produces a reviewable data PR, and CI blocks bad PRs.
+**Done when:** a scheduled run publishes validated JSON to the `data` branch (a commit
+only when the data changed), and CI blocks bad PRs.
 
 ---
 
@@ -220,7 +224,6 @@ Not planned for now. Kept here so they aren't lost; pick one up by moving it int
 
 ## Open questions
 
-- Where the JSON lives: committed in the repo, a data branch, or a release asset (Stage 2 ADR).
 - How many past seasons to include, balancing history depth against JSON size.
 - The exact MCP tool set and naming, finalized in Stage 4.
 - Whether the hosted MCP server (Stage 6) is worth doing at all.

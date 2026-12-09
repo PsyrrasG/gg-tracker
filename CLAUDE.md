@@ -33,7 +33,9 @@ packages/gg-tracker-stats/   Python stats engine (import gg_tracker_stats) + Typ
 apps/web/             React + TS + Vite static site (GitHub Pages), reads static JSON
 apps/mcp/             Python MCP server (official `mcp` SDK, stdio), read-only tools
                       over our public JSON; published to PyPI later
-.github/workflows/    CI on PRs, scheduled data update, Pages deploy,
+scripts/              Standalone tools for workflows (publish_data.py: validate the
+                      JSON, sync it onto the data branch); tests in scripts/tests/
+.github/workflows/    CI on PRs, scheduled data update (update-data.yml), Pages deploy,
                       Claude Code Action (owner-triggered), weekly report job
 docs/ROADMAP.md       Stage-by-stage plan
 docs/adr/             Architecture Decision Records (NNNN-title.md)
@@ -43,6 +45,13 @@ docs/how-this-was-built.md   Dev log
 There is **no always-on backend**. Data flows like this: CSV, then `gg-tracker build`,
 then static JSON, which the web app and the MCP server read. A hosted MCP server
 in Docker is an optional later stage.
+
+**Where the data lives (ADR-0006):** the published JSON is on the orphan **`data`
+branch** (`index.json`, `leagues/*.json`, `README.md`; no code), never on `main`.
+`update-data.yml` writes it on Mon, Tue and Fri at 06:17 UTC and commits only when the data
+really changed. Raw CSVs (`data/raw/`) and local builds (`site-data/`) are gitignored.
+Run it manually with `gh workflow run update-data.yml` (add `-f dry_run=true` to build
+and commit without pushing), then `gh run watch`.
 
 ## Stack
 
@@ -70,7 +79,7 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
 | Install Python deps  | `uv sync`                       |
 | Lint                 | `uv run ruff check .`           |
 | Format (CI: check)   | `uv run ruff format .` (CI: `uv run ruff format --check .`) |
-| Type-check (strict via config) | `uv run mypy packages` |
+| Type-check (strict via config) | `uv run mypy packages scripts` |
 | Python tests         | `uv run pytest`                 |
 | Tests with coverage  | `uv run pytest --cov=gg_tracker_stats` |
 | Slow real-data tests | `uv run pytest --run-slow` (downloads 64 CSVs; never in CI) |
@@ -78,6 +87,8 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
 | Build JSON           | `uv run gg-tracker build [--season 2627] [--out site-data]` |
 | Run backtest         | `uv run gg-tracker backtest --rule docs/examples/rule-season-averages.json [--seasons 1011-2526] [--json]` |
 | Export JSON Schema   | `uv run gg-tracker schemas` (writes `schemas/`) |
+| Validate site JSON   | `uv run python scripts/publish_data.py validate site-data` |
+| Update data branch   | `gh workflow run update-data.yml [-f dry_run=true]` |
 | Gen TS types         | *to be added*                   |
 | Web install / dev    | `pnpm install && pnpm dev` *(to be added)* |
 | Web tests / build    | `pnpm test && pnpm build` *(to be added)* |
@@ -102,7 +113,7 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
 
 ## Git workflow
 
-- Branches: `feat/…`, `fix/…`, `chore/…`, `docs/…`, all from `main`.
+- Branches: `feat/…`, `fix/…`, `chore/…`, `docs/…`, `ci/…`, all from `main`.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/),
   for example `feat(stats): add GG run lengths`.
 - `main` is protected. Changes go in by PR with **squash merge**, and CI must pass.
