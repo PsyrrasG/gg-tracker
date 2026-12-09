@@ -19,6 +19,9 @@ export function DataErrorView() {
     message = MESSAGES[error.kind];
     detail = error.message;
   } else if (isRouteErrorResponse(error)) {
+    if (error.status === 404) {
+      message = "There's no league with that code. Pick one of the leagues above.";
+    }
     detail = `${error.status} ${error.statusText}`;
   } else if (error instanceof Error) {
     detail = error.message;

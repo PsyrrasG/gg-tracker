@@ -127,6 +127,10 @@ only when the data changed), and CI blocks bad PRs.
       they are current (`pnpm check:types`, in CI and in the tests)
 - [ ] League overview page: KPIs, a GG % by matchday chart (Recharts), and run stats
 - [ ] Team pages: home/away tables (TanStack Table), GG/NG runs, last 5, droughts
+  - [x] League team table (step 3.3): `#/league/:code` with league tabs, all/home/away
+        GG/NG columns, runs, last 5, "in a row without…" counts and the last match;
+        sortable, with the sort in the URL (`?sort=…&dir=…`)
+  - [ ] Team detail pages (`#/league/:code/team/:name`): match list and charts
 - [ ] "Does a blank mean a goal is due?" page that presents the backtest result plainly
   - [ ] `backtest.json` for that page: `gg-tracker build` also writes a backtest
         summary for fixed rules (for example the two in `docs/examples/`). An additive

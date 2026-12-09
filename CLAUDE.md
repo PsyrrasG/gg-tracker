@@ -174,6 +174,15 @@ format and `ruff check --fix` on each edited `.py` file (`uv run --no-sync`). It
 only on real lint findings; if ruff can't run, it reports that without blocking.
 Hook tests run as part of `uv run pytest`.
 
+**Playwright MCP** (`.mcp.json`, pinned `@playwright/mcp`): a headless Chromium for
+checking the dev site visually. It may only open `localhost:5173`, `127.0.0.1:5173` and
+`127.0.0.1:4173` (`pnpm dev` / `vite preview`), with an isolated profile. Allowed tools:
+navigate, snapshot, screenshot, resize, click, hover, press key, wait, console, tabs,
+close, install. Denied: `browser_evaluate`, `browser_run_code_unsafe`,
+`browser_file_upload`. Screenshots and snapshots go to `.playwright-mcp/` (gitignored).
+One-time setup on WSL/Ubuntu: `npx playwright install chromium` (the version
+`@playwright/mcp` pins) and `sudo apt-get install libnss3 libnspr4 libasound2t64`.
+
 ## Docs
 
 - **ADRs** (`docs/adr/NNNN-short-title.md`): write one for any significant
