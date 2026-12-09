@@ -134,10 +134,13 @@ only when the data changed), and CI blocks bad PRs.
         schema and golden files are regenerated. Idea noted in step 1.7.
 - [ ] Footer crediting football-data.co.uk, plus the responsible-gambling note
 - [ ] Vitest and Testing Library tests for key components
-- [ ] `pages.yml`: build and deploy to GitHub Pages on merge to `main`
-- [ ] Call the Pages deploy from `update-data.yml` via `workflow_call` after a data
-      push (pushes made with `GITHUB_TOKEN` don't trigger workflows; ADR-0006).
-      Moved here from Stage 2.
+- [x] `pages.yml` (step 3.2): build `apps/web`, copy the `data` branch into
+      `dist/data/`, deploy to https://psyrrasg.github.io/gg-tracker/, then smoke-check
+      the live `data/index.json`. Runs on site changes pushed to `main` and on manual
+      dispatch.
+- [x] Call the Pages deploy from `update-data.yml` via `workflow_call` after a real
+      data push (pushes made with `GITHUB_TOKEN` don't trigger workflows; ADR-0006,
+      amendment 1). Moved here from Stage 2.
 - [x] `ci.yml`: a `web` job (types current, Biome, tsc, Vitest, build) with pnpm
       caching (moved here from Stage 2)
 - [ ] Basic accessibility: keyboard navigation, chart alt text and summaries, contrast

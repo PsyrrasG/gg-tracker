@@ -11,6 +11,30 @@ async function failure(promise: Promise<unknown>): Promise<DataError> {
   return error as DataError;
 }
 
+describe("dataUrl", () => {
+  it.each([
+    ["/gg-tracker/", "index.json", "/gg-tracker/data/index.json"],
+    ["/gg-tracker/", "leagues/E0.json", "/gg-tracker/data/leagues/E0.json"],
+    ["/gg-tracker", "index.json", "/gg-tracker/data/index.json"],
+    ["/", "index.json", "/data/index.json"],
+    ["./", "leagues/D1.json", "./data/leagues/D1.json"],
+    ["/gg-tracker/", "/index.json", "/gg-tracker/data/index.json"],
+  ])("base %s + %s -> %s", (base, file, expected) => {
+    expect(dataUrl(file, base)).toBe(expected);
+  });
+
+  it("uses the site's base path by default", () => {
+    expect(dataUrl("index.json")).toBe(`${import.meta.env.BASE_URL}data/index.json`);
+  });
+
+  it("fetches under /gg-tracker/data/ when built for Pages", async () => {
+    vi.stubEnv("BASE_URL", "/gg-tracker/");
+    const fetchMock = stubFetch(golden("index.json"));
+    await loadIndex();
+    expect(fetchMock.mock.calls[0]?.[0]).toBe("/gg-tracker/data/index.json");
+  });
+});
+
 describe("loadIndex", () => {
   it("loads the golden index from the data folder", async () => {
     const fetchMock = stubFetch(golden("index.json"));

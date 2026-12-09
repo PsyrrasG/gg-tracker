@@ -30,8 +30,14 @@ export class DataError extends Error {
   }
 }
 
-export function dataUrl(file: string): string {
-  return `${import.meta.env.BASE_URL}data/${file}`;
+/**
+ * Where a data file lives: `data/` under the site's base path. That is
+ * `/gg-tracker/data/…` on Pages, where the deploy copies the `data` branch, and in
+ * development, where the dev server serves the golden fixtures at the same path.
+ */
+export function dataUrl(file: string, base: string = import.meta.env.BASE_URL): string {
+  const prefix = base.endsWith("/") ? base : `${base}/`;
+  return `${prefix}data/${file.replace(/^\/+/, "")}`;
 }
 
 type JsonObject = Record<string, unknown>;

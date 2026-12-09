@@ -593,6 +593,57 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 <!-- Your own reflections on step 3.1. -->
 
+### Step 3.2: deploying to GitHub Pages (2026-12-09)
+
+#### What was built
+
+- **`pages.yml`:**
+  - `build` (read-only): builds `apps/web` from `main`, checks out the `data` branch
+    and runs `scripts/stage_site_data.py`, then uploads the Pages artifact.
+  - `deploy`: the only job with `pages: write` and `id-token: write`. It deploys to
+    the `github-pages` environment and smoke-checks the live `data/index.json` for
+    the expected `schema_version`, with retries for the CDN.
+  - Triggers: site changes pushed to `main`, `workflow_dispatch` and
+    `workflow_call`. The `pages` concurrency group doesn't cancel deploys in progress.
+- **`scripts/stage_site_data.py`** (stdlib, 21 tests) copies `index.json` and the
+  league files it lists into `dist/data/`, and nothing else from the branch. It fails
+  clearly on a missing checkout or index, a `schema_version` other than the one in
+  `schemas/`, or a missing or unsafe listed path.
+- **`update-data.yml`:** `publish` now has a `pushed` output. A new `deploy-site` job
+  calls `pages.yml` only after a real push, and `report` also treats a failed deploy
+  as a pipeline failure.
+- **Web:** `dataUrl(file, base)` is now testable. Tests pin `/gg-tracker/data/…`
+  under the Pages base and check that the dev server uses the same prefix as the
+  production loader. 38 Vitest tests.
+- **Docs:** ADR-0006 amendment 1 (deploy triggers, guards, and the safe order for
+  schema bumps); CLAUDE.md (live URL, redeploy); ROADMAP.
+
+#### How Claude Code was used
+
+- **Plan mode, using what was already known.** A read-only check showed Pages already
+  set to "GitHub Actions", with a `github-pages` environment limited to `main`. The
+  plan relied on that, so it needed no settings changes.
+- **A local dress rehearsal before any push.** A worktree of the real `origin/data`
+  was staged into a fresh build and served with `vite preview`. The smoke check's
+  logic passed against it, with live data up to 2026-12-07.
+
+#### What went wrong
+
+1. **A zizmor suggestion that wasn't taken.** zizmor recommended a newer
+   "self-repository" `$/` syntax for `uses: ./.github/workflows/pages.yml`. Its
+   concern applies to step-level actions, which resolve from the runner's workspace.
+   A job-level reusable workflow is resolved by GitHub from the same commit. The
+   documented `./` form stays, with an ignore comment that gives the reason.
+2. **A false alarm in the rehearsal.** `data/README.md` returned 200 from
+   `vite preview`. It was the preview server's SPA fallback serving `index.html`; the
+   staging step had copied no README. Pages has no such fallback.
+3. **`jq` isn't installed locally.** The smoke check uses `jq`, which GitHub's runners
+   have, so the local run checked the JSON with Python instead.
+
+#### My notes
+
+<!-- Your own reflections on step 3.2. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used

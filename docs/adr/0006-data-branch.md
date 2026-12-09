@@ -83,6 +83,41 @@ It holds no code and shares no history with `main`.
   Readers pinned to the old version reject the new files (ADR-0005), so consumers must
   be updated in the same release.
 
+## Amendment 1 (2026-12-09): how the site deploy is triggered
+
+`pages.yml` builds `apps/web` from `main`, copies the `data` branch's `index.json` and
+the league files it lists into `dist/data/` (`scripts/stage_site_data.py`), and deploys
+to GitHub Pages at https://psyrrasg.github.io/gg-tracker/. The site reads its data at
+`/gg-tracker/data/`, same-origin. It runs when:
+
+- **The site changes:** a push to `main` touching `apps/web/**`, `schemas/**`, the
+  pnpm files, `.node-version`, `scripts/stage_site_data.py` or `pages.yml` itself.
+- **The data changes:** `update-data.yml` calls `pages.yml` through `workflow_call`
+  from its `deploy-site` job, but only when `publish` actually pushed. A dry run or a
+  run with nothing new doesn't redeploy. This is the route that Consequences above
+  required, because a push made with `GITHUB_TOKEN` doesn't trigger `pages.yml`.
+- **Manually:** `gh workflow run pages.yml`.
+
+**Guards:**
+
+- The `pages` concurrency group runs one deploy at a time, and queued deploys wait.
+- The `github-pages` environment only accepts deploys from `main`.
+- `pages: write` and `id-token: write` exist only on the deploy job (and are granted
+  to `deploy-site` so it can pass them on).
+- The build fails with a clear message if the `data` branch or its `index.json` is
+  missing, or if a listed file is missing.
+- After deploying, a smoke check fetches the live `data/index.json` and checks its
+  `schema_version`.
+- A failed deploy started by `update-data.yml` opens or updates the `data-pipeline`
+  issue.
+
+**Schema bumps go in a safe order.** The staging step refuses data whose
+`schema_version` differs from `schemas/` on `main`. After a bump, the push to `main`
+fails at staging and leaves the old site live, which still reads the old data. The
+next `update-data.yml` run republishes the data with the new version (a real change,
+so it's committed) and calls the deploy. The site and its data therefore change
+together, and the site never serves data it can't read.
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used
