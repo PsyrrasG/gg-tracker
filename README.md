@@ -7,6 +7,8 @@ here is a real data update (see ADR-0006 on `main`).
 
 - `index.json`: season, generation time, source credit, and one entry per league
 - `leagues/{E0,SP1,I1,D1}.json`: per-league overview, GG % by matchday and team stats
+- `findings.json`: does a streak make a goal "due"? Team-level rates and rule
+  comparisons over every completed season since 2010-11 (ADR-0008)
 
 The format is defined by the JSON Schemas in `schemas/` on `main`, and versioned by
 `schema_version` (ADR-0005). Raw CSVs are never committed.

@@ -6,22 +6,21 @@
   },
   "season": "2026-27",
   "overview": {
-    "matches": 151,
+    "matches": 152,
     "last_date": "2026-12-07",
-    "gg_pct": 58.94039735099338,
-    "goals_per_match": 3.0397350993377485,
-    "over25_pct": 58.27814569536424,
-    "home_win_pct": 41.72185430463576,
-    "draw_pct": 24.503311258278146,
-    "away_win_pct": 33.77483443708609,
+    "gg_pct": 58.55263157894737,
+    "goals_per_match": 3.0526315789473686,
+    "over25_pct": 58.55263157894737,
+    "home_win_pct": 41.44736842105263,
+    "draw_pct": 24.342105263157894,
+    "away_win_pct": 34.21052631578947,
     "gg_runs": {
       "kind": "GG",
       "longest": 8,
       "holders": [
-        "Barcelona",
-        "Vallecano"
+        "Barcelona"
       ],
-      "average": 2.197530864197531
+      "average": 2.1707317073170733
     },
     "ng_runs": {
       "kind": "NG",
@@ -30,7 +29,7 @@
         "Elche",
         "Vallecano"
       ],
-      "average": 1.6103896103896105
+      "average": 1.6153846153846154
     }
   },
   "gg_by_matchday": [
@@ -99,9 +98,9 @@
     },
     {
       "matchday": 8,
-      "matches": 9,
+      "matches": 10,
       "gg": 6,
-      "gg_pct": 66.66666666666667,
+      "gg_pct": 60.0,
       "teams_done": 20,
       "teams": 20,
       "complete": true
@@ -165,9 +164,9 @@
       "matches": 8,
       "gg": 5,
       "gg_pct": 62.5,
-      "teams_done": 18,
+      "teams_done": 20,
       "teams": 20,
-      "complete": false
+      "complete": true
     },
     {
       "matchday": 16,
@@ -262,14 +261,14 @@
     {
       "team": "Ath Bilbao",
       "all": {
-        "matches": 14,
+        "matches": 15,
         "gg": 7,
-        "ng": 7,
-        "goals_for": 20,
+        "ng": 8,
+        "goals_for": 25,
         "goals_against": 16,
-        "goals_for_per_match": 1.4285714285714286,
-        "goals_against_per_match": 1.1428571428571428,
-        "gg_pct": 50.0,
+        "goals_for_per_match": 1.6666666666666667,
+        "goals_against_per_match": 1.0666666666666667,
+        "gg_pct": 46.666666666666664,
         "current_run": {
           "kind": "GG",
           "length": 2
@@ -308,14 +307,14 @@
         "no_concede_streak": 0
       },
       "away": {
-        "matches": 6,
+        "matches": 7,
         "gg": 3,
-        "ng": 3,
-        "goals_for": 8,
+        "ng": 4,
+        "goals_for": 13,
         "goals_against": 9,
-        "goals_for_per_match": 1.3333333333333333,
-        "goals_against_per_match": 1.5,
-        "gg_pct": 50.0,
+        "goals_for_per_match": 1.8571428571428572,
+        "goals_against_per_match": 1.2857142857142858,
+        "gg_pct": 42.857142857142854,
         "current_run": {
           "kind": "GG",
           "length": 3
@@ -1605,14 +1604,14 @@
     {
       "team": "Vallecano",
       "all": {
-        "matches": 14,
+        "matches": 15,
         "gg": 9,
-        "ng": 5,
+        "ng": 6,
         "goals_for": 18,
-        "goals_against": 23,
-        "goals_for_per_match": 1.2857142857142858,
-        "goals_against_per_match": 1.6428571428571428,
-        "gg_pct": 64.28571428571429,
+        "goals_against": 28,
+        "goals_for_per_match": 1.2,
+        "goals_against_per_match": 1.8666666666666667,
+        "gg_pct": 60.0,
         "current_run": {
           "kind": "GG",
           "length": 1
@@ -1628,14 +1627,14 @@
         "no_concede_streak": 0
       },
       "home": {
-        "matches": 7,
+        "matches": 8,
         "gg": 4,
-        "ng": 3,
+        "ng": 4,
         "goals_for": 11,
-        "goals_against": 9,
-        "goals_for_per_match": 1.5714285714285714,
-        "goals_against_per_match": 1.2857142857142858,
-        "gg_pct": 57.142857142857146,
+        "goals_against": 14,
+        "goals_for_per_match": 1.375,
+        "goals_against_per_match": 1.75,
+        "gg_pct": 50.0,
         "current_run": {
           "kind": "GG",
           "length": 1
@@ -1645,7 +1644,7 @@
           "NG",
           "NG",
           "NG",
-          "GG"
+          "NG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0

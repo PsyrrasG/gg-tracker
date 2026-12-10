@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "season": "2026-27",
-  "generated_at": "2026-12-09T15:48:30.761970Z",
+  "generated_at": "2026-12-10T00:42:08.176252Z",
   "source": {
     "name": "football-data.co.uk",
     "url": "https://www.football-data.co.uk/",
@@ -19,7 +19,7 @@
     {
       "code": "SP1",
       "name": "La Liga",
-      "matches": 151,
+      "matches": 152,
       "last_date": "2026-12-07",
       "file": "leagues/SP1.json"
     },
