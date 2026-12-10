@@ -17,6 +17,7 @@ describe("FindingsPage", () => {
     expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe(
       'Is a goal ever "due"?',
     );
+    expect(document.title).toBe('Is a goal ever "due"? · gg-tracker');
     for (const name of [
       "Team by team: what happened after a streak",
       "Picking matches: blanks against season averages",

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>gg-tracker: GG/NG and goals statistics for the Premier League, La Liga, Serie A and Bundesliga</title>
+  <!-- Source of apps/web/public/og.png. Regenerate with `pnpm og:image`. -->
+  <style>
+    text { font-family: Inter, "Segoe UI", Ubuntu, "DejaVu Sans", Arial, sans-serif; }
+  </style>
+  <rect width="1200" height="630" fill="#0f172a"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#38bdf8"/>
+  <g>
+    <rect x="640" y="344" width="22" height="156" rx="3" fill="#38bdf8" fill-opacity="0.9"/>
+    <rect x="670" y="317" width="22" height="183" rx="3" fill="#38bdf8" fill-opacity="0.55"/>
+    <rect x="700" y="359" width="22" height="141" rx="3" fill="#38bdf8" fill-opacity="0.55"/>
+    <rect x="730" y="326" width="22" height="174" rx="3" fill="#38bdf8" fill-opacity="0.55"/>
+    <rect x="760" y="302" width="22" height="198" rx="3" fill="#38bdf8" fill-opacity="0.55"/>
+    <rect x="790" y="353" width="22" height="147" rx="3" fill="#38bdf8" fill-opacity="0.9"/>
+    <rect x="820" y="335" width="22" height="165" rx="3" fill="#38bdf8" fill-opacity="0.55"/>
+    <rect x="850" y="311" width="22" height="189" rx="3" fill="#38bdf8" fill-opacity="0.55"/>
+    <rect x="880" y="368" width="22" height="132" rx="3" fill="#38bdf8" fill-opacity="0.55"/>
+    <rect x="910" y="329" width="22" height="171" rx="3" fill="#38bdf8" fill-opacity="0.55"/>
+    <rect x="940" y="320" width="22" height="180" rx="3" fill="#38bdf8" fill-opacity="0.9"/>
+    <rect x="970" y="347" width="22" height="153" rx="3" fill="#38bdf8" fill-opacity="0.55"/>
+    <rect x="1000" y="296" width="22" height="204" rx="3" fill="#38bdf8" fill-opacity="0.55"/>
+    <rect x="1030" y="338" width="22" height="162" rx="3" fill="#38bdf8" fill-opacity="0.55"/>
+    <rect x="1060" y="362" width="22" height="138" rx="3" fill="#38bdf8" fill-opacity="0.55"/>
+    <rect x="1090" y="323" width="22" height="177" rx="3" fill="#38bdf8" fill-opacity="0.9"/>
+    <rect x="1120" y="314" width="22" height="186" rx="3" fill="#38bdf8" fill-opacity="0.55"/>
+    <rect x="1150" y="350" width="22" height="150" rx="3" fill="#38bdf8" fill-opacity="0.55"/>
+    <line x1="630" y1="335" x2="1180" y2="335" stroke="#f8fafc" stroke-width="2" stroke-dasharray="8 8" stroke-opacity="0.6"/>
+    <line x1="630" y1="500" x2="1180" y2="500" stroke="#334155" stroke-width="2"/>
+  </g>
+  <text x="80" y="190" font-size="96" font-weight="700" fill="#f8fafc">gg-tracker</text>
+  <text x="80" y="262" font-size="34" fill="#cbd5e1">GG/NG and goals statistics</text>
+  <text x="80" y="306" font-size="34" fill="#cbd5e1">for Europe’s top four leagues</text>
+  <g font-size="24" font-weight="600" fill="#e0f2fe">
+    <rect x="80" y="352" width="196" height="48" rx="24" fill="#1e293b"/>
+    <text x="178" y="384" text-anchor="middle">Premier League</text>
+    <rect x="290" y="352" width="120" height="48" rx="24" fill="#1e293b"/>
+    <text x="350" y="384" text-anchor="middle">La Liga</text>
+    <rect x="80" y="414" width="124" height="48" rx="24" fill="#1e293b"/>
+    <text x="142" y="446" text-anchor="middle">Serie A</text>
+    <rect x="218" y="414" width="160" height="48" rx="24" fill="#1e293b"/>
+    <text x="298" y="446" text-anchor="middle">Bundesliga</text>
+  </g>
+  <text x="80" y="566" font-size="22" fill="#94a3b8">Descriptive statistics, not betting advice · Data: football-data.co.uk</text>
+</svg>

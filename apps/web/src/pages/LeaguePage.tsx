@@ -4,6 +4,7 @@ import { useLoaderData, useSearchParams } from "react-router";
 import { LeagueTabs } from "../components/LeagueTabs.tsx";
 import { ChartPlaceholder } from "../components/overview/ChartPlaceholder.tsx";
 import { OverviewPanel } from "../components/overview/OverviewPanel.tsx";
+import { PageTitle } from "../components/PageTitle.tsx";
 import { SORTABLE_IDS } from "../components/team-table/columns.tsx";
 import { parseSort, sortToSearch } from "../components/team-table/sorting.ts";
 import { TeamTable } from "../components/team-table/TeamTable.tsx";
@@ -35,6 +36,7 @@ export function LeaguePage() {
 
   return (
     <section className="space-y-4">
+      <PageTitle parts={[`${league.league.name} GG/NG stats`]} />
       <div>
         <h1 className="text-2xl font-semibold">
           {league.league.name} <span className="text-slate-500">{league.season}</span>

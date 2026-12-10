@@ -17,6 +17,7 @@ describe("TeamPage", () => {
     stubGoldenFetch();
     renderAt("/league/E0/team/arsenal");
     expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe("Arsenal");
+    expect(document.title).toBe("Arsenal · Premier League · gg-tracker");
     expect(screen.getByText(/Premier League 2026-27 · 13 matches/)).toBeTruthy();
 
     const figures = screen.getByRole("table", { name: /all, home and away figures/ });
@@ -88,6 +89,7 @@ describe("TeamPage", () => {
     stubGoldenFetch();
     renderAt("/league/SP1/team/arsenal");
     expect(await screen.findByRole("heading", { level: 1, name: "Team not found" })).toBeTruthy();
+    expect(document.title).toBe("Team not found · La Liga · gg-tracker");
     expect(screen.getByText(/no team at “arsenal” in the La Liga 2026-27/)).toBeTruthy();
     expect(screen.getByRole("link", { name: "See every La Liga team" }).getAttribute("href")).toBe(
       "/league/SP1",

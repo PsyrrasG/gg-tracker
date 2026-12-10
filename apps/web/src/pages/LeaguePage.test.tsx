@@ -29,6 +29,7 @@ describe("LeaguePage", () => {
     expect(await findTeamTable()).toBeTruthy();
     expect(router.state.location.pathname).toBe("/league/E0");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Premier League 2026-27");
+    expect(document.title).toBe("Premier League GG/NG stats · gg-tracker");
     const tab = screen.getByRole("link", { name: "Premier League" });
     expect(tab.getAttribute("aria-current")).toBe("page");
   });
@@ -85,6 +86,7 @@ describe("LeaguePage", () => {
     renderAt("/league/XX");
     const alert = await screen.findByRole("alert");
     expect(within(alert).getByText(/no league with that code/)).toBeTruthy();
+    expect(document.title).toBe("League not found · gg-tracker");
     expect(within(screen.getByRole("contentinfo")).getByText(/not betting advice/)).toBeTruthy();
   });
 
