@@ -35,6 +35,8 @@ apps/web/             React + TS + Vite static site (GitHub Pages, hash routing,
 apps/mcp/             Python MCP server `gg-tracker-mcp` (uv workspace member, `mcp` SDK v2
                       MCPServer, stdio, ADR-0011): read-only tools over our public JSON,
                       tolerant reader (ignores unknown fields); published to PyPI later
+evals/                MCP tool evals: cases.yaml, derive.py (expected values from the golden
+                      fixtures), grading.py, run.py (`claude -p`), results/<date>.md
 scripts/              Standalone tools for workflows: publish_data.py (validate the
                       JSON, sync the data branch), schema_guard.py (breaking-change
                       check), pipeline_issue.py (failure issue), stage_site_data.py
@@ -97,7 +99,7 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
 | Install Python deps  | `uv sync`                       |
 | Lint                 | `uv run ruff check .`           |
 | Format (CI: check)   | `uv run ruff format .` (CI: `uv run ruff format --check .`) |
-| Type-check (strict via config) | `uv run mypy packages apps/mcp scripts` |
+| Type-check (strict via config) | `uv run mypy packages apps/mcp scripts evals` |
 | Python tests         | `uv run pytest`                 |
 | Tests with coverage  | `uv run pytest --cov=gg_tracker_stats` |
 | Slow real-data tests | `uv run pytest --run-slow` (downloads 64 CSVs; never in CI) |
@@ -119,6 +121,7 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
 | Deploy site (Pages)  | `gh workflow run pages.yml` (live: https://psyrrasg.github.io/gg-tracker/) |
 | Run MCP server       | `uv run gg-tracker-mcp` (stdio; registered as `gg-tracker` in `.mcp.json`). Local data: `GG_TRACKER_DATA_URL=<dir or http://localhost…>`. Inspect: `npx @modelcontextprotocol/inspector@2.18.0 uv run gg-tracker-mcp` |
 | MCP tests            | `uv run pytest apps/mcp` (golden fixtures, in-memory client session) |
+| MCP evals            | `uv run python evals/run.py [--only id,...] [--model haiku] [--repeat N]` (`claude -p` on golden data; **uses the owner's Claude plan**, never in CI; report in `evals/results/`) |
 
 ## Code conventions
 

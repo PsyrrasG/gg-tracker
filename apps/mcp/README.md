@@ -24,8 +24,9 @@ design is in [ADR-0011](../../docs/adr/0011-mcp-server-design.md).
 Resources: `gg-tracker://leagues/{code}/overview` and `gg-tracker://findings`.
 
 Team names follow football-data.co.uk ("Man City", "Nott'm Forest", "Ath Madrid"), but
-common long forms work too ("Manchester City"). An unknown name returns "Did you
-mean …" suggestions.
+common long forms work too ("Manchester City", "Tottenham Hotspur", "AC Milan"). An
+unknown or ambiguous name returns "Did you mean …" suggestions ("Manchester" suggests
+Man City and Man United); a team is never guessed.
 
 ## Run it
 

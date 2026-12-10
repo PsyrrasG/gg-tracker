@@ -66,3 +66,6 @@ site-data/
 apps/web/dist-e2e/
 apps/web/playwright-report/
 apps/web/test-results/
+
+# --- MCP evals: raw claude -p transcripts ---
+evals/.transcripts/

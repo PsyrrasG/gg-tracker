@@ -22,7 +22,7 @@ gg-tracker-mcp = { workspace = true }
 [tool.ruff]
 target-version = "py313"
 line-length = 100
-src = ["packages/*/src", "packages/*/tests", "apps/mcp/src", "apps/mcp/tests", "scripts"]
+src = ["packages/*/src", "packages/*/tests", "apps/mcp/src", "apps/mcp/tests", "scripts", "evals"]
 
 [tool.ruff.lint]
 select = [
@@ -38,7 +38,7 @@ select = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["gg_tracker_stats", "gg_tracker_mcp", "pipeline_issue", "publish_data", "schema_guard", "stage_site_data"]
+known-first-party = ["gg_tracker_stats", "gg_tracker_mcp", "pipeline_issue", "publish_data", "schema_guard", "stage_site_data", "derive", "grading", "run"]
 
 # --- mypy ---------------------------------------------------------------------
 
@@ -46,14 +46,14 @@ known-first-party = ["gg_tracker_stats", "gg_tracker_mcp", "pipeline_issue", "pu
 python_version = "3.13"
 strict = true
 warn_unreachable = true
-mypy_path = "scripts"
+mypy_path = "scripts:evals"
 
 # --- pytest -------------------------------------------------------------------
 
 [tool.pytest.ini_options]
-testpaths = ["packages", "apps/mcp", "scripts", ".claude/hooks/tests"]
-# scripts/ holds standalone tools (not a package); their tests import them by name.
-pythonpath = ["scripts"]
+testpaths = ["packages", "apps/mcp", "scripts", "evals", ".claude/hooks/tests"]
+# scripts/ and evals/ hold standalone tools (not packages); their tests import them by name.
+pythonpath = ["scripts", "evals"]
 addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
 xfail_strict = true
 markers = [
@@ -67,6 +67,8 @@ dev = [
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
+    "pyyaml>=6.0.4",
     "ruff>=0.17.6",
     "types-jsonschema>=4.26.0.20261006",
+    "types-pyyaml>=6.0.12.20261206",
 ]
