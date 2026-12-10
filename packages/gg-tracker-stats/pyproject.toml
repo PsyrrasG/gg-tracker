@@ -1,9 +1,24 @@
 [project]
 name = "gg-tracker-stats"
 version = "0.1.0"
-description = "Football GG/NG and goals statistics engine for gg-tracker."
+description = "Football GG/NG and goals statistics engine for gg-tracker (football-data.co.uk CSVs to JSON)."
+readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.13"
+authors = [{ name = "George Psyrras" }]
+keywords = ["football", "soccer", "statistics", "both-teams-to-score", "football-data"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Typing :: Typed",
+]
 dependencies = [
     "httpx>=0.28",
     "pydantic>=2",
@@ -12,6 +27,11 @@ dependencies = [
 
 [project.scripts]
 gg-tracker = "gg_tracker_stats.cli:app"
+
+[project.urls]
+Homepage = "https://psyrrasg.github.io/gg-tracker/"
+Repository = "https://github.com/PsyrrasG/gg-tracker"
+Issues = "https://github.com/PsyrrasG/gg-tracker/issues"
 
 [build-system]
 requires = ["uv_build>=0.9,<0.14"]
