@@ -1081,6 +1081,21 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
    satisfy the MCP package's range. The preflight check ignores pre-releases, and
    RELEASING.md uses `.postN` for repeat rehearsals.
 
+#### The first release (2026-12-10)
+
+- **TestPyPI rehearsal:** stats, then mcp, each run by hand (runs 48614437758 and
+  48615992813). Build, publish and smoke all passed. The smoke job took only our two
+  packages from TestPyPI and everything else from PyPI.
+- **PyPI:** the owner pushed `gg-tracker-stats-v0.1.0` and approved `pypi-stats` (run
+  48663162821), then pushed `gg-tracker-mcp-v0.1.0` and approved `pypi-mcp` (run
+  48663665624) once the stats run had finished. The mcp preflight found stats 0.1.0 on
+  PyPI. Both smoke jobs passed, and
+  `uvx gg-tracker-mcp --version` prints `gg-tracker-mcp 0.1.0`.
+- **What went wrong:** the first tag attempt pasted three lines with a `!` prefix on
+  each into one prompt. Only the first line ran, and bash read `!git` as a missing
+  command, so no tag was created. Claude checked `git ls-remote` and PyPI rather than
+  assuming the release had started, and the tag went out as a single line.
+
 #### My notes
 
 <!-- Your own reflections on step 4.3. -->
