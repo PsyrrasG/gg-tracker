@@ -13,6 +13,7 @@
     "lint": "pnpm --filter gg-tracker-web lint",
     "typecheck": "pnpm --filter gg-tracker-web typecheck",
     "gen:types": "pnpm --filter gg-tracker-web gen:types",
-    "check:types": "pnpm --filter gg-tracker-web check:types"
+    "check:types": "pnpm --filter gg-tracker-web check:types",
+    "e2e": "pnpm --filter gg-tracker-web e2e"
   }
 }

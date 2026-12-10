@@ -117,7 +117,8 @@ function streakColumns(venue: Venue, opts: { first: "groupStart" | "dashedStart"
       id: `${venue}.no_score_streak`,
       header: short ? "scoring" : "w/o scoring",
       meta: {
-        label: `Matches in a row without scoring (${name})`,
+        // The accessible name must contain the visible header (WCAG 2.5.3).
+        label: `${short ? "" : "w/o scoring: "}Matches in a row without scoring (${name})`,
         numeric: true,
         [opts.first]: true,
       },
@@ -127,7 +128,10 @@ function streakColumns(venue: Venue, opts: { first: "groupStart" | "dashedStart"
     helper.accessor((t) => pick(t).no_concede_streak, {
       id: `${venue}.no_concede_streak`,
       header: short ? "conceding" : "w/o conceding",
-      meta: { label: `Matches in a row without conceding (${name})`, numeric: true },
+      meta: {
+        label: `${short ? "" : "w/o conceding: "}Matches in a row without conceding (${name})`,
+        numeric: true,
+      },
       cell: (ctx) => <StreakValue value={pick(ctx.row.original).no_concede_streak} />,
       ...numberSort,
     }),
@@ -182,7 +186,7 @@ export const columns = helper.columns([
       helper.accessor((t) => t.last_match?.date, {
         id: "last_match",
         header: "Opponent and score",
-        meta: { label: "Last match (date)", groupStart: true },
+        meta: { label: "Opponent and score of the last match (sorts by date)", groupStart: true },
         cell: (ctx) => {
           const match = ctx.row.original.last_match;
           if (!match) return "–";

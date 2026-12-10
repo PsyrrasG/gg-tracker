@@ -61,3 +61,8 @@ site-data/
 
 # Playwright MCP screenshots and snapshots (dev only)
 .playwright-mcp/
+
+# --- Web e2e (Playwright) ---
+apps/web/dist-e2e/
+apps/web/playwright-report/
+apps/web/test-results/
