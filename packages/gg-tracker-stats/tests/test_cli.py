@@ -396,3 +396,11 @@ def test_fetch_missing_only_skips_cached_files_without_requests_or_pauses(
     assert "8 files: 1 downloaded, 0 not modified, 7 cached, 0 failed" in result.output
     # The first request needs no pause: nothing was requested before it.
     assert no_waiting_and_fixed_clock == []
+
+
+def test_version_prints_the_distribution_version() -> None:
+    from importlib.metadata import version
+
+    result = runner.invoke(cli.app, ["--version"])
+    assert result.exit_code == 0
+    assert result.stdout.strip() == f"gg-tracker-stats {version('gg-tracker-stats')}"
