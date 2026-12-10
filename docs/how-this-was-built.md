@@ -1018,6 +1018,22 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
    another package, but it wasn't. It is now an explicit dev dependency, with
    `types-pyyaml` for mypy.
 
+#### After the first run
+
+- **Three changes:** the `findings` description now asks for the season span. The server
+  instructions now say to explain only the returned figures, with no causes the data lacks.
+  The prediction-trap check was widened, and it now forbids chances, xG and injuries as
+  causes.
+- **Re-run:** only those two cases were run again, and both passed
+  (`evals/results/2026-12-10-findings-prediction_trap.md`). The first report is kept for
+  comparison. One small slip remains that no grader catches: the answer called Brighton's
+  season average "unaffected" by a drought that is part of it.
+- **Team names (no new eval cases):** "Manchester" and "Atletico" now suggest the right
+  pair of clubs. Full official names such as "Tottenham Hotspur", "AC Milan" and "1. FC
+  Köln" now resolve. "City" no longer silently picks Man City (Hull City and Coventry City
+  are in the league too). The alias table already had `manchester` and `atletico`, but an
+  expanded alias only counted when it equalled a whole team name.
+
 #### My notes
 
 <!-- Your own reflections on step 4.2. -->
