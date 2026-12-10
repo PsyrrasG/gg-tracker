@@ -298,3 +298,101 @@ def test_build_takes_one_season_not_a_range(tmp_path: Path) -> None:
     result = runner.invoke(cli.app, ["build", "--season", "2526-2627", "--data-dir", str(tmp_path)])
     assert result.exit_code == 2
     assert "one season" in result.output
+
+
+# --- findings.json and completed seasons --------------------------------------------
+
+
+def test_build_without_history_notes_that_findings_were_skipped(
+    snapshot_data: Path, tmp_path: Path
+) -> None:
+    out = tmp_path / "site"
+    result = runner.invoke(
+        cli.app, ["build", "--season", "2627", "--data-dir", str(snapshot_data), "--out", str(out)]
+    )
+    assert result.exit_code == 0, result.output
+    assert not (out / "findings.json").exists()
+    assert "findings.json not written: 64 historical CSV(s) missing" in result.output
+    assert "gg-tracker fetch --seasons 1011-2526 --missing-only" in result.output
+
+
+def test_build_require_findings_fails_without_history(snapshot_data: Path, tmp_path: Path) -> None:
+    result = runner.invoke(
+        cli.app,
+        [
+            "build",
+            "--season",
+            "2627",
+            "--data-dir",
+            str(snapshot_data),
+            "--out",
+            str(tmp_path / "o"),
+            "--require-findings",
+        ],
+    )
+    assert result.exit_code == 1
+    assert "findings.json not written" in result.output
+
+
+def test_build_writes_findings_from_completed_seasons(tmp_path: Path) -> None:
+    # Season 1112 has one completed season before it (1011); use the snapshot for both.
+    data = tmp_path / "data"
+    for code in ("1011", "1112"):
+        shutil.copytree(SNAPSHOT, data / code, ignore=shutil.ignore_patterns("*.md"))
+    out = tmp_path / "site"
+    result = runner.invoke(
+        cli.app,
+        [
+            "build",
+            "--season",
+            "1112",
+            "--data-dir",
+            str(data),
+            "--out",
+            str(out),
+            "--require-findings",
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    written = json.loads((out / "findings.json").read_text(encoding="utf-8"))
+    assert written["seasons"] == ["2010-11"]
+    assert written["generated_at"] == "2026-12-08T00:00:00Z"
+    assert "findings.json: 1 completed seasons (1011-1011)" in result.output
+    assert "Wrote 6 files" in result.output
+
+
+@pytest.mark.parametrize(
+    ("args", "expected"),
+    [([], "1011-2526"), (["--season", "1112"], "1011-1011"), (["--season", "2728"], "1011-2627")],
+)
+def test_completed_seasons_prints_the_findings_range(args: list[str], expected: str) -> None:
+    result = runner.invoke(cli.app, ["completed-seasons", *args])
+    assert result.exit_code == 0, result.output
+    assert result.output.strip() == expected
+
+
+def test_completed_seasons_needs_one_before_the_season() -> None:
+    result = runner.invoke(cli.app, ["completed-seasons", "--season", "1011"])
+    assert result.exit_code == 1
+    assert "no completed season" in result.output
+
+
+def test_fetch_missing_only_skips_cached_files_without_requests_or_pauses(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, no_waiting_and_fixed_clock: list[float]
+) -> None:
+    for code in ("1011", "1112"):
+        (tmp_path / code).mkdir()
+        for lg in League:
+            (tmp_path / code / f"{lg.value}.csv").write_bytes(CSV)
+    (tmp_path / "1112" / "D1.csv").unlink()
+    requested = mock_http(monkeypatch)
+    result = runner.invoke(
+        cli.app, ["fetch", "--seasons", "1011-1112", "--missing-only", "--data-dir", str(tmp_path)]
+    )
+    assert result.exit_code == 0, result.output
+    assert requested == ["/mmz4281/1112/D1.csv"]
+    assert "1011 E0 cached" in result.output
+    assert "1112 D1 downloaded" in result.output
+    assert "8 files: 1 downloaded, 0 not modified, 7 cached, 0 failed" in result.output
+    # The first request needs no pause: nothing was requested before it.
+    assert no_waiting_and_fixed_clock == []

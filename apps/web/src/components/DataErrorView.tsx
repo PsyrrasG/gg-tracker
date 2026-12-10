@@ -4,6 +4,8 @@ import { DataError, type DataErrorKind } from "../data/loader.ts";
 const MESSAGES: Record<DataErrorKind, string> = {
   network: "We couldn't reach the data. Check your connection and try again.",
   http: "The data isn't available right now. It may be updating; try again in a minute.",
+  unpublished:
+    "This data hasn't been published yet. It appears after the next scheduled data update.",
   parse: "The data we received looks damaged. Try again in a minute.",
   version:
     "The data is a newer version than this page understands. Reload the page in a minute to get the latest site.",

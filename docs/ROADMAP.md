@@ -134,11 +134,15 @@ only when the data changed), and CI blocks bad PRs.
         GG/NG columns, runs, last 5, "in a row without…" counts and the last match;
         sortable, with the sort in the URL (`?sort=…&dir=…`)
   - [ ] Team detail pages (`#/league/:code/team/:name`): match list and charts
-- [ ] "Does a blank mean a goal is due?" page that presents the backtest result plainly
-  - [ ] `backtest.json` for that page: `gg-tracker build` also writes a backtest
-        summary for fixed rules (for example the two in `docs/examples/`). An additive
-        change to the data contract (ADR-0005), so `schema_version` stays 1; the
-        schema and golden files are regenerated. Idea noted in step 1.7.
+- [x] "Does a blank mean a goal is due?" page that presents the backtest result plainly
+      (step 3.5a): `#/findings`, "Is a goal ever due?", with team-level rates after
+      streaks, the rule comparison, season by season, its limits and the
+      responsible-gambling note
+  - [x] `findings.json` for that page (planned as `backtest.json`): `gg-tracker build`
+        writes it from every completed season when their CSVs are present. Team-level
+        conditional rates with Wilson intervals, plus the baseline, season-averages and
+        after-a-blank rules overall and per season. A new, additive contract file
+        (`schema_version` 1); historical CSVs are cached in Actions (ADR-0008).
 - [x] Footer crediting football-data.co.uk, plus the responsible-gambling note (live
       since step 3.1)
 - [ ] Vitest and Testing Library tests for key components

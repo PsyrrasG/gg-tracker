@@ -1,0 +1,713 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PsyrrasG/gg-tracker/blob/main/schemas/findings.schema.json",
+  "$defs": {
+    "FindingsMethod": {
+      "additionalProperties": false,
+      "properties": {
+        "min_matches_played": {
+          "description": "Earlier matches both teams needed.",
+          "minimum": 1,
+          "title": "Min Matches Played",
+          "type": "integer"
+        },
+        "view": {
+          "const": "all",
+          "default": "all",
+          "title": "View",
+          "type": "string"
+        },
+        "point_in_time": {
+          "default": "Each match is judged only on what both teams had done earlier in that league-season; it is added to their records afterwards.",
+          "title": "Point In Time",
+          "type": "string"
+        },
+        "independence": {
+          "default": "Each team in a match is one observation. In the GG table both observations share one outcome, so its intervals are somewhat narrower than they should be.",
+          "title": "Independence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "min_matches_played"
+      ],
+      "title": "FindingsMethod",
+      "type": "object"
+    },
+    "League": {
+      "description": "The four leagues we track, keyed by their football-data.co.uk division code.",
+      "enum": [
+        "E0",
+        "SP1",
+        "I1",
+        "D1"
+      ],
+      "title": "League",
+      "type": "string"
+    },
+    "LeagueRef": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/League",
+          "description": "football-data.co.uk division code."
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "name"
+      ],
+      "title": "LeagueRef",
+      "type": "object"
+    },
+    "Outcome": {
+      "description": "Whether both teams scored in a match.",
+      "enum": [
+        "GG",
+        "NG"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "RateBucket": {
+      "additionalProperties": false,
+      "description": "Observations whose streak length was in [min, max] (max None: or more).",
+      "properties": {
+        "label": {
+          "description": "Display label such as \"0\", \"1\" or \"2+\".",
+          "title": "Label",
+          "type": "string"
+        },
+        "min": {
+          "minimum": 0,
+          "title": "Min",
+          "type": "integer"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max"
+        },
+        "n": {
+          "minimum": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "hits": {
+          "minimum": 0,
+          "title": "Hits",
+          "type": "integer"
+        },
+        "rate": {
+          "anyOf": [
+            {
+              "description": "Proportion from 0 to 1.",
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rate"
+        },
+        "interval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RateInterval"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "label",
+        "min",
+        "max",
+        "n",
+        "hits",
+        "rate",
+        "interval"
+      ],
+      "title": "RateBucket",
+      "type": "object"
+    },
+    "RateInterval": {
+      "additionalProperties": false,
+      "description": "A Wilson 95 % score interval for a proportion.",
+      "properties": {
+        "low": {
+          "description": "Proportion from 0 to 1.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Low",
+          "type": "number"
+        },
+        "high": {
+          "description": "Proportion from 0 to 1.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "High",
+          "type": "number"
+        }
+      },
+      "required": [
+        "low",
+        "high"
+      ],
+      "title": "RateInterval",
+      "type": "object"
+    },
+    "RateStat": {
+      "additionalProperties": false,
+      "properties": {
+        "n": {
+          "description": "Observations: one team in one eligible match.",
+          "minimum": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "hits": {
+          "minimum": 0,
+          "title": "Hits",
+          "type": "integer"
+        },
+        "rate": {
+          "anyOf": [
+            {
+              "description": "Proportion from 0 to 1.",
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "hits / n; None if n is 0.",
+          "title": "Rate"
+        },
+        "interval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RateInterval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Wilson 95 % interval; None if n is 0."
+        }
+      },
+      "required": [
+        "n",
+        "hits",
+        "rate",
+        "interval"
+      ],
+      "title": "RateStat",
+      "type": "object"
+    },
+    "RuleFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "enum": [
+            "baseline",
+            "season_averages",
+            "after_a_blank"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "rule": {
+          "$ref": "#/$defs/RuleSpec"
+        },
+        "overall": {
+          "$ref": "#/$defs/RuleSummary"
+        },
+        "by_season": {
+          "description": "One entry per season, oldest first.",
+          "items": {
+            "$ref": "#/$defs/RuleSeason"
+          },
+          "title": "By Season",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "rule",
+        "overall",
+        "by_season"
+      ],
+      "title": "RuleFinding",
+      "type": "object"
+    },
+    "RuleSeason": {
+      "additionalProperties": false,
+      "properties": {
+        "eligible": {
+          "description": "Matches where both teams had enough earlier ones.",
+          "minimum": 0,
+          "title": "Eligible",
+          "type": "integer"
+        },
+        "selected": {
+          "description": "Eligible matches the rule picked.",
+          "minimum": 0,
+          "title": "Selected",
+          "type": "integer"
+        },
+        "hits": {
+          "description": "Selected matches that ended GG.",
+          "minimum": 0,
+          "title": "Hits",
+          "type": "integer"
+        },
+        "rate": {
+          "anyOf": [
+            {
+              "description": "Proportion from 0 to 1.",
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "hits / selected; None if none were selected.",
+          "title": "Rate"
+        },
+        "interval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RateInterval"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "baseline_rate": {
+          "anyOf": [
+            {
+              "description": "Proportion from 0 to 1.",
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "GG rate over every eligible match.",
+          "title": "Baseline Rate"
+        },
+        "season": {
+          "title": "Season",
+          "type": "string"
+        }
+      },
+      "required": [
+        "eligible",
+        "selected",
+        "hits",
+        "rate",
+        "interval",
+        "baseline_rate",
+        "season"
+      ],
+      "title": "RuleSeason",
+      "type": "object"
+    },
+    "RuleSide": {
+      "additionalProperties": false,
+      "description": "Conditions on one side's record before kick-off; None means no condition.",
+      "properties": {
+        "gf_per_match_above": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gf Per Match Above"
+        },
+        "ga_per_match_above": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ga Per Match Above"
+        },
+        "no_score_streak": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RuleStreakRange"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "no_concede_streak": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RuleStreakRange"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ng_run_min": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ng Run Min"
+        }
+      },
+      "required": [
+        "gf_per_match_above",
+        "ga_per_match_above",
+        "no_score_streak",
+        "no_concede_streak",
+        "ng_run_min"
+      ],
+      "title": "RuleSide",
+      "type": "object"
+    },
+    "RuleSpec": {
+      "additionalProperties": false,
+      "description": "The exact backtest rule (docs/adr/0004-backtest-methodology.md).",
+      "properties": {
+        "min_matches_played": {
+          "minimum": 1,
+          "title": "Min Matches Played",
+          "type": "integer"
+        },
+        "view": {
+          "enum": [
+            "all",
+            "venue"
+          ],
+          "title": "View",
+          "type": "string"
+        },
+        "home": {
+          "$ref": "#/$defs/RuleSide"
+        },
+        "away": {
+          "$ref": "#/$defs/RuleSide"
+        },
+        "target": {
+          "$ref": "#/$defs/Outcome"
+        }
+      },
+      "required": [
+        "min_matches_played",
+        "view",
+        "home",
+        "away",
+        "target"
+      ],
+      "title": "RuleSpec",
+      "type": "object"
+    },
+    "RuleStreakRange": {
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "title": "RuleStreakRange",
+      "type": "object"
+    },
+    "RuleSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "eligible": {
+          "description": "Matches where both teams had enough earlier ones.",
+          "minimum": 0,
+          "title": "Eligible",
+          "type": "integer"
+        },
+        "selected": {
+          "description": "Eligible matches the rule picked.",
+          "minimum": 0,
+          "title": "Selected",
+          "type": "integer"
+        },
+        "hits": {
+          "description": "Selected matches that ended GG.",
+          "minimum": 0,
+          "title": "Hits",
+          "type": "integer"
+        },
+        "rate": {
+          "anyOf": [
+            {
+              "description": "Proportion from 0 to 1.",
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "hits / selected; None if none were selected.",
+          "title": "Rate"
+        },
+        "interval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RateInterval"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "baseline_rate": {
+          "anyOf": [
+            {
+              "description": "Proportion from 0 to 1.",
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "GG rate over every eligible match.",
+          "title": "Baseline Rate"
+        }
+      },
+      "required": [
+        "eligible",
+        "selected",
+        "hits",
+        "rate",
+        "interval",
+        "baseline_rate"
+      ],
+      "title": "RuleSummary",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "const": "football-data.co.uk",
+          "default": "football-data.co.uk",
+          "title": "Name",
+          "type": "string"
+        },
+        "url": {
+          "const": "https://www.football-data.co.uk/",
+          "default": "https://www.football-data.co.uk/",
+          "title": "Url",
+          "type": "string"
+        },
+        "credit": {
+          "default": "Match data comes from football-data.co.uk, which publishes it for free. Many thanks.",
+          "title": "Credit",
+          "type": "string"
+        },
+        "note": {
+          "default": "This is descriptive statistics, not betting advice. Past results, streaks and runs do not tell you what will happen next. If you bet, only stake what you can afford to lose. For help, visit BeGambleAware: https://www.begambleaware.org/",
+          "description": "Responsible-gambling note.",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "title": "Source",
+      "type": "object"
+    },
+    "TeamRateTable": {
+      "additionalProperties": false,
+      "description": "How often an outcome followed each streak length, for teams meeting a condition.",
+      "properties": {
+        "condition": {
+          "description": "Which teams' observations count.",
+          "title": "Condition",
+          "type": "string"
+        },
+        "outcome": {
+          "description": "What counts as a hit.",
+          "title": "Outcome",
+          "type": "string"
+        },
+        "streak": {
+          "description": "What the bucket's streak length counts.",
+          "title": "Streak",
+          "type": "string"
+        },
+        "overall": {
+          "$ref": "#/$defs/RateStat"
+        },
+        "buckets": {
+          "items": {
+            "$ref": "#/$defs/RateBucket"
+          },
+          "title": "Buckets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "condition",
+        "outcome",
+        "streak",
+        "overall",
+        "buckets"
+      ],
+      "title": "TeamRateTable",
+      "type": "object"
+    },
+    "TeamRates": {
+      "additionalProperties": false,
+      "properties": {
+        "score_after_blanks": {
+          "$ref": "#/$defs/TeamRateTable"
+        },
+        "concede_after_clean_sheets": {
+          "$ref": "#/$defs/TeamRateTable"
+        },
+        "gg_after_ng_runs": {
+          "$ref": "#/$defs/TeamRateTable"
+        }
+      },
+      "required": [
+        "score_after_blanks",
+        "concede_after_clean_sheets",
+        "gg_after_ng_runs"
+      ],
+      "title": "TeamRates",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "findings.json: does a streak make a goal \"due\"? Rates over completed seasons.",
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "generated_at": {
+      "description": "When the file was built, in UTC.",
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "seasons": {
+      "description": "Completed seasons covered, such as \"2010-11\".",
+      "items": {
+        "type": "string"
+      },
+      "title": "Seasons",
+      "type": "array"
+    },
+    "leagues": {
+      "items": {
+        "$ref": "#/$defs/LeagueRef"
+      },
+      "title": "Leagues",
+      "type": "array"
+    },
+    "source": {
+      "$ref": "#/$defs/Source",
+      "default": {
+        "name": "football-data.co.uk",
+        "url": "https://www.football-data.co.uk/",
+        "credit": "Match data comes from football-data.co.uk, which publishes it for free. Many thanks.",
+        "note": "This is descriptive statistics, not betting advice. Past results, streaks and runs do not tell you what will happen next. If you bet, only stake what you can afford to lose. For help, visit BeGambleAware: https://www.begambleaware.org/"
+      }
+    },
+    "method": {
+      "$ref": "#/$defs/FindingsMethod"
+    },
+    "team_rates": {
+      "$ref": "#/$defs/TeamRates"
+    },
+    "rules": {
+      "items": {
+        "$ref": "#/$defs/RuleFinding"
+      },
+      "title": "Rules",
+      "type": "array"
+    }
+  },
+  "required": [
+    "generated_at",
+    "seasons",
+    "leagues",
+    "method",
+    "team_rates",
+    "rules"
+  ],
+  "title": "FindingsFile",
+  "type": "object"
+}

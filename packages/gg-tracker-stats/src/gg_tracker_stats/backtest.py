@@ -173,7 +173,11 @@ def wilson_interval(hits: int, n: int, z: float = Z_95) -> Interval:
     denominator = 1 + z2 / n
     centre = (p + z2 / (2 * n)) / denominator
     half = z * math.sqrt(p * (1 - p) / n + z2 / (4 * n * n)) / denominator
-    return Interval(low=max(0.0, centre - half), high=min(1.0, centre + half))
+    # Exactly 0 (no hits) or 1 (all hits) in exact arithmetic; floating point can miss by
+    # about 1e-17, which would put the interval just outside the rate itself.
+    low = 0.0 if hits == 0 else max(0.0, centre - half)
+    high = 1.0 if hits == n else min(1.0, centre + half)
+    return Interval(low=low, high=high)
 
 
 def evaluate_season(matches: Sequence[Match], rule: Rule) -> list[Decision]:

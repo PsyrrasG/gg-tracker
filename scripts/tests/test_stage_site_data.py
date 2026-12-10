@@ -161,3 +161,32 @@ def test_cli_without_github_output_flag_leaves_it_alone(
 def test_cli_reports_errors(tmp_path: Path, dist: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert main([str(tmp_path / "nowhere"), str(dist), "--schemas", str(SCHEMAS)]) == 1
     assert capsys.readouterr().err.startswith("Error: no data branch checkout")
+
+
+# --- findings.json ------------------------------------------------------------------------
+
+FINDINGS_GOLDEN = GOLDEN.parent / "expected_findings" / "findings.json"
+
+
+def test_findings_are_staged_when_the_branch_has_them(checkout: Path, dist: Path) -> None:
+    shutil.copyfile(FINDINGS_GOLDEN, checkout / "findings.json")
+    staged = stage(checkout, dist, SCHEMAS)
+    assert staged.findings
+    assert staged.files[-1] == "findings.json"
+    assert (dist / "data" / "findings.json").read_bytes() == FINDINGS_GOLDEN.read_bytes()
+
+
+def test_missing_findings_are_only_noted(
+    checkout: Path, dist: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main([str(checkout), str(dist), "--schemas", str(SCHEMAS)]) == 0
+    assert not (dist / "data" / "findings.json").exists()
+    assert "no findings.json on the data branch yet" in capsys.readouterr().out
+
+
+def test_findings_with_another_schema_version_are_refused(checkout: Path, dist: Path) -> None:
+    findings = json.loads(FINDINGS_GOLDEN.read_text(encoding="utf-8"))
+    findings["schema_version"] = 2
+    (checkout / "findings.json").write_text(json.dumps(findings), encoding="utf-8")
+    with pytest.raises(StageError, match=r"findings\.json has schema_version 2"):
+        stage(checkout, dist, SCHEMAS)

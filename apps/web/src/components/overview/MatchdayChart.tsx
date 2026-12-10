@@ -13,6 +13,7 @@ import {
 } from "recharts";
 import { leaguePct, wholePct } from "../../format.ts";
 import type { MatchdayStats } from "../../types/generated.ts";
+import { CHART_FOCUS } from "../charts/focus.ts";
 import { chartSummary, tooltipLines } from "./text.ts";
 
 // The same emerald as the GG pills in the table.
@@ -131,7 +132,7 @@ export function MatchdayChart({ days, seasonPct }: Props) {
         <p className="mt-3 text-sm text-slate-600">No matches have been played yet.</p>
       ) : (
         <>
-          <div className="mt-2 h-44 [&_.recharts-surface:focus-visible]:rounded-sm [&_.recharts-surface:focus-visible]:outline-2 [&_.recharts-surface:focus-visible]:outline-offset-2 [&_.recharts-surface:focus-visible]:outline-sky-600">
+          <div className={`mt-2 h-44 ${CHART_FOCUS}`}>
             <BarChart
               responsive
               style={{ width: "100%", height: "100%" }}

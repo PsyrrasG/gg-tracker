@@ -217,3 +217,72 @@ def test_cli_sync_writes_the_message_only_on_change(
     assert main(args) == 0
     assert not msg.exists()
     assert "nothing to publish" in capsys.readouterr().out
+
+
+# --- findings.json ------------------------------------------------------------------------
+
+FINDINGS_GOLDEN = GOLDEN.parent / "expected_findings" / "findings.json"
+
+
+@pytest.fixture
+def site_with_findings(site: Path) -> Path:
+    shutil.copyfile(FINDINGS_GOLDEN, site / "findings.json")
+    return site
+
+
+def test_findings_are_validated_against_their_own_schema(site_with_findings: Path) -> None:
+    assert validate(site_with_findings, SCHEMAS) == []
+    findings = read(site_with_findings / "findings.json")
+    findings["rules"] = "none"
+    write(site_with_findings / "findings.json", findings)
+    problems = validate(site_with_findings, SCHEMAS)
+    assert len(problems) == 1
+    assert problems[0].startswith("findings.json: rules:")
+
+
+def test_findings_need_no_entry_in_index(site_with_findings: Path) -> None:
+    problems = validate(site_with_findings, SCHEMAS)
+    assert not any("not listed" in p for p in problems)
+
+
+def test_a_new_findings_timestamp_alone_is_not_a_change(
+    site_with_findings: Path, tmp_path: Path
+) -> None:
+    published = Path(shutil.copytree(site_with_findings, tmp_path / "published"))
+    shutil.copyfile(DATA_README, published / "README.md")
+    findings = read(site_with_findings / "findings.json")
+    findings["generated_at"] = "2027-01-01T06:17:00Z"
+    write(site_with_findings / "findings.json", findings)
+    assert not has_real_changes(site_with_findings, published, DATA_README)
+    assert sync(site_with_findings, published, DATA_README) is None
+
+
+def test_changed_findings_are_published_and_named_in_the_message(
+    site_with_findings: Path, tmp_path: Path
+) -> None:
+    published = Path(shutil.copytree(site_with_findings, tmp_path / "published"))
+    shutil.copyfile(DATA_README, published / "README.md")
+    findings = read(site_with_findings / "findings.json")
+    findings["seasons"] = ["2025-26", "2026-27"]
+    write(site_with_findings / "findings.json", findings)
+    message = sync(site_with_findings, published, DATA_README)
+    assert message is not None
+    assert "findings.json: updated (completed seasons)" in message
+    assert read(published / "findings.json")["seasons"] == ["2025-26", "2026-27"]
+
+
+def test_first_findings_are_added(site_with_findings: Path, site: Path, tmp_path: Path) -> None:
+    published = Path(shutil.copytree(GOLDEN, tmp_path / "published"))
+    shutil.copyfile(DATA_README, published / "README.md")
+    message = sync(site_with_findings, published, DATA_README)
+    assert message is not None
+    assert "findings.json: added (completed seasons)" in message
+    assert (published / "findings.json").is_file()
+
+
+def test_sync_refuses_to_remove_published_findings(site: Path, tmp_path: Path) -> None:
+    published = Path(shutil.copytree(GOLDEN, tmp_path / "published"))
+    shutil.copyfile(FINDINGS_GOLDEN, published / "findings.json")
+    with pytest.raises(DataError, match="refusing to remove"):
+        sync(site, published, DATA_README)
+    assert (published / "findings.json").is_file()

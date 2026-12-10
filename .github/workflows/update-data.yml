@@ -1,7 +1,10 @@
 # Refresh the site JSON and publish it to the orphan `data` branch (ADR-0006).
 #
-# build:   fetch football-data.co.uk CSVs, build the JSON and validate it against
-#          schemas/. Read-only token; this is the only job that installs dependencies.
+# build:   fetch football-data.co.uk CSVs, build the JSON (including findings.json from
+#          completed seasons) and validate it against schemas/. Read-only token; this
+#          is the only job that installs dependencies. Completed seasons' CSVs come from
+#          an actions/cache keyed by the season range, so only missing ones are
+#          downloaded (ADR-0008).
 # publish: copy the JSON onto the `data` branch and push, but only if it really
 #          changed (not just generated_at). Has contents: write, and runs only the
 #          stdlib script scripts/publish_data.py on the runner's system Python.
@@ -64,11 +67,36 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked
 
+      - name: Work out the seasons
+        id: seasons
+        run: |
+          {
+            echo "history=$(uv run gg-tracker completed-seasons)"
+            echo "current=$(uv run python -c 'import datetime as d; from gg_tracker_stats.cli import current_season_code as c; print(c(d.date.today()))')"
+          } >> "$GITHUB_OUTPUT"
+
+      # Completed seasons don't change, so their CSVs are cached by season range. A new
+      # range (a season just ended) restores the previous cache and adds 4 files.
+      # Restored CSVs go through the same Pydantic validation as fresh ones.
+      - name: Restore historical CSVs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            data/raw/*
+            !data/raw/${{ steps.seasons.outputs.current }}
+          key: football-data-${{ steps.seasons.outputs.history }}-v1
+          restore-keys: football-data-
+
+      - name: Fetch missing historical CSVs
+        env:
+          HISTORY: ${{ steps.seasons.outputs.history }}
+        run: uv run gg-tracker fetch --seasons "$HISTORY" --missing-only
+
       - name: Fetch CSVs (current season)
         run: uv run gg-tracker fetch
 
       - name: Build JSON
-        run: uv run gg-tracker build --out site-data
+        run: uv run gg-tracker build --out site-data --require-findings
 
       - name: Validate JSON against schemas/
         run: uv run python scripts/publish_data.py validate site-data --schemas schemas

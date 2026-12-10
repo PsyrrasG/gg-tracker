@@ -35,6 +35,15 @@ export function leagueGoalsPerMatch(value: number | null): string {
   return value === null ? MISSING : value.toFixed(2);
 }
 
+/**
+ * A proportion from 0 to 1 (findings.json) as a percentage with one decimal:
+ * 0.8169… → "81.7". The findings rest on thousands of observations, so they follow the
+ * league-figure precision.
+ */
+export function ratePct(value: number | null): string {
+  return value === null ? MISSING : (100 * value).toFixed(1);
+}
+
 /** An average run length with one decimal: 1.913… → "1.9". */
 export function averageRun(value: number | null): string {
   return value === null ? MISSING : value.toFixed(1);

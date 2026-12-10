@@ -24,8 +24,252 @@ export type Venue = "home" | "away";
  * Wrapper used only to generate these types: one property per schema file.
  */
 export interface SiteData {
+  findings: FindingsFile;
   index: IndexFile;
   league: LeagueFile;
+}
+/**
+ * findings.json: does a streak make a goal "due"? Rates over completed seasons.
+ *
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "FindingsFile".
+ */
+export interface FindingsFile {
+  schema_version?: 1;
+  /**
+   * When the file was built, in UTC.
+   */
+  generated_at: string;
+  /**
+   * Completed seasons covered, such as "2010-11".
+   */
+  seasons: string[];
+  leagues: LeagueRef[];
+  source?: Source;
+  method: FindingsMethod;
+  team_rates: TeamRates;
+  rules: RuleFinding[];
+}
+/**
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "LeagueRef".
+ */
+export interface LeagueRef {
+  code: League;
+  name: string;
+}
+/**
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "Source".
+ */
+export interface Source {
+  name?: "football-data.co.uk";
+  url?: "https://www.football-data.co.uk/";
+  credit?: string;
+  /**
+   * Responsible-gambling note.
+   */
+  note?: string;
+}
+/**
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "FindingsMethod".
+ */
+export interface FindingsMethod {
+  /**
+   * Earlier matches both teams needed.
+   */
+  min_matches_played: number;
+  view?: "all";
+  point_in_time?: string;
+  independence?: string;
+}
+/**
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "TeamRates".
+ */
+export interface TeamRates {
+  score_after_blanks: TeamRateTable;
+  concede_after_clean_sheets: TeamRateTable;
+  gg_after_ng_runs: TeamRateTable;
+}
+/**
+ * How often an outcome followed each streak length, for teams meeting a condition.
+ *
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "TeamRateTable".
+ */
+export interface TeamRateTable {
+  /**
+   * Which teams' observations count.
+   */
+  condition: string;
+  /**
+   * What counts as a hit.
+   */
+  outcome: string;
+  /**
+   * What the bucket's streak length counts.
+   */
+  streak: string;
+  overall: RateStat;
+  buckets: RateBucket[];
+}
+/**
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "RateStat".
+ */
+export interface RateStat {
+  /**
+   * Observations: one team in one eligible match.
+   */
+  n: number;
+  hits: number;
+  /**
+   * hits / n; None if n is 0.
+   */
+  rate: number | null;
+  /**
+   * Wilson 95 % interval; None if n is 0.
+   */
+  interval: RateInterval | null;
+}
+/**
+ * A Wilson 95 % score interval for a proportion.
+ *
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "RateInterval".
+ */
+export interface RateInterval {
+  /**
+   * Proportion from 0 to 1.
+   */
+  low: number;
+  /**
+   * Proportion from 0 to 1.
+   */
+  high: number;
+}
+/**
+ * Observations whose streak length was in [min, max] (max None: or more).
+ *
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "RateBucket".
+ */
+export interface RateBucket {
+  /**
+   * Display label such as "0", "1" or "2+".
+   */
+  label: string;
+  min: number;
+  max: number | null;
+  n: number;
+  hits: number;
+  rate: number | null;
+  interval: RateInterval | null;
+}
+/**
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "RuleFinding".
+ */
+export interface RuleFinding {
+  id: "baseline" | "season_averages" | "after_a_blank";
+  name: string;
+  rule: RuleSpec;
+  overall: RuleSummary;
+  /**
+   * One entry per season, oldest first.
+   */
+  by_season: RuleSeason[];
+}
+/**
+ * The exact backtest rule (docs/adr/0004-backtest-methodology.md).
+ *
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "RuleSpec".
+ */
+export interface RuleSpec {
+  min_matches_played: number;
+  view: "all" | "venue";
+  home: RuleSide;
+  away: RuleSide;
+  target: Outcome;
+}
+/**
+ * Conditions on one side's record before kick-off; None means no condition.
+ *
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "RuleSide".
+ */
+export interface RuleSide {
+  gf_per_match_above: number | null;
+  ga_per_match_above: number | null;
+  no_score_streak: RuleStreakRange | null;
+  no_concede_streak: RuleStreakRange | null;
+  ng_run_min: number | null;
+}
+/**
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "RuleStreakRange".
+ */
+export interface RuleStreakRange {
+  min: number | null;
+  max: number | null;
+}
+/**
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "RuleSummary".
+ */
+export interface RuleSummary {
+  /**
+   * Matches where both teams had enough earlier ones.
+   */
+  eligible: number;
+  /**
+   * Eligible matches the rule picked.
+   */
+  selected: number;
+  /**
+   * Selected matches that ended GG.
+   */
+  hits: number;
+  /**
+   * hits / selected; None if none were selected.
+   */
+  rate: number | null;
+  interval: RateInterval | null;
+  /**
+   * GG rate over every eligible match.
+   */
+  baseline_rate: number | null;
+}
+/**
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "RuleSeason".
+ */
+export interface RuleSeason {
+  /**
+   * Matches where both teams had enough earlier ones.
+   */
+  eligible: number;
+  /**
+   * Eligible matches the rule picked.
+   */
+  selected: number;
+  /**
+   * Selected matches that ended GG.
+   */
+  hits: number;
+  /**
+   * hits / selected; None if none were selected.
+   */
+  rate: number | null;
+  interval: RateInterval | null;
+  /**
+   * GG rate over every eligible match.
+   */
+  baseline_rate: number | null;
+  season: string;
 }
 /**
  * index.json: what was exported, when, and from where.
@@ -45,19 +289,6 @@ export interface IndexFile {
   generated_at: string;
   source?: Source;
   leagues: LeagueIndexEntry[];
-}
-/**
- * This interface was referenced by `SiteData`'s JSON-Schema
- * via the `definition` "Source".
- */
-export interface Source {
-  name?: "football-data.co.uk";
-  url?: "https://www.football-data.co.uk/";
-  credit?: string;
-  /**
-   * Responsible-gambling note.
-   */
-  note?: string;
 }
 /**
  * This interface was referenced by `SiteData`'s JSON-Schema
@@ -95,14 +326,6 @@ export interface LeagueFile {
    * Every team in the league, sorted by name.
    */
   teams: TeamStats[];
-}
-/**
- * This interface was referenced by `SiteData`'s JSON-Schema
- * via the `definition` "LeagueRef".
- */
-export interface LeagueRef {
-  code: League;
-  name: string;
 }
 /**
  * This interface was referenced by `SiteData`'s JSON-Schema

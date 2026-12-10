@@ -18,6 +18,15 @@ export const DEV_DATA_DIR = path.resolve(
 );
 
 /**
+ * findings.json for development: the real 16-season file the Python slow test pins.
+ * It lives apart from DEV_DATA_DIR, whose files must all come out of one season's build.
+ */
+export const DEV_FINDINGS_FILE = path.resolve(
+  here,
+  "../../packages/gg-tracker-stats/tests/fixtures/expected_findings/findings-1011-2526.json",
+);
+
+/**
  * Map a request path under `${BASE}data/` to a file in `root`, or null if it is not a
  * data request or would escape `root` (for example `..` or an encoded `%2e%2e`).
  */
@@ -51,7 +60,10 @@ function devData(root: string = DEV_DATA_DIR): Plugin {
       server.middlewares.use((req, res, next) => {
         const urlPath = (req.url ?? "").split("?")[0] ?? "";
         if (!urlPath.startsWith(DATA_PREFIX)) return next();
-        const file = resolveDataPath(urlPath, root);
+        const file =
+          urlPath === `${DATA_PREFIX}findings.json`
+            ? DEV_FINDINGS_FILE
+            : resolveDataPath(urlPath, root);
         const notFound = () => {
           res.statusCode = 404;
           res.end("Not found");

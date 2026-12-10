@@ -50,7 +50,9 @@ then static JSON, which the web app and the MCP server read. A hosted MCP server
 in Docker is an optional later stage.
 
 **Where the data lives (ADR-0006):** the published JSON is on the orphan **`data`
-branch** (`index.json`, `leagues/*.json`, `README.md`; no code), never on `main`.
+branch** (`index.json`, `leagues/*.json`, `findings.json`, `README.md`; no code), never
+on `main`. `findings.json` (ADR-0008) is built from every completed season since
+2010-11; the workflow keeps those CSVs in `actions/cache`.
 `update-data.yml` writes it on Mon, Tue and Fri at 06:17 UTC and commits only when the data
 really changed. Raw CSVs (`data/raw/`) and local builds (`site-data/`) are gitignored.
 Run it manually with `gh workflow run update-data.yml` (add `-f dry_run=true` to build
@@ -97,8 +99,9 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
 | Python tests         | `uv run pytest`                 |
 | Tests with coverage  | `uv run pytest --cov=gg_tracker_stats` |
 | Slow real-data tests | `uv run pytest --run-slow` (downloads 64 CSVs; never in CI) |
-| Fetch CSVs           | `uv run gg-tracker fetch [--seasons 2627 \| 1011-2526] [--league E0 ...]` (caches in `data/raw/`) |
-| Build JSON           | `uv run gg-tracker build [--season 2627] [--out site-data]` |
+| Fetch CSVs           | `uv run gg-tracker fetch [--seasons 2627 \| 1011-2526] [--league E0 ...] [--missing-only]` (caches in `data/raw/`) |
+| Completed seasons    | `uv run gg-tracker completed-seasons` (e.g. `1011-2526`, for findings.json) |
+| Build JSON           | `uv run gg-tracker build [--season 2627] [--out site-data] [--require-findings]` (findings.json needs every completed season's CSVs) |
 | Run backtest         | `uv run gg-tracker backtest --rule docs/examples/rule-season-averages.json [--seasons 1011-2526] [--json]` |
 | Export JSON Schema   | `uv run gg-tracker schemas` (writes `schemas/`) |
 | Validate site JSON   | `uv run python scripts/publish_data.py validate site-data` |

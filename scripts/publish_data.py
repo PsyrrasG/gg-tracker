@@ -22,11 +22,14 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 INDEX = "index.json"
+FINDINGS = "findings.json"
 LEAGUES = "leagues"
 README = "README.md"
 INDEX_SCHEMA = "index.schema.json"
 LEAGUE_SCHEMA = "league.schema.json"
-VOLATILE_INDEX_KEYS = ("generated_at",)
+FINDINGS_SCHEMA = "findings.schema.json"
+VOLATILE_KEYS = ("generated_at",)
+"""Keys ignored when deciding whether index.json or findings.json really changed."""
 
 # A JSON object as json.loads returns it. Values stay `object` so callers must check.
 JsonObject = dict[str, object]
@@ -41,7 +44,7 @@ class DataError(Exception):
 
 def data_files(root: Path) -> list[str]:
     """Paths of the site's JSON files under root, relative and sorted. Ignores the rest."""
-    found = [INDEX] if (root / INDEX).is_file() else []
+    found = [name for name in (INDEX, FINDINGS) if (root / name).is_file()]
     leagues = root / LEAGUES
     if leagues.is_dir():
         found += sorted(f"{LEAGUES}/{p.name}" for p in leagues.iterdir() if p.is_file())
@@ -69,11 +72,12 @@ def validate(site: Path, schemas: Path) -> list[str]:
         return [f"{site / INDEX} is missing"]
     validators = {
         name: Draft202012Validator(load_object(schemas / name))
-        for name in (INDEX_SCHEMA, LEAGUE_SCHEMA)
+        for name in (INDEX_SCHEMA, LEAGUE_SCHEMA, FINDINGS_SCHEMA)
     }
+    schema_for = {INDEX: INDEX_SCHEMA, FINDINGS: FINDINGS_SCHEMA}
     problems: list[str] = []
     for rel in data_files(site):
-        if rel != INDEX and not rel.endswith(".json"):
+        if rel not in schema_for and not rel.endswith(".json"):
             problems.append(f"{rel}: unexpected file")
             continue
         try:
@@ -81,14 +85,14 @@ def validate(site: Path, schemas: Path) -> list[str]:
         except DataError as exc:
             problems.append(str(exc))
             continue
-        validator = validators[INDEX_SCHEMA if rel == INDEX else LEAGUE_SCHEMA]
+        validator = validators[schema_for.get(rel, LEAGUE_SCHEMA)]
         for error in sorted(validator.iter_errors(data), key=lambda e: list(e.path)):
             where = "/".join(str(p) for p in error.path) or "(root)"
             problems.append(f"{rel}: {where}: {error.message}")
     if problems:
         return problems
     listed = {str(entry["file"]) for entry in _leagues(load_object(site / INDEX))}
-    present = set(data_files(site)) - {INDEX}
+    present = set(data_files(site)) - {INDEX, FINDINGS}
     problems += [f"index.json lists {f}, which is missing" for f in sorted(listed - present)]
     problems += [f"{f} is not listed in index.json" for f in sorted(present - listed)]
     return problems
@@ -98,11 +102,31 @@ def validate(site: Path, schemas: Path) -> list[str]:
 
 
 def _comparable(root: Path, rel: str) -> object:
-    """A file's content for change detection: index.json without its timestamp."""
-    if rel != INDEX:
+    """A file's content for change detection: index.json and findings.json without
+    their timestamps, every other file byte for byte."""
+    if rel not in (INDEX, FINDINGS):
         return (root / rel).read_bytes()
-    index = load_object(root / rel)
-    return {k: v for k, v in index.items() if k not in VOLATILE_INDEX_KEYS}
+    data = load_object(root / rel)
+    return {k: v for k, v in data.items() if k not in VOLATILE_KEYS}
+
+
+def findings_change(new: Path, old: Path) -> str | None:
+    """ "added" or "updated" when findings.json would change on the data branch, else None.
+
+    Refuses to remove it: a build that lost its historical CSVs should fail (build with
+    --require-findings), not quietly unpublish the findings page.
+    """
+    in_new, in_old = (new / FINDINGS).is_file(), (old / FINDINGS).is_file()
+    if in_old and not in_new:
+        raise DataError(
+            f"{FINDINGS} is on the data branch but missing from the new build; refusing to "
+            "remove it (build with --require-findings)"
+        )
+    if not in_new:
+        return None
+    if not in_old:
+        return "added"
+    return "updated" if _comparable(new, FINDINGS) != _comparable(old, FINDINGS) else None
 
 
 def has_real_changes(new: Path, old: Path, readme: Path) -> bool:
@@ -123,8 +147,14 @@ def _leagues(index: Mapping[str, object]) -> list[Mapping[str, object]]:
     return [e for e in entries if isinstance(e, dict)]
 
 
-def commit_message(new_index: JsonObject, old_index: JsonObject | None, run_url: str = "") -> str:
-    """A commit message naming the season and the dates the update covers."""
+def commit_message(
+    new_index: JsonObject,
+    old_index: JsonObject | None,
+    run_url: str = "",
+    findings: str | None = None,
+) -> str:
+    """A commit message naming the season and the dates the update covers, and whether
+    findings.json was added or updated."""
     season = str(new_index.get("season"))
     new = {str(e["code"]): e for e in _leagues(new_index)}
     latest = max(str(e["last_date"]) for e in new.values())
@@ -152,6 +182,8 @@ def commit_message(new_index: JsonObject, old_index: JsonObject | None, run_url:
                 f"{code} {entry['name']}: {was['matches']} -> {matches} matches, "
                 f"last {was['last_date']} -> {last}"
             )
+    if findings is not None:
+        lines.append(f"{FINDINGS}: {findings} (completed seasons)")
     lines += ["", f"Generated at {new_index.get('generated_at')}."]
     if run_url:
         lines.append(f"Workflow run: {run_url}")
@@ -162,10 +194,11 @@ def commit_message(new_index: JsonObject, old_index: JsonObject | None, run_url:
 def sync(new: Path, old: Path, readme: Path, run_url: str = "") -> str | None:
     """Replace the data in `old` with `new` if it really changed. Returns the commit
     message, or None when there is nothing to publish (and `old` is left untouched)."""
+    findings = findings_change(new, old)
     if not has_real_changes(new, old, readme):
         return None
     old_index = load_object(old / INDEX) if (old / INDEX).is_file() else None
-    message = commit_message(load_object(new / INDEX), old_index, run_url)
+    message = commit_message(load_object(new / INDEX), old_index, run_url, findings)
     for rel in data_files(old):
         (old / rel).unlink()
     for rel in data_files(new):
