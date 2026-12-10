@@ -7,7 +7,7 @@ League, La Liga, Serie A and Bundesliga.
 
 It reads gg-tracker's published JSON (`https://psyrrasg.github.io/gg-tracker/data/`)
 and nothing else. It has no file writes, no shell and no other network access. The
-design is in [ADR-0011](../../docs/adr/0011-mcp-server-design.md).
+design is in [ADR-0011](https://github.com/PsyrrasG/gg-tracker/blob/main/docs/adr/0011-mcp-server-design.md).
 
 ## Tools
 
@@ -28,22 +28,50 @@ common long forms work too ("Manchester City", "Tottenham Hotspur", "AC Milan").
 unknown or ambiguous name returns "Did you mean …" suggestions ("Manchester" suggests
 Man City and Man United); a team is never guessed.
 
-## Run it
+## Install
 
-From a clone of the repo (the package isn't on PyPI yet):
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which provides
+`uvx`. MCP clients start the server for you, so you only register it.
+
+**Claude Code:**
+
+```sh
+claude mcp add gg-tracker -- uvx gg-tracker-mcp
+```
+
+Check it with `/mcp`, then ask, for example, "Which Serie A teams average 2+ goals per
+match at home?"
+
+**Claude Desktop:** add this to `claude_desktop_config.json` (Settings, Developer, Edit
+Config), then restart Claude Desktop:
+
+```json
+{
+  "mcpServers": {
+    "gg-tracker": {
+      "command": "uvx",
+      "args": ["gg-tracker-mcp"]
+    }
+  }
+}
+```
+
+If Claude Desktop can't find `uvx`, use its full path (`which uvx`).
+
+`uvx gg-tracker-mcp --version` prints the installed version. Requires Python 3.13 or
+later; uv downloads it if needed.
+
+## Development
+
+From a clone of [the repo](https://github.com/PsyrrasG/gg-tracker):
 
 ```sh
 uv sync
 uv run gg-tracker-mcp          # stdio; an MCP client normally starts this for you
 ```
 
-### Claude Code
-
-The repo's `.mcp.json` registers it as `gg-tracker`. Open the repo in Claude Code,
-approve the project server when asked, and check it with `/mcp`. Then ask, for example,
-"Which Serie A teams average 2+ goals per match at home?"
-
-To use it outside this repo:
+The repo's `.mcp.json` registers this local copy as `gg-tracker` for Claude Code. To use
+a clone from elsewhere:
 
 ```sh
 claude mcp add gg-tracker -- uv run --directory /path/to/gg-tracker gg-tracker-mcp
@@ -73,7 +101,7 @@ GG_TRACKER_DATA_URL=http://localhost:5173/gg-tracker/data/ uv run gg-tracker-mcp
 Any other value stops the server with an error. Tool arguments can never change the
 source.
 
-## Tests
+### Tests
 
 ```sh
 uv run pytest apps/mcp

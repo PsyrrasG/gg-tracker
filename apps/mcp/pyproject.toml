@@ -4,9 +4,24 @@ version = "0.1.0"
 description = "Read-only MCP server for gg-tracker's football GG/NG and goals statistics."
 readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.13"
+authors = [{ name = "George Psyrras" }]
+keywords = ["mcp", "model-context-protocol", "claude", "football", "soccer", "statistics"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Typing :: Typed",
+]
 dependencies = [
-    "gg-tracker-stats",
+    # Released together; the workspace source below is used for local development.
+    "gg-tracker-stats>=0.1,<0.2",
     "httpx>=0.28",
     "mcp>=2.3,<3",
     # model_validate(..., extra="ignore") for the tolerant reader (ADR-0011).
@@ -15,6 +30,11 @@ dependencies = [
 
 [project.scripts]
 gg-tracker-mcp = "gg_tracker_mcp.server:main"
+
+[project.urls]
+Homepage = "https://psyrrasg.github.io/gg-tracker/"
+Repository = "https://github.com/PsyrrasG/gg-tracker"
+Issues = "https://github.com/PsyrrasG/gg-tracker/issues"
 
 [tool.uv.sources]
 gg-tracker-stats = { workspace = true }

@@ -22,6 +22,7 @@ import httpx
 import typer
 from pydantic import ValidationError
 
+from gg_tracker_stats import __version__
 from gg_tracker_stats.backtest import BacktestResult, Rule, Summary, run_backtest
 from gg_tracker_stats.export import export_findings, export_site, write_schemas
 from gg_tracker_stats.fetch import PAUSE_BETWEEN_FILES_SECONDS, FetchStatus, fetch_season
@@ -50,6 +51,28 @@ app = typer.Typer(
     no_args_is_help=True,
     add_completion=False,
 )
+
+
+def _print_version(value: bool) -> None:
+    if value:
+        typer.echo(f"gg-tracker-stats {__version__}")
+        raise typer.Exit
+
+
+@app.callback()
+def _main(
+    version: Annotated[
+        bool,
+        typer.Option(
+            "--version",
+            callback=_print_version,
+            is_eager=True,
+            help="Print the gg-tracker-stats version and exit.",
+        ),
+    ] = False,
+) -> None:
+    """Fetch football-data.co.uk CSVs, build the site's JSON, and backtest GG rules."""
+
 
 _CODE_RE = re.compile(r"^(\d{2})(\d{2})$")
 _SEASONS_RE = re.compile(r"^(\d{4})(?:-(\d{4}))?$")

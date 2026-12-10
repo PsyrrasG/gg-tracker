@@ -9,9 +9,11 @@ Match data comes from football-data.co.uk (https://www.football-data.co.uk/), wi
 
 from __future__ import annotations
 
+import argparse
 import logging
 import sys
-from collections.abc import Awaitable
+from collections.abc import Awaitable, Sequence
+from importlib.metadata import version
 from typing import Annotated, Final, Literal
 
 from mcp.server.mcpserver import MCPServer
@@ -264,8 +266,16 @@ def _json(model: BaseModel) -> str:
     return model.model_dump_json(exclude_none=False)
 
 
-def main() -> None:
-    """Console script: serve over stdio."""
+def main(argv: Sequence[str] | None = None) -> None:
+    """Console script: serve over stdio. `--version` prints the version and exits."""
+    parser = argparse.ArgumentParser(
+        prog="gg-tracker-mcp",
+        description="Read-only MCP server (stdio) for gg-tracker's football statistics.",
+    )
+    parser.add_argument(
+        "--version", action="version", version=f"gg-tracker-mcp {version('gg-tracker-mcp')}"
+    )
+    parser.parse_args(argv)
     try:
         source = resolve_source()
     except SourceError as exc:

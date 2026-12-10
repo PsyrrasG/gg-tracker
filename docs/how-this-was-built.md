@@ -1038,6 +1038,53 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 <!-- Your own reflections on step 4.2. -->
 
+### Step 4.3: PyPI packaging and the release workflow (2026-12-10)
+
+#### What was built
+
+- **Packaging:** `gg-tracker-stats` and `gg-tracker-mcp` 0.1.0 have READMEs for PyPI,
+  license files, `py.typed`, keywords, classifiers and project URLs. The MCP server
+  requires `gg-tracker-stats>=0.1,<0.2`. Both console scripts have a `--version` flag.
+- **`release.yml`:** tags trigger it, or it can be run by hand for TestPyPI. Its jobs:
+  1. **build:** builds the package, checks the files and metadata, checks the tag
+     version, and checks the target index.
+  2. **publish:** waits for approval in a per-package, per-index environment, then
+     publishes with trusted publishing and attestations.
+  3. **smoke:** installs the new version in a fresh project and runs it.
+- **Scripts:** `check_dist.py` (contents, metadata, tags, index preflight) and
+  `smoke_release.py` (an isolated install from the target index), both unit-tested.
+- **CI:** builds and checks both packages on every PR.
+- **Docs:** ADR-0012, `docs/RELEASING.md`, and a root README section on using the server
+  from Claude Code and Claude Desktop.
+
+#### How Claude Code was used
+
+- **Planned first.** The owner corrected the plan: a manual TestPyPI command using
+  `--index-strategy first-index` would let any dependency come from TestPyPI. Instead,
+  the workflow and the docs share one smoke script, which uses an explicit index for our
+  two packages only.
+- **Checked facts before relying on them.** The publish action's SHA came from the GitHub
+  API, by resolving the annotated tag to its commit. A probe project showed how `uv.lock`
+  records each index. The environments' branch policies were read through the API.
+- **Tested the workflow's shell logic** with the six trigger cases, and audited the
+  workflows with `zizmor --offline` (no findings).
+
+#### What went wrong
+
+1. **A wrong README example.** `load_matches` also needs the league and season. Running
+   the example caught it.
+2. **The sdist checks flagged directory entries** as unexpected files. The reader now
+   lists files only.
+3. **A replacement in `check_dist.py` silently missed,** because the format hook had
+   already wrapped the line. The range test caught it.
+4. **Pre-releases.** `0.1.0rc1` sorts below `0.1`, so a pre-release stats version can't
+   satisfy the MCP package's range. The preflight check ignores pre-releases, and
+   RELEASING.md uses `.postN` for repeat rehearsals.
+
+#### My notes
+
+<!-- Your own reflections on step 4.3. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used

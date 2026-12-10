@@ -60,6 +60,31 @@ jobs:
             uv run coverage report --format=markdown
           } >> "$GITHUB_STEP_SUMMARY"
 
+  packages:
+    name: packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      # The same build and checks as release.yml, so packaging breaks show up on the PR.
+      - name: Build and check both packages
+        run: |
+          set -euo pipefail
+          for package in gg-tracker-stats gg-tracker-mcp; do
+            uv build --package "$package" --out-dir "dist/$package"
+            uv run --no-project --python 3.13 python scripts/check_dist.py check \
+              "dist/$package" --package "$package"
+          done
+
   web:
     name: web
     runs-on: ubuntu-latest
