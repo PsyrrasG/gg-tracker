@@ -4,7 +4,7 @@
         [--github-output]
 
 Run by the `build` job of pages.yml after `pnpm build`. It copies `index.json` and
-the league files it lists into `SITE_DIST/data/`, where the site reads them
+the league and matches files it lists into `SITE_DIST/data/`, where the site reads them
 (`/gg-tracker/data/`), plus `findings.json` when the branch has it. Nothing else from
 the branch is copied: no README, no `.git`.
 
@@ -104,6 +104,12 @@ def stage(checkout: Path, dist: Path, schemas: Path) -> Staged:
         raise StageError("data branch index.json lists no leagues")
     files = [
         _safe_relative(entry.get("file") if isinstance(entry, dict) else None) for entry in leagues
+    ]
+    # matches/{code}.json is optional in the index (older data has none).
+    files += [
+        _safe_relative(entry["matches_file"])
+        for entry in leagues
+        if isinstance(entry, dict) and entry.get("matches_file") is not None
     ]
     missing = [f for f in files if not (checkout / f).is_file()]
     if missing:

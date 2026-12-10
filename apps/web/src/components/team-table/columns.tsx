@@ -14,6 +14,7 @@ import { opponentLabel, perMatch, runKey, scoreLabel, wholePct } from "../../for
 import type { TeamStats, VenueStats } from "../../types/generated.ts";
 import { Last5Chips, RunPill, StreakValue } from "./cells.tsx";
 import { compareNumbers, compareText, DEFAULT_SORT_ID, orUndefined } from "./sorting.ts";
+import { TeamName } from "./TeamName.tsx";
 
 export type ColumnMeta = {
   /** Thick left border: the first column of a group. */
@@ -140,6 +141,7 @@ export const columns = helper.columns([
     meta: { label: "Team" },
     sortFn: (a, b) => compareText(a.original.team, b.original.team),
     sortDescFirst: false,
+    cell: (ctx) => <TeamName team={ctx.row.original} />,
   }),
   helper.group({
     id: "all",

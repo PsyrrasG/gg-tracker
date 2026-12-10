@@ -39,6 +39,19 @@
           "description": "Path of the league file, relative to index.json.",
           "title": "File",
           "type": "string"
+        },
+        "matches_file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Path of the league's matches file, relative to index.json.",
+          "title": "Matches File"
         }
       },
       "required": [

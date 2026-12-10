@@ -52,11 +52,15 @@ def test_stages_index_and_listed_league_files_only(checkout: Path, dist: Path) -
         "leagues/SP1.json",
         "leagues/I1.json",
         "leagues/D1.json",
+        "matches/E0.json",
+        "matches/SP1.json",
+        "matches/I1.json",
+        "matches/D1.json",
     ]
     assert staged.season == "2026-27"
     assert staged.schema_version == 1
     copied = sorted(p.relative_to(dist / "data").as_posix() for p in (dist / "data").rglob("*"))
-    assert copied == sorted([*staged.files, "leagues"])
+    assert copied == sorted([*staged.files, "leagues", "matches"])
     for name in staged.files:
         assert (dist / "data" / name).read_bytes() == (checkout / name).read_bytes()
     assert (dist / "index.html").is_file()
@@ -146,7 +150,7 @@ def test_cli_writes_github_output(
     args = [str(checkout), str(dist), "--schemas", str(SCHEMAS), "--github-output"]
     assert main(args) == 0
     assert output.read_text(encoding="utf-8") == "schema_version=1\n"
-    assert "Staged 5 files" in capsys.readouterr().out
+    assert "Staged 9 files" in capsys.readouterr().out
 
 
 def test_cli_without_github_output_flag_leaves_it_alone(
@@ -189,4 +193,31 @@ def test_findings_with_another_schema_version_are_refused(checkout: Path, dist: 
     findings["schema_version"] = 2
     (checkout / "findings.json").write_text(json.dumps(findings), encoding="utf-8")
     with pytest.raises(StageError, match=r"findings\.json has schema_version 2"):
+        stage(checkout, dist, SCHEMAS)
+
+
+# --- matches files ------------------------------------------------------------------------
+
+
+def test_older_data_without_matches_files_still_stages(checkout: Path, dist: Path) -> None:
+    index = json.loads((checkout / "index.json").read_text(encoding="utf-8"))
+    for entry in index["leagues"]:
+        del entry["matches_file"]
+    (checkout / "index.json").write_text(json.dumps(index), encoding="utf-8")
+    staged = stage(checkout, dist, SCHEMAS)
+    assert not any(f.startswith("matches/") for f in staged.files)
+    assert not (dist / "data" / "matches").exists()
+
+
+def test_an_unsafe_matches_path_is_refused(checkout: Path, dist: Path) -> None:
+    index = json.loads((checkout / "index.json").read_text(encoding="utf-8"))
+    index["leagues"][0]["matches_file"] = "../secrets.json"
+    (checkout / "index.json").write_text(json.dumps(index), encoding="utf-8")
+    with pytest.raises(StageError, match="unsafe file path"):
+        stage(checkout, dist, SCHEMAS)
+
+
+def test_a_listed_matches_file_must_exist(checkout: Path, dist: Path) -> None:
+    (checkout / "matches" / "I1.json").unlink()
+    with pytest.raises(StageError, match=r"matches/I1\.json"):
         stage(checkout, dist, SCHEMAS)

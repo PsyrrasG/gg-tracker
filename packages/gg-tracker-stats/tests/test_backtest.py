@@ -175,7 +175,11 @@ def test_thresholds_are_strictly_greater_than() -> None:
     # Before rd 3, A has 3 goals in 2 matches = exactly 1.5.
     at = Rule(min_matches_played=2, away=SideRule(gf_per_match_above=1.5))
     below = Rule(min_matches_played=2, away=SideRule(gf_per_match_above=1.49))
-    d_v_a = next(d for d in evaluate_season(WORKED_SEASON, at) if d.match.date.day == 15)
+    d_v_a = next(
+        d
+        for d in evaluate_season(WORKED_SEASON, at)
+        if d.match.date.day == 15 and d.match.home_team == "D"
+    )
     assert (d_v_a.match.home_team, d_v_a.eligible, d_v_a.selected) == ("D", True, False)
     assert next(d for d in evaluate_season(WORKED_SEASON, below) if d.match == d_v_a.match).selected
 

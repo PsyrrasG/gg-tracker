@@ -23,6 +23,7 @@ __all__ = [
     "RunRecord",
     "gg_by_matchday",
     "league_overview",
+    "match_matchdays",
 ]
 
 Count = Annotated[int, Field(ge=0)]
@@ -109,10 +110,9 @@ def gg_by_matchday(matches: Sequence[Match]) -> list[MatchdayStats]:
     games: Counter[str] = Counter()
     played: Counter[int] = Counter()
     gg: Counter[int] = Counter()
-    for m in chronological(matches):
+    for m, matchday in match_matchdays(matches):
         games[m.home_team] += 1
         games[m.away_team] += 1
-        matchday = max(games[m.home_team], games[m.away_team])
         played[matchday] += 1
         gg[matchday] += m.is_gg
     teams = len(games)
@@ -158,6 +158,25 @@ def _run_record(by_team: dict[str, list[Outcome]], kind: Outcome) -> RunRecord |
         holders=sorted({team for length, team in lengths if length == longest}),
         average=sum(length for length, _ in lengths) / len(lengths),
     )
+
+
+def match_matchdays(matches: Sequence[Match]) -> list[tuple[Match, int]]:
+    """Each match with its derived matchday (ADR-0003), in `chronological` order.
+
+    The matchday is the later of the two teams' game numbers, counting each team's games
+    in date then kickoff order. gg_by_matchday and the matches export both use this, so
+    a match's matchday is the same everywhere.
+    """
+    if not matches:
+        return []
+    _check(matches)
+    games: Counter[str] = Counter()
+    found: list[tuple[Match, int]] = []
+    for m in chronological(matches):
+        games[m.home_team] += 1
+        games[m.away_team] += 1
+        found.append((m, max(games[m.home_team], games[m.away_team])))
+    return found
 
 
 def _check(matches: Sequence[Match]) -> None:

@@ -22,8 +22,9 @@ played weeks after the rest of their round.
 
 Derive matchdays from the match data alone (`gg_tracker_stats.stats.league.gg_by_matchday`):
 
-1. Order the league-season's matches by date, then kickoff time. A missing kickoff
-   sorts first on its day.
+1. Order the league-season's matches by date, then kickoff time, then home and away
+   team. A missing kickoff sorts first on its day. (The team tie-break was added in
+   ADR-0009, so the order no longer depends on CSV row order.)
 2. Count each team's games in that order. After a match, each team's count is its
    **game number** for that match.
 3. The match's **matchday** is the **later (higher) of the two teams' game numbers**.
@@ -57,8 +58,8 @@ Two properties follow and are tested with Hypothesis:
   has 18 of 20 teams done and matchday 15 has 4 of 20. Pages should mark incomplete
   matchdays, or leave them out, rather than compare them with full ones.
 - **It is order-sensitive.** Wrong dates or kickoff times in the source would move
-  matches between matchdays. Two matches on the same day with no kickoff time keep
-  their file order, because the sort is stable.
+  matches between matchdays. Two matches at the same date and kickoff are ordered by
+  team name (ADR-0009). Before that they kept their file order.
 - **It is descriptive only.** GG % by matchday shows how the season has gone. It isn't
   a signal for any future matchday.
 - If an official round number becomes available in our data, we can switch to it and

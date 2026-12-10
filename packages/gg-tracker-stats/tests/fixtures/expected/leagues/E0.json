@@ -154,6 +154,7 @@
   "teams": [
     {
       "team": "Arsenal",
+      "slug": "arsenal",
       "all": {
         "matches": 13,
         "gg": 5,
@@ -233,6 +234,7 @@
     },
     {
       "team": "Aston Villa",
+      "slug": "aston-villa",
       "all": {
         "matches": 13,
         "gg": 8,
@@ -312,6 +314,7 @@
     },
     {
       "team": "Bournemouth",
+      "slug": "bournemouth",
       "all": {
         "matches": 13,
         "gg": 7,
@@ -391,6 +394,7 @@
     },
     {
       "team": "Brentford",
+      "slug": "brentford",
       "all": {
         "matches": 13,
         "gg": 7,
@@ -470,6 +474,7 @@
     },
     {
       "team": "Brighton",
+      "slug": "brighton",
       "all": {
         "matches": 13,
         "gg": 2,
@@ -549,6 +554,7 @@
     },
     {
       "team": "Chelsea",
+      "slug": "chelsea",
       "all": {
         "matches": 13,
         "gg": 8,
@@ -628,6 +634,7 @@
     },
     {
       "team": "Coventry",
+      "slug": "coventry",
       "all": {
         "matches": 13,
         "gg": 5,
@@ -707,6 +714,7 @@
     },
     {
       "team": "Crystal Palace",
+      "slug": "crystal-palace",
       "all": {
         "matches": 13,
         "gg": 8,
@@ -786,6 +794,7 @@
     },
     {
       "team": "Everton",
+      "slug": "everton",
       "all": {
         "matches": 13,
         "gg": 6,
@@ -865,6 +874,7 @@
     },
     {
       "team": "Fulham",
+      "slug": "fulham",
       "all": {
         "matches": 13,
         "gg": 9,
@@ -944,6 +954,7 @@
     },
     {
       "team": "Hull",
+      "slug": "hull",
       "all": {
         "matches": 13,
         "gg": 7,
@@ -1023,6 +1034,7 @@
     },
     {
       "team": "Ipswich",
+      "slug": "ipswich",
       "all": {
         "matches": 13,
         "gg": 9,
@@ -1102,6 +1114,7 @@
     },
     {
       "team": "Leeds",
+      "slug": "leeds",
       "all": {
         "matches": 13,
         "gg": 6,
@@ -1181,6 +1194,7 @@
     },
     {
       "team": "Liverpool",
+      "slug": "liverpool",
       "all": {
         "matches": 13,
         "gg": 6,
@@ -1260,6 +1274,7 @@
     },
     {
       "team": "Man City",
+      "slug": "man-city",
       "all": {
         "matches": 13,
         "gg": 8,
@@ -1339,6 +1354,7 @@
     },
     {
       "team": "Man United",
+      "slug": "man-united",
       "all": {
         "matches": 13,
         "gg": 7,
@@ -1418,6 +1434,7 @@
     },
     {
       "team": "Newcastle",
+      "slug": "newcastle",
       "all": {
         "matches": 13,
         "gg": 8,
@@ -1497,6 +1514,7 @@
     },
     {
       "team": "Nott'm Forest",
+      "slug": "nottm-forest",
       "all": {
         "matches": 13,
         "gg": 7,
@@ -1576,6 +1594,7 @@
     },
     {
       "team": "Sunderland",
+      "slug": "sunderland",
       "all": {
         "matches": 13,
         "gg": 5,
@@ -1655,6 +1674,7 @@
     },
     {
       "team": "Tottenham",
+      "slug": "tottenham",
       "all": {
         "matches": 13,
         "gg": 4,

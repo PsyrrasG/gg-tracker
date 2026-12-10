@@ -7,6 +7,9 @@ here is a real data update (see ADR-0006 on `main`).
 
 - `index.json`: season, generation time, source credit, and one entry per league
 - `leagues/{E0,SP1,I1,D1}.json`: per-league overview, GG % by matchday and team stats
+  (each team with its URL slug)
+- `matches/{E0,SP1,I1,D1}.json`: every played match of the season, oldest first, with
+  matchday, both teams' slugs and the full-time score (ADR-0009)
 - `findings.json`: does a streak make a goal "due"? Team-level rates and rule
   comparisons over every completed season since 2010-11 (ADR-0008)
 

@@ -186,7 +186,7 @@ def test_build_matches_the_golden_files(snapshot_data: Path, tmp_path: Path) -> 
         name = expected.relative_to(EXPECTED)
         assert (out / name).read_bytes() == expected.read_bytes(), name
     assert "E0 Premier League: 130 matches" in result.output
-    assert "Wrote 5 files" in result.output
+    assert "Wrote 9 files" in result.output
 
 
 def test_build_defaults_to_current_season(snapshot_data: Path, tmp_path: Path) -> None:
@@ -358,7 +358,7 @@ def test_build_writes_findings_from_completed_seasons(tmp_path: Path) -> None:
     assert written["seasons"] == ["2010-11"]
     assert written["generated_at"] == "2026-12-08T00:00:00Z"
     assert "findings.json: 1 completed seasons (1011-1011)" in result.output
-    assert "Wrote 6 files" in result.output
+    assert "Wrote 10 files" in result.output
 
 
 @pytest.mark.parametrize(

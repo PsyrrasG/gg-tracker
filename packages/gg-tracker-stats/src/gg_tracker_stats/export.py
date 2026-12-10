@@ -5,7 +5,8 @@ server. They are separate from the internal stats models, so internal changes ca
 change the contract by accident; see docs/adr/0005-json-data-contract.md.
 
 Output is deterministic: fields in model order, full-precision floats, UTF-8, "\\n"
-line endings, teams sorted by name, and a generated_at that the caller passes in.
+line endings, teams sorted by name, matches in date and kickoff order, and a generated_at
+that the caller passes in.
 
 Regenerate the committed schemas with:
 
@@ -26,7 +27,8 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 from gg_tracker_stats.backtest import Summary
 from gg_tracker_stats.findings import Findings, RateTable
 from gg_tracker_stats.models import League, Match
-from gg_tracker_stats.stats.league import gg_by_matchday, league_overview
+from gg_tracker_stats.slugs import SLUG_PATTERN, team_slugs
+from gg_tracker_stats.stats.league import gg_by_matchday, league_overview, match_matchdays
 from gg_tracker_stats.stats.team import Outcome, Venue, league_team_stats
 
 __all__ = [
@@ -38,7 +40,10 @@ __all__ = [
     "LeagueIndexEntry",
     "LeagueOverview",
     "LeagueRef",
+    "MatchRecord",
+    "MatchSide",
     "MatchdayStats",
+    "MatchesFile",
     "Run",
     "RunRecord",
     "Source",
@@ -72,6 +77,13 @@ Count = Annotated[int, Field(ge=0)]
 Positive = Annotated[int, Field(ge=1)]
 Pct = Annotated[float, Field(ge=0, le=100, description="Percentage from 0 to 100.")]
 Rate = Annotated[float, Field(ge=0, le=1, description="Proportion from 0 to 1.")]
+Slug = Annotated[
+    str,
+    Field(
+        pattern=SLUG_PATTERN,
+        description="URL slug for the team, unique within its league (ADR-0009).",
+    ),
+]
 
 
 class _ExportModel(BaseModel):
@@ -109,6 +121,10 @@ class LeagueIndexEntry(_ExportModel):
     matches: Positive = Field(description="Played matches in the league file.")
     last_date: dt.date = Field(description="Date of the latest match included.")
     file: str = Field(description="Path of the league file, relative to index.json.")
+    matches_file: str | None = Field(
+        default=None,
+        description="Path of the league's matches file, relative to index.json.",
+    )
 
 
 class IndexFile(_ExportModel):
@@ -189,6 +205,7 @@ class LastMatch(_ExportModel):
 
 class TeamStats(_ExportModel):
     team: str
+    slug: Slug | None = None
     all: VenueStats
     home: VenueStats
     away: VenueStats
@@ -204,6 +221,39 @@ class LeagueFile(_ExportModel):
     overview: LeagueOverview
     gg_by_matchday: list[MatchdayStats]
     teams: list[TeamStats] = Field(description="Every team in the league, sorted by name.")
+
+
+# --- matches/{code}.json --------------------------------------------------------------
+
+
+class MatchSide(_ExportModel):
+    slug: Slug
+    name: str
+
+
+class MatchRecord(_ExportModel):
+    """One played match, full time."""
+
+    date: dt.date
+    kickoff: str | None = Field(
+        pattern=r"^([01][0-9]|2[0-3]):[0-5][0-9]$",
+        description='Kickoff as "HH:MM" UK time, as football-data.co.uk gives it; None if unknown.',
+    )
+    matchday: Positive = Field(description="Matchday derived from game order (ADR-0003).")
+    home: MatchSide
+    away: MatchSide
+    home_goals: Count
+    away_goals: Count
+    is_gg: bool = Field(description="Both teams scored.")
+
+
+class MatchesFile(_ExportModel):
+    """matches/{code}.json: every played match of one league's season, oldest first."""
+
+    schema_version: Literal[1] = SCHEMA_VERSION
+    league: LeagueRef
+    season: str
+    matches: list[MatchRecord] = Field(description="Sorted by date, then kickoff time.")
 
 
 # --- findings.json ---------------------------------------------------------------------
@@ -413,7 +463,8 @@ def export_site(
     out_dir: str | os.PathLike[str],
     generated_at: dt.datetime,
 ) -> list[Path]:
-    """Write index.json and leagues/{code}.json for one season. Returns the paths written."""
+    """Write index.json, leagues/{code}.json and matches/{code}.json for one season.
+    Returns the paths written: index.json first, then each league's two files."""
     if generated_at.tzinfo is None or generated_at.utcoffset() is None:
         raise ValueError("generated_at must be timezone-aware")
     if not matches_by_league:
@@ -424,9 +475,14 @@ def export_site(
     for league in sorted(matches_by_league, key=list(League).index):
         matches = matches_by_league[league]
         _check_matches(league, season, matches)
-        league_file = _league_file(league, season, matches)
+        slugs = team_slugs(name for m in matches for name in (m.home_team, m.away_team))
+        league_file = _league_file(league, season, matches, slugs)
         relative = f"leagues/{league.value}.json"
+        matches_relative = f"matches/{league.value}.json"
         written.append(_write(root / relative, league_file))
+        written.append(
+            _write(root / matches_relative, _matches_file(league, season, matches, slugs))
+        )
         index_leagues.append(
             LeagueIndexEntry(
                 code=league,
@@ -434,6 +490,7 @@ def export_site(
                 matches=league_file.overview.matches,
                 last_date=league_file.overview.last_date,
                 file=relative,
+                matches_file=matches_relative,
             )
         )
     index = IndexFile(
@@ -445,13 +502,44 @@ def export_site(
     return written
 
 
-def _league_file(league: League, season: str, matches: Sequence[Match]) -> LeagueFile:
+def _league_file(
+    league: League, season: str, matches: Sequence[Match], slugs: Mapping[str, str]
+) -> LeagueFile:
     return LeagueFile(
         league=LeagueRef(code=league, name=league.display_name),
         season=season,
         overview=LeagueOverview.model_validate(league_overview(matches)),
         gg_by_matchday=[MatchdayStats.model_validate(day) for day in gg_by_matchday(matches)],
-        teams=[TeamStats.model_validate(team) for team in league_team_stats(matches)],
+        teams=[
+            _with_slug(TeamStats.model_validate(team), slugs) for team in league_team_stats(matches)
+        ],
+    )
+
+
+def _with_slug(team: TeamStats, slugs: Mapping[str, str]) -> TeamStats:
+    """The team with its slug, validated (model_copy would skip the slug pattern)."""
+    return TeamStats.model_validate({**team.model_dump(), "slug": slugs[team.team]})
+
+
+def _matches_file(
+    league: League, season: str, matches: Sequence[Match], slugs: Mapping[str, str]
+) -> MatchesFile:
+    return MatchesFile(
+        league=LeagueRef(code=league, name=league.display_name),
+        season=season,
+        matches=[
+            MatchRecord(
+                date=m.date,
+                kickoff=m.kickoff.strftime("%H:%M") if m.kickoff is not None else None,
+                matchday=matchday,
+                home=MatchSide(slug=slugs[m.home_team], name=m.home_team),
+                away=MatchSide(slug=slugs[m.away_team], name=m.away_team),
+                home_goals=m.home_goals,
+                away_goals=m.away_goals,
+                is_gg=m.is_gg,
+            )
+            for m, matchday in match_matchdays(matches)
+        ],
     )
 
 
@@ -478,6 +566,7 @@ def _write(path: Path, model: BaseModel) -> Path:
 _SCHEMA_MODELS: Final[dict[str, type[BaseModel]]] = {
     "index.schema.json": IndexFile,
     "league.schema.json": LeagueFile,
+    "matches.schema.json": MatchesFile,
     "findings.schema.json": FindingsFile,
 }
 

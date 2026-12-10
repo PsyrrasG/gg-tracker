@@ -189,8 +189,13 @@ def runs(outcomes: Sequence[Outcome]) -> list[Run]:
 
 
 def chronological(matches: Sequence[Match]) -> list[Match]:
-    """Matches ordered by date, then kickoff time (a missing kickoff sorts first)."""
-    return sorted(matches, key=lambda m: (m.date, m.kickoff or dt.time.min))
+    """Matches ordered by date, then kickoff time (a missing kickoff sorts first), then
+    home and away team, so simultaneous kickoffs have a fixed order whatever the input
+    order. (A team plays once per kickoff, so the tie-break never reorders a team's own
+    matches.)"""
+    return sorted(
+        matches, key=lambda m: (m.date, m.kickoff or dt.time.min, m.home_team, m.away_team)
+    )
 
 
 def _sides(match: Match) -> tuple[str, str]:

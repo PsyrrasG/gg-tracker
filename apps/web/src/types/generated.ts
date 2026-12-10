@@ -27,6 +27,7 @@ export interface SiteData {
   findings: FindingsFile;
   index: IndexFile;
   league: LeagueFile;
+  matches: MatchesFile;
 }
 /**
  * findings.json: does a streak make a goal "due"? Rates over completed seasons.
@@ -309,6 +310,10 @@ export interface LeagueIndexEntry {
    * Path of the league file, relative to index.json.
    */
   file: string;
+  /**
+   * Path of the league's matches file, relative to index.json.
+   */
+  matches_file?: string | null;
 }
 /**
  * leagues/{code}.json: one league's season so far.
@@ -412,6 +417,7 @@ export interface MatchdayStats {
  */
 export interface TeamStats {
   team: string;
+  slug?: string | null;
   all: VenueStats;
   home: VenueStats;
   away: VenueStats;
@@ -471,4 +477,55 @@ export interface LastMatch {
   venue: Venue;
   goals_for: number;
   goals_against: number;
+}
+/**
+ * matches/{code}.json: every played match of one league's season, oldest first.
+ *
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "MatchesFile".
+ */
+export interface MatchesFile {
+  schema_version?: 1;
+  league: LeagueRef;
+  season: string;
+  /**
+   * Sorted by date, then kickoff time.
+   */
+  matches: MatchRecord[];
+}
+/**
+ * One played match, full time.
+ *
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "MatchRecord".
+ */
+export interface MatchRecord {
+  date: string;
+  /**
+   * Kickoff as "HH:MM" UK time, as football-data.co.uk gives it; None if unknown.
+   */
+  kickoff: string | null;
+  /**
+   * Matchday derived from game order (ADR-0003).
+   */
+  matchday: number;
+  home: MatchSide;
+  away: MatchSide;
+  home_goals: number;
+  away_goals: number;
+  /**
+   * Both teams scored.
+   */
+  is_gg: boolean;
+}
+/**
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "MatchSide".
+ */
+export interface MatchSide {
+  /**
+   * URL slug for the team, unique within its league (ADR-0009).
+   */
+  slug: string;
+  name: string;
 }

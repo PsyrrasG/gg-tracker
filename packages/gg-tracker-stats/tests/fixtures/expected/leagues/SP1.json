@@ -172,6 +172,7 @@
   "teams": [
     {
       "team": "Alaves",
+      "slug": "alaves",
       "all": {
         "matches": 14,
         "gg": 9,
@@ -251,6 +252,7 @@
     },
     {
       "team": "Ath Bilbao",
+      "slug": "ath-bilbao",
       "all": {
         "matches": 13,
         "gg": 6,
@@ -330,6 +332,7 @@
     },
     {
       "team": "Ath Madrid",
+      "slug": "ath-madrid",
       "all": {
         "matches": 15,
         "gg": 7,
@@ -409,6 +412,7 @@
     },
     {
       "team": "Barcelona",
+      "slug": "barcelona",
       "all": {
         "matches": 15,
         "gg": 11,
@@ -488,6 +492,7 @@
     },
     {
       "team": "Betis",
+      "slug": "betis",
       "all": {
         "matches": 14,
         "gg": 7,
@@ -567,6 +572,7 @@
     },
     {
       "team": "Celta",
+      "slug": "celta",
       "all": {
         "matches": 14,
         "gg": 6,
@@ -646,6 +652,7 @@
     },
     {
       "team": "Elche",
+      "slug": "elche",
       "all": {
         "matches": 14,
         "gg": 8,
@@ -725,6 +732,7 @@
     },
     {
       "team": "Espanol",
+      "slug": "espanol",
       "all": {
         "matches": 14,
         "gg": 7,
@@ -804,6 +812,7 @@
     },
     {
       "team": "Getafe",
+      "slug": "getafe",
       "all": {
         "matches": 14,
         "gg": 4,
@@ -883,6 +892,7 @@
     },
     {
       "team": "La Coruna",
+      "slug": "la-coruna",
       "all": {
         "matches": 14,
         "gg": 11,
@@ -962,6 +972,7 @@
     },
     {
       "team": "Levante",
+      "slug": "levante",
       "all": {
         "matches": 14,
         "gg": 9,
@@ -1041,6 +1052,7 @@
     },
     {
       "team": "Malaga",
+      "slug": "malaga",
       "all": {
         "matches": 14,
         "gg": 9,
@@ -1120,6 +1132,7 @@
     },
     {
       "team": "Osasuna",
+      "slug": "osasuna",
       "all": {
         "matches": 14,
         "gg": 7,
@@ -1199,6 +1212,7 @@
     },
     {
       "team": "Real Madrid",
+      "slug": "real-madrid",
       "all": {
         "matches": 15,
         "gg": 9,
@@ -1278,6 +1292,7 @@
     },
     {
       "team": "Santander",
+      "slug": "santander",
       "all": {
         "matches": 14,
         "gg": 10,
@@ -1357,6 +1372,7 @@
     },
     {
       "team": "Sevilla",
+      "slug": "sevilla",
       "all": {
         "matches": 14,
         "gg": 10,
@@ -1436,6 +1452,7 @@
     },
     {
       "team": "Sociedad",
+      "slug": "sociedad",
       "all": {
         "matches": 15,
         "gg": 10,
@@ -1515,6 +1532,7 @@
     },
     {
       "team": "Valencia",
+      "slug": "valencia",
       "all": {
         "matches": 14,
         "gg": 5,
@@ -1594,6 +1612,7 @@
     },
     {
       "team": "Vallecano",
+      "slug": "vallecano",
       "all": {
         "matches": 13,
         "gg": 8,
@@ -1673,6 +1692,7 @@
     },
     {
       "team": "Villarreal",
+      "slug": "villarreal",
       "all": {
         "matches": 14,
         "gg": 9,

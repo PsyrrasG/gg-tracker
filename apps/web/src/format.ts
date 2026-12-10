@@ -68,6 +68,19 @@ export function scoreLabel(match: LastMatch): string {
   return `${match.goals_for}–${match.goals_against}`;
 }
 
+const matchDateFormat = new Intl.DateTimeFormat("en-GB", {
+  weekday: "short",
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+});
+
+/** A match date ("2026-12-02") as "Wed 2 Dec"; the raw text if it doesn't parse. */
+export function matchDate(isoDate: string): string {
+  const date = new Date(`${isoDate}T00:00:00Z`);
+  return Number.isNaN(date.getTime()) ? isoDate : matchDateFormat.format(date);
+}
+
 const updatedFormat = new Intl.DateTimeFormat("en-GB", {
   dateStyle: "medium",
   timeStyle: "short",

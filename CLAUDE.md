@@ -50,7 +50,8 @@ then static JSON, which the web app and the MCP server read. A hosted MCP server
 in Docker is an optional later stage.
 
 **Where the data lives (ADR-0006):** the published JSON is on the orphan **`data`
-branch** (`index.json`, `leagues/*.json`, `findings.json`, `README.md`; no code), never
+branch** (`index.json`, `leagues/*.json`, `matches/*.json`, `findings.json`, `README.md`;
+no code), never
 on `main`. `findings.json` (ADR-0008) is built from every completed season since
 2010-11; the workflow keeps those CSVs in `actions/cache`.
 `update-data.yml` writes it on Mon, Tue and Fri at 06:17 UTC and commits only when the data

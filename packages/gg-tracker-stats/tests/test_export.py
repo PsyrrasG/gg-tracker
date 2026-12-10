@@ -2,7 +2,7 @@
 
 import json
 import random
-from datetime import UTC, date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import cast
 
@@ -29,10 +29,16 @@ GENERATED_AT = datetime(2026, 12, 8, tzinfo=UTC)
 SEASON = "2026-27"
 REGENERATE = "uv run gg-tracker schemas"
 
-FILES = ["index.json", *(f"leagues/{league.value}.json" for league in League)]
-SCHEMA_FOR = {"index.json": "index.schema.json"} | {
-    f"leagues/{league.value}.json": "league.schema.json" for league in League
-}
+FILES = [
+    "index.json",
+    *(f"leagues/{league.value}.json" for league in League),
+    *(f"matches/{league.value}.json" for league in League),
+]
+SCHEMA_FOR = (
+    {"index.json": "index.schema.json"}
+    | {f"leagues/{league.value}.json": "league.schema.json" for league in League}
+    | {f"matches/{league.value}.json": "matches.schema.json" for league in League}
+)
 
 JsonObject = dict[str, object]
 
@@ -117,7 +123,12 @@ def test_schema_rejects_a_different_version_or_a_missing_field(exported: Path) -
 
 def test_committed_schemas_match_the_models() -> None:
     documents = schema_documents()
-    assert sorted(documents) == ["findings.schema.json", "index.schema.json", "league.schema.json"]
+    assert sorted(documents) == [
+        "findings.schema.json",
+        "index.schema.json",
+        "league.schema.json",
+        "matches.schema.json",
+    ]
     for name, text in documents.items():
         committed = (SCHEMAS / name).read_text(encoding="utf-8")
         assert committed == text, f"schemas/{name} is out of date; run `{REGENERATE}`"
@@ -180,6 +191,7 @@ def test_index_contents(tmp_path: Path) -> None:
             "matches": 3,
             "last_date": "2026-08-15",
             "file": "leagues/E0.json",
+            "matches_file": "matches/E0.json",
         }
     ]
 
@@ -201,7 +213,8 @@ def test_league_file_layout_and_full_precision(tmp_path: Path) -> None:
     assert alpha_all["goals_against_per_match"] == 1 / 3
     assert '"goals_against_per_match": 0.3333333333333333' in text
     assert '"goals_per_match": 0.3333333333333333' in text
-    assert list(teams[0]) == ["team", "all", "home", "away", "last_match"]
+    assert list(teams[0]) == ["team", "slug", "all", "home", "away", "last_match"]
+    assert [t["slug"] for t in teams] == ["alpha", "bravo", "corum"]
 
 
 def test_text_format(tmp_path: Path) -> None:
@@ -267,3 +280,94 @@ def test_schema_type_names_are_the_agreed_contract_names() -> None:
         "Venue",
         "VenueStats",
     ]
+
+
+# --- matches/{code}.json ----------------------------------------------------------------
+
+
+def test_matches_file_lists_every_match_in_order_with_matchdays(tmp_path: Path) -> None:
+    matches = [
+        Match(
+            league=League.E0,
+            season=SEASON,
+            date=date(2026, 8, 8),
+            kickoff=time(17, 30),
+            home_team="Nott'm Forest",
+            away_team="Alpha",
+            home_goals=2,
+            away_goals=1,
+        ),
+        Match(
+            league=League.E0,
+            season=SEASON,
+            date=date(2026, 8, 8),
+            kickoff=time(12, 30),
+            home_team="Bravo",
+            away_team="Çorum",
+            home_goals=0,
+            away_goals=0,
+        ),
+        m(14, "Alpha", "Bravo", 1, 1),
+    ]
+    export_site({League.E0: matches}, SEASON, tmp_path, GENERATED_AT)
+    data = load_json(tmp_path / "matches/E0.json")
+    assert list(data) == ["schema_version", "league", "season", "matches"]
+    assert data["league"] == {"code": "E0", "name": "Premier League"}
+    rows = cast(list[JsonObject], data["matches"])
+    assert rows == [
+        {
+            "date": "2026-08-08",
+            "kickoff": "12:30",
+            "matchday": 1,
+            "home": {"slug": "bravo", "name": "Bravo"},
+            "away": {"slug": "corum", "name": "Çorum"},
+            "home_goals": 0,
+            "away_goals": 0,
+            "is_gg": False,
+        },
+        {
+            "date": "2026-08-08",
+            "kickoff": "17:30",
+            "matchday": 1,
+            "home": {"slug": "nottm-forest", "name": "Nott'm Forest"},
+            "away": {"slug": "alpha", "name": "Alpha"},
+            "home_goals": 2,
+            "away_goals": 1,
+            "is_gg": True,
+        },
+        {
+            "date": "2026-08-15",
+            "kickoff": None,
+            "matchday": 2,
+            "home": {"slug": "alpha", "name": "Alpha"},
+            "away": {"slug": "bravo", "name": "Bravo"},
+            "home_goals": 1,
+            "away_goals": 1,
+            "is_gg": True,
+        },
+    ]
+    league = load_json(tmp_path / "leagues/E0.json")
+    slugs = {t["team"]: t["slug"] for t in cast(list[JsonObject], league["teams"])}
+    assert slugs["Nott'm Forest"] == "nottm-forest"
+
+
+def test_golden_matches_agree_with_the_league_files() -> None:
+    """Every team's last 5 and played count in leagues/ follow from matches/."""
+    for league in League:
+        teams = cast(
+            list[JsonObject], load_json(EXPECTED / f"leagues/{league.value}.json")["teams"]
+        )
+        rows = cast(
+            list[JsonObject], load_json(EXPECTED / f"matches/{league.value}.json")["matches"]
+        )
+        for team in teams:
+            mine = [
+                r
+                for r in rows
+                if team["slug"]
+                in (cast(JsonObject, r["home"])["slug"], cast(JsonObject, r["away"])["slug"])
+            ]
+            stats = cast(JsonObject, team["all"])
+            assert len(mine) == stats["matches"], team["team"]
+            last5 = ["GG" if r["is_gg"] else "NG" for r in reversed(mine)][:5]
+            assert last5 == stats["last5"], team["team"]

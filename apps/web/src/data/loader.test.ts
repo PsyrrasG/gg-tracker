@@ -6,6 +6,8 @@ import {
   loadFindings,
   loadIndex,
   loadLeague,
+  loadMatches,
+  loadTeamPage,
   SCHEMA_VERSION,
 } from "./loader.ts";
 
@@ -151,5 +153,35 @@ describe("loadFindings", () => {
   it("reports a findings.json that isn't there yet as unpublished", async () => {
     stubFetch("Not found", 404);
     expect((await failure(loadFindings())).kind).toBe("unpublished");
+  });
+});
+
+describe("team pages", () => {
+  it("loads the index, league and matches files together", async () => {
+    const fetch = stubGoldenFetch();
+    const data = await loadTeamPage("E0", "nottm-forest");
+    expect(data.team?.team).toBe("Nott'm Forest");
+    expect(data.matches.matches.length).toBe(data.league.overview.matches);
+    const urls = fetch.mock.calls.map(([url]) => url.split("/data/")[1]);
+    expect(urls.sort()).toEqual(["index.json", "leagues/E0.json", "matches/E0.json"]);
+  });
+
+  it("returns no team for an unknown slug instead of failing", async () => {
+    stubGoldenFetch();
+    const data = await loadTeamPage("E0", "real-madrid");
+    expect(data.team).toBeNull();
+    expect(data.slug).toBe("real-madrid");
+  });
+
+  it("rejects an unknown league with a 404", async () => {
+    stubGoldenFetch();
+    const error: unknown = await loadTeamPage("XX", "arsenal").catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(Response);
+    expect((error as Response).status).toBe(404);
+  });
+
+  it("checks the matches file's shape", async () => {
+    stubFetch(JSON.stringify({ schema_version: SCHEMA_VERSION, matches: "none" }));
+    expect((await failure(loadMatches("E0"))).kind).toBe("parse");
   });
 });
