@@ -209,7 +209,9 @@ only when the data changed), and CI blocks bad PRs.
       publishing, an approval per environment, attestations and a smoke test. CI builds
       and checks both packages on PRs ([ADR-0012](adr/0012-release-process.md),
       [RELEASING.md](RELEASING.md))
-- [ ] First release published: TestPyPI rehearsal, then PyPI (stats, then mcp)
+- [x] First release published (2026-12-10): TestPyPI rehearsal, then PyPI, stats first:
+      [gg-tracker-stats 0.1.0](https://pypi.org/project/gg-tracker-stats/0.1.0/) and
+      [gg-tracker-mcp 0.1.0](https://pypi.org/project/gg-tracker-mcp/0.1.0/)
 - [x] README section on install and config for Claude Desktop and Claude Code
 
 **Done when:** `uvx gg-tracker-mcp` (or similar) works in Claude, and the evals pass.
