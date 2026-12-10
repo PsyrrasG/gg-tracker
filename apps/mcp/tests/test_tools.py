@@ -32,7 +32,7 @@ async def test_list_leagues(store: DataStore) -> None:
         (League.D1, "Bundesliga"),
     ]
     assert out.data_updated.endswith("Z")
-    assert "football-data.co.uk" in out.source
+    assert out.source == "Match data: football-data.co.uk."
 
 
 async def test_league_overview(store: DataStore) -> None:

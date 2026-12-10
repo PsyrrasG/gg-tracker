@@ -105,4 +105,5 @@ async def test_descriptions_stay_honest(client: Client) -> None:
     for t in texts:
         assert not DUE.search(t.replace('say a team is "due"', "")), t
     assert "not betting advice" in INSTRUCTIONS
-    assert "football-data.co.uk" in INSTRUCTIONS
+    credit = "Data: football-data.co.uk. For gambling support: https://www.begambleaware.org/"
+    assert credit in INSTRUCTIONS.splitlines()
