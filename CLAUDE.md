@@ -112,6 +112,9 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
 | Web install / dev    | `pnpm install && pnpm dev` (http://localhost:5173/gg-tracker/) |
 | Web lint / types     | `pnpm lint` (Biome; fix: `pnpm --filter gg-tracker-web format`) and `pnpm typecheck` |
 | Web tests / build    | `pnpm test && pnpm build` |
+| Bundle budget        | `pnpm --filter gg-tracker-web size` (after `pnpm build`; budget in `apps/web/bundle-budget.json`) |
+| E2E + axe (a11y)     | `pnpm e2e` (builds `dist-e2e/`, stages the golden fixtures with `stage_site_data.py`, runs Playwright on `vite preview` :4173; ADR-0010). First time: `pnpm --filter gg-tracker-web exec playwright install chromium` |
+| OG image             | `pnpm --filter gg-tracker-web og:image` (renders `apps/web/assets/og-image.svg` to `public/og.png`) |
 | Deploy site (Pages)  | `gh workflow run pages.yml` (live: https://psyrrasg.github.io/gg-tracker/) |
 | Run MCP server       | *to be added*                   |
 

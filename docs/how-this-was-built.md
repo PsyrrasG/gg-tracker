@@ -529,7 +529,7 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 ---
 
-## Stage 3: React site on GitHub Pages (in progress)
+## Stage 3: React site on GitHub Pages
 
 ### Step 3.1: scaffolding `apps/web` (2026-12-09)
 
@@ -860,6 +860,58 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 #### My notes
 
 <!-- Your own reflections on step 3.5b. -->
+
+### Step 3.6: polish (2026-12-10)
+
+#### What was built
+
+- **Browser e2e tests** (`apps/web/e2e`, Playwright, Chromium only) against `vite
+  preview` of a production build. The golden fixtures are staged into `dist-e2e/data/`
+  by the same `stage_site_data.py` the Pages deploy uses (ADR-0010). The journeys:
+  `/` → E0, sorting by current run writes the URL, switching league keeps the sort,
+  team and opponent links, the findings sections, and unknown league and team. Every page
+  is scanned with axe (WCAG 2.1 A/AA) and fails on any violation. There is a new `e2e`
+  job in `ci.yml`, which uploads the HTML report on failure.
+- **Bundle budget**: `scripts/bundle-budget.ts` measures gzip sizes of the entry JS,
+  the largest lazy chunk, all JS and the CSS against `bundle-budget.json`. The budget
+  is today's sizes + 10 %: 121 / 118 / 254 / 4.6 kB → 134 / 130 / 280 / 6 kB. It runs
+  in the `web` job and writes its table to the job summary.
+- **Recharts check**: the sourcemaps show Recharts only in lazy chunks, never in the
+  entry chunk, and only the parts we use (BarChart, LineChart, Bar, Line, ErrorBar,
+  axes, grid, ReferenceLine). Most of the 118 kB chunk is Recharts 3's own runtime
+  (redux-toolkit, immer, react-redux, decimal.js, d3), not unused charts.
+- **Titles and previews**: React 19's native `<title>` gives each route its own title.
+  `index.html` has static Open Graph and Twitter tags (crawlers don't run JS, and hash
+  routes share one URL), a 1200×630 `og.png` rendered from an SVG with Playwright's
+  Chromium (`pnpm og:image`, so no image library), and an SVG favicon.
+- **README** rewritten, with a screenshot and a Mermaid architecture diagram.
+
+#### How Claude Code was used
+
+- **Plan first, then sizes before the budget.** Claude measured a fresh build and
+  read the sourcemaps before writing any budget. The owner then chose the numbers.
+- **The dependencies were asked for up front**, and kept to the two expected ones.
+  Playwright also renders the OG image, so no image tool was needed.
+- **The pinned Playwright MCP** took the README screenshot from the e2e preview and
+  checked the per-route title in a real browser.
+
+#### What went wrong
+
+1. **axe failed on its first run, rightly.** Five sort buttons had an `aria-label`
+   that didn't contain their visible header ("w/o scoring" vs "Matches in a row without
+   scoring", and "Opponent and score" vs "Last match (date)"). That breaks WCAG 2.5.3:
+   a voice-control user saying the visible words couldn't reach them. The labels now
+   start with the visible text, and a Vitest test checks every sort button.
+2. **A too-loose locator.** "The first link in the section with the Results heading"
+   matched the back link of the page's outer section. The test now targets the
+   `Results` region's table.
+3. **A guessed test value again.** The unknown-team unit test uses La Liga, not the
+   Premier League, so its expected title was wrong at first.
+4. **Biome lints SVGs.** Both new SVGs needed a `<title>` (`noSvgWithoutTitle`).
+
+#### My notes
+
+<!-- Your own reflections on step 3.6. -->
 
 ---
 
