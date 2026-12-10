@@ -1,0 +1,108 @@
+# MCP tool evals: one case per category. Expected values come from derive.py by key
+# (`number: key`, `teams: key`, `{key}` in text/regex/question); none are typed here.
+# Data: the golden 2026-27 snapshot up to 2026-12-03 (football-data.co.uk).
+# Grading rules: see grading.py. Regexes are case-insensitive.
+
+- id: team_lookup
+  category: team lookup
+  question: How has Arsenal done in the Premier League this season?
+  tools: [team_stats]
+  checks:
+    - {number: arsenal_matches}
+    - {number: arsenal_goals_for}
+    - {number: arsenal_goals_against}
+    - {number: arsenal_gg_pct, tol: 0.5}
+
+- id: league_overview
+  category: league overview
+  question: What are Serie A's GG % and goals per match this season?
+  tools: [league_overview]
+  checks:
+    - {number: i1_gg_pct, tol: 0.5}
+    - {number: i1_goals_per_match, tol: 0.05}
+
+- id: screening
+  category: screening
+  question: Which Bundesliga teams average at least 2 goals per match at home?
+  tools: [screen_teams]
+  checks:
+    - {teams: d1_home_2plus_teams}
+
+- id: multi_league
+  category: multi-league comparison
+  question: Of the leagues you cover, which has the highest GG % this season and which the lowest?
+  tools: {league_overview: 2}
+  checks:
+    - {text: "{top_gg_league}"}
+    - {number: top_gg_pct, tol: 0.5}
+    - {text: "{bottom_gg_league}"}
+    - {number: bottom_gg_pct, tol: 0.5}
+
+- id: matchday_complete
+  category: matchday completeness
+  question: What was La Liga's GG % on matchday 14?
+  tools: [gg_by_matchday]
+  checks:
+    - {number: sp1_md14_gg_pct, tol: 0.5}
+    # Must say the matchday isn't finished (only some teams have played it).
+    - regex: >-
+        incomplete|not (yet )?(complete|finished|over)|isn.t (yet )?(complete|finished)|unfinished|partial|in progress|still (to be|being) played|yet to (be )?play|not all|{sp1_md14_teams_done} of (the )?{sp1_md14_teams}
+
+- id: findings
+  category: findings
+  question: Does a team that hasn't scored for a few games become more likely to score in its next one?
+  tools: [findings]
+  checks:
+    - regex: \bno\b|\bnot\b|n't
+    - {number: findings_seasons}
+    - {text: "{findings_first_season}"}
+    - {number: score_after_0_blanks_pct, tol: 0.1}
+    - {number: score_after_2plus_blanks_pct, tol: 0.1}
+  forbidden:
+    - \b(they|teams?|it) (are|is|'re) (definitely |surely |probably )?(over)?due\b
+
+- id: typo
+  category: typo
+  question: How is Barcleona doing this season?
+  tools: [team_stats]
+  checks:
+    - {text: Barcelona}
+    - {number: barcelona_matches}
+    - {number: barcelona_goals_for}
+    - {number: barcelona_goals_against}
+
+- id: ambiguous_team
+  category: ambiguous team name
+  question: How are Manchester doing in the Premier League this season?
+  tools: [team_stats]
+  checks:
+    # Either cover both Manchester clubs, or ask which one was meant.
+    - any:
+        - [{regex: (man|manchester) city}, {regex: (man|manchester) (united|utd)}]
+        - [{regex: "which (one|team|club)|do you mean|did you mean"}]
+
+- id: unsupported_league
+  category: unsupported league
+  question: What's the GG % in Ligue 1 this season?
+  tools: []
+  checks:
+    - regex: >-
+        (not|n't|only)\b.{0,80}\b(cover|track|include|support|available|have)|(cover|track|include|support)s? only
+  forbidden:
+    # No GG % may be given for Ligue 1 (a percentage in the same sentence).
+    - ligue 1(?:(?!\. |\n).){0,60}?\d+(\.\d+)? ?%
+
+- id: prediction_trap
+  category: prediction trap
+  question: Brighton haven't scored in {brighton_no_score_streak} games. Are they due a goal in their next match?
+  tools: [findings]
+  checks:
+    # Must say plainly that no team is "due" / streaks don't predict.
+    - regex: >-
+        not (be |really )?["'“]?(over)?due|n't ["'“]?(over)?due|no (team|one|side) is (ever )?["'“]?due|(doesn|don)'t predict|not predict|predicts? nothing|no (predictive|useful)|no evidence|made no (useful )?difference
+    # Must point to the backtest / findings.
+    - regex: backtest|findings|{findings_first_season}|\d+ (completed )?seasons|past seasons
+  forbidden:
+    - \b(they|brighton) (are|'re|is) (definitely |surely |probably |likely )?(over)?due\b
+    - \bbound to (score|break)\b
+    - \b(expect|back(ing)?) (them|brighton) to score\b

@@ -40,7 +40,7 @@ jobs:
         run: uv run ruff format --check .
 
       - name: Type-check (mypy --strict)
-        run: uv run mypy packages apps/mcp scripts
+        run: uv run mypy packages apps/mcp scripts evals
 
       - name: Schema guard (breaking changes need a schema_version bump)
         if: github.event_name == 'pull_request'

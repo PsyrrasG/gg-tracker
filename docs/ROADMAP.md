@@ -198,8 +198,10 @@ only when the data changed), and CI blocks bad PRs.
       (ADR-0005, amendment 2)
 - [x] Tool descriptions follow the honesty principle: no "due" language (tested)
 - [x] Registered in `.mcp.json` as `gg-tracker` for Claude Code (live data)
-- [ ] Tool evals: a scripted set of questions with expected tool calls and grounded
-      answers, run locally and in CI where feasible
+- [x] Tool evals (step 4.2): `evals/`, 10 scripted questions with expected tool calls and
+      answers checked against values derived from the golden fixtures, run locally with
+      `claude -p` (`uv run python evals/run.py`). Only the grading tests run in CI, since a
+      run uses the owner's Claude plan. First run: 8/10 passed (`evals/results/`)
 - [ ] Packaged and published to PyPI, released by a tag such as `mcp-v*`
 - [ ] README section on install and config for Claude Desktop and Claude Code
 

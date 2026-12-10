@@ -976,6 +976,52 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 <!-- Your own reflections on step 4.1. -->
 
+### Step 4.2: tool evals (2026-12-10)
+
+#### What was built
+
+- **`evals/`:** 10 scripted questions, one per category. They cover a team lookup, a league
+  overview, screening, a multi-league comparison, an incomplete matchday, the findings, a
+  typo, an ambiguous name, an unsupported league and a prediction trap.
+- **Expected values from code:** `derive.py` reads every expected number, team list and
+  name from the golden fixtures. `cases.yaml` refers to them by key.
+- **`run.py`:** runs each case with `claude -p` (Haiku by default). Only the gg-tracker
+  server is loaded, there are no built-in tools, and it reads a temp copy of the golden
+  data.
+- **`grading.py`:** grades deterministically. It checks that the expected tools were
+  called, numbers are within a tolerance, names and wording are present, and no forbidden
+  phrase appears.
+- **Tests and report:** the grading is unit-tested with no Claude calls. The first report
+  is in `evals/results/2026-12-10.md`.
+
+#### How Claude Code was used
+
+- **Planned first.** The cases and their derived values were shown to the owner and
+  approved before the runner was written.
+- **Read the flags from `claude --help`** instead of guessing them. That showed there is no
+  max-turns flag, so the runner counts turns itself. It also showed that `--bare` accepts
+  only an API key, which rules it out on a Pro plan.
+- **Ran one case before the full run** to check that the flags work.
+
+#### What went wrong
+
+1. **The first run passed 8 of 10 cases, with every tool chosen correctly.** The findings
+   answer left out the season span (2010-11 to 2025-26). The prediction-trap answer was
+   honest, but the grader's regex missed the wording "made no real difference", so that
+   failure is the grader's.
+2. **Input tokens looked tiny (6).** The stream's `input_tokens` excludes cache reads, so
+   the report now adds those in.
+3. **The model added an unsupported cause.** One answer said Brighton's NG runs come from
+   winning without conceding "rather than a shortage of chances". The data has no
+   chances or xG figures, and the graders didn't catch it.
+4. **A wrong assumption about PyYAML.** It was said to be installed already through
+   another package, but it wasn't. It is now an explicit dev dependency, with
+   `types-pyyaml` for mypy.
+
+#### My notes
+
+<!-- Your own reflections on step 4.2. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used
