@@ -913,6 +913,69 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 <!-- Your own reflections on step 3.6. -->
 
+## Stage 4: MCP server and tool evals (in progress)
+
+### Step 4.1: the MCP server (2026-12-10)
+
+#### What was built
+
+- **`apps/mcp`** is a new uv workspace member (`gg-tracker-mcp`, import
+  `gg_tracker_mcp`, console script `gg-tracker-mcp`), with seven read-only tools and
+  two resources over stdio (ADR-0011).
+- **The data layer** (`data.py`, `source.py`):
+  - It has a fixed source, the live site's `data/`. The only override is
+    `GG_TRACKER_DATA_URL`, limited to localhost and local files.
+  - Paths are built from the `League` enum.
+  - httpx uses timeouts, no redirects and a size limit, with a 5-minute in-memory cache.
+  - Errors are friendly: unreachable site, not yet published, invalid JSON, wrong format,
+    another `schema_version`.
+- **A tolerant reader.** Files are parsed with the exporter's own strict models via
+  `model_validate(..., extra="ignore")`, so unknown fields are ignored at any depth and no
+  model is duplicated. ADR-0005 amendment 2 records the rule: producers strict,
+  consumers ignore unknown fields.
+- **The tools** (`tools.py`) are plain async functions with Pydantic output models.
+  `server.py` wires them to `MCPServer` with typed, bounded arguments, read-only
+  annotations, and docstrings written for the model. `findings` uses the same verdict
+  logic as the site's findings page.
+- **Team matching** handles case, accents, punctuation and long forms ("Manchester City"
+  → "Man City"). An unclear name gets "Did you mean" suggestions instead of a guess.
+- **Tests (89):** source rules, data parsing, cache and HTTP errors through a mocked
+  transport, team matching, every tool against the golden fixtures, output size, no
+  "due" claims, and an in-memory MCP client session that lists and calls everything.
+- **`.mcp.json`** registers the server for Claude Code against the live data.
+
+#### How Claude Code was used
+
+- **Plan first, two decisions for the owner.** ADR 0008 was taken (so this is 0011),
+  and the owner chose the tolerant reader now rather than at PyPI time.
+- **Read the installed SDK before writing code.** `mcp` 2.x renamed FastMCP to
+  `MCPServer`. The source also showed the documented way to return compact text with an
+  output schema (`Annotated[CallToolResult, Model]`) and which exceptions pass their
+  message to the client.
+- **Checked Pydantic before planning lenient models.** 2.14's `model_validate(...,
+  extra="ignore")` reaches nested models, which made a second set of models unnecessary.
+- **Tried it for real.** The console script ran over stdio against the fixtures and the
+  live site, and from another directory exactly as `.mcp.json` starts it.
+
+#### What went wrong
+
+1. **A guessed MCP Inspector version** went into the README and was corrected from
+   `npm view`.
+2. **A resource error was swallowed.** A plain `ValueError` in a resource became the
+   SDK's generic "Error creating resource". The SDK only forwards `ResourceError` /
+   `ResourceNotFoundError` messages, so resources use those now.
+3. **Untyped JSON in tests** failed `mypy --strict`. Then a second `conftest.py` gave
+   mypy two modules named `conftest`. The MCP tests are now a package (`tests/__init__.py`)
+   with a typed `mcp_golden` helper, and expected values come through the exporter's
+   models.
+4. **A permissions edit was blocked.** Allow-listing the new tools in
+   `.claude/settings.json` was stopped by the auto-mode classifier. It's left for the
+   owner to decide.
+
+#### My notes
+
+<!-- Your own reflections on step 4.1. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used
