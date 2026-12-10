@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PsyrrasG/gg-tracker/blob/main/schemas/matches.schema.json",
+  "$defs": {
+    "League": {
+      "description": "The four leagues we track, keyed by their football-data.co.uk division code.",
+      "enum": [
+        "E0",
+        "SP1",
+        "I1",
+        "D1"
+      ],
+      "title": "League",
+      "type": "string"
+    },
+    "LeagueRef": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/League",
+          "description": "football-data.co.uk division code."
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "name"
+      ],
+      "title": "LeagueRef",
+      "type": "object"
+    },
+    "MatchRecord": {
+      "additionalProperties": false,
+      "description": "One played match, full time.",
+      "properties": {
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "kickoff": {
+          "anyOf": [
+            {
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Kickoff as \"HH:MM\" UK time, as football-data.co.uk gives it; None if unknown.",
+          "title": "Kickoff"
+        },
+        "matchday": {
+          "description": "Matchday derived from game order (ADR-0003).",
+          "minimum": 1,
+          "title": "Matchday",
+          "type": "integer"
+        },
+        "home": {
+          "$ref": "#/$defs/MatchSide"
+        },
+        "away": {
+          "$ref": "#/$defs/MatchSide"
+        },
+        "home_goals": {
+          "minimum": 0,
+          "title": "Home Goals",
+          "type": "integer"
+        },
+        "away_goals": {
+          "minimum": 0,
+          "title": "Away Goals",
+          "type": "integer"
+        },
+        "is_gg": {
+          "description": "Both teams scored.",
+          "title": "Is Gg",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "date",
+        "kickoff",
+        "matchday",
+        "home",
+        "away",
+        "home_goals",
+        "away_goals",
+        "is_gg"
+      ],
+      "title": "MatchRecord",
+      "type": "object"
+    },
+    "MatchSide": {
+      "additionalProperties": false,
+      "properties": {
+        "slug": {
+          "description": "URL slug for the team, unique within its league (ADR-0009).",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "Slug",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "slug",
+        "name"
+      ],
+      "title": "MatchSide",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "matches/{code}.json: every played match of one league's season, oldest first.",
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "league": {
+      "$ref": "#/$defs/LeagueRef"
+    },
+    "season": {
+      "title": "Season",
+      "type": "string"
+    },
+    "matches": {
+      "description": "Sorted by date, then kickoff time.",
+      "items": {
+        "$ref": "#/$defs/MatchRecord"
+      },
+      "title": "Matches",
+      "type": "array"
+    }
+  },
+  "required": [
+    "league",
+    "season",
+    "matches"
+  ],
+  "title": "MatchesFile",
+  "type": "object"
+}

@@ -5,6 +5,7 @@ import {
   leagueGoalsPerMatch,
   leaguePct,
   MISSING,
+  matchDate,
   opponentLabel,
   perMatch,
   runKey,
@@ -87,5 +88,13 @@ describe("runKey", () => {
 
   it("has no key for a missing run", () => {
     expect(runKey(null)).toBeNull();
+  });
+});
+
+describe("matchDate", () => {
+  it("shows weekday, day and month, in UTC", () => {
+    expect(matchDate("2026-12-02")).toBe("Wed 2 Dec");
+    expect(matchDate("2026-08-21")).toBe("Fri 21 Aug");
+    expect(matchDate("not a date")).toBe("not a date");
   });
 });

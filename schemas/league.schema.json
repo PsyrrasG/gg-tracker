@@ -285,6 +285,20 @@
           "title": "Team",
           "type": "string"
         },
+        "slug": {
+          "anyOf": [
+            {
+              "description": "URL slug for the team, unique within its league (ADR-0009).",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Slug"
+        },
         "all": {
           "$ref": "#/$defs/VenueStats"
         },

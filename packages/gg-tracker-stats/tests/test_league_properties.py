@@ -75,3 +75,19 @@ def test_complete_matchdays_are_a_prefix(season: list[Match]) -> None:
     first_incomplete = flags.index(False) if False in flags else len(flags)
     assert all(flags[:first_incomplete])
     assert not any(flags[first_incomplete:])
+
+
+@given(seasons)
+def test_match_matchdays_agree_with_gg_by_matchday(season: list[Match]) -> None:
+    """One derivation: per-match matchdays add up to the chart's per-matchday counts."""
+    from collections import Counter
+
+    from gg_tracker_stats.stats.league import match_matchdays
+
+    pairs = match_matchdays(season)
+    assert Counter(repr(m) for m, _ in pairs) == Counter(repr(m) for m in season)
+    played = Counter(day for _, day in pairs)
+    gg = Counter(day for m, day in pairs if m.is_gg)
+    days = gg_by_matchday(season)
+    assert {d.matchday: d.matches for d in days if d.matches} == dict(played)
+    assert all(d.gg == gg[d.matchday] for d in days)

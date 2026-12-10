@@ -155,6 +155,7 @@
   "teams": [
     {
       "team": "Atalanta",
+      "slug": "atalanta",
       "all": {
         "matches": 13,
         "gg": 9,
@@ -234,6 +235,7 @@
     },
     {
       "team": "Bologna",
+      "slug": "bologna",
       "all": {
         "matches": 13,
         "gg": 8,
@@ -313,6 +315,7 @@
     },
     {
       "team": "Cagliari",
+      "slug": "cagliari",
       "all": {
         "matches": 13,
         "gg": 4,
@@ -392,6 +395,7 @@
     },
     {
       "team": "Como",
+      "slug": "como",
       "all": {
         "matches": 13,
         "gg": 6,
@@ -471,6 +475,7 @@
     },
     {
       "team": "Fiorentina",
+      "slug": "fiorentina",
       "all": {
         "matches": 13,
         "gg": 9,
@@ -550,6 +555,7 @@
     },
     {
       "team": "Frosinone",
+      "slug": "frosinone",
       "all": {
         "matches": 13,
         "gg": 6,
@@ -629,6 +635,7 @@
     },
     {
       "team": "Genoa",
+      "slug": "genoa",
       "all": {
         "matches": 13,
         "gg": 6,
@@ -708,6 +715,7 @@
     },
     {
       "team": "Inter",
+      "slug": "inter",
       "all": {
         "matches": 13,
         "gg": 8,
@@ -787,6 +795,7 @@
     },
     {
       "team": "Juventus",
+      "slug": "juventus",
       "all": {
         "matches": 13,
         "gg": 4,
@@ -866,6 +875,7 @@
     },
     {
       "team": "Lazio",
+      "slug": "lazio",
       "all": {
         "matches": 13,
         "gg": 8,
@@ -945,6 +955,7 @@
     },
     {
       "team": "Lecce",
+      "slug": "lecce",
       "all": {
         "matches": 13,
         "gg": 6,
@@ -1024,6 +1035,7 @@
     },
     {
       "team": "Milan",
+      "slug": "milan",
       "all": {
         "matches": 13,
         "gg": 9,
@@ -1103,6 +1115,7 @@
     },
     {
       "team": "Monza",
+      "slug": "monza",
       "all": {
         "matches": 13,
         "gg": 9,
@@ -1182,6 +1195,7 @@
     },
     {
       "team": "Napoli",
+      "slug": "napoli",
       "all": {
         "matches": 13,
         "gg": 6,
@@ -1261,6 +1275,7 @@
     },
     {
       "team": "Parma",
+      "slug": "parma",
       "all": {
         "matches": 13,
         "gg": 6,
@@ -1340,6 +1355,7 @@
     },
     {
       "team": "Roma",
+      "slug": "roma",
       "all": {
         "matches": 13,
         "gg": 6,
@@ -1419,6 +1435,7 @@
     },
     {
       "team": "Sassuolo",
+      "slug": "sassuolo",
       "all": {
         "matches": 13,
         "gg": 9,
@@ -1498,6 +1515,7 @@
     },
     {
       "team": "Torino",
+      "slug": "torino",
       "all": {
         "matches": 13,
         "gg": 9,
@@ -1577,6 +1595,7 @@
     },
     {
       "team": "Udinese",
+      "slug": "udinese",
       "all": {
         "matches": 13,
         "gg": 8,
@@ -1656,6 +1675,7 @@
     },
     {
       "team": "Venezia",
+      "slug": "venezia",
       "all": {
         "matches": 13,
         "gg": 4,

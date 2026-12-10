@@ -44,3 +44,8 @@ export function goldenLeague(code: string): import("./types/generated.ts").Leagu
 export function goldenFindings(): import("./types/generated.ts").FindingsFile {
   return JSON.parse(golden("findings.json"));
 }
+
+/** The golden matches file, parsed. */
+export function goldenMatches(code: string): import("./types/generated.ts").MatchesFile {
+  return JSON.parse(golden(`matches/${code}.json`));
+}

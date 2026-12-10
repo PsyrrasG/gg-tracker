@@ -286,3 +286,50 @@ def test_sync_refuses_to_remove_published_findings(site: Path, tmp_path: Path) -
     with pytest.raises(DataError, match="refusing to remove"):
         sync(site, published, DATA_README)
     assert (published / "findings.json").is_file()
+
+
+# --- matches files ------------------------------------------------------------------------
+
+
+def test_matches_files_are_validated_against_their_own_schema(site: Path) -> None:
+    matches = read(site / "matches" / "SP1.json")
+    rows = matches["matches"]
+    assert isinstance(rows, list)
+    rows[0]["home"]["slug"] = "Not A Slug"
+    write(site / "matches" / "SP1.json", matches)
+    problems = validate(site, SCHEMAS)
+    assert len(problems) == 1
+    assert problems[0].startswith("matches/SP1.json: matches/0/home/slug:")
+
+
+def test_matches_files_and_index_must_agree(site: Path) -> None:
+    shutil.copyfile(site / "matches" / "E0.json", site / "matches" / "XX.json")
+    (site / "matches" / "D1.json").unlink()
+    assert validate(site, SCHEMAS) == [
+        "index.json lists matches/D1.json, which is missing",
+        "matches/XX.json is not listed in index.json",
+    ]
+
+
+def test_an_index_without_matches_files_is_still_valid(site: Path) -> None:
+    idx = read(site / "index.json")
+    leagues = idx["leagues"]
+    assert isinstance(leagues, list)
+    for entry in leagues:
+        del entry["matches_file"]
+    write(site / "index.json", idx)
+    shutil.rmtree(site / "matches")
+    assert validate(site, SCHEMAS) == []
+
+
+def test_sync_publishes_matches_and_drops_stale_ones(site: Path, published: Path) -> None:
+    assert (published / "matches" / "E0.json").read_bytes() == (
+        site / "matches" / "E0.json"
+    ).read_bytes()
+    (site / "matches" / "D1.json").unlink()
+    matches = read(site / "matches" / "E0.json")
+    matches["season"] = "2099-00"
+    write(site / "matches" / "E0.json", matches)
+    assert sync(site, published, DATA_README) is not None
+    assert not (published / "matches" / "D1.json").exists()
+    assert read(published / "matches" / "E0.json")["season"] == "2099-00"

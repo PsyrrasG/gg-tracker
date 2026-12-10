@@ -7,7 +7,14 @@
  * so here we check what can go wrong at the edge: the request, the JSON, the
  * schema_version and the top-level shape.
  */
-import type { FindingsFile, IndexFile, League, LeagueFile } from "../types/generated.ts";
+import type {
+  FindingsFile,
+  IndexFile,
+  League,
+  LeagueFile,
+  MatchesFile,
+  TeamStats,
+} from "../types/generated.ts";
 
 /**
  * The schema version this build understands. Typed from the generated types, so when
@@ -15,7 +22,8 @@ import type { FindingsFile, IndexFile, League, LeagueFile } from "../types/gener
  */
 export const SCHEMA_VERSION: NonNullable<IndexFile["schema_version"]> &
   NonNullable<LeagueFile["schema_version"]> &
-  NonNullable<FindingsFile["schema_version"]> = 1;
+  NonNullable<FindingsFile["schema_version"]> &
+  NonNullable<MatchesFile["schema_version"]> = 1;
 
 /** "unpublished": the file isn't there yet (404), e.g. findings.json before its first run. */
 export type DataErrorKind = "network" | "http" | "unpublished" | "parse" | "version";
@@ -114,6 +122,43 @@ export async function loadLeaguePage(
   }
   const [index, league] = await Promise.all([loadIndex(signal), loadLeague(code, signal)]);
   return { index, league };
+}
+
+export type TeamPageData = LeaguePageData & {
+  matches: MatchesFile;
+  /** The team with this slug, or null: the page shows a friendly "not found". */
+  team: TeamStats | null;
+  slug: string;
+};
+
+/**
+ * Data for a team page: the index, the league file and matches/{code}.json, fetched in
+ * parallel. Only team pages load the matches file. An unknown league code throws a 404
+ * Response; an unknown team slug is not an error (team is null).
+ */
+export async function loadTeamPage(
+  code: string | undefined,
+  slug: string | undefined,
+  signal?: AbortSignal,
+): Promise<TeamPageData> {
+  if (!isLeague(code)) {
+    throw new Response("No such league", { status: 404, statusText: "No such league" });
+  }
+  const [index, league, matches] = await Promise.all([
+    loadIndex(signal),
+    loadLeague(code, signal),
+    loadMatches(code, signal),
+  ]);
+  const team = league.teams.find((t) => t.slug != null && t.slug === slug) ?? null;
+  return { index, league, matches, team, slug: slug ?? "" };
+}
+
+/** matches/{code}.json: every played match of the season, oldest first. */
+export async function loadMatches(code: League, signal?: AbortSignal): Promise<MatchesFile> {
+  const url = dataUrl(`matches/${code}.json`);
+  const data = await fetchJson(url, signal);
+  requireArray(data, "matches", url);
+  return data as unknown as MatchesFile;
 }
 
 /** findings.json: does a streak make a goal "due"? Built from completed seasons. */

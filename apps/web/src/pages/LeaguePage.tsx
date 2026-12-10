@@ -58,6 +58,7 @@ export function LeaguePage() {
       </div>
       <TeamTable
         leagueName={league.league.name}
+        leagueCode={league.league.code}
         teams={league.teams}
         sorting={sorting}
         onSortingChange={onSortingChange}

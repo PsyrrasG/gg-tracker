@@ -24,10 +24,12 @@ from pathlib import Path
 INDEX = "index.json"
 FINDINGS = "findings.json"
 LEAGUES = "leagues"
+MATCHES = "matches"
 README = "README.md"
 INDEX_SCHEMA = "index.schema.json"
 LEAGUE_SCHEMA = "league.schema.json"
 FINDINGS_SCHEMA = "findings.schema.json"
+MATCHES_SCHEMA = "matches.schema.json"
 VOLATILE_KEYS = ("generated_at",)
 """Keys ignored when deciding whether index.json or findings.json really changed."""
 
@@ -45,10 +47,19 @@ class DataError(Exception):
 def data_files(root: Path) -> list[str]:
     """Paths of the site's JSON files under root, relative and sorted. Ignores the rest."""
     found = [name for name in (INDEX, FINDINGS) if (root / name).is_file()]
-    leagues = root / LEAGUES
-    if leagues.is_dir():
-        found += sorted(f"{LEAGUES}/{p.name}" for p in leagues.iterdir() if p.is_file())
+    for folder in (LEAGUES, MATCHES):
+        if (root / folder).is_dir():
+            found += sorted(f"{folder}/{p.name}" for p in (root / folder).iterdir() if p.is_file())
     return found
+
+
+def _schema_for(rel: str) -> str:
+    """The schema a data file is validated against."""
+    if rel == INDEX:
+        return INDEX_SCHEMA
+    if rel == FINDINGS:
+        return FINDINGS_SCHEMA
+    return MATCHES_SCHEMA if rel.startswith(f"{MATCHES}/") else LEAGUE_SCHEMA
 
 
 def load_object(path: Path) -> JsonObject:
@@ -72,12 +83,11 @@ def validate(site: Path, schemas: Path) -> list[str]:
         return [f"{site / INDEX} is missing"]
     validators = {
         name: Draft202012Validator(load_object(schemas / name))
-        for name in (INDEX_SCHEMA, LEAGUE_SCHEMA, FINDINGS_SCHEMA)
+        for name in (INDEX_SCHEMA, LEAGUE_SCHEMA, FINDINGS_SCHEMA, MATCHES_SCHEMA)
     }
-    schema_for = {INDEX: INDEX_SCHEMA, FINDINGS: FINDINGS_SCHEMA}
     problems: list[str] = []
     for rel in data_files(site):
-        if rel not in schema_for and not rel.endswith(".json"):
+        if not rel.endswith(".json"):
             problems.append(f"{rel}: unexpected file")
             continue
         try:
@@ -85,13 +95,18 @@ def validate(site: Path, schemas: Path) -> list[str]:
         except DataError as exc:
             problems.append(str(exc))
             continue
-        validator = validators[schema_for.get(rel, LEAGUE_SCHEMA)]
+        validator = validators[_schema_for(rel)]
         for error in sorted(validator.iter_errors(data), key=lambda e: list(e.path)):
             where = "/".join(str(p) for p in error.path) or "(root)"
             problems.append(f"{rel}: {where}: {error.message}")
     if problems:
         return problems
-    listed = {str(entry["file"]) for entry in _leagues(load_object(site / INDEX))}
+    listed = {
+        str(entry[key])
+        for entry in _leagues(load_object(site / INDEX))
+        for key in ("file", "matches_file")
+        if entry.get(key) is not None
+    }
     present = set(data_files(site)) - {INDEX, FINDINGS}
     problems += [f"index.json lists {f}, which is missing" for f in sorted(listed - present)]
     problems += [f"{f} is not listed in index.json" for f in sorted(present - listed)]

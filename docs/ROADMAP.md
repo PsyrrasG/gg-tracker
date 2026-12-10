@@ -133,7 +133,9 @@ only when the data changed), and CI blocks bad PRs.
   - [x] League team table (step 3.3): `#/league/:code` with league tabs, all/home/away
         GG/NG columns, runs, last 5, "in a row without…" counts and the last match;
         sortable, with the sort in the URL (`?sort=…&dir=…`)
-  - [ ] Team detail pages (`#/league/:code/team/:name`): match list and charts
+  - [x] Team pages (step 3.5b): `#/league/:code/team/:slug`, linked from the team
+        table, with all/home/away figures, current runs, "in a row" counts and the
+        season's results newest first, from the new `matches/{code}.json` (ADR-0009)
 - [x] "Does a blank mean a goal is due?" page that presents the backtest result plainly
       (step 3.5a): `#/findings`, "Is a goal ever due?", with team-level rates after
       streaks, the rule comparison, season by season, its limits and the

@@ -817,6 +817,50 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 <!-- Your own reflections on step 3.5a. -->
 
+### Step 3.5b: team pages (2026-12-10)
+
+#### What was built
+
+- **`matches/{code}.json`**: every played match of each league's season, with
+  matchday, both teams' slugs and names, the score and GG. Teams in the league files
+  get an optional `slug`, and the index gets an optional `matches_file`. Both are
+  additive, so the schema guard passes (ADR-0009).
+- **`slugs.py`**: slugs are made in Python only (`Nott'm Forest` → `nottm-forest`),
+  unique within a league, with a Hypothesis test for format and uniqueness.
+- **`#/league/:code/team/:slug`**, linked from the team table:
+  - a back link and the team and league header;
+  - all/home/away figures using the table's formatting rules;
+  - season results newest first, with opponent links and GG/NG chips;
+  - the honesty note;
+  - a friendly "team not found".
+
+#### How Claude Code was used
+
+- **The owner checked a real matches-file excerpt before any UI was built.**
+- **Cross-file tests instead of trusting the export.** A Python test and a web test
+  both check that every team's last 5, home and away last 5, match count and last match
+  date in the league files follow from the matches files.
+- **Playwright at 1440 and 390 px** found both tables overflowing on phones. The
+  figures table lost its last-5 row, which repeated the results table; the results
+  table hides the weekday on narrow screens.
+
+#### What went wrong
+
+1. **The determinism test caught real non-determinism.** Matches with the same date
+   and kickoff kept their CSV row order, so shuffled input gave a different matches
+   file. `chronological()` now breaks ties by team. No published figure changed, but
+   one old backtest test had picked "the first match on the 15th" and needed to name
+   its match.
+2. **A stale dev page** showed the team table without links after hot reload, while
+   the tests passed. A full reload fixed it. Trust the tests, then reload before
+   judging a screenshot.
+3. **Guessed test numbers.** Arsenal's home and away counts were the other way round;
+   the test now reads them from the golden file.
+
+#### My notes
+
+<!-- Your own reflections on step 3.5b. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used

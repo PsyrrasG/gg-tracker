@@ -1,9 +1,12 @@
 import { flexRender, type SortingState, type Updater, useTable } from "@tanstack/react-table";
-import type { TeamStats } from "../../types/generated.ts";
+import type { League, TeamStats } from "../../types/generated.ts";
 import { type ColumnMeta, columns, features } from "./columns.tsx";
+import { TeamLinkLeague } from "./TeamName.tsx";
 
 type Props = {
   leagueName: string;
+  /** Link team names to their team pages in this league (needs a router). */
+  leagueCode?: League;
   teams: TeamStats[];
   sorting: SortingState;
   onSortingChange: (sorting: SortingState) => void;
@@ -27,7 +30,7 @@ const STICKY = "sticky left-0 z-10 shadow-[inset_-2px_0_0_var(--color-slate-400)
  * carry aria-sort and a <button>, so sorting works with a keyboard. Sorting is
  * controlled by the parent (it lives in the URL).
  */
-export function TeamTable({ leagueName, teams, sorting, onSortingChange }: Props) {
+export function TeamTable({ leagueName, leagueCode, teams, sorting, onSortingChange }: Props) {
   const table = useTable({
     features,
     columns,
@@ -125,34 +128,36 @@ export function TeamTable({ leagueName, teams, sorting, onSortingChange }: Props
             </tr>
           ))}
         </thead>
-        <tbody>
-          {table.getRowModel().rows.map((row) => (
-            <tr key={row.id} className="group border-t border-slate-200">
-              {row.getAllCells().map((cell) => {
-                const meta = cell.column.columnDef.meta;
-                const base = `px-2 py-1.5 whitespace-nowrap group-hover:bg-sky-50 ${
-                  meta?.numeric ? "text-right tabular-nums" : "text-left"
-                } ${borderClasses(meta)}`;
-                if (cell.column.id === "team") {
+        <TeamLinkLeague value={leagueCode ?? null}>
+          <tbody>
+            {table.getRowModel().rows.map((row) => (
+              <tr key={row.id} className="group border-t border-slate-200">
+                {row.getAllCells().map((cell) => {
+                  const meta = cell.column.columnDef.meta;
+                  const base = `px-2 py-1.5 whitespace-nowrap group-hover:bg-sky-50 ${
+                    meta?.numeric ? "text-right tabular-nums" : "text-left"
+                  } ${borderClasses(meta)}`;
+                  if (cell.column.id === "team") {
+                    return (
+                      <th
+                        key={cell.id}
+                        scope="row"
+                        className={`${base} ${STICKY} bg-white font-medium group-hover:bg-sky-50`}
+                      >
+                        <table.FlexRender cell={cell} />
+                      </th>
+                    );
+                  }
                   return (
-                    <th
-                      key={cell.id}
-                      scope="row"
-                      className={`${base} ${STICKY} bg-white font-medium group-hover:bg-sky-50`}
-                    >
+                    <td key={cell.id} className={base}>
                       <table.FlexRender cell={cell} />
-                    </th>
+                    </td>
                   );
-                }
-                return (
-                  <td key={cell.id} className={base}>
-                    <table.FlexRender cell={cell} />
-                  </td>
-                );
-              })}
-            </tr>
-          ))}
-        </tbody>
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </TeamLinkLeague>
       </table>
     </section>
   );

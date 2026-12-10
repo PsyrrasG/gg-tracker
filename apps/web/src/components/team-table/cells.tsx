@@ -18,6 +18,17 @@ export function RunPill({ run }: { run: Run | null }) {
   );
 }
 
+/** One match's outcome as a chip: the text carries the meaning, not just the colour. */
+export function OutcomeChip({ outcome }: { outcome: Outcome }) {
+  return (
+    <span
+      className={`inline-block rounded px-1.5 text-xs leading-5 font-semibold ring-1 ${OUTCOME_STYLE[outcome]}`}
+    >
+      {outcome}
+    </span>
+  );
+}
+
 /** The last five outcomes as small chips, newest on the left. */
 export function Last5Chips({ outcomes }: { outcomes: Outcome[] }) {
   if (outcomes.length === 0) return <span>{MISSING}</span>;
