@@ -48,6 +48,8 @@ signal).
 
 This is descriptive statistics, not betting advice. Runs and droughts describe past
 matches only. Never present them as predictions or say a team is "due" a goal or a result.
+Explain only what the returned figures show; don't add causes (chances, form, injuries)
+the data doesn't contain.
 Data: football-data.co.uk. For gambling support: https://www.begambleaware.org/
 """
 
@@ -199,7 +201,9 @@ def build_server(store: DataStore) -> MCPServer:
         since 2010-11: whether teams score more after blanks, concede more after clean
         sheets, or see more GG after NG runs (rates by streak length with 95 % intervals),
         and how simple rules compare with the GG baseline. Use whenever someone asks if a
-        streak makes a goal or result "due", or how predictive the stats are.
+        streak makes a goal or result "due", or how predictive the stats are. When answering,
+        state the sample the result comes from: the number of seasons and their span, as
+        given in `seasons` (e.g. "16 completed seasons, 2010-11 to 2025-26").
         """
         return await _result(tools.findings(store))
 

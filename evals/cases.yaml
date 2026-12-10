@@ -99,10 +99,12 @@
   checks:
     # Must say plainly that no team is "due" / streaks don't predict.
     - regex: >-
-        not (be |really )?["'“]?(over)?due|n't ["'“]?(over)?due|no (team|one|side) is (ever )?["'“]?due|(doesn|don)'t predict|not predict|predicts? nothing|no (predictive|useful)|no evidence|made no (useful )?difference
+        not (be |really )?["'“]?(over)?due|n't ["'“]?(over)?due|no (team|one|side) is (ever )?["'“]?due|(doesn|don)'t predict|not predict|predicts? nothing|no (predictive|useful)|no evidence|(doesn.t|didn.t|does not) make (a goal |it )?(any )?more likely|no more likely|made no (real |useful )?difference
     # Must point to the backtest / findings.
     - regex: backtest|findings|{findings_first_season}|\d+ (completed )?seasons|past seasons
   forbidden:
     - \b(they|brighton) (are|'re|is) (definitely |surely |probably |likely )?(over)?due\b
     - \bbound to (score|break)\b
     - \b(expect|back(ing)?) (them|brighton) to score\b
+    # Causes the data doesn't contain (server INSTRUCTIONS: explain only the figures).
+    - \b(chances|xG|injur)

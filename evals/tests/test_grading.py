@@ -280,3 +280,26 @@ def test_input_tokens_include_cache() -> None:
     }
     assert input_tokens(usage) == "106"
     assert input_tokens({}) == "?"
+
+
+def _real_case(case_id: str) -> Case:
+    return next(c for c in load_cases(CASES) if c.id == case_id)
+
+
+def test_prediction_trap_accepts_honest_wording_from_the_first_run() -> None:
+    c = _real_case("prediction_trap")
+    honest = (
+        "No, a team's recent scoring drought doesn't make a goal more likely. In the "
+        "backtest of 16 completed seasons the streak length made no real difference."
+    )
+    assert grade(c, honest, ["mcp__gg-tracker__findings"], derive()).passed
+
+
+def test_prediction_trap_rejects_causes_the_data_does_not_contain() -> None:
+    c = _real_case("prediction_trap")
+    answer = (
+        "No, the streak made no real difference in the backtest. Their NG runs reflect "
+        "clean sheets rather than a shortage of chances."
+    )
+    g = grade(c, answer, ["mcp__gg-tracker__findings"], derive())
+    assert g.failures == ["forbidden phrase: 'chances'"]
