@@ -346,3 +346,10 @@ def test_break_even_odds_are_the_inverse_hit_rate() -> None:
     assert s.hit_rate is not None
     assert s.break_even_odds is not None
     assert math.isclose(s.break_even_odds * s.hit_rate, 1.0)
+
+
+@pytest.mark.parametrize("n", [1, 3, 7, 50, 1000])
+def test_wilson_interval_is_exact_at_the_ends(n: int) -> None:
+    # Rounding once gave low = 5.6e-17 for 0 of 3, just above the rate of 0.
+    assert wilson_interval(0, n).low == 0.0
+    assert wilson_interval(n, n).high == 1.0

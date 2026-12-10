@@ -7,16 +7,18 @@
  * so here we check what can go wrong at the edge: the request, the JSON, the
  * schema_version and the top-level shape.
  */
-import type { IndexFile, League, LeagueFile } from "../types/generated.ts";
+import type { FindingsFile, IndexFile, League, LeagueFile } from "../types/generated.ts";
 
 /**
  * The schema version this build understands. Typed from the generated types, so when
  * the schemas bump `schema_version` this line stops compiling until it is updated.
  */
 export const SCHEMA_VERSION: NonNullable<IndexFile["schema_version"]> &
-  NonNullable<LeagueFile["schema_version"]> = 1;
+  NonNullable<LeagueFile["schema_version"]> &
+  NonNullable<FindingsFile["schema_version"]> = 1;
 
-export type DataErrorKind = "network" | "http" | "parse" | "version";
+/** "unpublished": the file isn't there yet (404), e.g. findings.json before its first run. */
+export type DataErrorKind = "network" | "http" | "unpublished" | "parse" | "version";
 
 export class DataError extends Error {
   readonly kind: DataErrorKind;
@@ -55,7 +57,8 @@ async function fetchJson(url: string, signal?: AbortSignal): Promise<JsonObject>
     throw new DataError("network", url, `Could not reach ${url}.`);
   }
   if (!response.ok) {
-    throw new DataError("http", url, `${url} answered ${response.status}.`);
+    const kind = response.status === 404 ? "unpublished" : "http";
+    throw new DataError(kind, url, `${url} answered ${response.status}.`);
   }
   let data: unknown;
   try {
@@ -111,6 +114,15 @@ export async function loadLeaguePage(
   }
   const [index, league] = await Promise.all([loadIndex(signal), loadLeague(code, signal)]);
   return { index, league };
+}
+
+/** findings.json: does a streak make a goal "due"? Built from completed seasons. */
+export async function loadFindings(signal?: AbortSignal): Promise<FindingsFile> {
+  const url = dataUrl("findings.json");
+  const data = await fetchJson(url, signal);
+  requireArray(data, "rules", url);
+  requireArray(data, "seasons", url);
+  return data as unknown as FindingsFile;
 }
 
 export async function loadLeague(code: League, signal?: AbortSignal): Promise<LeagueFile> {

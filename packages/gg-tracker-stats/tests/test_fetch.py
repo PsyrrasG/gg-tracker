@@ -374,3 +374,27 @@ def test_saved_file_has_normal_permissions(tmp_path: Path) -> None:
 
     # mkstemp creates 0600 temp files; the final CSV is public data, so 0644.
     assert saved(tmp_path).stat().st_mode & 0o777 == 0o644
+
+
+def test_missing_only_does_not_request_cached_files(tmp_path: Path) -> None:
+    saved(tmp_path).parent.mkdir(parents=True)
+    saved(tmp_path).write_bytes(OLD_CSV)
+    recorder = Recorder()
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        recorder.requests.append(request)
+        return httpx.Response(200, content=CSV)
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        results = fetch_season(
+            "2627",
+            (League.E0, League.D1),
+            tmp_path,
+            client=client,
+            sleep=recorder.sleep,
+            missing_only=True,
+        )
+    assert [r.status for r in results] == [FetchStatus.CACHED, FetchStatus.DOWNLOADED]
+    assert [r.url.path for r in recorder.requests] == ["/mmz4281/2627/D1.csv"]
+    assert saved(tmp_path).read_bytes() == OLD_CSV
+    assert recorder.sleeps == []  # no pause before the first real request

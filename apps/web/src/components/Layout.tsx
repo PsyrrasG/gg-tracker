@@ -1,20 +1,38 @@
-import { Link, Outlet } from "react-router";
+import type { ReactNode } from "react";
+import { Link, Outlet, useLocation } from "react-router";
 
 /**
  * Header and footer for every page. The footer is static text, not read from the
  * data, so the credit and the responsible-gambling note show even when data fails.
  */
 export function Layout() {
+  const { pathname } = useLocation();
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-screen-2xl px-4 py-4">
-          <Link to="/" className="text-xl font-semibold tracking-tight">
-            gg-tracker
-          </Link>
-          <p className="text-sm text-slate-600">
-            GG/NG and goals statistics for Europe&apos;s top four leagues
-          </p>
+        <div className="mx-auto flex max-w-screen-2xl flex-wrap items-end justify-between gap-x-6 gap-y-2 px-4 py-4">
+          <div>
+            <Link to="/" className="text-xl font-semibold tracking-tight">
+              gg-tracker
+            </Link>
+            <p className="text-sm text-slate-600">
+              GG/NG and goals statistics for Europe&apos;s top four leagues
+            </p>
+          </div>
+          <nav aria-label="Site">
+            <ul className="flex gap-4 text-sm font-medium">
+              <li>
+                <NavItem to="/league/E0" current={pathname.startsWith("/league/")}>
+                  Leagues
+                </NavItem>
+              </li>
+              <li>
+                <NavItem to="/findings" current={pathname === "/findings"}>
+                  Is a goal ever due?
+                </NavItem>
+              </li>
+            </ul>
+          </nav>
         </div>
       </header>
       <main className="mx-auto w-full max-w-screen-2xl flex-1 px-4 py-8">
@@ -22,6 +40,24 @@ export function Layout() {
       </main>
       <Footer />
     </div>
+  );
+}
+
+/**
+ * A header link. Plain Link with our own "current" test, not NavLink: "Leagues" points at
+ * /league/E0 but is current on every league page.
+ */
+function NavItem({ to, current, children }: { to: string; current: boolean; children: ReactNode }) {
+  return (
+    <Link
+      to={to}
+      aria-current={current ? "page" : undefined}
+      className={`rounded px-1 py-0.5 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-sky-600 ${
+        current ? "text-slate-950 underline decoration-2 underline-offset-4" : "text-slate-600"
+      }`}
+    >
+      {children}
+    </Link>
   );
 }
 

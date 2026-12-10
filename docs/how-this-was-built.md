@@ -771,6 +771,52 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 <!-- Your own reflections on step 3.4. -->
 
+### Step 3.5a: the "Is a goal ever due?" findings page (2026-12-10)
+
+#### What was built
+
+- **`findings.json`**: a new contract file built from the 16 completed seasons, with
+  the same point-in-time rules as the backtest (ADR-0008). It holds team-level rates
+  after blanks, clean sheets and NG runs, each with a Wilson interval, plus the
+  baseline, season-averages and after-a-blank rules, overall and per season.
+- **CLI:** `fetch --missing-only`, `build --require-findings` and `completed-seasons`.
+- **Pipeline:** `update-data.yml` caches the historical CSVs with `actions/cache`,
+  keyed by the season range. `publish_data.py` and `stage_site_data.py` handle the new
+  file.
+- **`#/findings`**, linked from a new header nav. Its sections:
+  - the question and a short answer;
+  - three bar charts with interval whiskers and takeaways derived from the data;
+  - the rule comparison;
+  - a season-by-season line chart;
+  - what the data can't tell you;
+  - a responsible-gambling note.
+
+  Each chart has a summary label and a "Show data" table.
+
+#### How Claude Code was used
+
+- **The owner reviewed the proposed JSON with real figures before any UI was built.**
+  The engine reproduced ADR-0004's headline numbers exactly, which was the first check.
+- **The copy is computed, not written.** The takeaways come from interval overlap, so
+  a test runs them over the real 16-season file and checks that nothing says "due".
+- **Playwright at 1440 and 390 px** found the clipped "100%" tick, whiskers too thin
+  to read on an honest 0–100 scale, and a rule label dropped on phones.
+
+#### What went wrong
+
+1. **A Hypothesis property found a real bug** in `wilson_interval`. With 0 hits, the
+   lower bound came out as `5.55e-17`, just above the rate of 0. The interval ends are
+   now exact at 0 and n hits.
+2. **The "Leagues" nav link was only current on the Premier League**, because
+   `NavLink` matches its own `to` and ignores a passed `aria-current`. The header now
+   uses plain `Link`s with an explicit current test.
+3. **Escaping in heredoc-written tests** doubled the regex backslashes and failed six
+   tests at once. That was a lesson about writing TS through shell quoting.
+
+#### My notes
+
+<!-- Your own reflections on step 3.5a. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used

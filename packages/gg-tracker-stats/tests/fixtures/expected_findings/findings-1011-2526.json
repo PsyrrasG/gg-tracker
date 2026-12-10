@@ -1,0 +1,923 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-08T00:00:00Z",
+  "seasons": [
+    "2010-11",
+    "2011-12",
+    "2012-13",
+    "2013-14",
+    "2014-15",
+    "2015-16",
+    "2016-17",
+    "2017-18",
+    "2018-19",
+    "2019-20",
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25",
+    "2025-26"
+  ],
+  "leagues": [
+    {
+      "code": "E0",
+      "name": "Premier League"
+    },
+    {
+      "code": "SP1",
+      "name": "La Liga"
+    },
+    {
+      "code": "I1",
+      "name": "Serie A"
+    },
+    {
+      "code": "D1",
+      "name": "Bundesliga"
+    }
+  ],
+  "source": {
+    "name": "football-data.co.uk",
+    "url": "https://www.football-data.co.uk/",
+    "credit": "Match data comes from football-data.co.uk, which publishes it for free. Many thanks.",
+    "note": "This is descriptive statistics, not betting advice. Past results, streaks and runs do not tell you what will happen next. If you bet, only stake what you can afford to lose. For help, visit BeGambleAware: https://www.begambleaware.org/"
+  },
+  "method": {
+    "min_matches_played": 5,
+    "view": "all",
+    "point_in_time": "Each match is judged only on what both teams had done earlier in that league-season; it is added to their records afterwards.",
+    "independence": "Each team in a match is one observation. In the GG table both observations share one outcome, so its intervals are somewhat narrower than they should be."
+  },
+  "team_rates": {
+    "score_after_blanks": {
+      "condition": "Teams averaging more than 1.5 goals scored per match before kick-off",
+      "outcome": "scored at least once",
+      "streak": "matches in a row without scoring",
+      "overall": {
+        "n": 13376,
+        "hits": 10916,
+        "rate": 0.8160885167464115,
+        "interval": {
+          "low": 0.8094327284568092,
+          "high": 0.8225628019853966
+        }
+      },
+      "buckets": [
+        {
+          "label": "0",
+          "min": 0,
+          "max": 0,
+          "n": 11441,
+          "hits": 9344,
+          "rate": 0.8167118258893453,
+          "interval": {
+            "low": 0.8095163795796201,
+            "high": 0.8236946636729396
+          }
+        },
+        {
+          "label": "1",
+          "min": 1,
+          "max": 1,
+          "n": 1684,
+          "hits": 1372,
+          "rate": 0.8147268408551069,
+          "interval": {
+            "low": 0.7954616164854491,
+            "high": 0.8325594541313546
+          }
+        },
+        {
+          "label": "2+",
+          "min": 2,
+          "max": null,
+          "n": 251,
+          "hits": 200,
+          "rate": 0.796812749003984,
+          "interval": {
+            "low": 0.7427350103743845,
+            "high": 0.8419422265615256
+          }
+        }
+      ]
+    },
+    "concede_after_clean_sheets": {
+      "condition": "Teams averaging more than 0.5 goals conceded per match before kick-off",
+      "outcome": "conceded at least once",
+      "streak": "matches in a row without conceding",
+      "overall": {
+        "n": 39341,
+        "hits": 28962,
+        "rate": 0.7361785414707303,
+        "interval": {
+          "low": 0.731800795318927,
+          "high": 0.7405101687359018
+        }
+      },
+      "buckets": [
+        {
+          "label": "0",
+          "min": 0,
+          "max": 0,
+          "n": 29002,
+          "hits": 21436,
+          "rate": 0.7391214399006965,
+          "interval": {
+            "low": 0.7340362862979242,
+            "high": 0.7441432562501207
+          }
+        },
+        {
+          "label": "1",
+          "min": 1,
+          "max": 1,
+          "n": 7553,
+          "hits": 5552,
+          "rate": 0.7350721567589037,
+          "interval": {
+            "low": 0.72500231691604,
+            "high": 0.744903002568347
+          }
+        },
+        {
+          "label": "2+",
+          "min": 2,
+          "max": null,
+          "n": 2786,
+          "hits": 1974,
+          "rate": 0.7085427135678392,
+          "interval": {
+            "low": 0.6913903512345183,
+            "high": 0.7251207721220017
+          }
+        }
+      ]
+    },
+    "gg_after_ng_runs": {
+      "condition": "Every team in an eligible match",
+      "outcome": "the match ended GG (both teams scored)",
+      "streak": "matches in a row that ended NG (0: the last match was GG)",
+      "overall": {
+        "n": 39994,
+        "hits": 21358,
+        "rate": 0.5340301045156773,
+        "interval": {
+          "low": 0.5291381550821432,
+          "high": 0.5389155173342146
+        }
+      },
+      "buckets": [
+        {
+          "label": "0",
+          "min": 0,
+          "max": 0,
+          "n": 21233,
+          "hits": 11389,
+          "rate": 0.5363820468139218,
+          "interval": {
+            "low": 0.5296685851595037,
+            "high": 0.5430823464230404
+          }
+        },
+        {
+          "label": "1",
+          "min": 1,
+          "max": 1,
+          "n": 9859,
+          "hits": 5266,
+          "rate": 0.5341312506339385,
+          "interval": {
+            "low": 0.5242732397350246,
+            "high": 0.5439626741048061
+          }
+        },
+        {
+          "label": "2",
+          "min": 2,
+          "max": 2,
+          "n": 4658,
+          "hits": 2437,
+          "rate": 0.5231859167024474,
+          "interval": {
+            "low": 0.5088293487873913,
+            "high": 0.5375042732175582
+          }
+        },
+        {
+          "label": "3",
+          "min": 3,
+          "max": 3,
+          "n": 2227,
+          "hits": 1191,
+          "rate": 0.5348001796138303,
+          "interval": {
+            "low": 0.5140421250215583,
+            "high": 0.5554383839528172
+          }
+        },
+        {
+          "label": "4+",
+          "min": 4,
+          "max": null,
+          "n": 2017,
+          "hits": 1075,
+          "rate": 0.532969757064948,
+          "interval": {
+            "low": 0.511154665318647,
+            "high": 0.5546595030415049
+          }
+        }
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "baseline",
+      "name": "Every eligible match",
+      "rule": {
+        "min_matches_played": 5,
+        "view": "all",
+        "home": {
+          "gf_per_match_above": null,
+          "ga_per_match_above": null,
+          "no_score_streak": null,
+          "no_concede_streak": null,
+          "ng_run_min": null
+        },
+        "away": {
+          "gf_per_match_above": null,
+          "ga_per_match_above": null,
+          "no_score_streak": null,
+          "no_concede_streak": null,
+          "ng_run_min": null
+        },
+        "target": "GG"
+      },
+      "overall": {
+        "eligible": 19997,
+        "selected": 19997,
+        "hits": 10679,
+        "rate": 0.5340301045156773,
+        "interval": {
+          "low": 0.5271102598079384,
+          "high": 0.5409368772488766
+        },
+        "baseline_rate": 0.5340301045156773
+      },
+      "by_season": [
+        {
+          "eligible": 1251,
+          "selected": 1251,
+          "hits": 662,
+          "rate": 0.5291766586730615,
+          "interval": {
+            "low": 0.5014697824776743,
+            "high": 0.5567048972692045
+          },
+          "baseline_rate": 0.5291766586730615,
+          "season": "2010-11"
+        },
+        {
+          "eligible": 1250,
+          "selected": 1250,
+          "hits": 652,
+          "rate": 0.5216,
+          "interval": {
+            "low": 0.49388399720705156,
+            "high": 0.5491836487222749
+          },
+          "baseline_rate": 0.5216,
+          "season": "2011-12"
+        },
+        {
+          "eligible": 1250,
+          "selected": 1250,
+          "hits": 683,
+          "rate": 0.5464,
+          "interval": {
+            "low": 0.5187013185006634,
+            "high": 0.5738143653475197
+          },
+          "baseline_rate": 0.5464,
+          "season": "2012-13"
+        },
+        {
+          "eligible": 1251,
+          "selected": 1251,
+          "hits": 617,
+          "rate": 0.49320543565147884,
+          "interval": {
+            "low": 0.46556422900283073,
+            "high": 0.5208882428369371
+          },
+          "baseline_rate": 0.49320543565147884,
+          "season": "2013-14"
+        },
+        {
+          "eligible": 1251,
+          "selected": 1251,
+          "hits": 636,
+          "rate": 0.5083932853717026,
+          "interval": {
+            "low": 0.4807069235019486,
+            "high": 0.5360282583430437
+          },
+          "baseline_rate": 0.5083932853717026,
+          "season": "2014-15"
+        },
+        {
+          "eligible": 1251,
+          "selected": 1251,
+          "hits": 659,
+          "rate": 0.5267785771382894,
+          "interval": {
+            "low": 0.49907162899383334,
+            "high": 0.5543215702259047
+          },
+          "baseline_rate": 0.5267785771382894,
+          "season": "2015-16"
+        },
+        {
+          "eligible": 1250,
+          "selected": 1250,
+          "hits": 680,
+          "rate": 0.544,
+          "interval": {
+            "low": 0.5162966502034633,
+            "high": 0.5714337396525725
+          },
+          "baseline_rate": 0.544,
+          "season": "2016-17"
+        },
+        {
+          "eligible": 1250,
+          "selected": 1250,
+          "hits": 641,
+          "rate": 0.5128,
+          "interval": {
+            "low": 0.485094243143281,
+            "high": 0.5404273248148386
+          },
+          "baseline_rate": 0.5128,
+          "season": "2017-18"
+        },
+        {
+          "eligible": 1249,
+          "selected": 1249,
+          "hits": 670,
+          "rate": 0.5364291433146517,
+          "interval": {
+            "low": 0.5087041749301467,
+            "high": 0.5639307138335591
+          },
+          "baseline_rate": 0.5364291433146517,
+          "season": "2018-19"
+        },
+        {
+          "eligible": 1251,
+          "selected": 1251,
+          "hits": 686,
+          "rate": 0.548361310951239,
+          "interval": {
+            "low": 0.5206780191276146,
+            "high": 0.5757485048363897
+          },
+          "baseline_rate": 0.548361310951239,
+          "season": "2019-20"
+        },
+        {
+          "eligible": 1243,
+          "selected": 1243,
+          "hits": 684,
+          "rate": 0.5502815768302494,
+          "interval": {
+            "low": 0.5225137544167613,
+            "high": 0.5777395689834963
+          },
+          "baseline_rate": 0.5502815768302494,
+          "season": "2020-21"
+        },
+        {
+          "eligible": 1249,
+          "selected": 1249,
+          "hits": 677,
+          "rate": 0.5420336269015212,
+          "interval": {
+            "low": 0.5143158246470444,
+            "high": 0.5694936623880008
+          },
+          "baseline_rate": 0.5420336269015212,
+          "season": "2021-22"
+        },
+        {
+          "eligible": 1251,
+          "selected": 1251,
+          "hits": 657,
+          "rate": 0.5251798561151079,
+          "interval": {
+            "low": 0.49747321401186184,
+            "high": 0.5527323315231156
+          },
+          "baseline_rate": 0.5251798561151079,
+          "season": "2022-23"
+        },
+        {
+          "eligible": 1249,
+          "selected": 1249,
+          "hits": 701,
+          "rate": 0.5612489991993594,
+          "interval": {
+            "low": 0.5335824443604971,
+            "high": 0.5885399510334257
+          },
+          "baseline_rate": 0.5612489991993594,
+          "season": "2023-24"
+        },
+        {
+          "eligible": 1251,
+          "selected": 1251,
+          "hits": 684,
+          "rate": 0.5467625899280576,
+          "interval": {
+            "low": 0.5190757656779167,
+            "high": 0.5741631046013275
+          },
+          "baseline_rate": 0.5467625899280576,
+          "season": "2024-25"
+        },
+        {
+          "eligible": 1250,
+          "selected": 1250,
+          "hits": 690,
+          "rate": 0.552,
+          "interval": {
+            "low": 0.5243147170688717,
+            "high": 0.5793666527609888
+          },
+          "baseline_rate": 0.552,
+          "season": "2025-26"
+        }
+      ]
+    },
+    {
+      "id": "season_averages",
+      "name": "Both teams average more than 1.5 goals scored and 0.5 conceded",
+      "rule": {
+        "min_matches_played": 5,
+        "view": "all",
+        "home": {
+          "gf_per_match_above": 1.5,
+          "ga_per_match_above": 0.5,
+          "no_score_streak": null,
+          "no_concede_streak": null,
+          "ng_run_min": null
+        },
+        "away": {
+          "gf_per_match_above": 1.5,
+          "ga_per_match_above": 0.5,
+          "no_score_streak": null,
+          "no_concede_streak": null,
+          "ng_run_min": null
+        },
+        "target": "GG"
+      },
+      "overall": {
+        "eligible": 19997,
+        "selected": 2116,
+        "hits": 1266,
+        "rate": 0.5982986767485823,
+        "interval": {
+          "low": 0.5772505250040669,
+          "high": 0.6189905657006258
+        },
+        "baseline_rate": 0.5340301045156773
+      },
+      "by_season": [
+        {
+          "eligible": 1251,
+          "selected": 108,
+          "hits": 58,
+          "rate": 0.5370370370370371,
+          "interval": {
+            "low": 0.4433455287185074,
+            "high": 0.6281842964854515
+          },
+          "baseline_rate": 0.5291766586730615,
+          "season": "2010-11"
+        },
+        {
+          "eligible": 1250,
+          "selected": 58,
+          "hits": 25,
+          "rate": 0.43103448275862066,
+          "interval": {
+            "low": 0.3118179913254485,
+            "high": 0.5588189543003725
+          },
+          "baseline_rate": 0.5216,
+          "season": "2011-12"
+        },
+        {
+          "eligible": 1250,
+          "selected": 105,
+          "hits": 74,
+          "rate": 0.7047619047619048,
+          "interval": {
+            "low": 0.6115352732027236,
+            "high": 0.7835347714834505
+          },
+          "baseline_rate": 0.5464,
+          "season": "2012-13"
+        },
+        {
+          "eligible": 1251,
+          "selected": 164,
+          "hits": 91,
+          "rate": 0.5548780487804879,
+          "interval": {
+            "low": 0.47842558160413745,
+            "high": 0.6288184814925109
+          },
+          "baseline_rate": 0.49320543565147884,
+          "season": "2013-14"
+        },
+        {
+          "eligible": 1251,
+          "selected": 81,
+          "hits": 45,
+          "rate": 0.5555555555555556,
+          "interval": {
+            "low": 0.4472757377643103,
+            "high": 0.6588044749654215
+          },
+          "baseline_rate": 0.5083932853717026,
+          "season": "2014-15"
+        },
+        {
+          "eligible": 1251,
+          "selected": 53,
+          "hits": 34,
+          "rate": 0.6415094339622641,
+          "interval": {
+            "low": 0.5069114155535945,
+            "high": 0.7569804744719122
+          },
+          "baseline_rate": 0.5267785771382894,
+          "season": "2015-16"
+        },
+        {
+          "eligible": 1250,
+          "selected": 141,
+          "hits": 86,
+          "rate": 0.6099290780141844,
+          "interval": {
+            "low": 0.5275248525529771,
+            "high": 0.6865022654586989
+          },
+          "baseline_rate": 0.544,
+          "season": "2016-17"
+        },
+        {
+          "eligible": 1250,
+          "selected": 118,
+          "hits": 71,
+          "rate": 0.6016949152542372,
+          "interval": {
+            "low": 0.5115041425776907,
+            "high": 0.6854731444007849
+          },
+          "baseline_rate": 0.5128,
+          "season": "2017-18"
+        },
+        {
+          "eligible": 1249,
+          "selected": 141,
+          "hits": 81,
+          "rate": 0.574468085106383,
+          "interval": {
+            "low": 0.4919494118420169,
+            "high": 0.6530367003594411
+          },
+          "baseline_rate": 0.5364291433146517,
+          "season": "2018-19"
+        },
+        {
+          "eligible": 1251,
+          "selected": 142,
+          "hits": 96,
+          "rate": 0.676056338028169,
+          "interval": {
+            "low": 0.5953265330397343,
+            "high": 0.7475115076951221
+          },
+          "baseline_rate": 0.548361310951239,
+          "season": "2019-20"
+        },
+        {
+          "eligible": 1243,
+          "selected": 216,
+          "hits": 133,
+          "rate": 0.6157407407407407,
+          "interval": {
+            "low": 0.5493874874825271,
+            "high": 0.6780491401136386
+          },
+          "baseline_rate": 0.5502815768302494,
+          "season": "2020-21"
+        },
+        {
+          "eligible": 1249,
+          "selected": 153,
+          "hits": 98,
+          "rate": 0.6405228758169934,
+          "interval": {
+            "low": 0.5619056155584891,
+            "high": 0.7122565882575241
+          },
+          "baseline_rate": 0.5420336269015212,
+          "season": "2021-22"
+        },
+        {
+          "eligible": 1251,
+          "selected": 155,
+          "hits": 81,
+          "rate": 0.5225806451612903,
+          "interval": {
+            "low": 0.44435556121624786,
+            "high": 0.5997135379469741
+          },
+          "baseline_rate": 0.5251798561151079,
+          "season": "2022-23"
+        },
+        {
+          "eligible": 1249,
+          "selected": 181,
+          "hits": 113,
+          "rate": 0.6243093922651933,
+          "interval": {
+            "low": 0.5518607842891069,
+            "high": 0.6915910921844083
+          },
+          "baseline_rate": 0.5612489991993594,
+          "season": "2023-24"
+        },
+        {
+          "eligible": 1251,
+          "selected": 188,
+          "hits": 114,
+          "rate": 0.6063829787234043,
+          "interval": {
+            "low": 0.5350866391139177,
+            "high": 0.6734188645759092
+          },
+          "baseline_rate": 0.5467625899280576,
+          "season": "2024-25"
+        },
+        {
+          "eligible": 1250,
+          "selected": 112,
+          "hits": 66,
+          "rate": 0.5892857142857143,
+          "interval": {
+            "low": 0.4966881513192573,
+            "high": 0.6759616081330742
+          },
+          "baseline_rate": 0.552,
+          "season": "2025-26"
+        }
+      ]
+    },
+    {
+      "id": "after_a_blank",
+      "name": "The home team failed to score in its last match",
+      "rule": {
+        "min_matches_played": 5,
+        "view": "all",
+        "home": {
+          "gf_per_match_above": null,
+          "ga_per_match_above": null,
+          "no_score_streak": {
+            "min": 1,
+            "max": null
+          },
+          "no_concede_streak": null,
+          "ng_run_min": null
+        },
+        "away": {
+          "gf_per_match_above": null,
+          "ga_per_match_above": null,
+          "no_score_streak": null,
+          "no_concede_streak": null,
+          "ng_run_min": null
+        },
+        "target": "GG"
+      },
+      "overall": {
+        "eligible": 19997,
+        "selected": 6050,
+        "hits": 3181,
+        "rate": 0.5257851239669421,
+        "interval": {
+          "low": 0.5131903832023096,
+          "high": 0.5383471408842194
+        },
+        "baseline_rate": 0.5340301045156773
+      },
+      "by_season": [
+        {
+          "eligible": 1251,
+          "selected": 403,
+          "hits": 206,
+          "rate": 0.511166253101737,
+          "interval": {
+            "low": 0.4624874547782563,
+            "high": 0.5596341845111322
+          },
+          "baseline_rate": 0.5291766586730615,
+          "season": "2010-11"
+        },
+        {
+          "eligible": 1250,
+          "selected": 415,
+          "hits": 208,
+          "rate": 0.5012048192771085,
+          "interval": {
+            "low": 0.45330959357263895,
+            "high": 0.5490779446687177
+          },
+          "baseline_rate": 0.5216,
+          "season": "2011-12"
+        },
+        {
+          "eligible": 1250,
+          "selected": 384,
+          "hits": 206,
+          "rate": 0.5364583333333334,
+          "interval": {
+            "low": 0.4864671573219239,
+            "high": 0.5857272905979538
+          },
+          "baseline_rate": 0.5464,
+          "season": "2012-13"
+        },
+        {
+          "eligible": 1251,
+          "selected": 407,
+          "hits": 201,
+          "rate": 0.49385749385749383,
+          "interval": {
+            "low": 0.44557026925820303,
+            "high": 0.5422595860481424
+          },
+          "baseline_rate": 0.49320543565147884,
+          "season": "2013-14"
+        },
+        {
+          "eligible": 1251,
+          "selected": 409,
+          "hits": 222,
+          "rate": 0.5427872860635696,
+          "interval": {
+            "low": 0.49433340723236313,
+            "high": 0.5904448999172615
+          },
+          "baseline_rate": 0.5083932853717026,
+          "season": "2014-15"
+        },
+        {
+          "eligible": 1251,
+          "selected": 399,
+          "hits": 224,
+          "rate": 0.5614035087719298,
+          "interval": {
+            "low": 0.5123580326149166,
+            "high": 0.6092779085899582
+          },
+          "baseline_rate": 0.5267785771382894,
+          "season": "2015-16"
+        },
+        {
+          "eligible": 1250,
+          "selected": 375,
+          "hits": 193,
+          "rate": 0.5146666666666667,
+          "interval": {
+            "low": 0.46419056689688537,
+            "high": 0.5648453259387146
+          },
+          "baseline_rate": 0.544,
+          "season": "2016-17"
+        },
+        {
+          "eligible": 1250,
+          "selected": 395,
+          "hits": 204,
+          "rate": 0.5164556962025316,
+          "interval": {
+            "low": 0.46725331551785365,
+            "high": 0.5653410893828775
+          },
+          "baseline_rate": 0.5128,
+          "season": "2017-18"
+        },
+        {
+          "eligible": 1249,
+          "selected": 389,
+          "hits": 209,
+          "rate": 0.5372750642673522,
+          "interval": {
+            "low": 0.487603278924676,
+            "high": 0.586217850054576
+          },
+          "baseline_rate": 0.5364291433146517,
+          "season": "2018-19"
+        },
+        {
+          "eligible": 1251,
+          "selected": 369,
+          "hits": 210,
+          "rate": 0.5691056910569106,
+          "interval": {
+            "low": 0.5181233903375922,
+            "high": 0.618663972745135
+          },
+          "baseline_rate": 0.548361310951239,
+          "season": "2019-20"
+        },
+        {
+          "eligible": 1243,
+          "selected": 333,
+          "hits": 169,
+          "rate": 0.5075075075075075,
+          "interval": {
+            "low": 0.454032257845589,
+            "high": 0.5608115206414933
+          },
+          "baseline_rate": 0.5502815768302494,
+          "season": "2020-21"
+        },
+        {
+          "eligible": 1249,
+          "selected": 369,
+          "hits": 193,
+          "rate": 0.5230352303523035,
+          "interval": {
+            "low": 0.4720988962503095,
+            "high": 0.5734968914439329
+          },
+          "baseline_rate": 0.5420336269015212,
+          "season": "2021-22"
+        },
+        {
+          "eligible": 1251,
+          "selected": 371,
+          "hits": 189,
+          "rate": 0.5094339622641509,
+          "interval": {
+            "low": 0.4587294457211276,
+            "high": 0.5599451161110215
+          },
+          "baseline_rate": 0.5251798561151079,
+          "season": "2022-23"
+        },
+        {
+          "eligible": 1249,
+          "selected": 358,
+          "hits": 202,
+          "rate": 0.5642458100558659,
+          "interval": {
+            "low": 0.5124682583066097,
+            "high": 0.6146592415379969
+          },
+          "baseline_rate": 0.5612489991993594,
+          "season": "2023-24"
+        },
+        {
+          "eligible": 1251,
+          "selected": 326,
+          "hits": 160,
+          "rate": 0.49079754601226994,
+          "interval": {
+            "low": 0.4369545581844765,
+            "high": 0.5448548843839253
+          },
+          "baseline_rate": 0.5467625899280576,
+          "season": "2024-25"
+        },
+        {
+          "eligible": 1250,
+          "selected": 348,
+          "hits": 185,
+          "rate": 0.5316091954022989,
+          "interval": {
+            "low": 0.4791224613832515,
+            "high": 0.5834057013686309
+          },
+          "baseline_rate": 0.552,
+          "season": "2025-26"
+        }
+      ]
+    }
+  ]
+}

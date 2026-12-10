@@ -48,6 +48,8 @@ _SEASON_CODE_RE = re.compile(r"^(\d{2})(\d{2})$")
 class FetchStatus(StrEnum):
     DOWNLOADED = "downloaded"
     NOT_MODIFIED = "not modified"
+    CACHED = "cached"
+    """Already on disk and not requested (``missing_only``)."""
     FAILED = "failed"
 
 
@@ -72,20 +74,30 @@ def fetch_season(
     *,
     client: httpx.Client | None = None,
     sleep: Callable[[float], None] = time.sleep,
+    missing_only: bool = False,
 ) -> list[FetchResult]:
     """Download each league's CSV for one season to ``dest_dir/{season}/{code}.csv``.
 
     ``season`` is football-data.co.uk's four-digit code, e.g. ``"2627"`` for 2026-27.
     One league failing does not stop the others; check each result's status.
+
+    With ``missing_only``, a file already on disk is not requested at all (status
+    ``CACHED``). Use it for completed seasons, whose files no longer change.
     """
     _check_season_code(season)
     season_dir = Path(dest_dir) / season
     http = client if client is not None else httpx.Client()
     try:
         results: list[FetchResult] = []
-        for index, league in enumerate(leagues):
-            if index:
+        requested = 0
+        for league in leagues:
+            dest = season_dir / f"{league.value}.csv"
+            if missing_only and dest.is_file():
+                results.append(FetchResult(league, FetchStatus.CACHED, dest))
+                continue
+            if requested:
                 sleep(PAUSE_BETWEEN_FILES_SECONDS)
+            requested += 1
             results.append(_fetch_one(http, season, league, season_dir, sleep))
         return results
     finally:

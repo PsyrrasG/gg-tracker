@@ -1,7 +1,8 @@
 import { Navigate, type RouteObject } from "react-router";
 import { DataErrorView } from "./components/DataErrorView.tsx";
 import { Layout } from "./components/Layout.tsx";
-import { loadLeaguePage } from "./data/loader.ts";
+import { loadFindings, loadLeaguePage } from "./data/loader.ts";
+import { FindingsPage } from "./pages/FindingsPage.tsx";
 import { LeaguePage } from "./pages/LeaguePage.tsx";
 
 /** The league shown at #/. */
@@ -30,6 +31,13 @@ export const routes: RouteObject[] = [
           currentUrl.pathname !== nextUrl.pathname && defaultShouldRevalidate,
         errorElement: <DataErrorView />,
         // Shown inside the layout while the first JSON loads.
+        hydrateFallbackElement: <p className="text-slate-600">Loading…</p>,
+      },
+      {
+        path: "findings",
+        element: <FindingsPage />,
+        loader: ({ request }) => loadFindings(request.signal),
+        errorElement: <DataErrorView />,
         hydrateFallbackElement: <p className="text-slate-600">Loading…</p>,
       },
       { path: "*", element: <NotFound /> },

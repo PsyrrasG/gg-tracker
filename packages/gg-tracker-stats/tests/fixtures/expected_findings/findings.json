@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-08T00:00:00Z",
+  "seasons": [
+    "2026-27"
+  ],
+  "leagues": [
+    {
+      "code": "E0",
+      "name": "Premier League"
+    },
+    {
+      "code": "SP1",
+      "name": "La Liga"
+    },
+    {
+      "code": "I1",
+      "name": "Serie A"
+    },
+    {
+      "code": "D1",
+      "name": "Bundesliga"
+    }
+  ],
+  "source": {
+    "name": "football-data.co.uk",
+    "url": "https://www.football-data.co.uk/",
+    "credit": "Match data comes from football-data.co.uk, which publishes it for free. Many thanks.",
+    "note": "This is descriptive statistics, not betting advice. Past results, streaks and runs do not tell you what will happen next. If you bet, only stake what you can afford to lose. For help, visit BeGambleAware: https://www.begambleaware.org/"
+  },
+  "method": {
+    "min_matches_played": 5,
+    "view": "all",
+    "point_in_time": "Each match is judged only on what both teams had done earlier in that league-season; it is added to their records afterwards.",
+    "independence": "Each team in a match is one observation. In the GG table both observations share one outcome, so its intervals are somewhat narrower than they should be."
+  },
+  "team_rates": {
+    "score_after_blanks": {
+      "condition": "Teams averaging more than 1.5 goals scored per match before kick-off",
+      "outcome": "scored at least once",
+      "streak": "matches in a row without scoring",
+      "overall": {
+        "n": 262,
+        "hits": 208,
+        "rate": 0.7938931297709924,
+        "interval": {
+          "low": 0.7408357291656628,
+          "high": 0.8384569089471553
+        }
+      },
+      "buckets": [
+        {
+          "label": "0",
+          "min": 0,
+          "max": 0,
+          "n": 231,
+          "hits": 184,
+          "rate": 0.7965367965367965,
+          "interval": {
+            "low": 0.7399700979828292,
+            "high": 0.8434021936388221
+          }
+        },
+        {
+          "label": "1",
+          "min": 1,
+          "max": 1,
+          "n": 28,
+          "hits": 22,
+          "rate": 0.7857142857142857,
+          "interval": {
+            "low": 0.6046141434627812,
+            "high": 0.8978753966710211
+          }
+        },
+        {
+          "label": "2+",
+          "min": 2,
+          "max": null,
+          "n": 3,
+          "hits": 2,
+          "rate": 0.6666666666666666,
+          "interval": {
+            "low": 0.2076596008020477,
+            "high": 0.9385080552796037
+          }
+        }
+      ]
+    },
+    "concede_after_clean_sheets": {
+      "condition": "Teams averaging more than 0.5 goals conceded per match before kick-off",
+      "outcome": "conceded at least once",
+      "streak": "matches in a row without conceding",
+      "overall": {
+        "n": 603,
+        "hits": 444,
+        "rate": 0.736318407960199,
+        "interval": {
+          "low": 0.6997328679262201,
+          "high": 0.7699120382637014
+        }
+      },
+      "buckets": [
+        {
+          "label": "0",
+          "min": 0,
+          "max": 0,
+          "n": 451,
+          "hits": 327,
+          "rate": 0.7250554323725056,
+          "interval": {
+            "low": 0.6820783422459468,
+            "high": 0.7642310169016017
+          }
+        },
+        {
+          "label": "1",
+          "min": 1,
+          "max": 1,
+          "n": 118,
+          "hits": 92,
+          "rate": 0.7796610169491526,
+          "interval": {
+            "low": 0.6967223270508931,
+            "high": 0.8449652121399152
+          }
+        },
+        {
+          "label": "2+",
+          "min": 2,
+          "max": null,
+          "n": 34,
+          "hits": 25,
+          "rate": 0.7352941176470589,
+          "interval": {
+            "low": 0.5688285871705534,
+            "high": 0.8539880932278825
+          }
+        }
+      ]
+    },
+    "gg_after_ng_runs": {
+      "condition": "Every team in an eligible match",
+      "outcome": "the match ended GG (both teams scored)",
+      "streak": "matches in a row that ended NG (0: the last match was GG)",
+      "overall": {
+        "n": 608,
+        "hits": 330,
+        "rate": 0.5427631578947368,
+        "interval": {
+          "low": 0.5030203651630888,
+          "high": 0.5819689719443187
+        }
+      },
+      "buckets": [
+        {
+          "label": "0",
+          "min": 0,
+          "max": 0,
+          "n": 330,
+          "hits": 181,
+          "rate": 0.5484848484848485,
+          "interval": {
+            "low": 0.49454182967404764,
+            "high": 0.6013120529235213
+          }
+        },
+        {
+          "label": "1",
+          "min": 1,
+          "max": 1,
+          "n": 156,
+          "hits": 83,
+          "rate": 0.532051282051282,
+          "interval": {
+            "low": 0.4539237883792001,
+            "high": 0.6086382031953245
+          }
+        },
+        {
+          "label": "2",
+          "min": 2,
+          "max": 2,
+          "n": 71,
+          "hits": 36,
+          "rate": 0.5070422535211268,
+          "interval": {
+            "low": 0.39341308325020075,
+            "high": 0.6199484948878713
+          }
+        },
+        {
+          "label": "3",
+          "min": 3,
+          "max": 3,
+          "n": 33,
+          "hits": 21,
+          "rate": 0.6363636363636364,
+          "interval": {
+            "low": 0.466161783022664,
+            "high": 0.7781282176475764
+          }
+        },
+        {
+          "label": "4+",
+          "min": 4,
+          "max": null,
+          "n": 18,
+          "hits": 9,
+          "rate": 0.5,
+          "interval": {
+            "low": 0.29031021505169974,
+            "high": 0.7096897849483003
+          }
+        }
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "baseline",
+      "name": "Every eligible match",
+      "rule": {
+        "min_matches_played": 5,
+        "view": "all",
+        "home": {
+          "gf_per_match_above": null,
+          "ga_per_match_above": null,
+          "no_score_streak": null,
+          "no_concede_streak": null,
+          "ng_run_min": null
+        },
+        "away": {
+          "gf_per_match_above": null,
+          "ga_per_match_above": null,
+          "no_score_streak": null,
+          "no_concede_streak": null,
+          "ng_run_min": null
+        },
+        "target": "GG"
+      },
+      "overall": {
+        "eligible": 304,
+        "selected": 304,
+        "hits": 165,
+        "rate": 0.5427631578947368,
+        "interval": {
+          "low": 0.4865775917595881,
+          "high": 0.5978814674574616
+        },
+        "baseline_rate": 0.5427631578947368
+      },
+      "by_season": [
+        {
+          "eligible": 304,
+          "selected": 304,
+          "hits": 165,
+          "rate": 0.5427631578947368,
+          "interval": {
+            "low": 0.4865775917595881,
+            "high": 0.5978814674574616
+          },
+          "baseline_rate": 0.5427631578947368,
+          "season": "2026-27"
+        }
+      ]
+    },
+    {
+      "id": "season_averages",
+      "name": "Both teams average more than 1.5 goals scored and 0.5 conceded",
+      "rule": {
+        "min_matches_played": 5,
+        "view": "all",
+        "home": {
+          "gf_per_match_above": 1.5,
+          "ga_per_match_above": 0.5,
+          "no_score_streak": null,
+          "no_concede_streak": null,
+          "ng_run_min": null
+        },
+        "away": {
+          "gf_per_match_above": 1.5,
+          "ga_per_match_above": 0.5,
+          "no_score_streak": null,
+          "no_concede_streak": null,
+          "ng_run_min": null
+        },
+        "target": "GG"
+      },
+      "overall": {
+        "eligible": 304,
+        "selected": 60,
+        "hits": 35,
+        "rate": 0.5833333333333334,
+        "interval": {
+          "low": 0.45728081022640116,
+          "high": 0.6993572144165838
+        },
+        "baseline_rate": 0.5427631578947368
+      },
+      "by_season": [
+        {
+          "eligible": 304,
+          "selected": 60,
+          "hits": 35,
+          "rate": 0.5833333333333334,
+          "interval": {
+            "low": 0.45728081022640116,
+            "high": 0.6993572144165838
+          },
+          "baseline_rate": 0.5427631578947368,
+          "season": "2026-27"
+        }
+      ]
+    },
+    {
+      "id": "after_a_blank",
+      "name": "The home team failed to score in its last match",
+      "rule": {
+        "min_matches_played": 5,
+        "view": "all",
+        "home": {
+          "gf_per_match_above": null,
+          "ga_per_match_above": null,
+          "no_score_streak": {
+            "min": 1,
+            "max": null
+          },
+          "no_concede_streak": null,
+          "ng_run_min": null
+        },
+        "away": {
+          "gf_per_match_above": null,
+          "ga_per_match_above": null,
+          "no_score_streak": null,
+          "no_concede_streak": null,
+          "ng_run_min": null
+        },
+        "target": "GG"
+      },
+      "overall": {
+        "eligible": 304,
+        "selected": 90,
+        "hits": 50,
+        "rate": 0.5555555555555556,
+        "interval": {
+          "low": 0.4527192645595967,
+          "high": 0.6538434437110336
+        },
+        "baseline_rate": 0.5427631578947368
+      },
+      "by_season": [
+        {
+          "eligible": 304,
+          "selected": 90,
+          "hits": 50,
+          "rate": 0.5555555555555556,
+          "interval": {
+            "low": 0.4527192645595967,
+            "high": 0.6538434437110336
+          },
+          "baseline_rate": 0.5427631578947368,
+          "season": "2026-27"
+        }
+      ]
+    }
+  ]
+}

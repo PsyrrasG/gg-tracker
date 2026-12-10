@@ -23,12 +23,15 @@ from typing import Annotated, Final, Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
+from gg_tracker_stats.backtest import Summary
+from gg_tracker_stats.findings import Findings, RateTable
 from gg_tracker_stats.models import League, Match
 from gg_tracker_stats.stats.league import gg_by_matchday, league_overview
 from gg_tracker_stats.stats.team import Outcome, Venue, league_team_stats
 
 __all__ = [
     "SCHEMA_VERSION",
+    "FindingsFile",
     "IndexFile",
     "LastMatch",
     "LeagueFile",
@@ -41,7 +44,9 @@ __all__ = [
     "Source",
     "TeamStats",
     "VenueStats",
+    "export_findings",
     "export_site",
+    "findings_file",
     "render",
     "schema_documents",
     "write_schemas",
@@ -66,6 +71,7 @@ SOURCE_NOTE: Final = (
 Count = Annotated[int, Field(ge=0)]
 Positive = Annotated[int, Field(ge=1)]
 Pct = Annotated[float, Field(ge=0, le=100, description="Percentage from 0 to 100.")]
+Rate = Annotated[float, Field(ge=0, le=1, description="Proportion from 0 to 1.")]
 
 
 class _ExportModel(BaseModel):
@@ -200,6 +206,199 @@ class LeagueFile(_ExportModel):
     teams: list[TeamStats] = Field(description="Every team in the league, sorted by name.")
 
 
+# --- findings.json ---------------------------------------------------------------------
+
+
+class RateInterval(_ExportModel):
+    """A Wilson 95 % score interval for a proportion."""
+
+    low: Rate
+    high: Rate
+
+
+class RateStat(_ExportModel):
+    n: Count = Field(description="Observations: one team in one eligible match.")
+    hits: Count
+    rate: Rate | None = Field(description="hits / n; None if n is 0.")
+    interval: RateInterval | None = Field(description="Wilson 95 % interval; None if n is 0.")
+
+
+class RateBucket(_ExportModel):
+    """Observations whose streak length was in [min, max] (max None: or more)."""
+
+    label: str = Field(description='Display label such as "0", "1" or "2+".')
+    min: Count
+    max: Count | None
+    n: Count
+    hits: Count
+    rate: Rate | None
+    interval: RateInterval | None
+
+
+class TeamRateTable(_ExportModel):
+    """How often an outcome followed each streak length, for teams meeting a condition."""
+
+    condition: str = Field(description="Which teams' observations count.")
+    outcome: str = Field(description="What counts as a hit.")
+    streak: str = Field(description="What the bucket's streak length counts.")
+    overall: RateStat
+    buckets: list[RateBucket]
+
+
+class TeamRates(_ExportModel):
+    score_after_blanks: TeamRateTable
+    concede_after_clean_sheets: TeamRateTable
+    gg_after_ng_runs: TeamRateTable
+
+
+class RuleStreakRange(_ExportModel):
+    min: Count | None
+    max: Count | None
+
+
+class RuleSide(_ExportModel):
+    """Conditions on one side's record before kick-off; None means no condition."""
+
+    gf_per_match_above: float | None
+    ga_per_match_above: float | None
+    no_score_streak: RuleStreakRange | None
+    no_concede_streak: RuleStreakRange | None
+    ng_run_min: Positive | None
+
+
+class RuleSpec(_ExportModel):
+    """The exact backtest rule (docs/adr/0004-backtest-methodology.md)."""
+
+    min_matches_played: Positive
+    view: Literal["all", "venue"]
+    home: RuleSide
+    away: RuleSide
+    target: Outcome
+
+
+class RuleSummary(_ExportModel):
+    eligible: Count = Field(description="Matches where both teams had enough earlier ones.")
+    selected: Count = Field(description="Eligible matches the rule picked.")
+    hits: Count = Field(description="Selected matches that ended GG.")
+    rate: Rate | None = Field(description="hits / selected; None if none were selected.")
+    interval: RateInterval | None
+    baseline_rate: Rate | None = Field(description="GG rate over every eligible match.")
+
+
+class RuleSeason(RuleSummary):
+    season: str
+
+
+class RuleFinding(_ExportModel):
+    id: Literal["baseline", "season_averages", "after_a_blank"]
+    name: str
+    rule: RuleSpec
+    overall: RuleSummary
+    by_season: list[RuleSeason] = Field(description="One entry per season, oldest first.")
+
+
+class FindingsMethod(_ExportModel):
+    min_matches_played: Positive = Field(description="Earlier matches both teams needed.")
+    view: Literal["all"] = "all"
+    point_in_time: str = Field(
+        default=(
+            "Each match is judged only on what both teams had done earlier in that "
+            "league-season; it is added to their records afterwards."
+        )
+    )
+    independence: str = Field(
+        default=(
+            "Each team in a match is one observation. In the GG table both observations "
+            "share one outcome, so its intervals are somewhat narrower than they should be."
+        )
+    )
+
+
+class FindingsFile(_ExportModel):
+    """findings.json: does a streak make a goal "due"? Rates over completed seasons."""
+
+    schema_version: Literal[1] = SCHEMA_VERSION
+    generated_at: AwareDatetime = Field(description="When the file was built, in UTC.")
+    seasons: list[str] = Field(description='Completed seasons covered, such as "2010-11".')
+    leagues: list[LeagueRef]
+    source: Source = Source()
+    method: FindingsMethod
+    team_rates: TeamRates
+    rules: list[RuleFinding]
+
+
+def _rate_table(table: RateTable) -> TeamRateTable:
+    return TeamRateTable(
+        condition=table.condition,
+        outcome=table.outcome,
+        streak=table.streak,
+        overall=RateStat.model_validate(table.overall),
+        buckets=[
+            RateBucket(
+                label=b.bucket.label,
+                min=b.bucket.min,
+                max=b.bucket.max,
+                n=b.n,
+                hits=b.hits,
+                rate=b.rate,
+                interval=RateInterval.model_validate(b.interval) if b.interval else None,
+            )
+            for b in table.buckets
+        ],
+    )
+
+
+def _summary(summary: Summary) -> dict[str, object]:
+    return {
+        "eligible": summary.eligible,
+        "selected": summary.selected,
+        "hits": summary.hits,
+        "rate": summary.hit_rate,
+        "interval": summary.interval,
+        "baseline_rate": summary.baseline_rate,
+    }
+
+
+def findings_file(findings: Findings, generated_at: dt.datetime) -> FindingsFile:
+    """The export model for a Findings result."""
+    if generated_at.tzinfo is None or generated_at.utcoffset() is None:
+        raise ValueError("generated_at must be timezone-aware")
+    rates = findings.team_rates
+    return FindingsFile(
+        generated_at=generated_at.astimezone(dt.UTC),
+        seasons=findings.seasons,
+        leagues=[LeagueRef(code=lg, name=lg.display_name) for lg in findings.leagues],
+        method=FindingsMethod(min_matches_played=findings.min_matches_played),
+        team_rates=TeamRates(
+            score_after_blanks=_rate_table(rates.score_after_blanks),
+            concede_after_clean_sheets=_rate_table(rates.concede_after_clean_sheets),
+            gg_after_ng_runs=_rate_table(rates.gg_after_ng_runs),
+        ),
+        rules=[
+            RuleFinding.model_validate(
+                {
+                    "id": r.id,
+                    "name": r.name,
+                    "rule": RuleSpec.model_validate(r.result.rule),
+                    "overall": _summary(r.result.overall),
+                    "by_season": [
+                        {"season": season, **_summary(summary)}
+                        for season, summary in r.result.by_season.items()
+                    ],
+                }
+            )
+            for r in findings.rules
+        ],
+    )
+
+
+def export_findings(
+    findings: Findings, out_dir: str | os.PathLike[str], generated_at: dt.datetime
+) -> Path:
+    """Write findings.json into out_dir. Returns its path."""
+    return _write(Path(out_dir) / "findings.json", findings_file(findings, generated_at))
+
+
 # --- Writing -----------------------------------------------------------------------------
 
 
@@ -279,6 +478,7 @@ def _write(path: Path, model: BaseModel) -> Path:
 _SCHEMA_MODELS: Final[dict[str, type[BaseModel]]] = {
     "index.schema.json": IndexFile,
     "league.schema.json": LeagueFile,
+    "findings.schema.json": FindingsFile,
 }
 
 

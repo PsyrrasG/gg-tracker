@@ -5,12 +5,15 @@
 
 Run by the `build` job of pages.yml after `pnpm build`. It copies `index.json` and
 the league files it lists into `SITE_DIST/data/`, where the site reads them
-(`/gg-tracker/data/`). Nothing else from the branch is copied: no README, no `.git`.
+(`/gg-tracker/data/`), plus `findings.json` when the branch has it. Nothing else from
+the branch is copied: no README, no `.git`.
 
 It refuses to stage data the site can't read: a missing checkout or `index.json`, a
 `schema_version` other than the one in `schemas/index.schema.json` (for example right
 after a bump, before update-data.yml has republished), or a listed league file that is
-missing or has an unsafe path.
+missing or has an unsafe path. A `findings.json` with a different `schema_version` is
+refused too. One that is absent (before its first publish) is only noted: the findings
+page then says it isn't published yet.
 
 Only the standard library is used (it runs on the runner's system Python).
 """
@@ -27,6 +30,7 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
 INDEX = "index.json"
+FINDINGS = "findings.json"
 INDEX_SCHEMA = "index.schema.json"
 DATA_FOLDER = "data"
 
@@ -41,6 +45,7 @@ class Staged:
     generated_at: str
     schema_version: int
     files: list[str]
+    findings: bool = False
 
 
 def _read_json(path: Path, what: str) -> object:
@@ -104,6 +109,17 @@ def stage(checkout: Path, dist: Path, schemas: Path) -> Staged:
     if missing:
         raise StageError(f"data branch is missing files listed in index.json: {missing}")
 
+    has_findings = (checkout / FINDINGS).is_file()
+    if has_findings:
+        findings = _read_json(checkout / FINDINGS, "data branch findings.json")
+        version = findings.get("schema_version") if isinstance(findings, dict) else None
+        if version != want:
+            raise StageError(
+                f"data branch findings.json has schema_version {version!r} but this site "
+                f"expects {want}. Run update-data.yml to republish the data."
+            )
+        files.append(FINDINGS)
+
     target = dist / DATA_FOLDER
     if target.exists():
         shutil.rmtree(target)
@@ -115,6 +131,7 @@ def stage(checkout: Path, dist: Path, schemas: Path) -> Staged:
         generated_at=str(index.get("generated_at")),
         schema_version=want,
         files=[INDEX, *files],
+        findings=has_findings,
     )
 
 
@@ -141,6 +158,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     for name in staged.files:
         print(f"  {name}")
+    if not staged.findings:
+        print(f"Note: no {FINDINGS} on the data branch yet; the findings page will say so.")
     output = os.environ.get("GITHUB_OUTPUT")
     if args.github_output and output:
         with open(output, "a", encoding="utf-8") as handle:

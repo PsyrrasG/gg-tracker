@@ -1,7 +1,10 @@
 """The gg-tracker command line: thin wrappers over the library, with I/O at the edges.
 
-    gg-tracker fetch    [--seasons 2627 | 1011-2526] [--league E0 ...] [--data-dir data/raw]
+    gg-tracker fetch    [--seasons 2627 | 1011-2526] [--league E0 ...] [--missing-only]
+                        [--data-dir data/raw]
     gg-tracker build    [--season 2627] [--data-dir data/raw] [--out site-data]
+                        [--require-findings]
+    gg-tracker completed-seasons [--season 2627]
     gg-tracker backtest --rule rule.json [--seasons 1011-2526] [--data-dir data/raw] [--json]
     gg-tracker schemas  [--out schemas]
 
@@ -20,8 +23,9 @@ import typer
 from pydantic import ValidationError
 
 from gg_tracker_stats.backtest import BacktestResult, Rule, Summary, run_backtest
-from gg_tracker_stats.export import export_site, write_schemas
+from gg_tracker_stats.export import export_findings, export_site, write_schemas
 from gg_tracker_stats.fetch import PAUSE_BETWEEN_FILES_SECONDS, FetchStatus, fetch_season
+from gg_tracker_stats.findings import findings
 from gg_tracker_stats.loader import MatchDataError, load_matches
 from gg_tracker_stats.models import League, Match
 
@@ -134,24 +138,39 @@ def fetch(
         list[League] | None,
         typer.Option("--league", help="Repeat for several. Default: all four.", show_default=False),
     ] = None,
+    missing_only: Annotated[
+        bool,
+        typer.Option(
+            "--missing-only",
+            help="Don't request files already cached (for completed seasons, which don't change).",
+        ),
+    ] = False,
     data_dir: DataDirOption = DEFAULT_DATA_DIR,
 ) -> None:
     """Download season CSVs from football-data.co.uk (default: the current season)."""
     codes = parse_seasons(seasons) if seasons else [current_season_code(_today())]
     leagues = league or list(League)
     counts = dict.fromkeys(FetchStatus, 0)
+    requested = False  # whether any earlier season made a request
     with _http_client() as client:
-        for index, code in enumerate(codes):
-            if index:
+        for code in codes:
+            will_request = not missing_only or bool(_missing(data_dir, [code], leagues))
+            if requested and will_request:
                 _sleep(PAUSE_BETWEEN_FILES_SECONDS)
-            for result in fetch_season(code, leagues, data_dir, client=client, sleep=_sleep):
+            results = fetch_season(
+                code, leagues, data_dir, client=client, sleep=_sleep, missing_only=missing_only
+            )
+            for result in results:
                 counts[result.status] += 1
                 detail = f": {result.error}" if result.error else ""
                 typer.echo(f"{code} {result.league.value} {result.status.value}{detail}")
+            requested = requested or will_request
     total = sum(counts.values())
+    cached = f", {counts[FetchStatus.CACHED]} cached" if counts[FetchStatus.CACHED] else ""
     typer.echo(
         f"{total} files: {counts[FetchStatus.DOWNLOADED]} downloaded, "
-        f"{counts[FetchStatus.NOT_MODIFIED]} not modified, {counts[FetchStatus.FAILED]} failed"
+        f"{counts[FetchStatus.NOT_MODIFIED]} not modified{cached}, "
+        f"{counts[FetchStatus.FAILED]} failed"
     )
     if counts[FetchStatus.FAILED]:
         raise typer.Exit(1)
@@ -171,8 +190,20 @@ def build(
     out: Annotated[Path, typer.Option("--out", help="Where to write the site JSON.")] = (
         DEFAULT_SITE_DIR
     ),
+    require_findings: Annotated[
+        bool,
+        typer.Option(
+            "--require-findings",
+            help="Fail if findings.json can't be built (any historical CSV missing).",
+        ),
+    ] = False,
 ) -> None:
-    """Build the site's JSON (index.json and leagues/*.json) for one season."""
+    """Build the site's JSON for one season, plus findings.json from completed seasons.
+
+    findings.json covers 2010-11 up to the season before the one built, and needs those
+    CSVs in --data-dir. Without them it is skipped with a note (or, with
+    --require-findings, the command fails).
+    """
     if season is None:
         code = current_season_code(_today())
     else:
@@ -185,7 +216,40 @@ def build(
     for lg, matches in by_league.items():
         last = max(m.date for m in matches)
         typer.echo(f"{lg.value} {lg.display_name}: {len(matches)} matches, up to {last}")
-    typer.echo(f"Wrote {len(paths)} files to {out}")
+    written = len(paths)
+    history = _history_codes(code)
+    if history:
+        missing = _missing(data_dir, history)
+        span = f"{history[0]}-{history[-1]}"
+        if missing:
+            message = (
+                f"findings.json not written: {len(missing)} historical CSV(s) missing from "
+                f"{data_dir}. Run `gg-tracker fetch --seasons {span} --missing-only` first."
+            )
+            if require_findings:
+                raise _fail(message)
+            typer.echo(f"Note: {message}")
+        else:
+            loaded = _load(data_dir, history, span)
+            export_findings(findings(list(loaded.values())), out, _now())
+            written += 1
+            typer.echo(f"findings.json: {len(history)} completed seasons ({span})")
+    typer.echo(f"Wrote {written} files to {out}")
+
+
+@app.command("completed-seasons")
+def completed_seasons(
+    season: Annotated[
+        str | None,
+        typer.Option("--season", help="Default: the current season.", show_default=False),
+    ] = None,
+) -> None:
+    """Print the completed seasons findings.json covers, as a range like 1011-2526."""
+    code = current_season_code(_today()) if season is None else parse_seasons(season)[0]
+    history = _history_codes(code)
+    if not history:
+        raise _fail(f"no completed season since {FIRST_BACKTEST_SEASON} before {code}")
+    typer.echo(f"{history[0]}-{history[-1]}")
 
 
 @app.command()
@@ -228,6 +292,19 @@ def schemas(
 def _fail(message: str) -> typer.Exit:
     typer.echo(f"Error: {message}", err=True)
     return typer.Exit(1)
+
+
+def _history_codes(code: str) -> list[str]:
+    """Completed seasons from FIRST_BACKTEST_SEASON up to the one before `code`."""
+    first, last = _start_year(FIRST_BACKTEST_SEASON), _start_year(code) - 1
+    return [_code(year) for year in range(first, last + 1)]
+
+
+def _missing(
+    data_dir: Path, codes: Sequence[str], leagues: Sequence[League] = tuple(League)
+) -> list[Path]:
+    paths = [data_dir / code / f"{lg.value}.csv" for code in codes for lg in leagues]
+    return [path for path in paths if not path.is_file()]
 
 
 def _load(data_dir: Path, codes: Sequence[str], hint: str) -> dict[tuple[League, str], list[Match]]:

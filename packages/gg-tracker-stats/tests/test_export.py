@@ -117,7 +117,7 @@ def test_schema_rejects_a_different_version_or_a_missing_field(exported: Path) -
 
 def test_committed_schemas_match_the_models() -> None:
     documents = schema_documents()
-    assert sorted(documents) == ["index.schema.json", "league.schema.json"]
+    assert sorted(documents) == ["findings.schema.json", "index.schema.json", "league.schema.json"]
     for name, text in documents.items():
         committed = (SCHEMAS / name).read_text(encoding="utf-8")
         assert committed == text, f"schemas/{name} is out of date; run `{REGENERATE}`"

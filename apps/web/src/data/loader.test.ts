@@ -1,6 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
-import { golden, stubFetch } from "../test-utils.ts";
-import { DataError, dataUrl, loadIndex, loadLeague, SCHEMA_VERSION } from "./loader.ts";
+import { golden, stubFetch, stubGoldenFetch } from "../test-utils.ts";
+import {
+  DataError,
+  dataUrl,
+  loadFindings,
+  loadIndex,
+  loadLeague,
+  SCHEMA_VERSION,
+} from "./loader.ts";
 
 async function failure(promise: Promise<unknown>): Promise<DataError> {
   const error: unknown = await promise.then(
@@ -46,11 +53,16 @@ describe("loadIndex", () => {
     expect(index.leagues.map((l) => l.code)).toEqual(["E0", "SP1", "I1", "D1"]);
   });
 
-  it("reports a missing file as an http error", async () => {
+  it("reports a missing file as unpublished", async () => {
     stubFetch("Not found", 404);
     const error = await failure(loadIndex());
-    expect(error.kind).toBe("http");
+    expect(error.kind).toBe("unpublished");
     expect(error.message).toContain("404");
+  });
+
+  it("reports other HTTP failures as http errors", async () => {
+    stubFetch("Server error", 503);
+    expect((await failure(loadIndex())).kind).toBe("http");
   });
 
   it("reports bad JSON as a parse error", async () => {
@@ -112,5 +124,32 @@ describe("loadLeague", () => {
   it("rejects a league file without teams", async () => {
     stubFetch(JSON.stringify({ schema_version: SCHEMA_VERSION, gg_by_matchday: [] }));
     expect((await failure(loadLeague("D1"))).kind).toBe("parse");
+  });
+});
+
+describe("loadFindings", () => {
+  it("loads findings.json", async () => {
+    const fetch = stubGoldenFetch();
+    const findings = await loadFindings();
+    expect(fetch).toHaveBeenCalledWith(expect.stringMatching(/\/data\/findings\.json$/), {});
+    expect(findings.seasons).toHaveLength(16);
+    expect(findings.rules.map((r) => r.id)).toEqual([
+      "baseline",
+      "season_averages",
+      "after_a_blank",
+    ]);
+  });
+
+  it("checks the schema version and shape", async () => {
+    const findings = JSON.parse(golden("findings.json"));
+    stubFetch(JSON.stringify({ ...findings, schema_version: 2 }));
+    expect((await failure(loadFindings())).kind).toBe("version");
+    stubFetch(JSON.stringify({ ...findings, rules: null }));
+    expect((await failure(loadFindings())).kind).toBe("parse");
+  });
+
+  it("reports a findings.json that isn't there yet as unpublished", async () => {
+    stubFetch("Not found", 404);
+    expect((await failure(loadFindings())).kind).toBe("unpublished");
   });
 });
