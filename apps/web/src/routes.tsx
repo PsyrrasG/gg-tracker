@@ -1,6 +1,7 @@
 import { Navigate, type RouteObject } from "react-router";
 import { DataErrorView } from "./components/DataErrorView.tsx";
 import { Layout } from "./components/Layout.tsx";
+import { PageTitle } from "./components/PageTitle.tsx";
 import { loadFindings, loadLeaguePage, loadTeamPage } from "./data/loader.ts";
 import { FindingsPage } from "./pages/FindingsPage.tsx";
 import { LeaguePage } from "./pages/LeaguePage.tsx";
@@ -10,7 +11,12 @@ import { TeamPage } from "./pages/TeamPage.tsx";
 export const DEFAULT_LEAGUE = "E0";
 
 function NotFound() {
-  return <p>That page doesn&apos;t exist. Pick a league from the home page.</p>;
+  return (
+    <>
+      <PageTitle parts={["Page not found"]} />
+      <p>That page doesn&apos;t exist. Pick a league from the home page.</p>
+    </>
+  );
 }
 
 /**

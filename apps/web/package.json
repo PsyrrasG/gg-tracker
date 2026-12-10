@@ -13,7 +13,12 @@
     "format": "biome check --write .",
     "typecheck": "tsc --noEmit",
     "gen:types": "node scripts/gen-types.ts",
-    "check:types": "node scripts/gen-types.ts --check"
+    "check:types": "node scripts/gen-types.ts --check",
+    "size": "node scripts/bundle-budget.ts",
+    "e2e:build": "tsc --noEmit && vite build --outDir dist-e2e && node e2e/stage-fixtures.ts",
+    "e2e:serve": "vite preview --outDir dist-e2e --host 127.0.0.1 --port 4173 --strictPort",
+    "e2e": "pnpm e2e:build && playwright test",
+    "og:image": "node scripts/og-image.ts"
   },
   "dependencies": {
     "@tanstack/react-table": "9.3.1",
@@ -23,7 +28,9 @@
     "recharts": "3.11.3"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.10",
+    "@playwright/test": "1.65.2",
     "@tailwindcss/vite": "4.3.5",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",

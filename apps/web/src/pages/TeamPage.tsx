@@ -1,4 +1,5 @@
 import { Link, useLoaderData } from "react-router";
+import { PageTitle } from "../components/PageTitle.tsx";
 import { FiguresTable } from "../components/team-page/FiguresTable.tsx";
 import { ResultsTable } from "../components/team-page/ResultsTable.tsx";
 import { teamResults } from "../components/team-page/results.ts";
@@ -23,6 +24,7 @@ export function TeamPage() {
   if (team === null) {
     return (
       <section className="space-y-4">
+        <PageTitle parts={["Team not found", leagueName]} />
         {back}
         <div className="max-w-2xl rounded-lg border border-slate-200 bg-white p-6">
           <h1 className="text-xl font-semibold">Team not found</h1>
@@ -43,6 +45,7 @@ export function TeamPage() {
   const results = teamResults(matches.matches, team.slug ?? slug);
   return (
     <section className="mx-auto max-w-4xl space-y-6">
+      <PageTitle parts={[team.team, leagueName]} />
       <div className="space-y-2">
         {back}
         <h1 className="text-2xl font-semibold">{team.team}</h1>

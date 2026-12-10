@@ -154,6 +154,17 @@ describe("TeamTable with the golden Premier League file", () => {
     ]);
   });
 
+  it("names every sort button with its visible header text (WCAG 2.5.3, label in name)", () => {
+    render(<Harness teams={E0.teams} />);
+    const buttons = screen.getAllByRole("button", { name: /^Sort by / });
+    expect(buttons.length).toBeGreaterThan(20);
+    for (const button of buttons) {
+      const visible = button.textContent?.replace(/[▲▼]/g, "").trim().toLowerCase() ?? "";
+      expect(visible).not.toBe("");
+      expect(button.getAttribute("aria-label")?.toLowerCase()).toContain(visible);
+    }
+  });
+
   it("marks sortable headers with aria-sort and sorts with their buttons", () => {
     render(<Harness teams={E0.teams} />);
     const button = screen.getByRole("button", { name: "Sort by GG % (all)" });

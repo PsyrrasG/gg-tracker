@@ -113,7 +113,7 @@ only when the data changed), and CI blocks bad PRs.
 
 ---
 
-## Stage 3: React site on GitHub Pages
+## Stage 3: React site on GitHub Pages ✅
 
 **Goal:** a fast static site that presents the stats honestly.
 
@@ -129,7 +129,7 @@ only when the data changed), and CI blocks bad PRs.
       stats. It sits above the team table on each league page rather than on a page
       of its own; incomplete matchdays are hatched, and the chart has a text summary
       and a "Show data" table.
-- [ ] Team pages: home/away tables (TanStack Table), GG/NG runs, last 5, droughts
+- [x] Team pages: home/away tables (TanStack Table), GG/NG runs, last 5, droughts
   - [x] League team table (step 3.3): `#/league/:code` with league tabs, all/home/away
         GG/NG columns, runs, last 5, "in a row without…" counts and the last match;
         sortable, with the sort in the URL (`?sort=…&dir=…`)
@@ -147,7 +147,8 @@ only when the data changed), and CI blocks bad PRs.
         (`schema_version` 1); historical CSVs are cached in Actions (ADR-0008).
 - [x] Footer crediting football-data.co.uk, plus the responsible-gambling note (live
       since step 3.1)
-- [ ] Vitest and Testing Library tests for key components
+- [x] Vitest and Testing Library tests for key components (every page and the table,
+      overview, charts and loader; step 3.6 adds title checks)
 - [x] `pages.yml` (step 3.2): build `apps/web`, copy the `data` branch into
       `dist/data/`, deploy to https://psyrrasg.github.io/gg-tracker/, then smoke-check
       the live `data/index.json`. Runs on site changes pushed to `main` and on manual
@@ -157,7 +158,20 @@ only when the data changed), and CI blocks bad PRs.
       amendment 1). Moved here from Stage 2.
 - [x] `ci.yml`: a `web` job (types current, Biome, tsc, Vitest, build) with pnpm
       caching (moved here from Stage 2)
-- [ ] Basic accessibility: keyboard navigation, chart alt text and summaries, contrast
+- [x] Basic accessibility: keyboard navigation, chart alt text and summaries, contrast.
+      Step 3.6: an axe WCAG 2.1 AA scan of every page in e2e, which found and fixed sort
+      buttons whose names didn't contain their visible text (WCAG 2.5.3)
+- [x] Polish (step 3.6):
+  - [x] Playwright e2e tests (`pnpm e2e`, `ci.yml` job `e2e`) against `vite preview` of
+        a production build, with the golden fixtures staged by `stage_site_data.py`
+        ([ADR-0010](adr/0010-e2e-tests.md)); HTML report uploaded on failure
+  - [x] Bundle budget (`pnpm --filter gg-tracker-web size`, in the `web` job): gzip
+        sizes vs `apps/web/bundle-budget.json`, set at today's sizes + 10 %. Recharts
+        is tree-shaken and only in lazy chunks
+  - [x] Per-route document titles, meta description, Open Graph and Twitter card tags,
+        a 1200×630 `og.png` rendered from `apps/web/assets/og-image.svg`, and a favicon
+  - [x] README rewrite (live link, screenshot, finding, architecture diagram, stack,
+        how it was built, local run, credit, responsible gambling, license)
 
 **Done when:** the site is live on Pages and shows current data for all 4 leagues.
 
@@ -223,8 +237,9 @@ only when the data changed), and CI blocks bad PRs.
 **Goal:** make the project presentable as a portfolio piece.
 
 **Deliverables**
-- [ ] README: overview, screenshots, architecture diagram, quick start,
-      data credit, honesty and backtest summary, responsible-gambling note
+- [x] README: overview, screenshots, architecture diagram, quick start,
+      data credit, honesty and backtest summary, responsible-gambling note (done early,
+      in step 3.6; refresh it with the MCP server)
 - [ ] `SECURITY.md`: secrets handling, least-privilege workflows, how to report issues
 - [ ] Demo GIF or short video of the site and the MCP server in Claude
 - [ ] Final pass on the dev log and the ADRs

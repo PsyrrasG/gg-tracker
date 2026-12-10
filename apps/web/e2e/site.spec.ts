@@ -1,0 +1,106 @@
+import { expect, type Page, test } from "@playwright/test";
+import { expectNoA11yViolations } from "./a11y.ts";
+
+/**
+ * End-to-end journeys against a production build with the golden fixture data
+ * (ADR-0010). Each page is also scanned with axe for WCAG 2.1 AA violations once it has
+ * settled: heading shown and the lazy chart loaded.
+ */
+
+/** Wait until a league page has its table and its lazy-loaded chart. */
+async function leagueSettled(page: Page, name: string): Promise<void> {
+  await expect(page.getByRole("heading", { level: 1, name: new RegExp(name) })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "GG % by matchday" })).toBeVisible();
+  await expect(page.locator(".recharts-surface").first()).toBeVisible();
+}
+
+const currentRunSort = (page: Page) =>
+  page.getByRole("button", { name: /^Sort by Current run \(all/ });
+
+test("/ redirects to the Premier League", async ({ page }) => {
+  await page.goto("./");
+  await expect(page).toHaveURL(/#\/league\/E0$/);
+  await leagueSettled(page, "Premier League");
+  await expect(page).toHaveTitle(/Premier League/);
+  await expectNoA11yViolations(page);
+});
+
+test("sorting by current run puts the sort in the URL", async ({ page }) => {
+  await page.goto("./#/league/E0");
+  await leagueSettled(page, "Premier League");
+  await currentRunSort(page).click();
+  await expect(page).toHaveURL(/[?&]sort=all\.current_run/);
+  await expect(page.locator("th", { has: currentRunSort(page) })).toHaveAttribute(
+    "aria-sort",
+    /ascending|descending/,
+  );
+  await expectNoA11yViolations(page);
+});
+
+test("switching league keeps the sort", async ({ page }) => {
+  await page.goto("./#/league/E0");
+  await leagueSettled(page, "Premier League");
+  await currentRunSort(page).click();
+  const search = new URL(page.url().replace("#/", "")).search;
+  expect(search).toContain("sort=all.current_run");
+
+  await page
+    .getByRole("navigation", { name: "Leagues" })
+    .getByRole("link", { name: "Serie A" })
+    .click();
+  await leagueSettled(page, "Serie A");
+  await expect(page).toHaveURL(/#\/league\/I1\?/);
+  expect(new URL(page.url().replace("#/", "")).search).toBe(search);
+  await expect(page.locator("th", { has: currentRunSort(page) })).toHaveAttribute(
+    "aria-sort",
+    /ascending|descending/,
+  );
+  await expectNoA11yViolations(page);
+});
+
+test("a team name opens its page, and an opponent link opens the opponent's", async ({ page }) => {
+  await page.goto("./#/league/E0");
+  await leagueSettled(page, "Premier League");
+  await page.getByRole("link", { name: "Arsenal", exact: true }).first().click();
+
+  await expect(page).toHaveURL(/#\/league\/E0\/team\/arsenal$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Arsenal" })).toBeVisible();
+  await expect(page).toHaveTitle(/Arsenal/);
+  await expectNoA11yViolations(page);
+
+  const results = page.getByRole("region", { name: "Results" });
+  const opponent = results.getByRole("table").getByRole("link").first();
+  const name = (await opponent.textContent())?.trim() ?? "";
+  expect(name).not.toBe("");
+  await opponent.click();
+  await expect(page).toHaveURL(/#\/league\/E0\/team\/[a-z0-9-]+$/);
+  await expect(page).not.toHaveURL(/team\/arsenal$/);
+  await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
+  await expectNoA11yViolations(page);
+});
+
+test("the findings page renders its sections", async ({ page }) => {
+  await page.goto("./#/findings");
+  await expect(page.getByRole("heading", { level: 1, name: /Is a goal ever/ })).toBeVisible();
+  for (const id of ["team-level", "rules", "seasons", "limits"]) {
+    await expect(page.locator(`h2#${id}`)).toBeVisible();
+  }
+  await expect(page.getByRole("heading", { name: "Responsible gambling" })).toBeVisible();
+  await expect(page.locator(".recharts-surface").first()).toBeVisible();
+  await expect(page).toHaveTitle(/Is a goal ever/);
+  await expectNoA11yViolations(page);
+});
+
+test("an unknown league shows a friendly message", async ({ page }) => {
+  await page.goto("./#/league/XX");
+  await expect(page.getByRole("alert")).toContainText("There's no league with that code");
+  await expectNoA11yViolations(page);
+});
+
+test("an unknown team shows a friendly message", async ({ page }) => {
+  await page.goto("./#/league/E0/team/not-a-team");
+  await expect(page.getByRole("heading", { level: 1, name: "Team not found" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "See every Premier League team" })).toBeVisible();
+  await expect(page).toHaveTitle(/Team not found/);
+  await expectNoA11yViolations(page);
+});

@@ -10,6 +10,7 @@ import {
   takeaway,
   verdict,
 } from "../components/findings/text.ts";
+import { PageTitle } from "../components/PageTitle.tsx";
 import { ratePct } from "../format.ts";
 import type { FindingsFile, TeamRateTable } from "../types/generated.ts";
 
@@ -125,6 +126,7 @@ export function FindingsPage() {
 
   return (
     <article className="mx-auto max-w-5xl space-y-10">
+      <PageTitle parts={['Is a goal ever "due"?']} />
       <header className="space-y-3">
         <h1 className="text-3xl font-semibold">Is a goal ever &quot;due&quot;?</h1>
         <p className="max-w-3xl text-slate-700">

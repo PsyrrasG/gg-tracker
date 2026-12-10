@@ -1,5 +1,6 @@
 import { isRouteErrorResponse, useRevalidator, useRouteError } from "react-router";
 import { DataError, type DataErrorKind } from "../data/loader.ts";
+import { PageTitle } from "./PageTitle.tsx";
 
 const MESSAGES: Record<DataErrorKind, string> = {
   network: "We couldn't reach the data. Check your connection and try again.",
@@ -17,12 +18,14 @@ export function DataErrorView() {
   const revalidator = useRevalidator();
   let message = "Something went wrong while loading this page.";
   let detail: string | undefined;
+  let title = "Couldn't load the stats";
   if (error instanceof DataError) {
     message = MESSAGES[error.kind];
     detail = error.message;
   } else if (isRouteErrorResponse(error)) {
     if (error.status === 404) {
       message = "There's no league with that code. Pick one of the leagues above.";
+      title = "League not found";
     }
     detail = `${error.status} ${error.statusText}`;
   } else if (error instanceof Error) {
@@ -30,6 +33,7 @@ export function DataErrorView() {
   }
   return (
     <section role="alert" className="rounded-lg border border-amber-300 bg-amber-50 p-6">
+      <PageTitle parts={[title]} />
       <h2 className="text-lg font-semibold">Couldn&apos;t load the stats</h2>
       <p className="mt-2">{message}</p>
       <button
