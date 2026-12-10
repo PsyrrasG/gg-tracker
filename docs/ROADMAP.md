@@ -203,8 +203,14 @@ only when the data changed), and CI blocks bad PRs.
       `claude -p` (`uv run python evals/run.py`). Only the grading tests run in CI, since a
       run uses the owner's Claude plan. First run: 8/10 passed. After the fixes, both
       failed cases passed on a re-run (`evals/results/`)
-- [ ] Packaged and published to PyPI, released by a tag such as `mcp-v*`
-- [ ] README section on install and config for Claude Desktop and Claude Code
+- [x] Packaged for PyPI (step 4.3): `gg-tracker-stats` and `gg-tracker-mcp` 0.1.0 with
+      READMEs, license, `py.typed`, URLs and `--version`. `release.yml` publishes on tags
+      `gg-tracker-stats-v*` / `gg-tracker-mcp-v*` (TestPyPI by hand) with trusted
+      publishing, an approval per environment, attestations and a smoke test. CI builds
+      and checks both packages on PRs ([ADR-0012](adr/0012-release-process.md),
+      [RELEASING.md](RELEASING.md))
+- [ ] First release published: TestPyPI rehearsal, then PyPI (stats, then mcp)
+- [x] README section on install and config for Claude Desktop and Claude Code
 
 **Done when:** `uvx gg-tracker-mcp` (or similar) works in Claude, and the evals pass.
 

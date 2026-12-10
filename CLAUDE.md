@@ -40,7 +40,8 @@ evals/                MCP tool evals: cases.yaml, derive.py (expected values fro
 scripts/              Standalone tools for workflows: publish_data.py (validate the
                       JSON, sync the data branch), schema_guard.py (breaking-change
                       check), pipeline_issue.py (failure issue), stage_site_data.py
-                      (copy data into the site build); tests in scripts/tests/
+                      (copy data into the site build), check_dist.py and
+                      smoke_release.py (release checks, ADR-0012); tests in scripts/tests/
 .github/workflows/    CI on PRs, scheduled data update (update-data.yml), Pages deploy,
                       Claude Code Action (owner-triggered), weekly report job
 docs/ROADMAP.md       Stage-by-stage plan
@@ -119,6 +120,8 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
 | E2E + axe (a11y)     | `pnpm e2e` (builds `dist-e2e/`, stages the golden fixtures with `stage_site_data.py`, runs Playwright on `vite preview` :4173; ADR-0010). First time: `pnpm --filter gg-tracker-web exec playwright install chromium` |
 | OG image             | `pnpm --filter gg-tracker-web og:image` (renders `apps/web/assets/og-image.svg` to `public/og.png`) |
 | Deploy site (Pages)  | `gh workflow run pages.yml` (live: https://psyrrasg.github.io/gg-tracker/) |
+| Build + check packages | `uv build --package gg-tracker-mcp --out-dir dist/mcp && uv run python scripts/check_dist.py check dist/mcp --package gg-tracker-mcp` (same for gg-tracker-stats; CI job `packages`) |
+| Release (PyPI)       | Tag `gg-tracker-stats-vX.Y.Z`, then `gg-tracker-mcp-vX.Y.Z` (owner approves each). Rehearse: `gh workflow run release.yml -f package=… -f testpypi=true`. Steps: `docs/RELEASING.md` |
 | Run MCP server       | `uv run gg-tracker-mcp` (stdio; registered as `gg-tracker` in `.mcp.json`). Local data: `GG_TRACKER_DATA_URL=<dir or http://localhost…>`. Inspect: `npx @modelcontextprotocol/inspector@2.18.0 uv run gg-tracker-mcp` |
 | MCP tests            | `uv run pytest apps/mcp` (golden fixtures, in-memory client session) |
 | MCP evals            | `uv run python evals/run.py [--only id,...] [--model haiku] [--repeat N]` (`claude -p` on golden data; **uses the owner's Claude plan**, never in CI; report in `evals/results/`) |
@@ -152,7 +155,8 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/),
   for example `feat(stats): add GG run lengths`.
 - `main` is protected. Changes go in by PR with **squash merge**, and CI must pass.
-- Tags such as `gg-tracker-stats-v0.1.0` and `mcp-v0.1.0` trigger releases.
+- Tags `gg-tracker-stats-vX.Y.Z` and `gg-tracker-mcp-vX.Y.Z` trigger PyPI releases
+  (`release.yml`, ADR-0012); stats first. Only the owner tags and approves releases.
 
 ## Working rules for Claude
 

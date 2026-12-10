@@ -27,6 +27,55 @@ made no useful difference to what happened next. Simple season averages, by
 contrast, carried some signal. See the full results, with their limits, on
 [**Is a goal ever "due"?**](https://psyrrasg.github.io/gg-tracker/#/findings).
 
+## Use it from your AI assistant
+
+[gg-tracker-mcp](https://pypi.org/project/gg-tracker-mcp/) is a read-only
+[MCP](https://modelcontextprotocol.io/) server. It lets Claude, or any other MCP client,
+answer questions such as "How have Arsenal done at home this season?" or "Which
+Bundesliga teams average 2+ goals per match?" from the same data as the site. It only
+reads gg-tracker's published JSON. It can't write files, run commands or reach any other
+site.
+
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which provides
+`uvx` and downloads Python 3.13 if needed.
+
+**Claude Code:**
+
+```sh
+claude mcp add gg-tracker -- uvx gg-tracker-mcp
+```
+
+**Claude Desktop:** add this to `claude_desktop_config.json` (Settings, Developer, Edit
+Config), then restart Claude Desktop. If it can't find `uvx`, use the full path from
+`which uvx`.
+
+```json
+{
+  "mcpServers": {
+    "gg-tracker": {
+      "command": "uvx",
+      "args": ["gg-tracker-mcp"]
+    }
+  }
+}
+```
+
+**What the tools do:**
+
+| Tool | What it returns |
+|---|---|
+| `list_leagues` | The season, the four leagues and when the data was last updated |
+| `league_overview` | A league's GG %, goals per match, over 2.5 %, results split and GG/NG runs |
+| `team_stats` | One team's all/home/away goals, GG %, current run, last 5 and droughts |
+| `team_results` | One team's results this season, newest first |
+| `screen_teams` | Teams that meet thresholds (goals per match, GG %, runs, droughts) |
+| `gg_by_matchday` | GG % for each matchday so far |
+| `findings` | The backtest: streaks don't predict goals; season averages carry some signal |
+
+The tools describe what has happened. They never call a team "due" a goal. Details are
+in [apps/mcp/README.md](apps/mcp/README.md). The match data comes from
+[football-data.co.uk](https://www.football-data.co.uk/), used with thanks.
+
 ## Architecture
 
 ```mermaid
