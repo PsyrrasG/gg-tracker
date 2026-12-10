@@ -47,9 +47,7 @@ describe("FindingsPage", () => {
     expect(labels[0]).toMatch(
       /^Teams that usually score: did they score after a blank\? 0: 81\.7%/,
     );
-    expect(labels[3]).toMatch(
-      /^GG rate of the matches each rule picked\. Every match: 53\.4%/,
-    );
+    expect(labels[3]).toMatch(/^GG rate of the matches each rule picked\. Every match: 53\.4%/);
     expect(labels[4]).toBe(
       "GG rate by season, 2010-11 to 2025-26: Season averages was above the baseline in 14 of 16 seasons; After a blank was above the baseline in 7 of 16 seasons.",
     );
