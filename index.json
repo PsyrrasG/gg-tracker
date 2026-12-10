@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "season": "2026-27",
-  "generated_at": "2026-12-10T00:42:08.176252Z",
+  "generated_at": "2026-12-10T01:20:19.016118Z",
   "source": {
     "name": "football-data.co.uk",
     "url": "https://www.football-data.co.uk/",
@@ -14,28 +14,32 @@
       "name": "Premier League",
       "matches": 140,
       "last_date": "2026-12-06",
-      "file": "leagues/E0.json"
+      "file": "leagues/E0.json",
+      "matches_file": "matches/E0.json"
     },
     {
       "code": "SP1",
       "name": "La Liga",
       "matches": 152,
       "last_date": "2026-12-07",
-      "file": "leagues/SP1.json"
+      "file": "leagues/SP1.json",
+      "matches_file": "matches/SP1.json"
     },
     {
       "code": "I1",
       "name": "Serie A",
       "matches": 140,
       "last_date": "2026-12-07",
-      "file": "leagues/I1.json"
+      "file": "leagues/I1.json",
+      "matches_file": "matches/I1.json"
     },
     {
       "code": "D1",
       "name": "Bundesliga",
       "matches": 108,
       "last_date": "2026-12-06",
-      "file": "leagues/D1.json"
+      "file": "leagues/D1.json",
+      "matches_file": "matches/D1.json"
     }
   ]
 }

@@ -1,0 +1,1738 @@
+{
+  "schema_version": 1,
+  "league": {
+    "code": "D1",
+    "name": "Bundesliga"
+  },
+  "season": "2026-27",
+  "matches": [
+    {
+      "date": "2026-08-28",
+      "kickoff": "19:30",
+      "matchday": 1,
+      "home": {
+        "slug": "bayern-munich",
+        "name": "Bayern Munich"
+      },
+      "away": {
+        "slug": "stuttgart",
+        "name": "Stuttgart"
+      },
+      "home_goals": 5,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-29",
+      "kickoff": "14:30",
+      "matchday": 1,
+      "home": {
+        "slug": "elversberg",
+        "name": "Elversberg"
+      },
+      "away": {
+        "slug": "leverkusen",
+        "name": "Leverkusen"
+      },
+      "home_goals": 3,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-29",
+      "kickoff": "14:30",
+      "matchday": 1,
+      "home": {
+        "slug": "fc-koln",
+        "name": "FC Koln"
+      },
+      "away": {
+        "slug": "hoffenheim",
+        "name": "Hoffenheim"
+      },
+      "home_goals": 3,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-29",
+      "kickoff": "14:30",
+      "matchday": 1,
+      "home": {
+        "slug": "mainz",
+        "name": "Mainz"
+      },
+      "away": {
+        "slug": "paderborn",
+        "name": "Paderborn"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-29",
+      "kickoff": "14:30",
+      "matchday": 1,
+      "home": {
+        "slug": "rb-leipzig",
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "slug": "mgladbach",
+        "name": "M'gladbach"
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-29",
+      "kickoff": "14:30",
+      "matchday": 1,
+      "home": {
+        "slug": "union-berlin",
+        "name": "Union Berlin"
+      },
+      "away": {
+        "slug": "ein-frankfurt",
+        "name": "Ein Frankfurt"
+      },
+      "home_goals": 3,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-29",
+      "kickoff": "17:30",
+      "matchday": 1,
+      "home": {
+        "slug": "dortmund",
+        "name": "Dortmund"
+      },
+      "away": {
+        "slug": "hamburg",
+        "name": "Hamburg"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-30",
+      "kickoff": "14:30",
+      "matchday": 1,
+      "home": {
+        "slug": "freiburg",
+        "name": "Freiburg"
+      },
+      "away": {
+        "slug": "werder-bremen",
+        "name": "Werder Bremen"
+      },
+      "home_goals": 4,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-30",
+      "kickoff": "16:30",
+      "matchday": 1,
+      "home": {
+        "slug": "augsburg",
+        "name": "Augsburg"
+      },
+      "away": {
+        "slug": "schalke-04",
+        "name": "Schalke 04"
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-04",
+      "kickoff": "19:30",
+      "matchday": 2,
+      "home": {
+        "slug": "stuttgart",
+        "name": "Stuttgart"
+      },
+      "away": {
+        "slug": "fc-koln",
+        "name": "FC Koln"
+      },
+      "home_goals": 4,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-05",
+      "kickoff": "14:30",
+      "matchday": 2,
+      "home": {
+        "slug": "hoffenheim",
+        "name": "Hoffenheim"
+      },
+      "away": {
+        "slug": "dortmund",
+        "name": "Dortmund"
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-05",
+      "kickoff": "14:30",
+      "matchday": 2,
+      "home": {
+        "slug": "leverkusen",
+        "name": "Leverkusen"
+      },
+      "away": {
+        "slug": "union-berlin",
+        "name": "Union Berlin"
+      },
+      "home_goals": 4,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-05",
+      "kickoff": "14:30",
+      "matchday": 2,
+      "home": {
+        "slug": "mgladbach",
+        "name": "M'gladbach"
+      },
+      "away": {
+        "slug": "elversberg",
+        "name": "Elversberg"
+      },
+      "home_goals": 3,
+      "away_goals": 4,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-05",
+      "kickoff": "14:30",
+      "matchday": 2,
+      "home": {
+        "slug": "paderborn",
+        "name": "Paderborn"
+      },
+      "away": {
+        "slug": "freiburg",
+        "name": "Freiburg"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-05",
+      "kickoff": "14:30",
+      "matchday": 2,
+      "home": {
+        "slug": "werder-bremen",
+        "name": "Werder Bremen"
+      },
+      "away": {
+        "slug": "rb-leipzig",
+        "name": "RB Leipzig"
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-05",
+      "kickoff": "17:30",
+      "matchday": 2,
+      "home": {
+        "slug": "schalke-04",
+        "name": "Schalke 04"
+      },
+      "away": {
+        "slug": "bayern-munich",
+        "name": "Bayern Munich"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-06",
+      "kickoff": "14:30",
+      "matchday": 2,
+      "home": {
+        "slug": "hamburg",
+        "name": "Hamburg"
+      },
+      "away": {
+        "slug": "mainz",
+        "name": "Mainz"
+      },
+      "home_goals": 0,
+      "away_goals": 5,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-06",
+      "kickoff": "16:30",
+      "matchday": 2,
+      "home": {
+        "slug": "ein-frankfurt",
+        "name": "Ein Frankfurt"
+      },
+      "away": {
+        "slug": "augsburg",
+        "name": "Augsburg"
+      },
+      "home_goals": 1,
+      "away_goals": 4,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-11",
+      "kickoff": "19:30",
+      "matchday": 3,
+      "home": {
+        "slug": "union-berlin",
+        "name": "Union Berlin"
+      },
+      "away": {
+        "slug": "schalke-04",
+        "name": "Schalke 04"
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-12",
+      "kickoff": "14:30",
+      "matchday": 3,
+      "home": {
+        "slug": "augsburg",
+        "name": "Augsburg"
+      },
+      "away": {
+        "slug": "leverkusen",
+        "name": "Leverkusen"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-12",
+      "kickoff": "14:30",
+      "matchday": 3,
+      "home": {
+        "slug": "dortmund",
+        "name": "Dortmund"
+      },
+      "away": {
+        "slug": "paderborn",
+        "name": "Paderborn"
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-12",
+      "kickoff": "14:30",
+      "matchday": 3,
+      "home": {
+        "slug": "freiburg",
+        "name": "Freiburg"
+      },
+      "away": {
+        "slug": "mgladbach",
+        "name": "M'gladbach"
+      },
+      "home_goals": 5,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-12",
+      "kickoff": "14:30",
+      "matchday": 3,
+      "home": {
+        "slug": "hoffenheim",
+        "name": "Hoffenheim"
+      },
+      "away": {
+        "slug": "stuttgart",
+        "name": "Stuttgart"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-12",
+      "kickoff": "14:30",
+      "matchday": 3,
+      "home": {
+        "slug": "mainz",
+        "name": "Mainz"
+      },
+      "away": {
+        "slug": "ein-frankfurt",
+        "name": "Ein Frankfurt"
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-12",
+      "kickoff": "17:30",
+      "matchday": 3,
+      "home": {
+        "slug": "fc-koln",
+        "name": "FC Koln"
+      },
+      "away": {
+        "slug": "werder-bremen",
+        "name": "Werder Bremen"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-13",
+      "kickoff": "14:30",
+      "matchday": 3,
+      "home": {
+        "slug": "rb-leipzig",
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "slug": "hamburg",
+        "name": "Hamburg"
+      },
+      "home_goals": 5,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-13",
+      "kickoff": "16:30",
+      "matchday": 3,
+      "home": {
+        "slug": "elversberg",
+        "name": "Elversberg"
+      },
+      "away": {
+        "slug": "bayern-munich",
+        "name": "Bayern Munich"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-18",
+      "kickoff": "19:30",
+      "matchday": 4,
+      "home": {
+        "slug": "bayern-munich",
+        "name": "Bayern Munich"
+      },
+      "away": {
+        "slug": "union-berlin",
+        "name": "Union Berlin"
+      },
+      "home_goals": 7,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-19",
+      "kickoff": "14:30",
+      "matchday": 4,
+      "home": {
+        "slug": "ein-frankfurt",
+        "name": "Ein Frankfurt"
+      },
+      "away": {
+        "slug": "freiburg",
+        "name": "Freiburg"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-19",
+      "kickoff": "14:30",
+      "matchday": 4,
+      "home": {
+        "slug": "hamburg",
+        "name": "Hamburg"
+      },
+      "away": {
+        "slug": "fc-koln",
+        "name": "FC Koln"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-19",
+      "kickoff": "14:30",
+      "matchday": 4,
+      "home": {
+        "slug": "mgladbach",
+        "name": "M'gladbach"
+      },
+      "away": {
+        "slug": "mainz",
+        "name": "Mainz"
+      },
+      "home_goals": 3,
+      "away_goals": 4,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-19",
+      "kickoff": "14:30",
+      "matchday": 4,
+      "home": {
+        "slug": "werder-bremen",
+        "name": "Werder Bremen"
+      },
+      "away": {
+        "slug": "augsburg",
+        "name": "Augsburg"
+      },
+      "home_goals": 3,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-19",
+      "kickoff": "17:30",
+      "matchday": 4,
+      "home": {
+        "slug": "stuttgart",
+        "name": "Stuttgart"
+      },
+      "away": {
+        "slug": "dortmund",
+        "name": "Dortmund"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-20",
+      "kickoff": "14:30",
+      "matchday": 4,
+      "home": {
+        "slug": "leverkusen",
+        "name": "Leverkusen"
+      },
+      "away": {
+        "slug": "rb-leipzig",
+        "name": "RB Leipzig"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-20",
+      "kickoff": "16:30",
+      "matchday": 4,
+      "home": {
+        "slug": "schalke-04",
+        "name": "Schalke 04"
+      },
+      "away": {
+        "slug": "elversberg",
+        "name": "Elversberg"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-20",
+      "kickoff": "18:30",
+      "matchday": 4,
+      "home": {
+        "slug": "paderborn",
+        "name": "Paderborn"
+      },
+      "away": {
+        "slug": "hoffenheim",
+        "name": "Hoffenheim"
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-09",
+      "kickoff": "19:30",
+      "matchday": 5,
+      "home": {
+        "slug": "dortmund",
+        "name": "Dortmund"
+      },
+      "away": {
+        "slug": "werder-bremen",
+        "name": "Werder Bremen"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-10",
+      "kickoff": "14:30",
+      "matchday": 5,
+      "home": {
+        "slug": "augsburg",
+        "name": "Augsburg"
+      },
+      "away": {
+        "slug": "bayern-munich",
+        "name": "Bayern Munich"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-10",
+      "kickoff": "14:30",
+      "matchday": 5,
+      "home": {
+        "slug": "hoffenheim",
+        "name": "Hoffenheim"
+      },
+      "away": {
+        "slug": "hamburg",
+        "name": "Hamburg"
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-10",
+      "kickoff": "14:30",
+      "matchday": 5,
+      "home": {
+        "slug": "mainz",
+        "name": "Mainz"
+      },
+      "away": {
+        "slug": "leverkusen",
+        "name": "Leverkusen"
+      },
+      "home_goals": 3,
+      "away_goals": 4,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-10",
+      "kickoff": "14:30",
+      "matchday": 5,
+      "home": {
+        "slug": "paderborn",
+        "name": "Paderborn"
+      },
+      "away": {
+        "slug": "stuttgart",
+        "name": "Stuttgart"
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-10",
+      "kickoff": "14:30",
+      "matchday": 5,
+      "home": {
+        "slug": "union-berlin",
+        "name": "Union Berlin"
+      },
+      "away": {
+        "slug": "elversberg",
+        "name": "Elversberg"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-10",
+      "kickoff": "17:30",
+      "matchday": 5,
+      "home": {
+        "slug": "rb-leipzig",
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "slug": "ein-frankfurt",
+        "name": "Ein Frankfurt"
+      },
+      "home_goals": 6,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-11",
+      "kickoff": "14:30",
+      "matchday": 5,
+      "home": {
+        "slug": "fc-koln",
+        "name": "FC Koln"
+      },
+      "away": {
+        "slug": "mgladbach",
+        "name": "M'gladbach"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-11",
+      "kickoff": "16:30",
+      "matchday": 5,
+      "home": {
+        "slug": "freiburg",
+        "name": "Freiburg"
+      },
+      "away": {
+        "slug": "schalke-04",
+        "name": "Schalke 04"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-16",
+      "kickoff": "19:30",
+      "matchday": 6,
+      "home": {
+        "slug": "ein-frankfurt",
+        "name": "Ein Frankfurt"
+      },
+      "away": {
+        "slug": "fc-koln",
+        "name": "FC Koln"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-17",
+      "kickoff": "14:30",
+      "matchday": 6,
+      "home": {
+        "slug": "elversberg",
+        "name": "Elversberg"
+      },
+      "away": {
+        "slug": "augsburg",
+        "name": "Augsburg"
+      },
+      "home_goals": 4,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-17",
+      "kickoff": "14:30",
+      "matchday": 6,
+      "home": {
+        "slug": "hamburg",
+        "name": "Hamburg"
+      },
+      "away": {
+        "slug": "stuttgart",
+        "name": "Stuttgart"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-17",
+      "kickoff": "14:30",
+      "matchday": 6,
+      "home": {
+        "slug": "schalke-04",
+        "name": "Schalke 04"
+      },
+      "away": {
+        "slug": "mainz",
+        "name": "Mainz"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-17",
+      "kickoff": "14:30",
+      "matchday": 6,
+      "home": {
+        "slug": "union-berlin",
+        "name": "Union Berlin"
+      },
+      "away": {
+        "slug": "dortmund",
+        "name": "Dortmund"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-17",
+      "kickoff": "14:30",
+      "matchday": 6,
+      "home": {
+        "slug": "werder-bremen",
+        "name": "Werder Bremen"
+      },
+      "away": {
+        "slug": "paderborn",
+        "name": "Paderborn"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-17",
+      "kickoff": "17:30",
+      "matchday": 6,
+      "home": {
+        "slug": "bayern-munich",
+        "name": "Bayern Munich"
+      },
+      "away": {
+        "slug": "rb-leipzig",
+        "name": "RB Leipzig"
+      },
+      "home_goals": 6,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-18",
+      "kickoff": "14:30",
+      "matchday": 6,
+      "home": {
+        "slug": "leverkusen",
+        "name": "Leverkusen"
+      },
+      "away": {
+        "slug": "freiburg",
+        "name": "Freiburg"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-18",
+      "kickoff": "16:30",
+      "matchday": 6,
+      "home": {
+        "slug": "mgladbach",
+        "name": "M'gladbach"
+      },
+      "away": {
+        "slug": "hoffenheim",
+        "name": "Hoffenheim"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-23",
+      "kickoff": "19:30",
+      "matchday": 7,
+      "home": {
+        "slug": "stuttgart",
+        "name": "Stuttgart"
+      },
+      "away": {
+        "slug": "mgladbach",
+        "name": "M'gladbach"
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-24",
+      "kickoff": "14:30",
+      "matchday": 7,
+      "home": {
+        "slug": "augsburg",
+        "name": "Augsburg"
+      },
+      "away": {
+        "slug": "union-berlin",
+        "name": "Union Berlin"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-24",
+      "kickoff": "14:30",
+      "matchday": 7,
+      "home": {
+        "slug": "fc-koln",
+        "name": "FC Koln"
+      },
+      "away": {
+        "slug": "schalke-04",
+        "name": "Schalke 04"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-24",
+      "kickoff": "14:30",
+      "matchday": 7,
+      "home": {
+        "slug": "mainz",
+        "name": "Mainz"
+      },
+      "away": {
+        "slug": "werder-bremen",
+        "name": "Werder Bremen"
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-24",
+      "kickoff": "14:30",
+      "matchday": 7,
+      "home": {
+        "slug": "paderborn",
+        "name": "Paderborn"
+      },
+      "away": {
+        "slug": "hamburg",
+        "name": "Hamburg"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-24",
+      "kickoff": "14:30",
+      "matchday": 7,
+      "home": {
+        "slug": "rb-leipzig",
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "slug": "elversberg",
+        "name": "Elversberg"
+      },
+      "home_goals": 4,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-24",
+      "kickoff": "17:30",
+      "matchday": 7,
+      "home": {
+        "slug": "dortmund",
+        "name": "Dortmund"
+      },
+      "away": {
+        "slug": "ein-frankfurt",
+        "name": "Ein Frankfurt"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-25",
+      "kickoff": "14:30",
+      "matchday": 7,
+      "home": {
+        "slug": "hoffenheim",
+        "name": "Hoffenheim"
+      },
+      "away": {
+        "slug": "leverkusen",
+        "name": "Leverkusen"
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-25",
+      "kickoff": "16:30",
+      "matchday": 7,
+      "home": {
+        "slug": "freiburg",
+        "name": "Freiburg"
+      },
+      "away": {
+        "slug": "bayern-munich",
+        "name": "Bayern Munich"
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-30",
+      "kickoff": "19:30",
+      "matchday": 8,
+      "home": {
+        "slug": "elversberg",
+        "name": "Elversberg"
+      },
+      "away": {
+        "slug": "mainz",
+        "name": "Mainz"
+      },
+      "home_goals": 4,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-31",
+      "kickoff": "14:30",
+      "matchday": 8,
+      "home": {
+        "slug": "augsburg",
+        "name": "Augsburg"
+      },
+      "away": {
+        "slug": "freiburg",
+        "name": "Freiburg"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-31",
+      "kickoff": "14:30",
+      "matchday": 8,
+      "home": {
+        "slug": "leverkusen",
+        "name": "Leverkusen"
+      },
+      "away": {
+        "slug": "stuttgart",
+        "name": "Stuttgart"
+      },
+      "home_goals": 2,
+      "away_goals": 4,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-31",
+      "kickoff": "14:30",
+      "matchday": 8,
+      "home": {
+        "slug": "mgladbach",
+        "name": "M'gladbach"
+      },
+      "away": {
+        "slug": "paderborn",
+        "name": "Paderborn"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-31",
+      "kickoff": "14:30",
+      "matchday": 8,
+      "home": {
+        "slug": "schalke-04",
+        "name": "Schalke 04"
+      },
+      "away": {
+        "slug": "rb-leipzig",
+        "name": "RB Leipzig"
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-31",
+      "kickoff": "14:30",
+      "matchday": 8,
+      "home": {
+        "slug": "werder-bremen",
+        "name": "Werder Bremen"
+      },
+      "away": {
+        "slug": "hoffenheim",
+        "name": "Hoffenheim"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-31",
+      "kickoff": "17:30",
+      "matchday": 8,
+      "home": {
+        "slug": "bayern-munich",
+        "name": "Bayern Munich"
+      },
+      "away": {
+        "slug": "dortmund",
+        "name": "Dortmund"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-01",
+      "kickoff": "14:30",
+      "matchday": 8,
+      "home": {
+        "slug": "union-berlin",
+        "name": "Union Berlin"
+      },
+      "away": {
+        "slug": "fc-koln",
+        "name": "FC Koln"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-01",
+      "kickoff": "16:30",
+      "matchday": 8,
+      "home": {
+        "slug": "ein-frankfurt",
+        "name": "Ein Frankfurt"
+      },
+      "away": {
+        "slug": "hamburg",
+        "name": "Hamburg"
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-06",
+      "kickoff": "19:30",
+      "matchday": 9,
+      "home": {
+        "slug": "hamburg",
+        "name": "Hamburg"
+      },
+      "away": {
+        "slug": "mgladbach",
+        "name": "M'gladbach"
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-07",
+      "kickoff": "14:30",
+      "matchday": 9,
+      "home": {
+        "slug": "dortmund",
+        "name": "Dortmund"
+      },
+      "away": {
+        "slug": "elversberg",
+        "name": "Elversberg"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-07",
+      "kickoff": "14:30",
+      "matchday": 9,
+      "home": {
+        "slug": "mainz",
+        "name": "Mainz"
+      },
+      "away": {
+        "slug": "bayern-munich",
+        "name": "Bayern Munich"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-07",
+      "kickoff": "14:30",
+      "matchday": 9,
+      "home": {
+        "slug": "paderborn",
+        "name": "Paderborn"
+      },
+      "away": {
+        "slug": "ein-frankfurt",
+        "name": "Ein Frankfurt"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-07",
+      "kickoff": "14:30",
+      "matchday": 9,
+      "home": {
+        "slug": "rb-leipzig",
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "slug": "augsburg",
+        "name": "Augsburg"
+      },
+      "home_goals": 5,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-07",
+      "kickoff": "17:30",
+      "matchday": 9,
+      "home": {
+        "slug": "stuttgart",
+        "name": "Stuttgart"
+      },
+      "away": {
+        "slug": "werder-bremen",
+        "name": "Werder Bremen"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-08",
+      "kickoff": "14:30",
+      "matchday": 9,
+      "home": {
+        "slug": "fc-koln",
+        "name": "FC Koln"
+      },
+      "away": {
+        "slug": "leverkusen",
+        "name": "Leverkusen"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-08",
+      "kickoff": "16:30",
+      "matchday": 9,
+      "home": {
+        "slug": "freiburg",
+        "name": "Freiburg"
+      },
+      "away": {
+        "slug": "union-berlin",
+        "name": "Union Berlin"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-08",
+      "kickoff": "18:30",
+      "matchday": 9,
+      "home": {
+        "slug": "hoffenheim",
+        "name": "Hoffenheim"
+      },
+      "away": {
+        "slug": "schalke-04",
+        "name": "Schalke 04"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-20",
+      "kickoff": "19:30",
+      "matchday": 10,
+      "home": {
+        "slug": "bayern-munich",
+        "name": "Bayern Munich"
+      },
+      "away": {
+        "slug": "fc-koln",
+        "name": "FC Koln"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-21",
+      "kickoff": "14:30",
+      "matchday": 10,
+      "home": {
+        "slug": "ein-frankfurt",
+        "name": "Ein Frankfurt"
+      },
+      "away": {
+        "slug": "hoffenheim",
+        "name": "Hoffenheim"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-21",
+      "kickoff": "14:30",
+      "matchday": 10,
+      "home": {
+        "slug": "elversberg",
+        "name": "Elversberg"
+      },
+      "away": {
+        "slug": "freiburg",
+        "name": "Freiburg"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-21",
+      "kickoff": "14:30",
+      "matchday": 10,
+      "home": {
+        "slug": "leverkusen",
+        "name": "Leverkusen"
+      },
+      "away": {
+        "slug": "paderborn",
+        "name": "Paderborn"
+      },
+      "home_goals": 4,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-21",
+      "kickoff": "14:30",
+      "matchday": 10,
+      "home": {
+        "slug": "mgladbach",
+        "name": "M'gladbach"
+      },
+      "away": {
+        "slug": "dortmund",
+        "name": "Dortmund"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-21",
+      "kickoff": "14:30",
+      "matchday": 10,
+      "home": {
+        "slug": "union-berlin",
+        "name": "Union Berlin"
+      },
+      "away": {
+        "slug": "rb-leipzig",
+        "name": "RB Leipzig"
+      },
+      "home_goals": 1,
+      "away_goals": 5,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-21",
+      "kickoff": "17:30",
+      "matchday": 10,
+      "home": {
+        "slug": "schalke-04",
+        "name": "Schalke 04"
+      },
+      "away": {
+        "slug": "stuttgart",
+        "name": "Stuttgart"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-22",
+      "kickoff": "14:30",
+      "matchday": 10,
+      "home": {
+        "slug": "augsburg",
+        "name": "Augsburg"
+      },
+      "away": {
+        "slug": "mainz",
+        "name": "Mainz"
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-22",
+      "kickoff": "16:30",
+      "matchday": 10,
+      "home": {
+        "slug": "werder-bremen",
+        "name": "Werder Bremen"
+      },
+      "away": {
+        "slug": "hamburg",
+        "name": "Hamburg"
+      },
+      "home_goals": 4,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-27",
+      "kickoff": "19:30",
+      "matchday": 11,
+      "home": {
+        "slug": "werder-bremen",
+        "name": "Werder Bremen"
+      },
+      "away": {
+        "slug": "mgladbach",
+        "name": "M'gladbach"
+      },
+      "home_goals": 3,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-28",
+      "kickoff": "14:30",
+      "matchday": 11,
+      "home": {
+        "slug": "fc-koln",
+        "name": "FC Koln"
+      },
+      "away": {
+        "slug": "elversberg",
+        "name": "Elversberg"
+      },
+      "home_goals": 5,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-28",
+      "kickoff": "14:30",
+      "matchday": 11,
+      "home": {
+        "slug": "hamburg",
+        "name": "Hamburg"
+      },
+      "away": {
+        "slug": "bayern-munich",
+        "name": "Bayern Munich"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-28",
+      "kickoff": "14:30",
+      "matchday": 11,
+      "home": {
+        "slug": "mainz",
+        "name": "Mainz"
+      },
+      "away": {
+        "slug": "union-berlin",
+        "name": "Union Berlin"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-28",
+      "kickoff": "14:30",
+      "matchday": 11,
+      "home": {
+        "slug": "paderborn",
+        "name": "Paderborn"
+      },
+      "away": {
+        "slug": "schalke-04",
+        "name": "Schalke 04"
+      },
+      "home_goals": 8,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-28",
+      "kickoff": "17:30",
+      "matchday": 11,
+      "home": {
+        "slug": "stuttgart",
+        "name": "Stuttgart"
+      },
+      "away": {
+        "slug": "ein-frankfurt",
+        "name": "Ein Frankfurt"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-29",
+      "kickoff": "14:30",
+      "matchday": 11,
+      "home": {
+        "slug": "freiburg",
+        "name": "Freiburg"
+      },
+      "away": {
+        "slug": "rb-leipzig",
+        "name": "RB Leipzig"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-29",
+      "kickoff": "16:30",
+      "matchday": 11,
+      "home": {
+        "slug": "hoffenheim",
+        "name": "Hoffenheim"
+      },
+      "away": {
+        "slug": "augsburg",
+        "name": "Augsburg"
+      },
+      "home_goals": 0,
+      "away_goals": 4,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-29",
+      "kickoff": "18:30",
+      "matchday": 11,
+      "home": {
+        "slug": "dortmund",
+        "name": "Dortmund"
+      },
+      "away": {
+        "slug": "leverkusen",
+        "name": "Leverkusen"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-04",
+      "kickoff": "19:30",
+      "matchday": 12,
+      "home": {
+        "slug": "bayern-munich",
+        "name": "Bayern Munich"
+      },
+      "away": {
+        "slug": "paderborn",
+        "name": "Paderborn"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-12-05",
+      "kickoff": "14:30",
+      "matchday": 12,
+      "home": {
+        "slug": "augsburg",
+        "name": "Augsburg"
+      },
+      "away": {
+        "slug": "fc-koln",
+        "name": "FC Koln"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-12-05",
+      "kickoff": "14:30",
+      "matchday": 12,
+      "home": {
+        "slug": "freiburg",
+        "name": "Freiburg"
+      },
+      "away": {
+        "slug": "hoffenheim",
+        "name": "Hoffenheim"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-05",
+      "kickoff": "14:30",
+      "matchday": 12,
+      "home": {
+        "slug": "leverkusen",
+        "name": "Leverkusen"
+      },
+      "away": {
+        "slug": "mgladbach",
+        "name": "M'gladbach"
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-05",
+      "kickoff": "14:30",
+      "matchday": 12,
+      "home": {
+        "slug": "rb-leipzig",
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "slug": "mainz",
+        "name": "Mainz"
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-05",
+      "kickoff": "14:30",
+      "matchday": 12,
+      "home": {
+        "slug": "union-berlin",
+        "name": "Union Berlin"
+      },
+      "away": {
+        "slug": "hamburg",
+        "name": "Hamburg"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-05",
+      "kickoff": "17:30",
+      "matchday": 12,
+      "home": {
+        "slug": "ein-frankfurt",
+        "name": "Ein Frankfurt"
+      },
+      "away": {
+        "slug": "werder-bremen",
+        "name": "Werder Bremen"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-06",
+      "kickoff": "14:30",
+      "matchday": 12,
+      "home": {
+        "slug": "schalke-04",
+        "name": "Schalke 04"
+      },
+      "away": {
+        "slug": "dortmund",
+        "name": "Dortmund"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-12-06",
+      "kickoff": "16:30",
+      "matchday": 12,
+      "home": {
+        "slug": "elversberg",
+        "name": "Elversberg"
+      },
+      "away": {
+        "slug": "stuttgart",
+        "name": "Stuttgart"
+      },
+      "home_goals": 5,
+      "away_goals": 2,
+      "is_gg": true
+    }
+  ]
+}

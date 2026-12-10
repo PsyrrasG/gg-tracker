@@ -1,0 +1,2250 @@
+{
+  "schema_version": 1,
+  "league": {
+    "code": "E0",
+    "name": "Premier League"
+  },
+  "season": "2026-27",
+  "matches": [
+    {
+      "date": "2026-08-21",
+      "kickoff": "20:00",
+      "matchday": 1,
+      "home": {
+        "slug": "arsenal",
+        "name": "Arsenal"
+      },
+      "away": {
+        "slug": "coventry",
+        "name": "Coventry"
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-22",
+      "kickoff": "12:30",
+      "matchday": 1,
+      "home": {
+        "slug": "hull",
+        "name": "Hull"
+      },
+      "away": {
+        "slug": "man-united",
+        "name": "Man United"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-22",
+      "kickoff": "15:00",
+      "matchday": 1,
+      "home": {
+        "slug": "everton",
+        "name": "Everton"
+      },
+      "away": {
+        "slug": "crystal-palace",
+        "name": "Crystal Palace"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-22",
+      "kickoff": "15:00",
+      "matchday": 1,
+      "home": {
+        "slug": "ipswich",
+        "name": "Ipswich"
+      },
+      "away": {
+        "slug": "sunderland",
+        "name": "Sunderland"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-22",
+      "kickoff": "15:00",
+      "matchday": 1,
+      "home": {
+        "slug": "nottm-forest",
+        "name": "Nott'm Forest"
+      },
+      "away": {
+        "slug": "leeds",
+        "name": "Leeds"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-22",
+      "kickoff": "17:30",
+      "matchday": 1,
+      "home": {
+        "slug": "brentford",
+        "name": "Brentford"
+      },
+      "away": {
+        "slug": "tottenham",
+        "name": "Tottenham"
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-23",
+      "kickoff": "14:00",
+      "matchday": 1,
+      "home": {
+        "slug": "brighton",
+        "name": "Brighton"
+      },
+      "away": {
+        "slug": "aston-villa",
+        "name": "Aston Villa"
+      },
+      "home_goals": 4,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-23",
+      "kickoff": "14:00",
+      "matchday": 1,
+      "home": {
+        "slug": "man-city",
+        "name": "Man City"
+      },
+      "away": {
+        "slug": "bournemouth",
+        "name": "Bournemouth"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-23",
+      "kickoff": "16:30",
+      "matchday": 1,
+      "home": {
+        "slug": "newcastle",
+        "name": "Newcastle"
+      },
+      "away": {
+        "slug": "liverpool",
+        "name": "Liverpool"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-24",
+      "kickoff": "20:00",
+      "matchday": 1,
+      "home": {
+        "slug": "fulham",
+        "name": "Fulham"
+      },
+      "away": {
+        "slug": "chelsea",
+        "name": "Chelsea"
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-28",
+      "kickoff": "20:00",
+      "matchday": 2,
+      "home": {
+        "slug": "crystal-palace",
+        "name": "Crystal Palace"
+      },
+      "away": {
+        "slug": "man-city",
+        "name": "Man City"
+      },
+      "home_goals": 1,
+      "away_goals": 4,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-29",
+      "kickoff": "12:30",
+      "matchday": 2,
+      "home": {
+        "slug": "liverpool",
+        "name": "Liverpool"
+      },
+      "away": {
+        "slug": "nottm-forest",
+        "name": "Nott'm Forest"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-29",
+      "kickoff": "15:00",
+      "matchday": 2,
+      "home": {
+        "slug": "bournemouth",
+        "name": "Bournemouth"
+      },
+      "away": {
+        "slug": "everton",
+        "name": "Everton"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-29",
+      "kickoff": "15:00",
+      "matchday": 2,
+      "home": {
+        "slug": "coventry",
+        "name": "Coventry"
+      },
+      "away": {
+        "slug": "hull",
+        "name": "Hull"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-29",
+      "kickoff": "17:30",
+      "matchday": 2,
+      "home": {
+        "slug": "tottenham",
+        "name": "Tottenham"
+      },
+      "away": {
+        "slug": "newcastle",
+        "name": "Newcastle"
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-30",
+      "kickoff": "14:00",
+      "matchday": 2,
+      "home": {
+        "slug": "chelsea",
+        "name": "Chelsea"
+      },
+      "away": {
+        "slug": "brighton",
+        "name": "Brighton"
+      },
+      "home_goals": 4,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-30",
+      "kickoff": "14:00",
+      "matchday": 2,
+      "home": {
+        "slug": "leeds",
+        "name": "Leeds"
+      },
+      "away": {
+        "slug": "brentford",
+        "name": "Brentford"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-30",
+      "kickoff": "14:00",
+      "matchday": 2,
+      "home": {
+        "slug": "sunderland",
+        "name": "Sunderland"
+      },
+      "away": {
+        "slug": "fulham",
+        "name": "Fulham"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-30",
+      "kickoff": "16:30",
+      "matchday": 2,
+      "home": {
+        "slug": "man-united",
+        "name": "Man United"
+      },
+      "away": {
+        "slug": "ipswich",
+        "name": "Ipswich"
+      },
+      "home_goals": 5,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-31",
+      "kickoff": "20:00",
+      "matchday": 2,
+      "home": {
+        "slug": "aston-villa",
+        "name": "Aston Villa"
+      },
+      "away": {
+        "slug": "arsenal",
+        "name": "Arsenal"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-04",
+      "kickoff": "20:00",
+      "matchday": 3,
+      "home": {
+        "slug": "ipswich",
+        "name": "Ipswich"
+      },
+      "away": {
+        "slug": "liverpool",
+        "name": "Liverpool"
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-05",
+      "kickoff": "12:30",
+      "matchday": 3,
+      "home": {
+        "slug": "newcastle",
+        "name": "Newcastle"
+      },
+      "away": {
+        "slug": "bournemouth",
+        "name": "Bournemouth"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-05",
+      "kickoff": "15:00",
+      "matchday": 3,
+      "home": {
+        "slug": "brentford",
+        "name": "Brentford"
+      },
+      "away": {
+        "slug": "sunderland",
+        "name": "Sunderland"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-05",
+      "kickoff": "15:00",
+      "matchday": 3,
+      "home": {
+        "slug": "brighton",
+        "name": "Brighton"
+      },
+      "away": {
+        "slug": "leeds",
+        "name": "Leeds"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-05",
+      "kickoff": "15:00",
+      "matchday": 3,
+      "home": {
+        "slug": "fulham",
+        "name": "Fulham"
+      },
+      "away": {
+        "slug": "crystal-palace",
+        "name": "Crystal Palace"
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-05",
+      "kickoff": "15:00",
+      "matchday": 3,
+      "home": {
+        "slug": "man-city",
+        "name": "Man City"
+      },
+      "away": {
+        "slug": "coventry",
+        "name": "Coventry"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-05",
+      "kickoff": "15:00",
+      "matchday": 3,
+      "home": {
+        "slug": "nottm-forest",
+        "name": "Nott'm Forest"
+      },
+      "away": {
+        "slug": "tottenham",
+        "name": "Tottenham"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-05",
+      "kickoff": "17:30",
+      "matchday": 3,
+      "home": {
+        "slug": "hull",
+        "name": "Hull"
+      },
+      "away": {
+        "slug": "aston-villa",
+        "name": "Aston Villa"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-06",
+      "kickoff": "14:00",
+      "matchday": 3,
+      "home": {
+        "slug": "everton",
+        "name": "Everton"
+      },
+      "away": {
+        "slug": "man-united",
+        "name": "Man United"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-06",
+      "kickoff": "16:30",
+      "matchday": 3,
+      "home": {
+        "slug": "arsenal",
+        "name": "Arsenal"
+      },
+      "away": {
+        "slug": "chelsea",
+        "name": "Chelsea"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-12",
+      "kickoff": "15:00",
+      "matchday": 4,
+      "home": {
+        "slug": "aston-villa",
+        "name": "Aston Villa"
+      },
+      "away": {
+        "slug": "nottm-forest",
+        "name": "Nott'm Forest"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-12",
+      "kickoff": "15:00",
+      "matchday": 4,
+      "home": {
+        "slug": "bournemouth",
+        "name": "Bournemouth"
+      },
+      "away": {
+        "slug": "brentford",
+        "name": "Brentford"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-12",
+      "kickoff": "15:00",
+      "matchday": 4,
+      "home": {
+        "slug": "chelsea",
+        "name": "Chelsea"
+      },
+      "away": {
+        "slug": "hull",
+        "name": "Hull"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-12",
+      "kickoff": "15:00",
+      "matchday": 4,
+      "home": {
+        "slug": "crystal-palace",
+        "name": "Crystal Palace"
+      },
+      "away": {
+        "slug": "ipswich",
+        "name": "Ipswich"
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-12",
+      "kickoff": "15:00",
+      "matchday": 4,
+      "home": {
+        "slug": "liverpool",
+        "name": "Liverpool"
+      },
+      "away": {
+        "slug": "fulham",
+        "name": "Fulham"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-12",
+      "kickoff": "17:30",
+      "matchday": 4,
+      "home": {
+        "slug": "tottenham",
+        "name": "Tottenham"
+      },
+      "away": {
+        "slug": "everton",
+        "name": "Everton"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-12",
+      "kickoff": "20:00",
+      "matchday": 4,
+      "home": {
+        "slug": "sunderland",
+        "name": "Sunderland"
+      },
+      "away": {
+        "slug": "arsenal",
+        "name": "Arsenal"
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-13",
+      "kickoff": "14:00",
+      "matchday": 4,
+      "home": {
+        "slug": "coventry",
+        "name": "Coventry"
+      },
+      "away": {
+        "slug": "brighton",
+        "name": "Brighton"
+      },
+      "home_goals": 0,
+      "away_goals": 5,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-13",
+      "kickoff": "16:30",
+      "matchday": 4,
+      "home": {
+        "slug": "man-united",
+        "name": "Man United"
+      },
+      "away": {
+        "slug": "man-city",
+        "name": "Man City"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-14",
+      "kickoff": "20:00",
+      "matchday": 4,
+      "home": {
+        "slug": "leeds",
+        "name": "Leeds"
+      },
+      "away": {
+        "slug": "newcastle",
+        "name": "Newcastle"
+      },
+      "home_goals": 4,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-18",
+      "kickoff": "20:00",
+      "matchday": 5,
+      "home": {
+        "slug": "brentford",
+        "name": "Brentford"
+      },
+      "away": {
+        "slug": "chelsea",
+        "name": "Chelsea"
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-19",
+      "kickoff": "12:30",
+      "matchday": 5,
+      "home": {
+        "slug": "tottenham",
+        "name": "Tottenham"
+      },
+      "away": {
+        "slug": "aston-villa",
+        "name": "Aston Villa"
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-19",
+      "kickoff": "15:00",
+      "matchday": 5,
+      "home": {
+        "slug": "brighton",
+        "name": "Brighton"
+      },
+      "away": {
+        "slug": "arsenal",
+        "name": "Arsenal"
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-19",
+      "kickoff": "15:00",
+      "matchday": 5,
+      "home": {
+        "slug": "everton",
+        "name": "Everton"
+      },
+      "away": {
+        "slug": "ipswich",
+        "name": "Ipswich"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-19",
+      "kickoff": "15:00",
+      "matchday": 5,
+      "home": {
+        "slug": "newcastle",
+        "name": "Newcastle"
+      },
+      "away": {
+        "slug": "hull",
+        "name": "Hull"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-19",
+      "kickoff": "17:30",
+      "matchday": 5,
+      "home": {
+        "slug": "nottm-forest",
+        "name": "Nott'm Forest"
+      },
+      "away": {
+        "slug": "coventry",
+        "name": "Coventry"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-20",
+      "kickoff": "14:00",
+      "matchday": 5,
+      "home": {
+        "slug": "bournemouth",
+        "name": "Bournemouth"
+      },
+      "away": {
+        "slug": "liverpool",
+        "name": "Liverpool"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-20",
+      "kickoff": "14:00",
+      "matchday": 5,
+      "home": {
+        "slug": "leeds",
+        "name": "Leeds"
+      },
+      "away": {
+        "slug": "crystal-palace",
+        "name": "Crystal Palace"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-20",
+      "kickoff": "14:00",
+      "matchday": 5,
+      "home": {
+        "slug": "man-city",
+        "name": "Man City"
+      },
+      "away": {
+        "slug": "sunderland",
+        "name": "Sunderland"
+      },
+      "home_goals": 5,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-20",
+      "kickoff": "16:30",
+      "matchday": 5,
+      "home": {
+        "slug": "fulham",
+        "name": "Fulham"
+      },
+      "away": {
+        "slug": "man-united",
+        "name": "Man United"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-10",
+      "kickoff": "12:30",
+      "matchday": 6,
+      "home": {
+        "slug": "arsenal",
+        "name": "Arsenal"
+      },
+      "away": {
+        "slug": "leeds",
+        "name": "Leeds"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-10",
+      "kickoff": "15:00",
+      "matchday": 6,
+      "home": {
+        "slug": "aston-villa",
+        "name": "Aston Villa"
+      },
+      "away": {
+        "slug": "brentford",
+        "name": "Brentford"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-10",
+      "kickoff": "15:00",
+      "matchday": 6,
+      "home": {
+        "slug": "chelsea",
+        "name": "Chelsea"
+      },
+      "away": {
+        "slug": "bournemouth",
+        "name": "Bournemouth"
+      },
+      "home_goals": 5,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-10",
+      "kickoff": "15:00",
+      "matchday": 6,
+      "home": {
+        "slug": "ipswich",
+        "name": "Ipswich"
+      },
+      "away": {
+        "slug": "fulham",
+        "name": "Fulham"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-10",
+      "kickoff": "15:00",
+      "matchday": 6,
+      "home": {
+        "slug": "sunderland",
+        "name": "Sunderland"
+      },
+      "away": {
+        "slug": "brighton",
+        "name": "Brighton"
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-10",
+      "kickoff": "17:30",
+      "matchday": 6,
+      "home": {
+        "slug": "man-united",
+        "name": "Man United"
+      },
+      "away": {
+        "slug": "tottenham",
+        "name": "Tottenham"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-11",
+      "kickoff": "14:00",
+      "matchday": 6,
+      "home": {
+        "slug": "crystal-palace",
+        "name": "Crystal Palace"
+      },
+      "away": {
+        "slug": "nottm-forest",
+        "name": "Nott'm Forest"
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-11",
+      "kickoff": "14:00",
+      "matchday": 6,
+      "home": {
+        "slug": "hull",
+        "name": "Hull"
+      },
+      "away": {
+        "slug": "everton",
+        "name": "Everton"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-11",
+      "kickoff": "16:30",
+      "matchday": 6,
+      "home": {
+        "slug": "liverpool",
+        "name": "Liverpool"
+      },
+      "away": {
+        "slug": "man-city",
+        "name": "Man City"
+      },
+      "home_goals": 0,
+      "away_goals": 3,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-12",
+      "kickoff": "20:00",
+      "matchday": 6,
+      "home": {
+        "slug": "coventry",
+        "name": "Coventry"
+      },
+      "away": {
+        "slug": "newcastle",
+        "name": "Newcastle"
+      },
+      "home_goals": 4,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-17",
+      "kickoff": "12:30",
+      "matchday": 7,
+      "home": {
+        "slug": "everton",
+        "name": "Everton"
+      },
+      "away": {
+        "slug": "chelsea",
+        "name": "Chelsea"
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-17",
+      "kickoff": "15:00",
+      "matchday": 7,
+      "home": {
+        "slug": "brentford",
+        "name": "Brentford"
+      },
+      "away": {
+        "slug": "liverpool",
+        "name": "Liverpool"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-17",
+      "kickoff": "15:00",
+      "matchday": 7,
+      "home": {
+        "slug": "fulham",
+        "name": "Fulham"
+      },
+      "away": {
+        "slug": "hull",
+        "name": "Hull"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-17",
+      "kickoff": "15:00",
+      "matchday": 7,
+      "home": {
+        "slug": "man-city",
+        "name": "Man City"
+      },
+      "away": {
+        "slug": "ipswich",
+        "name": "Ipswich"
+      },
+      "home_goals": 3,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-17",
+      "kickoff": "17:30",
+      "matchday": 7,
+      "home": {
+        "slug": "newcastle",
+        "name": "Newcastle"
+      },
+      "away": {
+        "slug": "aston-villa",
+        "name": "Aston Villa"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-18",
+      "kickoff": "14:00",
+      "matchday": 7,
+      "home": {
+        "slug": "bournemouth",
+        "name": "Bournemouth"
+      },
+      "away": {
+        "slug": "sunderland",
+        "name": "Sunderland"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-18",
+      "kickoff": "14:00",
+      "matchday": 7,
+      "home": {
+        "slug": "brighton",
+        "name": "Brighton"
+      },
+      "away": {
+        "slug": "crystal-palace",
+        "name": "Crystal Palace"
+      },
+      "home_goals": 5,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-18",
+      "kickoff": "14:00",
+      "matchday": 7,
+      "home": {
+        "slug": "leeds",
+        "name": "Leeds"
+      },
+      "away": {
+        "slug": "man-united",
+        "name": "Man United"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-18",
+      "kickoff": "16:30",
+      "matchday": 7,
+      "home": {
+        "slug": "nottm-forest",
+        "name": "Nott'm Forest"
+      },
+      "away": {
+        "slug": "arsenal",
+        "name": "Arsenal"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-19",
+      "kickoff": "20:00",
+      "matchday": 7,
+      "home": {
+        "slug": "tottenham",
+        "name": "Tottenham"
+      },
+      "away": {
+        "slug": "coventry",
+        "name": "Coventry"
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-23",
+      "kickoff": "20:00",
+      "matchday": 8,
+      "home": {
+        "slug": "ipswich",
+        "name": "Ipswich"
+      },
+      "away": {
+        "slug": "nottm-forest",
+        "name": "Nott'm Forest"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-24",
+      "kickoff": "12:30",
+      "matchday": 8,
+      "home": {
+        "slug": "aston-villa",
+        "name": "Aston Villa"
+      },
+      "away": {
+        "slug": "man-city",
+        "name": "Man City"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-24",
+      "kickoff": "15:00",
+      "matchday": 8,
+      "home": {
+        "slug": "arsenal",
+        "name": "Arsenal"
+      },
+      "away": {
+        "slug": "everton",
+        "name": "Everton"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-24",
+      "kickoff": "15:00",
+      "matchday": 8,
+      "home": {
+        "slug": "coventry",
+        "name": "Coventry"
+      },
+      "away": {
+        "slug": "fulham",
+        "name": "Fulham"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-24",
+      "kickoff": "17:30",
+      "matchday": 8,
+      "home": {
+        "slug": "chelsea",
+        "name": "Chelsea"
+      },
+      "away": {
+        "slug": "tottenham",
+        "name": "Tottenham"
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-25",
+      "kickoff": "14:00",
+      "matchday": 8,
+      "home": {
+        "slug": "crystal-palace",
+        "name": "Crystal Palace"
+      },
+      "away": {
+        "slug": "newcastle",
+        "name": "Newcastle"
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-25",
+      "kickoff": "14:00",
+      "matchday": 8,
+      "home": {
+        "slug": "hull",
+        "name": "Hull"
+      },
+      "away": {
+        "slug": "brentford",
+        "name": "Brentford"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-25",
+      "kickoff": "14:00",
+      "matchday": 8,
+      "home": {
+        "slug": "liverpool",
+        "name": "Liverpool"
+      },
+      "away": {
+        "slug": "brighton",
+        "name": "Brighton"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-25",
+      "kickoff": "14:00",
+      "matchday": 8,
+      "home": {
+        "slug": "man-united",
+        "name": "Man United"
+      },
+      "away": {
+        "slug": "bournemouth",
+        "name": "Bournemouth"
+      },
+      "home_goals": 0,
+      "away_goals": 3,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-25",
+      "kickoff": "16:30",
+      "matchday": 8,
+      "home": {
+        "slug": "sunderland",
+        "name": "Sunderland"
+      },
+      "away": {
+        "slug": "leeds",
+        "name": "Leeds"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-31",
+      "kickoff": "12:30",
+      "matchday": 9,
+      "home": {
+        "slug": "chelsea",
+        "name": "Chelsea"
+      },
+      "away": {
+        "slug": "man-united",
+        "name": "Man United"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-31",
+      "kickoff": "15:00",
+      "matchday": 9,
+      "home": {
+        "slug": "bournemouth",
+        "name": "Bournemouth"
+      },
+      "away": {
+        "slug": "leeds",
+        "name": "Leeds"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-31",
+      "kickoff": "15:00",
+      "matchday": 9,
+      "home": {
+        "slug": "brentford",
+        "name": "Brentford"
+      },
+      "away": {
+        "slug": "nottm-forest",
+        "name": "Nott'm Forest"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-31",
+      "kickoff": "15:00",
+      "matchday": 9,
+      "home": {
+        "slug": "coventry",
+        "name": "Coventry"
+      },
+      "away": {
+        "slug": "sunderland",
+        "name": "Sunderland"
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-31",
+      "kickoff": "15:00",
+      "matchday": 9,
+      "home": {
+        "slug": "hull",
+        "name": "Hull"
+      },
+      "away": {
+        "slug": "ipswich",
+        "name": "Ipswich"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-31",
+      "kickoff": "15:00",
+      "matchday": 9,
+      "home": {
+        "slug": "man-city",
+        "name": "Man City"
+      },
+      "away": {
+        "slug": "brighton",
+        "name": "Brighton"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-31",
+      "kickoff": "17:30",
+      "matchday": 9,
+      "home": {
+        "slug": "tottenham",
+        "name": "Tottenham"
+      },
+      "away": {
+        "slug": "crystal-palace",
+        "name": "Crystal Palace"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-31",
+      "kickoff": "20:00",
+      "matchday": 9,
+      "home": {
+        "slug": "aston-villa",
+        "name": "Aston Villa"
+      },
+      "away": {
+        "slug": "fulham",
+        "name": "Fulham"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-01",
+      "kickoff": "16:30",
+      "matchday": 9,
+      "home": {
+        "slug": "liverpool",
+        "name": "Liverpool"
+      },
+      "away": {
+        "slug": "arsenal",
+        "name": "Arsenal"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-02",
+      "kickoff": "20:00",
+      "matchday": 9,
+      "home": {
+        "slug": "newcastle",
+        "name": "Newcastle"
+      },
+      "away": {
+        "slug": "everton",
+        "name": "Everton"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-06",
+      "kickoff": "20:00",
+      "matchday": 10,
+      "home": {
+        "slug": "everton",
+        "name": "Everton"
+      },
+      "away": {
+        "slug": "coventry",
+        "name": "Coventry"
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-07",
+      "kickoff": "12:30",
+      "matchday": 10,
+      "home": {
+        "slug": "leeds",
+        "name": "Leeds"
+      },
+      "away": {
+        "slug": "tottenham",
+        "name": "Tottenham"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-07",
+      "kickoff": "15:00",
+      "matchday": 10,
+      "home": {
+        "slug": "arsenal",
+        "name": "Arsenal"
+      },
+      "away": {
+        "slug": "hull",
+        "name": "Hull"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-07",
+      "kickoff": "15:00",
+      "matchday": 10,
+      "home": {
+        "slug": "fulham",
+        "name": "Fulham"
+      },
+      "away": {
+        "slug": "newcastle",
+        "name": "Newcastle"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-07",
+      "kickoff": "17:30",
+      "matchday": 10,
+      "home": {
+        "slug": "nottm-forest",
+        "name": "Nott'm Forest"
+      },
+      "away": {
+        "slug": "man-city",
+        "name": "Man City"
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-08",
+      "kickoff": "14:00",
+      "matchday": 10,
+      "home": {
+        "slug": "brighton",
+        "name": "Brighton"
+      },
+      "away": {
+        "slug": "brentford",
+        "name": "Brentford"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-08",
+      "kickoff": "14:00",
+      "matchday": 10,
+      "home": {
+        "slug": "crystal-palace",
+        "name": "Crystal Palace"
+      },
+      "away": {
+        "slug": "liverpool",
+        "name": "Liverpool"
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-08",
+      "kickoff": "14:00",
+      "matchday": 10,
+      "home": {
+        "slug": "ipswich",
+        "name": "Ipswich"
+      },
+      "away": {
+        "slug": "bournemouth",
+        "name": "Bournemouth"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-08",
+      "kickoff": "14:00",
+      "matchday": 10,
+      "home": {
+        "slug": "sunderland",
+        "name": "Sunderland"
+      },
+      "away": {
+        "slug": "chelsea",
+        "name": "Chelsea"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-08",
+      "kickoff": "16:30",
+      "matchday": 10,
+      "home": {
+        "slug": "man-united",
+        "name": "Man United"
+      },
+      "away": {
+        "slug": "aston-villa",
+        "name": "Aston Villa"
+      },
+      "home_goals": 4,
+      "away_goals": 4,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-21",
+      "kickoff": "12:30",
+      "matchday": 11,
+      "home": {
+        "slug": "man-city",
+        "name": "Man City"
+      },
+      "away": {
+        "slug": "fulham",
+        "name": "Fulham"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-21",
+      "kickoff": "15:00",
+      "matchday": 11,
+      "home": {
+        "slug": "aston-villa",
+        "name": "Aston Villa"
+      },
+      "away": {
+        "slug": "sunderland",
+        "name": "Sunderland"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-21",
+      "kickoff": "15:00",
+      "matchday": 11,
+      "home": {
+        "slug": "bournemouth",
+        "name": "Bournemouth"
+      },
+      "away": {
+        "slug": "nottm-forest",
+        "name": "Nott'm Forest"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-21",
+      "kickoff": "15:00",
+      "matchday": 11,
+      "home": {
+        "slug": "chelsea",
+        "name": "Chelsea"
+      },
+      "away": {
+        "slug": "leeds",
+        "name": "Leeds"
+      },
+      "home_goals": 1,
+      "away_goals": 4,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-21",
+      "kickoff": "15:00",
+      "matchday": 11,
+      "home": {
+        "slug": "coventry",
+        "name": "Coventry"
+      },
+      "away": {
+        "slug": "crystal-palace",
+        "name": "Crystal Palace"
+      },
+      "home_goals": 3,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-21",
+      "kickoff": "15:00",
+      "matchday": 11,
+      "home": {
+        "slug": "tottenham",
+        "name": "Tottenham"
+      },
+      "away": {
+        "slug": "ipswich",
+        "name": "Ipswich"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-21",
+      "kickoff": "17:30",
+      "matchday": 11,
+      "home": {
+        "slug": "newcastle",
+        "name": "Newcastle"
+      },
+      "away": {
+        "slug": "arsenal",
+        "name": "Arsenal"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-22",
+      "kickoff": "14:00",
+      "matchday": 11,
+      "home": {
+        "slug": "hull",
+        "name": "Hull"
+      },
+      "away": {
+        "slug": "brighton",
+        "name": "Brighton"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-22",
+      "kickoff": "16:30",
+      "matchday": 11,
+      "home": {
+        "slug": "liverpool",
+        "name": "Liverpool"
+      },
+      "away": {
+        "slug": "man-united",
+        "name": "Man United"
+      },
+      "home_goals": 4,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-23",
+      "kickoff": "20:00",
+      "matchday": 11,
+      "home": {
+        "slug": "brentford",
+        "name": "Brentford"
+      },
+      "away": {
+        "slug": "everton",
+        "name": "Everton"
+      },
+      "home_goals": 4,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-27",
+      "kickoff": "20:00",
+      "matchday": 12,
+      "home": {
+        "slug": "nottm-forest",
+        "name": "Nott'm Forest"
+      },
+      "away": {
+        "slug": "chelsea",
+        "name": "Chelsea"
+      },
+      "home_goals": 3,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-28",
+      "kickoff": "15:00",
+      "matchday": 12,
+      "home": {
+        "slug": "leeds",
+        "name": "Leeds"
+      },
+      "away": {
+        "slug": "coventry",
+        "name": "Coventry"
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-28",
+      "kickoff": "15:00",
+      "matchday": 12,
+      "home": {
+        "slug": "man-united",
+        "name": "Man United"
+      },
+      "away": {
+        "slug": "brentford",
+        "name": "Brentford"
+      },
+      "home_goals": 0,
+      "away_goals": 4,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-28",
+      "kickoff": "17:30",
+      "matchday": 12,
+      "home": {
+        "slug": "ipswich",
+        "name": "Ipswich"
+      },
+      "away": {
+        "slug": "aston-villa",
+        "name": "Aston Villa"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-29",
+      "kickoff": "12:00",
+      "matchday": 12,
+      "home": {
+        "slug": "everton",
+        "name": "Everton"
+      },
+      "away": {
+        "slug": "liverpool",
+        "name": "Liverpool"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-29",
+      "kickoff": "14:05",
+      "matchday": 12,
+      "home": {
+        "slug": "brighton",
+        "name": "Brighton"
+      },
+      "away": {
+        "slug": "newcastle",
+        "name": "Newcastle"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-29",
+      "kickoff": "14:05",
+      "matchday": 12,
+      "home": {
+        "slug": "crystal-palace",
+        "name": "Crystal Palace"
+      },
+      "away": {
+        "slug": "hull",
+        "name": "Hull"
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-29",
+      "kickoff": "14:05",
+      "matchday": 12,
+      "home": {
+        "slug": "fulham",
+        "name": "Fulham"
+      },
+      "away": {
+        "slug": "bournemouth",
+        "name": "Bournemouth"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-29",
+      "kickoff": "14:05",
+      "matchday": 12,
+      "home": {
+        "slug": "sunderland",
+        "name": "Sunderland"
+      },
+      "away": {
+        "slug": "tottenham",
+        "name": "Tottenham"
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-29",
+      "kickoff": "16:30",
+      "matchday": 12,
+      "home": {
+        "slug": "arsenal",
+        "name": "Arsenal"
+      },
+      "away": {
+        "slug": "man-city",
+        "name": "Man City"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-01",
+      "kickoff": "20:00",
+      "matchday": 13,
+      "home": {
+        "slug": "coventry",
+        "name": "Coventry"
+      },
+      "away": {
+        "slug": "ipswich",
+        "name": "Ipswich"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-12-02",
+      "kickoff": "19:30",
+      "matchday": 13,
+      "home": {
+        "slug": "chelsea",
+        "name": "Chelsea"
+      },
+      "away": {
+        "slug": "crystal-palace",
+        "name": "Crystal Palace"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-02",
+      "kickoff": "19:30",
+      "matchday": 13,
+      "home": {
+        "slug": "hull",
+        "name": "Hull"
+      },
+      "away": {
+        "slug": "nottm-forest",
+        "name": "Nott'm Forest"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-02",
+      "kickoff": "19:30",
+      "matchday": 13,
+      "home": {
+        "slug": "liverpool",
+        "name": "Liverpool"
+      },
+      "away": {
+        "slug": "sunderland",
+        "name": "Sunderland"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-02",
+      "kickoff": "19:30",
+      "matchday": 13,
+      "home": {
+        "slug": "man-city",
+        "name": "Man City"
+      },
+      "away": {
+        "slug": "leeds",
+        "name": "Leeds"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-12-02",
+      "kickoff": "20:15",
+      "matchday": 13,
+      "home": {
+        "slug": "aston-villa",
+        "name": "Aston Villa"
+      },
+      "away": {
+        "slug": "everton",
+        "name": "Everton"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-02",
+      "kickoff": "20:15",
+      "matchday": 13,
+      "home": {
+        "slug": "bournemouth",
+        "name": "Bournemouth"
+      },
+      "away": {
+        "slug": "brighton",
+        "name": "Brighton"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-12-02",
+      "kickoff": "20:15",
+      "matchday": 13,
+      "home": {
+        "slug": "brentford",
+        "name": "Brentford"
+      },
+      "away": {
+        "slug": "arsenal",
+        "name": "Arsenal"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-02",
+      "kickoff": "20:15",
+      "matchday": 13,
+      "home": {
+        "slug": "newcastle",
+        "name": "Newcastle"
+      },
+      "away": {
+        "slug": "man-united",
+        "name": "Man United"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-03",
+      "kickoff": "20:00",
+      "matchday": 13,
+      "home": {
+        "slug": "tottenham",
+        "name": "Tottenham"
+      },
+      "away": {
+        "slug": "fulham",
+        "name": "Fulham"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-05",
+      "kickoff": "12:30",
+      "matchday": 14,
+      "home": {
+        "slug": "chelsea",
+        "name": "Chelsea"
+      },
+      "away": {
+        "slug": "liverpool",
+        "name": "Liverpool"
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-12-05",
+      "kickoff": "15:00",
+      "matchday": 14,
+      "home": {
+        "slug": "aston-villa",
+        "name": "Aston Villa"
+      },
+      "away": {
+        "slug": "crystal-palace",
+        "name": "Crystal Palace"
+      },
+      "home_goals": 3,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-05",
+      "kickoff": "15:00",
+      "matchday": 14,
+      "home": {
+        "slug": "bournemouth",
+        "name": "Bournemouth"
+      },
+      "away": {
+        "slug": "hull",
+        "name": "Hull"
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "is_gg": false
+    },
+    {
+      "date": "2026-12-05",
+      "kickoff": "15:00",
+      "matchday": 14,
+      "home": {
+        "slug": "leeds",
+        "name": "Leeds"
+      },
+      "away": {
+        "slug": "ipswich",
+        "name": "Ipswich"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-05",
+      "kickoff": "16:35",
+      "matchday": 14,
+      "home": {
+        "slug": "man-united",
+        "name": "Man United"
+      },
+      "away": {
+        "slug": "coventry",
+        "name": "Coventry"
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-05",
+      "kickoff": "17:30",
+      "matchday": 14,
+      "home": {
+        "slug": "nottm-forest",
+        "name": "Nott'm Forest"
+      },
+      "away": {
+        "slug": "brighton",
+        "name": "Brighton"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-12-05",
+      "kickoff": "20:00",
+      "matchday": 14,
+      "home": {
+        "slug": "brentford",
+        "name": "Brentford"
+      },
+      "away": {
+        "slug": "man-city",
+        "name": "Man City"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-06",
+      "kickoff": "14:00",
+      "matchday": 14,
+      "home": {
+        "slug": "everton",
+        "name": "Everton"
+      },
+      "away": {
+        "slug": "fulham",
+        "name": "Fulham"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-06",
+      "kickoff": "14:00",
+      "matchday": 14,
+      "home": {
+        "slug": "newcastle",
+        "name": "Newcastle"
+      },
+      "away": {
+        "slug": "sunderland",
+        "name": "Sunderland"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-12-06",
+      "kickoff": "16:30",
+      "matchday": 14,
+      "home": {
+        "slug": "tottenham",
+        "name": "Tottenham"
+      },
+      "away": {
+        "slug": "arsenal",
+        "name": "Arsenal"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    }
+  ]
+}

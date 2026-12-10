@@ -1,0 +1,2442 @@
+{
+  "schema_version": 1,
+  "league": {
+    "code": "SP1",
+    "name": "La Liga"
+  },
+  "season": "2026-27",
+  "matches": [
+    {
+      "date": "2026-08-15",
+      "kickoff": "18:30",
+      "matchday": 1,
+      "home": {
+        "slug": "alaves",
+        "name": "Alaves"
+      },
+      "away": {
+        "slug": "getafe",
+        "name": "Getafe"
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-15",
+      "kickoff": "20:30",
+      "matchday": 1,
+      "home": {
+        "slug": "sevilla",
+        "name": "Sevilla"
+      },
+      "away": {
+        "slug": "vallecano",
+        "name": "Vallecano"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-16",
+      "kickoff": "16:00",
+      "matchday": 1,
+      "home": {
+        "slug": "santander",
+        "name": "Santander"
+      },
+      "away": {
+        "slug": "villarreal",
+        "name": "Villarreal"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-16",
+      "kickoff": "18:00",
+      "matchday": 1,
+      "home": {
+        "slug": "espanol",
+        "name": "Espanol"
+      },
+      "away": {
+        "slug": "levante",
+        "name": "Levante"
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-17",
+      "kickoff": "20:00",
+      "matchday": 1,
+      "home": {
+        "slug": "la-coruna",
+        "name": "La Coruna"
+      },
+      "away": {
+        "slug": "elche",
+        "name": "Elche"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-19",
+      "kickoff": "20:00",
+      "matchday": 1,
+      "home": {
+        "slug": "ath-madrid",
+        "name": "Ath Madrid"
+      },
+      "away": {
+        "slug": "malaga",
+        "name": "Malaga"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-20",
+      "kickoff": "20:00",
+      "matchday": 2,
+      "home": {
+        "slug": "vallecano",
+        "name": "Vallecano"
+      },
+      "away": {
+        "slug": "alaves",
+        "name": "Alaves"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-21",
+      "kickoff": "20:00",
+      "matchday": 1,
+      "home": {
+        "slug": "betis",
+        "name": "Betis"
+      },
+      "away": {
+        "slug": "sociedad",
+        "name": "Sociedad"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-22",
+      "kickoff": "16:00",
+      "matchday": 2,
+      "home": {
+        "slug": "ath-bilbao",
+        "name": "Ath Bilbao"
+      },
+      "away": {
+        "slug": "sevilla",
+        "name": "Sevilla"
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-22",
+      "kickoff": "18:30",
+      "matchday": 1,
+      "home": {
+        "slug": "valencia",
+        "name": "Valencia"
+      },
+      "away": {
+        "slug": "celta",
+        "name": "Celta"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-22",
+      "kickoff": "20:30",
+      "matchday": 2,
+      "home": {
+        "slug": "espanol",
+        "name": "Espanol"
+      },
+      "away": {
+        "slug": "real-madrid",
+        "name": "Real Madrid"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-23",
+      "kickoff": "16:00",
+      "matchday": 2,
+      "home": {
+        "slug": "ath-madrid",
+        "name": "Ath Madrid"
+      },
+      "away": {
+        "slug": "villarreal",
+        "name": "Villarreal"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-23",
+      "kickoff": "18:30",
+      "matchday": 2,
+      "home": {
+        "slug": "getafe",
+        "name": "Getafe"
+      },
+      "away": {
+        "slug": "santander",
+        "name": "Santander"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-23",
+      "kickoff": "20:30",
+      "matchday": 2,
+      "home": {
+        "slug": "elche",
+        "name": "Elche"
+      },
+      "away": {
+        "slug": "barcelona",
+        "name": "Barcelona"
+      },
+      "home_goals": 0,
+      "away_goals": 5,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-24",
+      "kickoff": "18:30",
+      "matchday": 2,
+      "home": {
+        "slug": "osasuna",
+        "name": "Osasuna"
+      },
+      "away": {
+        "slug": "levante",
+        "name": "Levante"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-24",
+      "kickoff": "20:30",
+      "matchday": 2,
+      "home": {
+        "slug": "malaga",
+        "name": "Malaga"
+      },
+      "away": {
+        "slug": "la-coruna",
+        "name": "La Coruna"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-25",
+      "kickoff": "20:00",
+      "matchday": 2,
+      "home": {
+        "slug": "valencia",
+        "name": "Valencia"
+      },
+      "away": {
+        "slug": "betis",
+        "name": "Betis"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-26",
+      "kickoff": "20:00",
+      "matchday": 2,
+      "home": {
+        "slug": "real-madrid",
+        "name": "Real Madrid"
+      },
+      "away": {
+        "slug": "sociedad",
+        "name": "Sociedad"
+      },
+      "home_goals": 4,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-27",
+      "kickoff": "19:30",
+      "matchday": 2,
+      "home": {
+        "slug": "celta",
+        "name": "Celta"
+      },
+      "away": {
+        "slug": "osasuna",
+        "name": "Osasuna"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-27",
+      "kickoff": "20:00",
+      "matchday": 2,
+      "home": {
+        "slug": "barcelona",
+        "name": "Barcelona"
+      },
+      "away": {
+        "slug": "ath-bilbao",
+        "name": "Ath Bilbao"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-28",
+      "kickoff": "18:00",
+      "matchday": 3,
+      "home": {
+        "slug": "santander",
+        "name": "Santander"
+      },
+      "away": {
+        "slug": "elche",
+        "name": "Elche"
+      },
+      "home_goals": 3,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-28",
+      "kickoff": "20:30",
+      "matchday": 3,
+      "home": {
+        "slug": "alaves",
+        "name": "Alaves"
+      },
+      "away": {
+        "slug": "villarreal",
+        "name": "Villarreal"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-29",
+      "kickoff": "16:00",
+      "matchday": 3,
+      "home": {
+        "slug": "levante",
+        "name": "Levante"
+      },
+      "away": {
+        "slug": "betis",
+        "name": "Betis"
+      },
+      "home_goals": 5,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-29",
+      "kickoff": "18:00",
+      "matchday": 3,
+      "home": {
+        "slug": "sociedad",
+        "name": "Sociedad"
+      },
+      "away": {
+        "slug": "espanol",
+        "name": "Espanol"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-29",
+      "kickoff": "20:30",
+      "matchday": 3,
+      "home": {
+        "slug": "sevilla",
+        "name": "Sevilla"
+      },
+      "away": {
+        "slug": "ath-madrid",
+        "name": "Ath Madrid"
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-30",
+      "kickoff": "16:00",
+      "matchday": 3,
+      "home": {
+        "slug": "real-madrid",
+        "name": "Real Madrid"
+      },
+      "away": {
+        "slug": "malaga",
+        "name": "Malaga"
+      },
+      "home_goals": 4,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-30",
+      "kickoff": "18:30",
+      "matchday": 3,
+      "home": {
+        "slug": "la-coruna",
+        "name": "La Coruna"
+      },
+      "away": {
+        "slug": "valencia",
+        "name": "Valencia"
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-08-30",
+      "kickoff": "20:30",
+      "matchday": 3,
+      "home": {
+        "slug": "celta",
+        "name": "Celta"
+      },
+      "away": {
+        "slug": "ath-bilbao",
+        "name": "Ath Bilbao"
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-31",
+      "kickoff": "18:30",
+      "matchday": 3,
+      "home": {
+        "slug": "osasuna",
+        "name": "Osasuna"
+      },
+      "away": {
+        "slug": "getafe",
+        "name": "Getafe"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-08-31",
+      "kickoff": "20:30",
+      "matchday": 3,
+      "home": {
+        "slug": "barcelona",
+        "name": "Barcelona"
+      },
+      "away": {
+        "slug": "vallecano",
+        "name": "Vallecano"
+      },
+      "home_goals": 5,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-03",
+      "kickoff": "20:00",
+      "matchday": 4,
+      "home": {
+        "slug": "sociedad",
+        "name": "Sociedad"
+      },
+      "away": {
+        "slug": "celta",
+        "name": "Celta"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-04",
+      "kickoff": "20:00",
+      "matchday": 4,
+      "home": {
+        "slug": "betis",
+        "name": "Betis"
+      },
+      "away": {
+        "slug": "real-madrid",
+        "name": "Real Madrid"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-05",
+      "kickoff": "15:15",
+      "matchday": 4,
+      "home": {
+        "slug": "ath-bilbao",
+        "name": "Ath Bilbao"
+      },
+      "away": {
+        "slug": "ath-madrid",
+        "name": "Ath Madrid"
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-05",
+      "kickoff": "17:30",
+      "matchday": 4,
+      "home": {
+        "slug": "vallecano",
+        "name": "Vallecano"
+      },
+      "away": {
+        "slug": "santander",
+        "name": "Santander"
+      },
+      "home_goals": 3,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-05",
+      "kickoff": "20:00",
+      "matchday": 4,
+      "home": {
+        "slug": "villarreal",
+        "name": "Villarreal"
+      },
+      "away": {
+        "slug": "la-coruna",
+        "name": "La Coruna"
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-06",
+      "kickoff": "15:15",
+      "matchday": 4,
+      "home": {
+        "slug": "valencia",
+        "name": "Valencia"
+      },
+      "away": {
+        "slug": "barcelona",
+        "name": "Barcelona"
+      },
+      "home_goals": 0,
+      "away_goals": 5,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-06",
+      "kickoff": "17:30",
+      "matchday": 4,
+      "home": {
+        "slug": "alaves",
+        "name": "Alaves"
+      },
+      "away": {
+        "slug": "osasuna",
+        "name": "Osasuna"
+      },
+      "home_goals": 5,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-06",
+      "kickoff": "17:30",
+      "matchday": 4,
+      "home": {
+        "slug": "malaga",
+        "name": "Malaga"
+      },
+      "away": {
+        "slug": "levante",
+        "name": "Levante"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-06",
+      "kickoff": "20:00",
+      "matchday": 4,
+      "home": {
+        "slug": "espanol",
+        "name": "Espanol"
+      },
+      "away": {
+        "slug": "sevilla",
+        "name": "Sevilla"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-07",
+      "kickoff": "18:00",
+      "matchday": 5,
+      "home": {
+        "slug": "getafe",
+        "name": "Getafe"
+      },
+      "away": {
+        "slug": "celta",
+        "name": "Celta"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-07",
+      "kickoff": "20:30",
+      "matchday": 5,
+      "home": {
+        "slug": "elche",
+        "name": "Elche"
+      },
+      "away": {
+        "slug": "sociedad",
+        "name": "Sociedad"
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-11",
+      "kickoff": "20:00",
+      "matchday": 5,
+      "home": {
+        "slug": "sevilla",
+        "name": "Sevilla"
+      },
+      "away": {
+        "slug": "valencia",
+        "name": "Valencia"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-12",
+      "kickoff": "13:00",
+      "matchday": 5,
+      "home": {
+        "slug": "santander",
+        "name": "Santander"
+      },
+      "away": {
+        "slug": "alaves",
+        "name": "Alaves"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-12",
+      "kickoff": "15:15",
+      "matchday": 5,
+      "home": {
+        "slug": "osasuna",
+        "name": "Osasuna"
+      },
+      "away": {
+        "slug": "espanol",
+        "name": "Espanol"
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-12",
+      "kickoff": "17:30",
+      "matchday": 5,
+      "home": {
+        "slug": "ath-bilbao",
+        "name": "Ath Bilbao"
+      },
+      "away": {
+        "slug": "elche",
+        "name": "Elche"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-12",
+      "kickoff": "20:00",
+      "matchday": 5,
+      "home": {
+        "slug": "real-madrid",
+        "name": "Real Madrid"
+      },
+      "away": {
+        "slug": "vallecano",
+        "name": "Vallecano"
+      },
+      "home_goals": 4,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-13",
+      "kickoff": "13:00",
+      "matchday": 6,
+      "home": {
+        "slug": "celta",
+        "name": "Celta"
+      },
+      "away": {
+        "slug": "malaga",
+        "name": "Malaga"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-13",
+      "kickoff": "15:15",
+      "matchday": 5,
+      "home": {
+        "slug": "levante",
+        "name": "Levante"
+      },
+      "away": {
+        "slug": "barcelona",
+        "name": "Barcelona"
+      },
+      "home_goals": 2,
+      "away_goals": 4,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-13",
+      "kickoff": "17:30",
+      "matchday": 5,
+      "home": {
+        "slug": "getafe",
+        "name": "Getafe"
+      },
+      "away": {
+        "slug": "la-coruna",
+        "name": "La Coruna"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-13",
+      "kickoff": "20:00",
+      "matchday": 6,
+      "home": {
+        "slug": "sociedad",
+        "name": "Sociedad"
+      },
+      "away": {
+        "slug": "ath-madrid",
+        "name": "Ath Madrid"
+      },
+      "home_goals": 0,
+      "away_goals": 3,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-14",
+      "kickoff": "20:00",
+      "matchday": 5,
+      "home": {
+        "slug": "villarreal",
+        "name": "Villarreal"
+      },
+      "away": {
+        "slug": "betis",
+        "name": "Betis"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-15",
+      "kickoff": "18:00",
+      "matchday": 6,
+      "home": {
+        "slug": "vallecano",
+        "name": "Vallecano"
+      },
+      "away": {
+        "slug": "espanol",
+        "name": "Espanol"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-15",
+      "kickoff": "19:00",
+      "matchday": 6,
+      "home": {
+        "slug": "alaves",
+        "name": "Alaves"
+      },
+      "away": {
+        "slug": "valencia",
+        "name": "Valencia"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-15",
+      "kickoff": "20:30",
+      "matchday": 6,
+      "home": {
+        "slug": "elche",
+        "name": "Elche"
+      },
+      "away": {
+        "slug": "real-madrid",
+        "name": "Real Madrid"
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-16",
+      "kickoff": "18:00",
+      "matchday": 6,
+      "home": {
+        "slug": "ath-madrid",
+        "name": "Ath Madrid"
+      },
+      "away": {
+        "slug": "osasuna",
+        "name": "Osasuna"
+      },
+      "home_goals": 4,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-16",
+      "kickoff": "18:00",
+      "matchday": 6,
+      "home": {
+        "slug": "la-coruna",
+        "name": "La Coruna"
+      },
+      "away": {
+        "slug": "sevilla",
+        "name": "Sevilla"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-16",
+      "kickoff": "20:30",
+      "matchday": 6,
+      "home": {
+        "slug": "barcelona",
+        "name": "Barcelona"
+      },
+      "away": {
+        "slug": "santander",
+        "name": "Santander"
+      },
+      "home_goals": 7,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-17",
+      "kickoff": "18:00",
+      "matchday": 6,
+      "home": {
+        "slug": "betis",
+        "name": "Betis"
+      },
+      "away": {
+        "slug": "getafe",
+        "name": "Getafe"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-17",
+      "kickoff": "20:30",
+      "matchday": 6,
+      "home": {
+        "slug": "malaga",
+        "name": "Malaga"
+      },
+      "away": {
+        "slug": "villarreal",
+        "name": "Villarreal"
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-18",
+      "kickoff": "20:00",
+      "matchday": 7,
+      "home": {
+        "slug": "espanol",
+        "name": "Espanol"
+      },
+      "away": {
+        "slug": "elche",
+        "name": "Elche"
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-19",
+      "kickoff": "13:00",
+      "matchday": 7,
+      "home": {
+        "slug": "osasuna",
+        "name": "Osasuna"
+      },
+      "away": {
+        "slug": "vallecano",
+        "name": "Vallecano"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-19",
+      "kickoff": "15:15",
+      "matchday": 7,
+      "home": {
+        "slug": "ath-bilbao",
+        "name": "Ath Bilbao"
+      },
+      "away": {
+        "slug": "alaves",
+        "name": "Alaves"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-19",
+      "kickoff": "17:30",
+      "matchday": 7,
+      "home": {
+        "slug": "celta",
+        "name": "Celta"
+      },
+      "away": {
+        "slug": "santander",
+        "name": "Santander"
+      },
+      "home_goals": 5,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-19",
+      "kickoff": "20:00",
+      "matchday": 7,
+      "home": {
+        "slug": "sevilla",
+        "name": "Sevilla"
+      },
+      "away": {
+        "slug": "barcelona",
+        "name": "Barcelona"
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-20",
+      "kickoff": "13:00",
+      "matchday": 7,
+      "home": {
+        "slug": "getafe",
+        "name": "Getafe"
+      },
+      "away": {
+        "slug": "malaga",
+        "name": "Malaga"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-09-20",
+      "kickoff": "15:15",
+      "matchday": 7,
+      "home": {
+        "slug": "ath-madrid",
+        "name": "Ath Madrid"
+      },
+      "away": {
+        "slug": "real-madrid",
+        "name": "Real Madrid"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-20",
+      "kickoff": "17:30",
+      "matchday": 7,
+      "home": {
+        "slug": "la-coruna",
+        "name": "La Coruna"
+      },
+      "away": {
+        "slug": "betis",
+        "name": "Betis"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-20",
+      "kickoff": "17:30",
+      "matchday": 7,
+      "home": {
+        "slug": "villarreal",
+        "name": "Villarreal"
+      },
+      "away": {
+        "slug": "levante",
+        "name": "Levante"
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-09-20",
+      "kickoff": "20:00",
+      "matchday": 7,
+      "home": {
+        "slug": "valencia",
+        "name": "Valencia"
+      },
+      "away": {
+        "slug": "sociedad",
+        "name": "Sociedad"
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-09",
+      "kickoff": "20:00",
+      "matchday": 8,
+      "home": {
+        "slug": "malaga",
+        "name": "Malaga"
+      },
+      "away": {
+        "slug": "espanol",
+        "name": "Espanol"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-10",
+      "kickoff": "13:00",
+      "matchday": 8,
+      "home": {
+        "slug": "vallecano",
+        "name": "Vallecano"
+      },
+      "away": {
+        "slug": "ath-bilbao",
+        "name": "Ath Bilbao"
+      },
+      "home_goals": 0,
+      "away_goals": 5,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-10",
+      "kickoff": "15:15",
+      "matchday": 8,
+      "home": {
+        "slug": "alaves",
+        "name": "Alaves"
+      },
+      "away": {
+        "slug": "ath-madrid",
+        "name": "Ath Madrid"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-10",
+      "kickoff": "17:30",
+      "matchday": 8,
+      "home": {
+        "slug": "barcelona",
+        "name": "Barcelona"
+      },
+      "away": {
+        "slug": "getafe",
+        "name": "Getafe"
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-10",
+      "kickoff": "20:00",
+      "matchday": 8,
+      "home": {
+        "slug": "real-madrid",
+        "name": "Real Madrid"
+      },
+      "away": {
+        "slug": "villarreal",
+        "name": "Villarreal"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-11",
+      "kickoff": "13:00",
+      "matchday": 8,
+      "home": {
+        "slug": "elche",
+        "name": "Elche"
+      },
+      "away": {
+        "slug": "celta",
+        "name": "Celta"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-11",
+      "kickoff": "15:15",
+      "matchday": 8,
+      "home": {
+        "slug": "sociedad",
+        "name": "Sociedad"
+      },
+      "away": {
+        "slug": "la-coruna",
+        "name": "La Coruna"
+      },
+      "home_goals": 3,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-11",
+      "kickoff": "17:30",
+      "matchday": 8,
+      "home": {
+        "slug": "betis",
+        "name": "Betis"
+      },
+      "away": {
+        "slug": "osasuna",
+        "name": "Osasuna"
+      },
+      "home_goals": 5,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-11",
+      "kickoff": "20:00",
+      "matchday": 8,
+      "home": {
+        "slug": "santander",
+        "name": "Santander"
+      },
+      "away": {
+        "slug": "valencia",
+        "name": "Valencia"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-12",
+      "kickoff": "20:00",
+      "matchday": 8,
+      "home": {
+        "slug": "levante",
+        "name": "Levante"
+      },
+      "away": {
+        "slug": "sevilla",
+        "name": "Sevilla"
+      },
+      "home_goals": 3,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-16",
+      "kickoff": "20:00",
+      "matchday": 9,
+      "home": {
+        "slug": "la-coruna",
+        "name": "La Coruna"
+      },
+      "away": {
+        "slug": "levante",
+        "name": "Levante"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-17",
+      "kickoff": "13:00",
+      "matchday": 9,
+      "home": {
+        "slug": "espanol",
+        "name": "Espanol"
+      },
+      "away": {
+        "slug": "ath-madrid",
+        "name": "Ath Madrid"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-17",
+      "kickoff": "15:15",
+      "matchday": 9,
+      "home": {
+        "slug": "villarreal",
+        "name": "Villarreal"
+      },
+      "away": {
+        "slug": "elche",
+        "name": "Elche"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-17",
+      "kickoff": "17:30",
+      "matchday": 9,
+      "home": {
+        "slug": "betis",
+        "name": "Betis"
+      },
+      "away": {
+        "slug": "barcelona",
+        "name": "Barcelona"
+      },
+      "home_goals": 2,
+      "away_goals": 5,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-17",
+      "kickoff": "20:00",
+      "matchday": 9,
+      "home": {
+        "slug": "valencia",
+        "name": "Valencia"
+      },
+      "away": {
+        "slug": "ath-bilbao",
+        "name": "Ath Bilbao"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-18",
+      "kickoff": "13:00",
+      "matchday": 9,
+      "home": {
+        "slug": "osasuna",
+        "name": "Osasuna"
+      },
+      "away": {
+        "slug": "santander",
+        "name": "Santander"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-18",
+      "kickoff": "15:15",
+      "matchday": 9,
+      "home": {
+        "slug": "celta",
+        "name": "Celta"
+      },
+      "away": {
+        "slug": "alaves",
+        "name": "Alaves"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-18",
+      "kickoff": "17:30",
+      "matchday": 9,
+      "home": {
+        "slug": "malaga",
+        "name": "Malaga"
+      },
+      "away": {
+        "slug": "sociedad",
+        "name": "Sociedad"
+      },
+      "home_goals": 2,
+      "away_goals": 5,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-18",
+      "kickoff": "20:00",
+      "matchday": 9,
+      "home": {
+        "slug": "real-madrid",
+        "name": "Real Madrid"
+      },
+      "away": {
+        "slug": "sevilla",
+        "name": "Sevilla"
+      },
+      "home_goals": 4,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-19",
+      "kickoff": "20:00",
+      "matchday": 9,
+      "home": {
+        "slug": "getafe",
+        "name": "Getafe"
+      },
+      "away": {
+        "slug": "vallecano",
+        "name": "Vallecano"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-21",
+      "kickoff": "19:00",
+      "matchday": 9,
+      "home": {
+        "slug": "levante",
+        "name": "Levante"
+      },
+      "away": {
+        "slug": "ath-bilbao",
+        "name": "Ath Bilbao"
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-23",
+      "kickoff": "20:00",
+      "matchday": 10,
+      "home": {
+        "slug": "alaves",
+        "name": "Alaves"
+      },
+      "away": {
+        "slug": "malaga",
+        "name": "Malaga"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-24",
+      "kickoff": "13:00",
+      "matchday": 10,
+      "home": {
+        "slug": "vallecano",
+        "name": "Vallecano"
+      },
+      "away": {
+        "slug": "elche",
+        "name": "Elche"
+      },
+      "home_goals": 0,
+      "away_goals": 3,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-24",
+      "kickoff": "15:15",
+      "matchday": 10,
+      "home": {
+        "slug": "santander",
+        "name": "Santander"
+      },
+      "away": {
+        "slug": "espanol",
+        "name": "Espanol"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-24",
+      "kickoff": "17:30",
+      "matchday": 10,
+      "home": {
+        "slug": "valencia",
+        "name": "Valencia"
+      },
+      "away": {
+        "slug": "villarreal",
+        "name": "Villarreal"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-24",
+      "kickoff": "20:00",
+      "matchday": 10,
+      "home": {
+        "slug": "ath-madrid",
+        "name": "Ath Madrid"
+      },
+      "away": {
+        "slug": "la-coruna",
+        "name": "La Coruna"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-25",
+      "kickoff": "13:00",
+      "matchday": 10,
+      "home": {
+        "slug": "ath-bilbao",
+        "name": "Ath Bilbao"
+      },
+      "away": {
+        "slug": "getafe",
+        "name": "Getafe"
+      },
+      "home_goals": 4,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-25",
+      "kickoff": "15:15",
+      "matchday": 10,
+      "home": {
+        "slug": "celta",
+        "name": "Celta"
+      },
+      "away": {
+        "slug": "betis",
+        "name": "Betis"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-25",
+      "kickoff": "17:30",
+      "matchday": 10,
+      "home": {
+        "slug": "sociedad",
+        "name": "Sociedad"
+      },
+      "away": {
+        "slug": "levante",
+        "name": "Levante"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-25",
+      "kickoff": "20:00",
+      "matchday": 10,
+      "home": {
+        "slug": "barcelona",
+        "name": "Barcelona"
+      },
+      "away": {
+        "slug": "real-madrid",
+        "name": "Real Madrid"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-26",
+      "kickoff": "20:00",
+      "matchday": 10,
+      "home": {
+        "slug": "sevilla",
+        "name": "Sevilla"
+      },
+      "away": {
+        "slug": "osasuna",
+        "name": "Osasuna"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-30",
+      "kickoff": "20:00",
+      "matchday": 11,
+      "home": {
+        "slug": "villarreal",
+        "name": "Villarreal"
+      },
+      "away": {
+        "slug": "espanol",
+        "name": "Espanol"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-31",
+      "kickoff": "13:00",
+      "matchday": 11,
+      "home": {
+        "slug": "levante",
+        "name": "Levante"
+      },
+      "away": {
+        "slug": "ath-madrid",
+        "name": "Ath Madrid"
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-31",
+      "kickoff": "15:15",
+      "matchday": 11,
+      "home": {
+        "slug": "vallecano",
+        "name": "Vallecano"
+      },
+      "away": {
+        "slug": "celta",
+        "name": "Celta"
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-10-31",
+      "kickoff": "17:30",
+      "matchday": 11,
+      "home": {
+        "slug": "betis",
+        "name": "Betis"
+      },
+      "away": {
+        "slug": "malaga",
+        "name": "Malaga"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-10-31",
+      "kickoff": "20:00",
+      "matchday": 11,
+      "home": {
+        "slug": "barcelona",
+        "name": "Barcelona"
+      },
+      "away": {
+        "slug": "alaves",
+        "name": "Alaves"
+      },
+      "home_goals": 6,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-01",
+      "kickoff": "13:00",
+      "matchday": 11,
+      "home": {
+        "slug": "getafe",
+        "name": "Getafe"
+      },
+      "away": {
+        "slug": "sevilla",
+        "name": "Sevilla"
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-01",
+      "kickoff": "15:15",
+      "matchday": 11,
+      "home": {
+        "slug": "santander",
+        "name": "Santander"
+      },
+      "away": {
+        "slug": "real-madrid",
+        "name": "Real Madrid"
+      },
+      "home_goals": 0,
+      "away_goals": 3,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-01",
+      "kickoff": "17:30",
+      "matchday": 11,
+      "home": {
+        "slug": "elche",
+        "name": "Elche"
+      },
+      "away": {
+        "slug": "valencia",
+        "name": "Valencia"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-01",
+      "kickoff": "20:00",
+      "matchday": 11,
+      "home": {
+        "slug": "ath-bilbao",
+        "name": "Ath Bilbao"
+      },
+      "away": {
+        "slug": "sociedad",
+        "name": "Sociedad"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-02",
+      "kickoff": "20:00",
+      "matchday": 11,
+      "home": {
+        "slug": "la-coruna",
+        "name": "La Coruna"
+      },
+      "away": {
+        "slug": "osasuna",
+        "name": "Osasuna"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-06",
+      "kickoff": "20:00",
+      "matchday": 12,
+      "home": {
+        "slug": "sevilla",
+        "name": "Sevilla"
+      },
+      "away": {
+        "slug": "alaves",
+        "name": "Alaves"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-07",
+      "kickoff": "13:00",
+      "matchday": 12,
+      "home": {
+        "slug": "malaga",
+        "name": "Malaga"
+      },
+      "away": {
+        "slug": "santander",
+        "name": "Santander"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-07",
+      "kickoff": "15:15",
+      "matchday": 12,
+      "home": {
+        "slug": "espanol",
+        "name": "Espanol"
+      },
+      "away": {
+        "slug": "la-coruna",
+        "name": "La Coruna"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-07",
+      "kickoff": "17:30",
+      "matchday": 12,
+      "home": {
+        "slug": "osasuna",
+        "name": "Osasuna"
+      },
+      "away": {
+        "slug": "ath-bilbao",
+        "name": "Ath Bilbao"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-07",
+      "kickoff": "20:00",
+      "matchday": 12,
+      "home": {
+        "slug": "valencia",
+        "name": "Valencia"
+      },
+      "away": {
+        "slug": "real-madrid",
+        "name": "Real Madrid"
+      },
+      "home_goals": 0,
+      "away_goals": 3,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-08",
+      "kickoff": "13:00",
+      "matchday": 12,
+      "home": {
+        "slug": "elche",
+        "name": "Elche"
+      },
+      "away": {
+        "slug": "betis",
+        "name": "Betis"
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-08",
+      "kickoff": "15:15",
+      "matchday": 12,
+      "home": {
+        "slug": "sociedad",
+        "name": "Sociedad"
+      },
+      "away": {
+        "slug": "vallecano",
+        "name": "Vallecano"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-08",
+      "kickoff": "17:30",
+      "matchday": 12,
+      "home": {
+        "slug": "celta",
+        "name": "Celta"
+      },
+      "away": {
+        "slug": "levante",
+        "name": "Levante"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-08",
+      "kickoff": "17:30",
+      "matchday": 12,
+      "home": {
+        "slug": "villarreal",
+        "name": "Villarreal"
+      },
+      "away": {
+        "slug": "getafe",
+        "name": "Getafe"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-08",
+      "kickoff": "20:00",
+      "matchday": 12,
+      "home": {
+        "slug": "ath-madrid",
+        "name": "Ath Madrid"
+      },
+      "away": {
+        "slug": "barcelona",
+        "name": "Barcelona"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-20",
+      "kickoff": "20:00",
+      "matchday": 13,
+      "home": {
+        "slug": "ath-bilbao",
+        "name": "Ath Bilbao"
+      },
+      "away": {
+        "slug": "espanol",
+        "name": "Espanol"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-21",
+      "kickoff": "13:00",
+      "matchday": 13,
+      "home": {
+        "slug": "alaves",
+        "name": "Alaves"
+      },
+      "away": {
+        "slug": "la-coruna",
+        "name": "La Coruna"
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-21",
+      "kickoff": "15:15",
+      "matchday": 13,
+      "home": {
+        "slug": "vallecano",
+        "name": "Vallecano"
+      },
+      "away": {
+        "slug": "valencia",
+        "name": "Valencia"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-21",
+      "kickoff": "17:30",
+      "matchday": 13,
+      "home": {
+        "slug": "sevilla",
+        "name": "Sevilla"
+      },
+      "away": {
+        "slug": "betis",
+        "name": "Betis"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-21",
+      "kickoff": "20:00",
+      "matchday": 13,
+      "home": {
+        "slug": "real-madrid",
+        "name": "Real Madrid"
+      },
+      "away": {
+        "slug": "celta",
+        "name": "Celta"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-22",
+      "kickoff": "13:00",
+      "matchday": 13,
+      "home": {
+        "slug": "barcelona",
+        "name": "Barcelona"
+      },
+      "away": {
+        "slug": "villarreal",
+        "name": "Villarreal"
+      },
+      "home_goals": 3,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-22",
+      "kickoff": "15:15",
+      "matchday": 13,
+      "home": {
+        "slug": "santander",
+        "name": "Santander"
+      },
+      "away": {
+        "slug": "sociedad",
+        "name": "Sociedad"
+      },
+      "home_goals": 3,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-22",
+      "kickoff": "17:30",
+      "matchday": 13,
+      "home": {
+        "slug": "osasuna",
+        "name": "Osasuna"
+      },
+      "away": {
+        "slug": "malaga",
+        "name": "Malaga"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-22",
+      "kickoff": "20:00",
+      "matchday": 13,
+      "home": {
+        "slug": "getafe",
+        "name": "Getafe"
+      },
+      "away": {
+        "slug": "ath-madrid",
+        "name": "Ath Madrid"
+      },
+      "home_goals": 0,
+      "away_goals": 3,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-23",
+      "kickoff": "20:00",
+      "matchday": 13,
+      "home": {
+        "slug": "levante",
+        "name": "Levante"
+      },
+      "away": {
+        "slug": "elche",
+        "name": "Elche"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-27",
+      "kickoff": "20:00",
+      "matchday": 14,
+      "home": {
+        "slug": "levante",
+        "name": "Levante"
+      },
+      "away": {
+        "slug": "santander",
+        "name": "Santander"
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-28",
+      "kickoff": "13:00",
+      "matchday": 14,
+      "home": {
+        "slug": "betis",
+        "name": "Betis"
+      },
+      "away": {
+        "slug": "vallecano",
+        "name": "Vallecano"
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "is_gg": false
+    },
+    {
+      "date": "2026-11-28",
+      "kickoff": "15:15",
+      "matchday": 14,
+      "home": {
+        "slug": "malaga",
+        "name": "Malaga"
+      },
+      "away": {
+        "slug": "ath-bilbao",
+        "name": "Ath Bilbao"
+      },
+      "home_goals": 3,
+      "away_goals": 4,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-28",
+      "kickoff": "17:30",
+      "matchday": 14,
+      "home": {
+        "slug": "elche",
+        "name": "Elche"
+      },
+      "away": {
+        "slug": "ath-madrid",
+        "name": "Ath Madrid"
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-28",
+      "kickoff": "20:00",
+      "matchday": 14,
+      "home": {
+        "slug": "real-madrid",
+        "name": "Real Madrid"
+      },
+      "away": {
+        "slug": "alaves",
+        "name": "Alaves"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-29",
+      "kickoff": "13:00",
+      "matchday": 14,
+      "home": {
+        "slug": "valencia",
+        "name": "Valencia"
+      },
+      "away": {
+        "slug": "osasuna",
+        "name": "Osasuna"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-29",
+      "kickoff": "15:15",
+      "matchday": 14,
+      "home": {
+        "slug": "la-coruna",
+        "name": "La Coruna"
+      },
+      "away": {
+        "slug": "barcelona",
+        "name": "Barcelona"
+      },
+      "home_goals": 1,
+      "away_goals": 5,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-29",
+      "kickoff": "17:30",
+      "matchday": 14,
+      "home": {
+        "slug": "celta",
+        "name": "Celta"
+      },
+      "away": {
+        "slug": "villarreal",
+        "name": "Villarreal"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-29",
+      "kickoff": "20:00",
+      "matchday": 14,
+      "home": {
+        "slug": "sociedad",
+        "name": "Sociedad"
+      },
+      "away": {
+        "slug": "sevilla",
+        "name": "Sevilla"
+      },
+      "home_goals": 2,
+      "away_goals": 4,
+      "is_gg": true
+    },
+    {
+      "date": "2026-11-30",
+      "kickoff": "20:00",
+      "matchday": 14,
+      "home": {
+        "slug": "espanol",
+        "name": "Espanol"
+      },
+      "away": {
+        "slug": "getafe",
+        "name": "Getafe"
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-12-02",
+      "kickoff": "18:00",
+      "matchday": 15,
+      "home": {
+        "slug": "sociedad",
+        "name": "Sociedad"
+      },
+      "away": {
+        "slug": "real-madrid",
+        "name": "Real Madrid"
+      },
+      "home_goals": 0,
+      "away_goals": 4,
+      "is_gg": false
+    },
+    {
+      "date": "2026-12-02",
+      "kickoff": "20:30",
+      "matchday": 15,
+      "home": {
+        "slug": "barcelona",
+        "name": "Barcelona"
+      },
+      "away": {
+        "slug": "ath-madrid",
+        "name": "Ath Madrid"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-04",
+      "kickoff": "20:00",
+      "matchday": 15,
+      "home": {
+        "slug": "alaves",
+        "name": "Alaves"
+      },
+      "away": {
+        "slug": "espanol",
+        "name": "Espanol"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-05",
+      "kickoff": "13:00",
+      "matchday": 15,
+      "home": {
+        "slug": "santander",
+        "name": "Santander"
+      },
+      "away": {
+        "slug": "la-coruna",
+        "name": "La Coruna"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-05",
+      "kickoff": "15:15",
+      "matchday": 15,
+      "home": {
+        "slug": "vallecano",
+        "name": "Vallecano"
+      },
+      "away": {
+        "slug": "levante",
+        "name": "Levante"
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-05",
+      "kickoff": "17:30",
+      "matchday": 16,
+      "home": {
+        "slug": "villarreal",
+        "name": "Villarreal"
+      },
+      "away": {
+        "slug": "sociedad",
+        "name": "Sociedad"
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-05",
+      "kickoff": "20:00",
+      "matchday": 16,
+      "home": {
+        "slug": "barcelona",
+        "name": "Barcelona"
+      },
+      "away": {
+        "slug": "celta",
+        "name": "Celta"
+      },
+      "home_goals": 4,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-06",
+      "kickoff": "13:00",
+      "matchday": 15,
+      "home": {
+        "slug": "osasuna",
+        "name": "Osasuna"
+      },
+      "away": {
+        "slug": "elche",
+        "name": "Elche"
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-12-06",
+      "kickoff": "15:15",
+      "matchday": 16,
+      "home": {
+        "slug": "ath-bilbao",
+        "name": "Ath Bilbao"
+      },
+      "away": {
+        "slug": "real-madrid",
+        "name": "Real Madrid"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-06",
+      "kickoff": "17:30",
+      "matchday": 15,
+      "home": {
+        "slug": "getafe",
+        "name": "Getafe"
+      },
+      "away": {
+        "slug": "valencia",
+        "name": "Valencia"
+      },
+      "home_goals": 0,
+      "away_goals": 3,
+      "is_gg": false
+    },
+    {
+      "date": "2026-12-06",
+      "kickoff": "20:00",
+      "matchday": 16,
+      "home": {
+        "slug": "ath-madrid",
+        "name": "Ath Madrid"
+      },
+      "away": {
+        "slug": "betis",
+        "name": "Betis"
+      },
+      "home_goals": 5,
+      "away_goals": 6,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-07",
+      "kickoff": "20:00",
+      "matchday": 15,
+      "home": {
+        "slug": "sevilla",
+        "name": "Sevilla"
+      },
+      "away": {
+        "slug": "malaga",
+        "name": "Malaga"
+      },
+      "home_goals": 6,
+      "away_goals": 1,
+      "is_gg": true
+    }
+  ]
+}
