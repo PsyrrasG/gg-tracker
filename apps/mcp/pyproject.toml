@@ -1,0 +1,24 @@
+[project]
+name = "gg-tracker-mcp"
+version = "0.1.0"
+description = "Read-only MCP server for gg-tracker's football GG/NG and goals statistics."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.13"
+dependencies = [
+    "gg-tracker-stats",
+    "httpx>=0.28",
+    "mcp>=2.3,<3",
+    # model_validate(..., extra="ignore") for the tolerant reader (ADR-0011).
+    "pydantic>=2.14",
+]
+
+[project.scripts]
+gg-tracker-mcp = "gg_tracker_mcp.server:main"
+
+[tool.uv.sources]
+gg-tracker-stats = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
