@@ -182,12 +182,22 @@ only when the data changed), and CI blocks bad PRs.
 **Goal:** expose the gg-tracker stats to Claude and other MCP clients, safely.
 
 **Deliverables**
-- [ ] `apps/mcp`: Python MCP server built on the official `mcp` SDK, using the stdio transport
-- [ ] Read-only tools (provisional): `list_leagues`, `league_overview`,
-      `team_stats`, `gg_runs`, `compare_teams`, `backtest_summary`
-- [ ] Reads only our public JSON over HTTPS, with no other network access, no
-      file writes and no shell. Inputs are validated with Pydantic.
-- [ ] Tool descriptions follow the honesty principle: no "due" language
+- [x] `apps/mcp`: Python MCP server built on the official `mcp` SDK, using the stdio transport
+      (step 4.1: `gg-tracker-mcp`, a uv workspace member, `mcp>=2.3,<3`;
+      [ADR-0011](adr/0011-mcp-server-design.md))
+- [x] Read-only tools (step 4.1): `list_leagues`, `league_overview`, `team_stats`,
+      `screen_teams`, `gg_by_matchday`, `team_results`, `findings` (the provisional
+      `gg_runs` / `compare_teams` / `backtest_summary` became these), plus resources
+      `gg-tracker://leagues/{code}/overview` and `gg-tracker://findings`. Fuzzy team
+      names with "did you mean", output caps, compact JSON with output schemas
+- [x] Reads only our public JSON over HTTPS, with no other network access, no
+      file writes and no shell. Inputs are validated with Pydantic. A local source only
+      via `GG_TRACKER_DATA_URL` (localhost or files), never from tool arguments; 5-minute
+      cache; friendly errors
+- [x] Tolerant reader: producers strict, consumers ignore unknown fields
+      (ADR-0005, amendment 2)
+- [x] Tool descriptions follow the honesty principle: no "due" language (tested)
+- [x] Registered in `.mcp.json` as `gg-tracker` for Claude Code (live data)
 - [ ] Tool evals: a scripted set of questions with expected tool calls and grounded
       answers, run locally and in CI where feasible
 - [ ] Packaged and published to PyPI, released by a tag such as `mcp-v*`

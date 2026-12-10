@@ -4,23 +4,25 @@ version = "0.0.0"
 description = "Workspace root for gg-tracker (not a distributable package)."
 requires-python = ">=3.13"
 # Depend on workspace members so `uv sync` installs them (editable) into the root env.
-dependencies = ["gg-tracker-stats"]
+dependencies = ["gg-tracker-stats", "gg-tracker-mcp"]
 
 [tool.uv]
 package = false
 
 [tool.uv.workspace]
-members = ["packages/*"]
+# apps/mcp is listed by name: apps/web is a pnpm package with no pyproject.toml.
+members = ["packages/*", "apps/mcp"]
 
 [tool.uv.sources]
 gg-tracker-stats = { workspace = true }
+gg-tracker-mcp = { workspace = true }
 
 # --- ruff ---------------------------------------------------------------------
 
 [tool.ruff]
 target-version = "py313"
 line-length = 100
-src = ["packages/*/src", "packages/*/tests", "scripts"]
+src = ["packages/*/src", "packages/*/tests", "apps/mcp/src", "apps/mcp/tests", "scripts"]
 
 [tool.ruff.lint]
 select = [
@@ -36,7 +38,7 @@ select = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["gg_tracker_stats", "pipeline_issue", "publish_data", "schema_guard", "stage_site_data"]
+known-first-party = ["gg_tracker_stats", "gg_tracker_mcp", "pipeline_issue", "publish_data", "schema_guard", "stage_site_data"]
 
 # --- mypy ---------------------------------------------------------------------
 
@@ -49,7 +51,7 @@ mypy_path = "scripts"
 # --- pytest -------------------------------------------------------------------
 
 [tool.pytest.ini_options]
-testpaths = ["packages", "scripts", ".claude/hooks/tests"]
+testpaths = ["packages", "apps/mcp", "scripts", ".claude/hooks/tests"]
 # scripts/ holds standalone tools (not a package); their tests import them by name.
 pythonpath = ["scripts"]
 addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]

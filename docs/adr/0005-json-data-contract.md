@@ -144,6 +144,33 @@ dependency.
   allowing extra properties or by checking only `schema_version`. This is to be
   decided in its ADR.
 
+## Amendment 2 (2026-12-10): producers strict, consumers ignore unknown fields
+
+Amendment 1 left open how a reader that ships separately from the data should validate.
+The MCP server ([ADR-0011](0011-mcp-server-design.md)) is the first, so the rule is now:
+
+- **Producers are strict.** The export models keep `extra="forbid"`, and the schemas
+  keep `additionalProperties: false`. The exporter can't write a field the contract
+  doesn't declare, and CI validates published files against the schemas from the same
+  commit.
+- **Consumers ignore unknown fields.** A reader that may be older than the data checks
+  `schema_version` first and refuses any other version with a clear message. It then
+  validates with the same models while ignoring unknown fields, at any depth. In
+  Python: `Model.model_validate(data, extra="ignore")`. No second "lenient" copy of the
+  models is needed. A missing or mistyped *known* field is still an error.
+- **Additive changes stay additive for readers.** New optional fields need no bump,
+  as amendment 1 says, and older readers keep working. Breaking changes still bump
+  `schema_version`.
+
+### Consequences of amendment 2
+
+- A test in `apps/mcp` adds unknown fields at the top level and nested three deep. It
+  checks that the reader parses the file to the same result, and that the exporter's
+  strict models still reject it.
+- Unknown *values* are not covered. A new enum member (for example a league code)
+  still breaks older readers. That gap was already listed in amendment 1.
+- The web app is unaffected: it doesn't validate at runtime, and it ships with the data.
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used

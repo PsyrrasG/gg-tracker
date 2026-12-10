@@ -32,8 +32,9 @@ packages/gg-tracker-stats/   Python stats engine (import gg_tracker_stats) + Typ
                       `gg-tracker` (fetch / build / backtest)
 apps/web/             React + TS + Vite static site (GitHub Pages, hash routing, ADR-0007),
                       reads static JSON; dev serves the golden fixtures at /gg-tracker/data/
-apps/mcp/             Python MCP server (official `mcp` SDK, stdio), read-only tools
-                      over our public JSON; published to PyPI later
+apps/mcp/             Python MCP server `gg-tracker-mcp` (uv workspace member, `mcp` SDK v2
+                      MCPServer, stdio, ADR-0011): read-only tools over our public JSON,
+                      tolerant reader (ignores unknown fields); published to PyPI later
 scripts/              Standalone tools for workflows: publish_data.py (validate the
                       JSON, sync the data branch), schema_guard.py (breaking-change
                       check), pipeline_issue.py (failure issue), stage_site_data.py
@@ -96,7 +97,7 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
 | Install Python deps  | `uv sync`                       |
 | Lint                 | `uv run ruff check .`           |
 | Format (CI: check)   | `uv run ruff format .` (CI: `uv run ruff format --check .`) |
-| Type-check (strict via config) | `uv run mypy packages scripts` |
+| Type-check (strict via config) | `uv run mypy packages apps/mcp scripts` |
 | Python tests         | `uv run pytest`                 |
 | Tests with coverage  | `uv run pytest --cov=gg_tracker_stats` |
 | Slow real-data tests | `uv run pytest --run-slow` (downloads 64 CSVs; never in CI) |
@@ -116,7 +117,8 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
 | E2E + axe (a11y)     | `pnpm e2e` (builds `dist-e2e/`, stages the golden fixtures with `stage_site_data.py`, runs Playwright on `vite preview` :4173; ADR-0010). First time: `pnpm --filter gg-tracker-web exec playwright install chromium` |
 | OG image             | `pnpm --filter gg-tracker-web og:image` (renders `apps/web/assets/og-image.svg` to `public/og.png`) |
 | Deploy site (Pages)  | `gh workflow run pages.yml` (live: https://psyrrasg.github.io/gg-tracker/) |
-| Run MCP server       | *to be added*                   |
+| Run MCP server       | `uv run gg-tracker-mcp` (stdio; registered as `gg-tracker` in `.mcp.json`). Local data: `GG_TRACKER_DATA_URL=<dir or http://localhost…>`. Inspect: `npx @modelcontextprotocol/inspector@2.18.0 uv run gg-tracker-mcp` |
+| MCP tests            | `uv run pytest apps/mcp` (golden fixtures, in-memory client session) |
 
 ## Code conventions
 
@@ -131,6 +133,8 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
 - Use Hypothesis property tests for stats invariants, for example: GG% + NG% = 100,
   run lengths sum to matches played, and goals for in a league equal goals against.
 - The JSON output carries a `schema_version`. Bump it on breaking changes.
+- Producers strict, consumers ignore unknown fields (ADR-0005 amendment 2): export models
+  keep `extra="forbid"`; readers check `schema_version`, then `model_validate(..., extra="ignore")`.
 - TS: `strict` on, no `any`, and components get Testing Library tests.
 - Web data: always load through `src/data/loader.ts` (checks `schema_version`, throws
   `DataError`); types come only from `src/types/generated.ts`.

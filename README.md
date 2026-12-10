@@ -40,7 +40,8 @@ flowchart LR
     UD -- "workflow_call" --> PG
     DB --> PG
     PG --> SITE["GitHub Pages<br/>React site"]
-    DB -. "public JSON (Stage 4, planned)" .-> MCP["MCP server<br/>read-only tools"]
+    SITE -. "public JSON over HTTPS" .-> MCP["MCP server<br/>gg-tracker-mcp (stdio)<br/>read-only tools"]
+    MCP --> CL["Claude / MCP clients"]
 ```
 
 There is no always-on server. A Python stats engine (`gg-tracker build`) turns the
@@ -48,8 +49,9 @@ CSVs into versioned static JSON. The JSON lives on an orphan `data` branch
 ([ADR-0006](docs/adr/0006-data-branch.md)), and the Pages deploy copies it next to the
 site. The Pydantic models are the single source of truth for that JSON: JSON Schema
 is exported from them, and the site's TypeScript types are generated from the schema
-([ADR-0005](docs/adr/0005-json-data-contract.md)). A read-only MCP server over the same
-public JSON is the next stage.
+([ADR-0005](docs/adr/0005-json-data-contract.md)). A read-only MCP server,
+[`gg-tracker-mcp`](apps/mcp/README.md), reads the same public JSON so Claude can answer
+questions with these figures ([ADR-0011](docs/adr/0011-mcp-server-design.md)).
 
 ## Tech stack
 
@@ -58,7 +60,7 @@ public JSON is the next stage.
 | Stats engine (`packages/gg-tracker-stats`) | Python 3.13, uv, Pydantic v2, httpx, Typer; pytest + Hypothesis; ruff, mypy `--strict` |
 | Site (`apps/web`) | React, TypeScript (strict), Vite, React Router (hash routing), TanStack Table, Recharts, Tailwind v4; Biome; Vitest + Testing Library; Playwright + axe for e2e and accessibility |
 | Pipeline | GitHub Actions (pinned actions, minimal per-job permissions), orphan `data` branch, GitHub Pages |
-| MCP server (`apps/mcp`, planned) | Python, official `mcp` SDK, stdio, read-only |
+| MCP server (`apps/mcp`) | Python, official `mcp` SDK (v2 `MCPServer`), stdio, read-only; httpx; tolerant reader of the published JSON |
 
 CI checks lint, types, unit and property tests, a schema-drift guard, a gzip bundle
 budget, and browser end-to-end tests with a WCAG 2.1 AA scan
@@ -96,6 +98,9 @@ uv run gg-tracker build --out site-data    # writes the static JSON
 pnpm install
 pnpm dev                                   # http://localhost:5173/gg-tracker/
 pnpm test && pnpm build && pnpm --filter gg-tracker-web size
+
+# MCP server (stdio; see apps/mcp/README.md for Claude Code and MCP Inspector)
+uv run gg-tracker-mcp
 
 # End-to-end + accessibility (first time: pnpm --filter gg-tracker-web exec playwright install chromium)
 pnpm e2e
