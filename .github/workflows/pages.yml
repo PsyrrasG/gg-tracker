@@ -7,7 +7,7 @@
 # deploy: deploy the artifact, then smoke-check the live data/index.json. The only
 #         job with pages: write and id-token: write.
 #
-# Triggers: site changes on main, a manual run, and update-data.yml (workflow_call)
+# Triggers: site changes on main (including a merged weekly report), a manual run, and update-data.yml (workflow_call)
 # after it pushes new data. A GITHUB_TOKEN push can't trigger a workflow itself.
 name: Deploy site
 
@@ -22,6 +22,8 @@ on:
       - "pnpm-workspace.yaml"
       - ".node-version"
       - "scripts/stage_site_data.py"
+      # Merged weekly reports (ADR-0013) are bundled into the build.
+      - "reports/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
   workflow_call:

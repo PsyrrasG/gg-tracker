@@ -75,8 +75,9 @@ CSVs), so it is built on the assumption that its input may contain a prompt inje
   a `report/<week>` branch. It never pushes to `main`.
 - **A person publishes.** A report reaches the site only when the owner merges its
   pull request.
-- **Rendering** *(planned with the reports page)*: the site will render reports as
-  Markdown with raw HTML switched off.
+- **Rendering.** The site renders reports (`#/reports`) with react-markdown: raw HTML
+  is dropped, only a fixed set of elements is allowed (headings, paragraphs, lists,
+  bold, links), and only http(s) links are kept.
 
 ## Responsible gambling
 

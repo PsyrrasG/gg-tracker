@@ -245,7 +245,9 @@ only when the data changed), and CI blocks bad PRs.
       allowlist ran
 - [x] **Human approval:** the report arrives as a PR (`reports/<year>-W<week>.md`) and is
       published only on merge; failures open or update one `weekly-report` issue
-- [ ] Web: `#/reports` lists and shows the reports, with sanitised Markdown (no raw HTML)
+- [x] Web: `#/reports` lists the reports and `#/reports/<year>-W<week>` shows one, rendered
+      with react-markdown (no raw HTML, allowlisted elements, http(s) links only). Reports
+      are bundled at build time; a merged report redeploys the site
 - [ ] First report PR from a real run (dry run first, then the schedule)
 - [ ] Interactive `@claude` triggers, limited to the repo owner
 

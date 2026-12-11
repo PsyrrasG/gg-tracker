@@ -150,7 +150,8 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
   keep `extra="forbid"`; readers check `schema_version`, then `model_validate(..., extra="ignore")`.
 - TS: `strict` on, no `any`, and components get Testing Library tests.
 - Web data: always load through `src/data/loader.ts` (checks `schema_version`, throws
-  `DataError`); types come only from `src/types/generated.ts`.
+  `DataError`); types come only from `src/types/generated.ts`. Weekly reports load
+  through `src/data/reports.ts` and render only with `ReportMarkdown` (no raw HTML).
 - pnpm 12 asks before a dependency may install agent skills or run scripts; the answers
   live under `permissions:` in `pnpm-workspace.yaml`. Deny by default and ask the owner.
 - Workspace packages are named `gg-tracker-*`. Check that a name is free on PyPI before

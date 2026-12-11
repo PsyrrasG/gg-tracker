@@ -15,7 +15,7 @@
     "gen:types": "node scripts/gen-types.ts",
     "check:types": "node scripts/gen-types.ts --check",
     "size": "node scripts/bundle-budget.ts",
-    "e2e:build": "tsc --noEmit && vite build --outDir dist-e2e && node e2e/stage-fixtures.ts",
+    "e2e:build": "tsc --noEmit && vite build --mode e2e --outDir dist-e2e && node e2e/stage-fixtures.ts",
     "e2e:serve": "vite preview --outDir dist-e2e --host 127.0.0.1 --port 4173 --strictPort",
     "e2e": "pnpm e2e:build && playwright test",
     "og:image": "node scripts/og-image.ts"
@@ -24,6 +24,7 @@
     "@tanstack/react-table": "9.3.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
     "react-router": "8.5.3",
     "recharts": "3.11.3"
   },
