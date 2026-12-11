@@ -16,7 +16,7 @@ from pathlib import Path
 
 from gg_tracker_stats.export import export_site
 from gg_tracker_stats.loader import load_matches
-from gg_tracker_stats.models import League
+from gg_tracker_stats.models import League, Match
 
 REPO = Path(__file__).resolve().parents[2]
 FIXTURES = REPO / "packages" / "gg-tracker-stats" / "tests" / "fixtures"
@@ -31,10 +31,22 @@ REPORT_AT = dt.datetime(2026, 12, 8, 7, 43, tzinfo=dt.UTC)
 """A Tuesday-morning report time: the previous commit is 11 days old, the current 4."""
 
 
-def build_previous(out: Path) -> Path:
+def late_match(league: League = League.SP1) -> Match:
+    """A match dated before the previous snapshot's last result: the one we pretend
+    football-data.co.uk added late, after the previous snapshot was built."""
+    played = [
+        m for m in load_matches(CSVS / f"{league.value}.csv", league, SEASON) if m.date <= CUT
+    ]
+    last = max(m.date for m in played)
+    return max((m for m in played if m.date < last), key=lambda m: (m.date, m.home_team))
+
+
+def build_previous(out: Path, *, without: Match | None = None) -> Path:
     matches = {
         league: [
-            m for m in load_matches(CSVS / f"{league.value}.csv", league, SEASON) if m.date <= CUT
+            m
+            for m in load_matches(CSVS / f"{league.value}.csv", league, SEASON)
+            if m.date <= CUT and m != without
         ]
         for league in League
     }
@@ -61,16 +73,23 @@ def _commit(repo: Path, source: Path, when: dt.datetime, message: str) -> None:
         subprocess.run(["git", "-C", str(repo), *args], check=True, env=env)
 
 
-def data_branch(tmp: Path, *, with_previous: bool = True, previous_matches: bool = True) -> Path:
+def data_branch(
+    tmp: Path,
+    *,
+    with_previous: bool = True,
+    previous_matches: bool = True,
+    late: Match | None = None,
+) -> Path:
     """A git repo whose history is the previous snapshot, then the golden one.
 
     previous_matches=False leaves out the previous snapshot's matches/ folder, as in
-    the first real data commits."""
+    the first real data commits. `late` is left out of the previous snapshot, as if it
+    had been added to the data after it was built."""
     repo = tmp / "data"
     repo.mkdir()
     subprocess.run(["git", "init", "-q", "-b", "data", str(repo)], check=True)
     if with_previous:
-        previous = build_previous(tmp / "previous")
+        previous = build_previous(tmp / "previous", without=late)
         if not previous_matches:
             shutil.rmtree(previous / "matches")
         _commit(repo, previous, PREVIOUS_AT, "previous")

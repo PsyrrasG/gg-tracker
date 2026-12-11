@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from gg_tracker_stats.export import LeagueFile, Run, VenueStats
+from gg_tracker_stats.export import LeagueFile, MatchesFile, Run, VenueStats
 from gg_tracker_stats.stats.team import Outcome
 from weekly_facts import (
     DROUGHT_MIN,
@@ -24,8 +24,9 @@ from weekly_facts import (
     choose_previous,
     iso_week,
     main,
+    new_by_team_counts,
 )
-from weekly_snapshots import CURRENT_AT, PREVIOUS_AT, REPORT_AT, data_branch
+from weekly_snapshots import CURRENT_AT, PREVIOUS_AT, REPORT_AT, data_branch, late_match
 
 GOLDEN_FACTS = Path(__file__).parent / "fixtures" / "weekly" / "facts.json"
 GOLDEN_LEAGUES = (
@@ -177,6 +178,44 @@ def test_missing_previous_matches_file_uses_dates(tmp_path: Path, facts: FactsFi
     assert main(["--data", str(repo), "--out", str(out), "--now", REPORT_AT.isoformat()]) == 0
     by_date = FactsFile.model_validate_json(out.read_text(encoding="utf-8"))
     assert [lg.results for lg in by_date.leagues] == [lg.results for lg in facts.leagues]
+
+
+@pytest.mark.parametrize("previous_matches", [True, False])
+def test_a_result_added_late_is_still_new(tmp_path: Path, previous_matches: bool) -> None:
+    """Found in the first dry run: a La Liga match dated before the previous snapshot's
+    last result appeared between snapshots. With no previous matches file, a date cut-off
+    missed it; counting each team's matches finds it."""
+    late = late_match()
+    repo = data_branch(tmp_path, previous_matches=previous_matches, late=late)
+    out = tmp_path / "facts.json"
+    assert main(["--data", str(repo), "--out", str(out), "--now", REPORT_AT.isoformat()]) == 0
+    facts = FactsFile.model_validate_json(out.read_text(encoding="utf-8"))
+    la_liga = next(league for league in facts.leagues if league.code == "SP1")
+    assert la_liga.results_listed
+    assert la_liga.previous_results_through is not None
+    assert late.date < la_liga.previous_results_through
+    assert (late.date, late.home_team, late.away_team) in {
+        (r.date, r.home, r.away) for r in la_liga.results
+    }
+    previous = la_liga.previous_matches_played or 0
+    assert la_liga.new_results == len(la_liga.results) == la_liga.matches_played - previous
+
+
+def test_counts_that_dont_add_up_are_not_listed() -> None:
+    """If per-team counts can't be matched to results, list none rather than guess."""
+    league = _golden_league("E0")
+    matches = MatchesFile.model_validate_json(
+        (GOLDEN_LEAGUES.parent / "matches" / "E0.json").read_text("utf-8")
+    )
+    teams = []
+    for team in league.teams:
+        if team.team == "Arsenal":
+            fewer = team.all.model_copy(update={"matches": team.all.matches - 1})
+            team = team.model_copy(update={"all": fewer})
+        teams.append(team)
+    before = league.model_copy(update={"teams": teams})
+    # Only Arsenal "played" one more match: no match has two teams that each owe one.
+    assert new_by_team_counts(before, league, matches) is None
 
 
 def test_needs_a_timezone(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

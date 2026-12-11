@@ -143,7 +143,13 @@ class LeagueFacts(_Model):
     results_through: dt.date
     previous_results_through: dt.date | None
     matches_played: int
-    new_results: int
+    previous_matches_played: int | None
+    new_results: int = Field(description="matches_played - previous_matches_played.")
+    results_listed: bool = Field(
+        description="False when the new results couldn't be identified one by one (the "
+        "previous snapshot had no matches file and the per-team counts didn't add up): "
+        "`results` is then empty, but `new_results` is still exact."
+    )
     results: list[Result] = Field(description="This week's new results, oldest first.")
     gg_pct: Change
     goals_per_match: Change
@@ -345,6 +351,30 @@ def _droughts(team: str, before: VenueStats | None, now: VenueStats) -> list[Dro
     return found
 
 
+def new_by_team_counts(
+    old_league: LeagueFile, league: LeagueFile, matches: MatchesFile
+) -> list[MatchRecord] | None:
+    """The new matches, from how many more matches each team has played.
+
+    Walks the matches newest first and takes one when both teams still have a new match
+    to account for. Returns None if the counts can't all be matched up that way."""
+    before = {t.team: t.all.matches for t in old_league.teams}
+    owed = {t.team: t.all.matches - before.get(t.team, 0) for t in league.teams}
+    if any(n < 0 for n in owed.values()):
+        return None
+    picked: list[MatchRecord] = []
+    for match in reversed(matches.matches):
+        home, away = match.home.name, match.away.name
+        if owed.get(home, 0) > 0 and owed.get(away, 0) > 0:
+            owed[home] -= 1
+            owed[away] -= 1
+            picked.append(match)
+    if any(owed.values()):
+        return None
+    picked.reverse()
+    return picked
+
+
 def league_facts(
     previous: tuple[LeagueFile, MatchesFile | None] | None,
     current: tuple[LeagueFile, MatchesFile],
@@ -352,16 +382,23 @@ def league_facts(
     """One league's changes between two snapshots of the same season.
 
     New results are the matches the previous snapshot didn't have. Without its matches
-    file, they are the matches dated after its last result."""
+    file, they are found from each team's change in matches played (new_by_team_counts),
+    which also catches a result football-data.co.uk added late with an earlier date."""
     league, matches = current
     old_league, old_matches = previous if previous else (None, None)
+    listed: list[MatchRecord] | None
     if old_matches is not None:
         seen = {_key(m) for m in old_matches.matches}
-        new = [m for m in matches.matches if _key(m) not in seen]
+        listed = [m for m in matches.matches if _key(m) not in seen]
     elif old_league is not None:
-        new = [m for m in matches.matches if m.date > old_league.overview.last_date]
+        listed = new_by_team_counts(old_league, league, matches)
     else:
-        new = list(matches.matches)
+        listed = list(matches.matches)
+    previous_played = old_league.overview.matches if old_league else None
+    new_count = league.overview.matches - (previous_played or 0)
+    if listed is not None and len(listed) != new_count:
+        listed = None  # the two ways of counting disagree: don't list a guess
+    new = listed or []
 
     old_teams: dict[str, TeamStats] = {t.team: t for t in old_league.teams} if old_league else {}
     runs: list[RunChange] = []
@@ -388,7 +425,9 @@ def league_facts(
         results_through=overview.last_date,
         previous_results_through=old.last_date if old else None,
         matches_played=overview.matches,
-        new_results=len(new),
+        previous_matches_played=previous_played,
+        new_results=new_count,
+        results_listed=listed is not None,
         results=[
             Result(
                 date=m.date,
