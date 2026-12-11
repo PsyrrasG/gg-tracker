@@ -28,7 +28,7 @@ Project context and working rules for Claude are in [../CLAUDE.md](../CLAUDE.md)
 
 ---
 
-## Stage 0: Setup and Claude Code config ✅
+## Stage 0: Setup and Claude Code config
 
 **Goal:** a clean monorepo skeleton and a well-configured Claude Code setup.
 
@@ -50,7 +50,7 @@ loads the project context.
 
 ---
 
-## Stage 1: gg-tracker-stats core and tests ✅
+## Stage 1: gg-tracker-stats core and tests
 
 **Goal:** a typed, well-tested stats engine with a CLI.
 
@@ -88,7 +88,7 @@ leagues, and `gg-tracker backtest` prints the backtest summary (text, or `--json
 
 ---
 
-## Stage 2: GitHub Actions data pipeline ✅
+## Stage 2: GitHub Actions data pipeline
 
 **Goal:** automated quality gates and data refresh.
 
@@ -177,7 +177,7 @@ only when the data changed), and CI blocks bad PRs.
 
 ---
 
-## Stage 4: MCP server and tool evals ✅
+## Stage 4: MCP server and tool evals
 
 **Goal:** expose the gg-tracker stats to Claude and other MCP clients, safely.
 
