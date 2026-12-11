@@ -1157,6 +1157,33 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
    is off). The propose job pushes the branch and prints a compare link if PR creation
    is refused.
 
+### Step 5.1, part 2: the reports page (2026-12-11)
+
+#### What was built
+
+- **`#/reports`** lists the weekly reports, and **`#/reports/<year>-W<week>`** shows one.
+  There's a "Weekly reports" link in the header.
+- **Bundled at build time.** Vite bundles `reports/*.md` with `import.meta.glob`, each
+  report as its own lazy chunk. That means no index file and no extra staging step. A
+  merged report redeploys Pages through a `reports/**` path filter.
+- **Rendered safely.** **react-markdown** (new dependency, approved) runs in a lazy
+  chunk with `skipHtml`, an element allowlist and http(s)-only links. Links into the
+  site become in-app links.
+- **Fixture report outside production.** Development, the tests and the e2e build
+  (`--mode e2e`) also list the grounding check's fixture report as 2026-W50, so the
+  pages can be seen and tested before the first real report. The production build
+  doesn't contain it; this was checked in `dist/`.
+
+#### What went wrong
+
+1. **Over the bundle budget.** react-markdown and micromark add about 36 KB gzipped
+   (119 KB raw) in a lazy chunk that only report pages load. The entry chunk didn't
+   change. The total-JS budget went from 280 to 305 KB, because the growth is
+   lazy-loaded and limited to the new page.
+2. **A flaky test that was already there showed up.** A findings-page test waited for
+   one lazy chart and then counted all five. With more test files running at once, it
+   failed once. It now waits for all five.
+
 #### My notes
 
 <!-- Your own reflections on step 5.1. -->

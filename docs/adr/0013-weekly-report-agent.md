@@ -85,7 +85,14 @@ allowlist ran. Attempts the rules denied are listed, but they don't fail the job
 protection would refuse that anyway. A report is published only when the owner merges
 it. A dry run (`workflow_dispatch` with `dry_run=true`) stops after the grounding check.
 
-**6. Smallest model by default.** `claude-haiku-5-5`. You can change it per run (input
+**6. The site shows merged reports.** `#/reports` lists them and `#/reports/<week>`
+renders one. Vite bundles `reports/*.md` at build time (`import.meta.glob`, one lazy
+chunk per report), so there is no index file to keep in step. A merged report changes
+`reports/**`, which redeploys Pages. The text is rendered with react-markdown (lazy
+chunk) with `skipHtml`, a fixed element allowlist and http(s) links only, because it
+is model output. Development and the e2e build also list the check's fixture report.
+
+**7. Smallest model by default.** `claude-haiku-5-5`. You can change it per run (input
 `model`) or for every run (repo variable `WEEKLY_REPORT_MODEL`). The name is checked
 against a strict pattern before it reaches the command line.
 
