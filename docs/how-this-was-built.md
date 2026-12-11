@@ -1273,6 +1273,58 @@ and only the allowed tools ran. Each run taught something:
 
 <!-- Your own reflections on step 5.2. -->
 
+
+## Stage 7: Polish
+
+### Step 7.1: presentation (2026-12-11)
+
+#### What was built
+
+- **Screenshots** (`docs/images/`): the league overview with the matchday chart (the
+  README's hero), the team table at 1280 px and 390 px, a team page, the findings page
+  and the 2026-W50 report. They were taken from a production build (`pnpm build`) with
+  the live `data` branch staged by `scripts/stage_site_data.py`, as the Pages deploy
+  does, and served by `vite preview`. Live data rather than the golden fixtures, because
+  the production build bundles only published reports and the figures then match the
+  live site. Compressed with pngquant.
+- **README** rewritten as a landing page: badges, the headline finding, features, an
+  architecture diagram that now includes the weekly report path, how the project was
+  built with Claude Code (with a placeholder for the owner's own words), the MCP
+  install, running it locally, the stack, credit and the responsible-gambling note.
+- **SECURITY.md** reviewed as a whole and regrouped: secrets and code, workflows
+  (including the release path), input data, the MCP server, and Claude Code locally
+  and in CI.
+- **Repository metadata** (description, homepage, topics) and **GitHub Releases** for
+  the two 0.1.0 tags, with notes the owner approved first.
+- **ROADMAP:** Stage 7 done; the demo GIF moved to "Later / ideas"; the first live
+  `@claude` test recorded as pending.
+
+#### How Claude Code was used
+
+- **The Playwright MCP took the screenshots.** Its origin allowlist already included the
+  preview port (4173). It may write files only inside the repository, so the raw shots
+  went to the gitignored `.playwright-mcp/`.
+- **A docs pass with a narrow brief.** Claude checked every relative link in the docs
+  (none broken), the ADR statuses (all Accepted) and "planned / in progress" notes. Past
+  dev-log entries and the owner's notes were left as written.
+- **Claims checked against the workflows.** Before writing SECURITY.md, Claude read
+  each workflow's permissions and the repository's environments. Two old statements
+  were wrong: three workflows use `permissions: {}` rather than `contents: read`, and
+  input validation was still labelled *planned*. The data publish job also keeps its
+  checkout's credentials on purpose, so "checkouts don't keep credentials" now names
+  that exception.
+
+#### What went wrong
+
+1. **Scrolled screenshots.** The page kept its scroll position between shots, and
+   pressing Home scrolled the table instead of the page. Clicking each page's heading
+   scrolled it into view (`browser_evaluate` is denied, on purpose).
+2. **The findings charts were cut off** at 800 px; that shot uses a 1080 px viewport.
+
+#### My notes
+
+<!-- Your own reflections on Stage 7. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used

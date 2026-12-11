@@ -1,40 +1,130 @@
 # gg-tracker
 
-GG/NG and goals statistics for the Premier League, La Liga, Serie A and Bundesliga,
-updated three times a week. It's a static site with no backend.
+[![CI](https://github.com/PsyrrasG/gg-tracker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/PsyrrasG/gg-tracker/actions/workflows/ci.yml)
+[![Deploy site](https://github.com/PsyrrasG/gg-tracker/actions/workflows/pages.yml/badge.svg)](https://github.com/PsyrrasG/gg-tracker/actions/workflows/pages.yml)
+[![gg-tracker-stats on PyPI](https://img.shields.io/pypi/v/gg-tracker-stats?label=gg-tracker-stats)](https://pypi.org/project/gg-tracker-stats/)
+[![gg-tracker-mcp on PyPI](https://img.shields.io/pypi/v/gg-tracker-mcp?label=gg-tracker-mcp)](https://pypi.org/project/gg-tracker-mcp/)
+[![License: MIT](https://img.shields.io/github/license/PsyrrasG/gg-tracker)](LICENSE)
+
+GG/NG and goals statistics for the Premier League, La Liga, Serie A and Bundesliga:
+a static site, a weekly AI-written round-up and an MCP server, all from the same
+published data.
 
 **Live site: https://psyrrasg.github.io/gg-tracker/**
 
-[![The Premier League page: league overview, GG % by matchday chart and the team table](docs/images/site.png)](https://psyrrasg.github.io/gg-tracker/)
-
-## What it is
-
-- **Per team:** home and away goals for and against per match, current GG/NG runs
-  (GG = both teams scored, NG = at least one didn't), the last 5 results, matches in a
-  row without scoring or conceding, and every result of the season on a team page.
-- **Per league:** GG %, goals per match, over 2.5 %, home win, draw and away win shares,
-  the longest and average GG and NG runs, and GG % by matchday.
-- **Findings:** a backtest of the "a goal is due" idea over every completed season
-  since 2010-11.
-
-Everything is descriptive: it shows what happened, not what will happen.
+[![The Premier League page: league overview, GG % by matchday chart and the start of the team table](docs/images/league-overview.png)](https://psyrrasg.github.io/gg-tracker/)
 
 ## The headline finding
 
-We tested whether a team that has just failed to score is "due" a goal. Over 16
-completed seasons of all four leagues, a team's recent blanks, clean sheets or NG runs
-made no useful difference to what happened next. Simple season averages, by
-contrast, carried some signal. See the full results, with their limits, on
-[**Is a goal ever "due"?**](https://psyrrasg.github.io/gg-tracker/#/findings).
+Is a team that has just failed to score "due" a goal? Over 16 completed seasons of
+all four leagues (19,997 matches), a team's recent blanks, clean sheets or NG runs made
+no useful difference to what happened next. Simple season averages, by contrast,
+carried some signal. The full results, with their limits, are on
+[**Is a goal ever "due"?**](https://psyrrasg.github.io/gg-tracker/#/findings)
+
+## Features
+
+- **The site.** For each league: GG %, goals per match, over 2.5 %, the results split,
+  the longest and average GG and NG runs, and GG % by matchday. For each team: home and
+  away goals for and against, current runs, the last 5 results, matches in a row
+  without scoring or conceding, and every result of the season. The data is updated
+  three times a week.
+- **A weekly report, written by Claude.** Every Tuesday a GitHub Actions job drafts a
+  short round-up of the week's results. Every number, team name and link is checked
+  against the data before a pull request is opened, and a report is published only
+  when the owner merges it. See the [weekly reports](https://psyrrasg.github.io/gg-tracker/#/reports).
+- **An MCP server on PyPI.** [`gg-tracker-mcp`](https://pypi.org/project/gg-tracker-mcp/)
+  lets Claude, or any MCP client, answer questions from the same data. It is read-only.
+
+Everything is descriptive: it shows what happened, not what will happen.
+
+<table>
+  <tr>
+    <td width="50%"><a href="docs/images/league-table.png"><img src="docs/images/league-table.png" alt="The Premier League team table: goals for and against, GG %, current runs, last 5 results and matches without scoring or conceding"></a></td>
+    <td width="50%"><a href="docs/images/team.png"><img src="docs/images/team.png" alt="Arsenal's team page: the season's figures split into all, home and away, and the results list"></a></td>
+  </tr>
+  <tr>
+    <td><a href="docs/images/findings.png"><img src="docs/images/findings.png" alt="The findings page: after a blank, teams scored about as often as after scoring, with overlapping 95% intervals"></a></td>
+    <td><a href="docs/images/report.png"><img src="docs/images/report.png" alt="The weekly report for week 50 of 2026, one section per league"></a></td>
+  </tr>
+</table>
+
+<p align="center"><img src="docs/images/league-table-mobile.png" width="260" alt="The team table on a 390 px phone screen, with the team column fixed while the table scrolls sideways"></p>
+
+## Architecture
+
+```mermaid
+flowchart LR
+    FD["football-data.co.uk<br/>season CSVs"] --> UD
+    subgraph GA["GitHub Actions"]
+        UD["update-data.yml<br/>Mon, Tue, Fri<br/>fetch → build → validate"]
+        WR["weekly-report.yml<br/>Tuesdays<br/>Claude drafts (read-only)<br/>→ grounding check"]
+        PG["pages.yml<br/>build site + copy data"]
+    end
+    UD -- "commit only on real changes" --> DB[("data branch<br/>static JSON")]
+    UD -- "workflow_call" --> PG
+    DB --> PG
+    DB --> WR
+    WR -- "pull request" --> RV{"owner reviews<br/>and merges"}
+    RV --> RP["reports/*.md<br/>on main"]
+    RP --> PG
+    PG --> SITE["GitHub Pages<br/>React site"]
+    SITE -. "public JSON over HTTPS" .-> MCP["gg-tracker-mcp<br/>(PyPI, stdio)<br/>read-only tools"]
+    MCP --> CL["Claude / MCP clients"]
+```
+
+There is no always-on server.
+
+- **Data.** A Python stats engine (`gg-tracker build`) turns the CSVs into versioned
+  static JSON on an orphan `data` branch ([ADR-0006](docs/adr/0006-data-branch.md)).
+  The Pages deploy copies it next to the site.
+- **One contract.** Pydantic models are the single source of truth for that JSON: JSON
+  Schema is exported from them, and the site's TypeScript types are generated from the
+  schema ([ADR-0005](docs/adr/0005-json-data-contract.md)).
+- **Weekly report.** Claude runs in a job that can't write. A separate job without AI
+  checks the draft and opens the pull request
+  ([ADR-0013](docs/adr/0013-weekly-report-agent.md)).
+- **MCP server.** It reads the same public JSON
+  ([ADR-0011](docs/adr/0011-mcp-server-design.md)).
+
+## How it was built with Claude Code
+
+The whole project was built with [Claude Code](https://claude.com/claude-code), in
+small pull requests, one stage at a time. [`CLAUDE.md`](CLAUDE.md) gives every session
+the same context: the honesty principle (streaks are never presented as predictive),
+the conventions and commands, and the working rules: plan before large changes, tests
+with every change, ask before adding a dependency, never commit to `main`.
+
+Guardrails are part of the repository. `.claude/settings.json` allowlists the routine
+commands and denies risky ones. A tested hook blocks `rm -rf`, force-pushes, pushes to
+`main` and piping downloads to a shell, and another formats Python after each edit. A
+pinned Playwright MCP, limited to the local preview, was used for visual checks,
+including the screenshots above.
+
+Claude also runs in CI, with tight limits. The weekly report agent has no shell, can
+read only the data and write only its draft, and the draft must pass a deterministic grounding check before a
+person reviews it. The `@claude` assistant answers only the owner, never runs on fork
+pull requests, and can run only the project's tests, linters and builds
+([SECURITY.md](SECURITY.md)). The MCP server's tools are measured with
+[evals](evals/README.md) that grade Claude's answers against the data
+([results](evals/results/)).
+
+The [dev log](docs/how-this-was-built.md) records each step: what was built, how
+Claude Code was used, and what went wrong. The
+[Architecture Decision Records](docs/adr/) explain the larger choices, and the
+[roadmap](docs/ROADMAP.md) has the stage-by-stage plan.
+
+<!-- YOUR WORDS: replace this paragraph with your own view of working with Claude Code:
+what worked, what surprised you, what you would do differently. -->
+*In my own words: to be written.*
 
 ## Use it from your AI assistant
 
-[gg-tracker-mcp](https://pypi.org/project/gg-tracker-mcp/) is a read-only
-[MCP](https://modelcontextprotocol.io/) server. It lets Claude, or any other MCP client,
-answer questions such as "How have Arsenal done at home this season?" or "Which
-Bundesliga teams average 2+ goals per match?" from the same data as the site. It only
-reads gg-tracker's published JSON. It can't write files, run commands or reach any other
-site.
+[`gg-tracker-mcp`](https://pypi.org/project/gg-tracker-mcp/) is a read-only
+[MCP](https://modelcontextprotocol.io/) server. Ask Claude things like "How have Arsenal
+done at home this season?" or "Which Bundesliga teams average 2+ goals per match?". It
+only reads gg-tracker's published JSON: it can't write files, run commands or reach
+any other site.
 
 You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which provides
 `uvx` and downloads Python 3.13 if needed.
@@ -60,8 +150,6 @@ Config), then restart Claude Desktop. If it can't find `uvx`, use the full path 
 }
 ```
 
-**What the tools do:**
-
 | Tool | What it returns |
 |---|---|
 | `list_leagues` | The season, the four leagues and when the data was last updated |
@@ -72,64 +160,8 @@ Config), then restart Claude Desktop. If it can't find `uvx`, use the full path 
 | `gg_by_matchday` | GG % for each matchday so far |
 | `findings` | The backtest: streaks don't predict goals; season averages carry some signal |
 
-The tools describe what has happened. They never call a team "due" a goal. Details are
-in [apps/mcp/README.md](apps/mcp/README.md). The match data comes from
-[football-data.co.uk](https://www.football-data.co.uk/), used with thanks.
-
-## Architecture
-
-```mermaid
-flowchart LR
-    FD["football-data.co.uk<br/>season CSVs"] --> UD
-    subgraph GA["GitHub Actions"]
-        UD["update-data.yml<br/>Mon, Tue, Fri<br/>fetch → build → validate"]
-        PG["pages.yml<br/>build site + stage data"]
-    end
-    UD -- "commit only on real changes" --> DB[("data branch<br/>static JSON")]
-    UD -- "workflow_call" --> PG
-    DB --> PG
-    PG --> SITE["GitHub Pages<br/>React site"]
-    SITE -. "public JSON over HTTPS" .-> MCP["MCP server<br/>gg-tracker-mcp (stdio)<br/>read-only tools"]
-    MCP --> CL["Claude / MCP clients"]
-```
-
-There is no always-on server. A Python stats engine (`gg-tracker build`) turns the
-CSVs into versioned static JSON. The JSON lives on an orphan `data` branch
-([ADR-0006](docs/adr/0006-data-branch.md)), and the Pages deploy copies it next to the
-site. The Pydantic models are the single source of truth for that JSON: JSON Schema
-is exported from them, and the site's TypeScript types are generated from the schema
-([ADR-0005](docs/adr/0005-json-data-contract.md)). A read-only MCP server,
-[`gg-tracker-mcp`](apps/mcp/README.md), reads the same public JSON so Claude can answer
-questions with these figures ([ADR-0011](docs/adr/0011-mcp-server-design.md)).
-
-## Tech stack
-
-| Part | Stack |
-|---|---|
-| Stats engine (`packages/gg-tracker-stats`) | Python 3.13, uv, Pydantic v2, httpx, Typer; pytest + Hypothesis; ruff, mypy `--strict` |
-| Site (`apps/web`) | React, TypeScript (strict), Vite, React Router (hash routing), TanStack Table, Recharts, Tailwind v4; Biome; Vitest + Testing Library; Playwright + axe for e2e and accessibility |
-| Pipeline | GitHub Actions (pinned actions, minimal per-job permissions), orphan `data` branch, GitHub Pages |
-| MCP server (`apps/mcp`) | Python, official `mcp` SDK (v2 `MCPServer`), stdio, read-only; httpx; tolerant reader of the published JSON |
-
-CI checks lint, types, unit and property tests, a schema-drift guard, a gzip bundle
-budget, and browser end-to-end tests with a WCAG 2.1 AA scan
-([ADR-0010](docs/adr/0010-e2e-tests.md)).
-
-## How it was built with Claude Code
-
-The project is built with [Claude Code](https://claude.com/claude-code), in small PRs,
-one stage at a time:
-
-- [`CLAUDE.md`](CLAUDE.md) holds the always-loaded context: the honesty principle,
-  conventions, commands and working rules (plan first, tests with every change, ask
-  before adding a dependency).
-- `.claude/` holds the committed permissions, plus hooks that block risky shell commands
-  and auto-format Python. A pinned Playwright MCP, limited to the local dev server, is
-  used for visual checks.
-- The [dev log](docs/how-this-was-built.md) records each step: what was built, how
-  Claude Code was used, and what went wrong.
-- The [Architecture Decision Records](docs/adr/) record the decisions.
-- The [roadmap](docs/ROADMAP.md) is the stage-by-stage plan.
+The tools describe what has happened and never call a team "due" a goal. Details are
+in [apps/mcp/README.md](apps/mcp/README.md).
 
 ## Run it locally
 
@@ -155,7 +187,20 @@ uv run gg-tracker-mcp
 pnpm e2e
 ```
 
-See the command table in [`CLAUDE.md`](CLAUDE.md#commands) for more.
+The full command table is in [`CLAUDE.md`](CLAUDE.md#commands).
+
+## Tech stack
+
+| Part | Stack |
+|---|---|
+| Stats engine (`packages/gg-tracker-stats`) | Python 3.13, uv, Pydantic v2, httpx, Typer; pytest + Hypothesis; ruff, mypy `--strict` |
+| Site (`apps/web`) | React, TypeScript (strict), Vite, React Router (hash routing), TanStack Table, Recharts, Tailwind v4, react-markdown; Biome; Vitest + Testing Library; Playwright + axe |
+| MCP server (`apps/mcp`) | Python, official `mcp` SDK (v2 `MCPServer`), stdio, read-only; httpx; tolerant reader of the published JSON |
+| Pipeline and agents | GitHub Actions (pinned actions, per-job permissions), orphan `data` branch, GitHub Pages, PyPI trusted publishing, Claude Code Action |
+
+CI runs lint, type checks, unit and property tests, a schema-drift guard, a gzip
+bundle budget, package checks, and browser end-to-end tests with a WCAG 2.1 AA scan
+([ADR-0010](docs/adr/0010-e2e-tests.md)).
 
 ## Data
 

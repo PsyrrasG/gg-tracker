@@ -98,7 +98,7 @@ schema. Never hand-edit the generated types.
 
 ## Commands
 
-Run from the repo root. Fill in the *to be added* rows as each piece lands.
+Run from the repo root.
 
 | Task                 | Command                         |
 |----------------------|---------------------------------|
