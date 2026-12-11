@@ -149,6 +149,8 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 <!-- Your own reflections on step 1.1. -->
 
+Why this project: I wanted to test a betting strategy I'd had in mind for a while ("a team that blanked is due a goal") with proper data analysis, and to get practical experience with LLMs, agents and MCP by building something real with Claude Code.
+
 ### Step 1.2: downloading season data (2026-12-08)
 
 #### What was built
