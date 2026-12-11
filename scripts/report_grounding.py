@@ -71,6 +71,8 @@ _LINK = re.compile(r"\[([^\]]*)\]\(([^)\s]*)\)")
 _BARE_URL = re.compile(r"https?://\S+")
 _BOLD = re.compile(r"\*\*(.+?)\*\*")
 _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+LABELS: Final = re.compile(r"\b(?:over|under)[ -]2\.5\b", re.IGNORECASE)
+"""Names of statistics, not figures: "over 2.5 goals" is the over25_pct measure."""
 
 
 @dataclass
@@ -210,6 +212,7 @@ def check(report: str, ground: Grounding) -> list[str]:
     # A team's name may hold digits; they are checked as names, not numbers.
     for team in sorted(every_team, key=len, reverse=True):
         prose = prose.replace(team, " ")
+    prose = LABELS.sub(" ", prose)
     for token in _NUMBER.findall(prose):
         if not is_grounded(token, ground.numbers):
             problems.append(f"number: {token} matches no value in facts.json or the tool outputs")
