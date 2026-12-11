@@ -1,0 +1,134 @@
+# The @claude assistant (ADR-0014): the owner mentions @claude in an issue or PR comment,
+# a PR review comment or a review, and Claude Code works on it with a small set of tools.
+#
+# gate:   no secrets, read-only. Its job-level `if:` lets only the owner's comments that
+#         mention @claude through (others never start a runner), and refuses review
+#         events on fork PRs. scripts/claude_gate.py repeats the checks and, for an
+#         issue_comment on a PR (whose payload doesn't say where the head is), looks the
+#         head repository up: forks never run.
+# claude: only when the gate allows it. The job's own GITHUB_TOKEN (contents,
+#         pull-requests, issues: write; no Claude GitHub App, no id-token) and the owner's
+#         subscription token. Edits stay in the workspace; Bash is limited to the tests,
+#         linters, type checks, builds and read-only git listed below; no web; the action
+#         pushes only to its own branch. The repo's .claude settings, hooks and .mcp.json
+#         don't load; CLAUDE.md is passed as instructions.
+#
+# No pull_request trigger: nothing runs automatically when a PR opens.
+# Commits pushed with GITHUB_TOKEN don't start CI; run it with
+# `gh workflow run ci.yml --ref <branch>`, or close and reopen the PR.
+name: Claude
+
+on:
+  issue_comment: # zizmor: ignore[dangerous-triggers] owner-only, forks refused: see the gate job and ADR-0014
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+
+permissions: {}
+
+jobs:
+  gate:
+    name: gate
+    if: >-
+      (github.event_name == 'issue_comment'
+        && github.event.comment.user.login == 'PsyrrasG'
+        && contains(github.event.comment.body, '@claude'))
+      || (github.event_name == 'pull_request_review_comment'
+        && github.event.comment.user.login == 'PsyrrasG'
+        && contains(github.event.comment.body, '@claude')
+        && github.event.pull_request.head.repo.full_name == github.repository)
+      || (github.event_name == 'pull_request_review'
+        && github.event.review.user.login == 'PsyrrasG'
+        && contains(github.event.review.body, '@claude')
+        && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read # check out the gate script
+      pull-requests: read # look up a PR's head repository
+    outputs:
+      allowed: ${{ steps.decide.outputs.allowed }}
+    steps:
+      - name: Check out main (gate script)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: scripts
+
+      - name: Decide
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I scripts/claude_gate.py
+
+  claude:
+    name: claude
+    needs: gate
+    if: needs.gate.outputs.allowed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # commit and push to the assistant's branch
+      pull-requests: write # comment on and open pull requests
+      issues: write # comment on issues
+    concurrency:
+      group: claude-${{ github.event.issue.number || github.event.pull_request.number }}
+      cancel-in-progress: false
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install Python dependencies
+        run: uv sync --locked
+
+      - name: Set up pnpm (version from packageManager)
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Set up Node (version from .node-version)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install JS dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Choose the model
+        id: model
+        env:
+          CONFIGURED: ${{ vars.CLAUDE_PR_MODEL }}
+        run: |
+          model="${CONFIGURED:-claude-sonnet-5-5}"
+          if [[ ! "$model" =~ ^[a-z0-9][a-z0-9.-]{1,63}$ ]]; then
+            echo "::error::Not a model name: $model"
+            exit 1
+          fi
+          echo "model=$model" >> "$GITHUB_OUTPUT"
+
+      - name: Claude Code
+        timeout-minutes: 25
+        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # The job's own token: no Claude GitHub App token, so no id-token is needed.
+          github_token: ${{ github.token }}
+          claude_args: >-
+            --model ${{ steps.model.outputs.model }}
+            --max-turns 30
+            --permission-mode acceptEdits
+            --setting-sources user
+            --strict-mcp-config
+            --append-system-prompt-file CLAUDE.md
+            --allowedTools "Bash(uv run pytest:*),Bash(uv run ruff:*),Bash(uv run mypy:*),Bash(pnpm test),Bash(pnpm lint),Bash(pnpm typecheck),Bash(pnpm build),Bash(git status:*),Bash(git diff:*),Bash(git log:*)"
+            --disallowedTools WebFetch,WebSearch

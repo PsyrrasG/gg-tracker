@@ -38,7 +38,7 @@ select = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["gg_tracker_stats", "gg_tracker_mcp", "check_dist", "smoke_release", "pipeline_issue", "publish_data", "schema_guard", "stage_site_data", "weekly_facts", "weekly_snapshots", "report_grounding", "agent_run", "derive", "grading", "run"]
+known-first-party = ["gg_tracker_stats", "gg_tracker_mcp", "check_dist", "smoke_release", "pipeline_issue", "publish_data", "schema_guard", "stage_site_data", "weekly_facts", "weekly_snapshots", "report_grounding", "agent_run", "claude_gate", "claude_events", "gh_expr", "derive", "grading", "run"]
 
 # --- mypy ---------------------------------------------------------------------
 
