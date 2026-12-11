@@ -8,6 +8,7 @@ from collections.abc import Sequence
 import pytest
 
 from pipeline_issue import (
+    KINDS,
     LABEL,
     Action,
     GhError,
@@ -200,3 +201,34 @@ def test_cli_reports_gh_errors(capsys: pytest.CaptureFixture[str]) -> None:
     args = ["--outcome", "failure", "--repo", REPO, "--run-id", "42", "--run-url", URL]
     assert main(args, broken) == 1
     assert "HTTP 401" in capsys.readouterr().err
+
+
+# --- kinds ----------------------------------------------------------------------------------------
+
+
+def test_weekly_report_kind_uses_its_own_label_title_and_text() -> None:
+    gh = FakeGh()
+    report(Run("failure", REPO, "42", URL, event="schedule", kind=KINDS["weekly-report"]), gh)
+    listed = gh.call("issue list")
+    assert listed[listed.index("--label") + 1] == "weekly-report"
+    label = gh.call("label create")
+    assert label[2] == "weekly-report"
+    created = gh.call("issue create")
+    assert created[created.index("--title") + 1] == "Weekly report failing: weekly-report.yml"
+    body = created[created.index("--body") + 1]
+    assert body.startswith(f"The scheduled run of `weekly-report.yml` failed: {URL}")
+    assert "grounding check" in body
+    assert "data` branch" not in body
+
+
+def test_kind_flag_selects_the_weekly_report_issue() -> None:
+    gh = FakeGh(open_issue=9)
+    args = ["--outcome", "success", "--repo", REPO, "--run-id", "42", "--run-url", URL]
+    assert main([*args, "--kind", "weekly-report"], gh=gh) == 0
+    assert gh.call("issue list")[gh.call("issue list").index("--label") + 1] == "weekly-report"
+    assert gh.verbs() == ["issue list", "issue close"]
+
+
+def test_default_kind_is_the_data_pipeline() -> None:
+    assert run().kind is KINDS["data-pipeline"]
+    assert LABEL == "data-pipeline"

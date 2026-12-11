@@ -1,11 +1,14 @@
-"""Keep one open GitHub issue for a failing data pipeline, and close it on recovery.
+"""Keep one open GitHub issue for a failing workflow, and close it on recovery.
 
     python scripts/pipeline_issue.py --outcome failure|success --repo OWNER/NAME \\
-        --run-id ID --run-url URL [--event schedule] [--dry-run] [--simulated]
+        --run-id ID --run-url URL [--event schedule] [--dry-run] [--simulated] \\
+        [--kind data-pipeline|weekly-report]
 
-Run by the `report` job of update-data.yml after every run that wasn't cancelled.
+Run after every run that wasn't cancelled: by the `report` job of update-data.yml
+(kind data-pipeline, the default) and the `issue` job of weekly-report.yml (kind
+weekly-report). Each kind has its own label and issue.
 
-- failure: open an issue labelled `data-pipeline` with the run link and the failing
+- failure: open an issue with the kind's label, the run link and the failing
   steps, or comment on the open one, so repeated failures never pile up duplicates;
 - success: if an issue is open, comment that the pipeline recovered and close it. A
   dry run never pushes, so it proves less; it leaves the issue alone.
@@ -23,11 +26,43 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from enum import Enum
 
-LABEL = "data-pipeline"
-LABEL_COLOR = "B60205"
-LABEL_DESCRIPTION = "Failures of the scheduled data update (update-data.yml)"
-TITLE = "Data pipeline failing: update-data.yml"
 SEPARATOR = " > "
+
+
+@dataclass(frozen=True)
+class Kind:
+    label: str
+    color: str
+    description: str
+    title: str
+    workflow: str
+    consequence: str
+    """What a failure means for readers, for the issue body."""
+
+
+KINDS = {
+    "data-pipeline": Kind(
+        label="data-pipeline",
+        color="B60205",
+        description="Failures of the scheduled data update (update-data.yml)",
+        title="Data pipeline failing: update-data.yml",
+        workflow="update-data.yml",
+        consequence="The `data` branch was not updated by this run unless its push step "
+        "succeeded. Until a run succeeds, readers get the last published data.",
+    ),
+    "weekly-report": Kind(
+        label="weekly-report",
+        color="D93F0B",
+        description="Failures of the weekly report agent (weekly-report.yml)",
+        title="Weekly report failing: weekly-report.yml",
+        workflow="weekly-report.yml",
+        consequence="No report pull request was opened by this run. A report that fails "
+        "the grounding check is never proposed; the run's artifact has the draft, the "
+        "facts and the list of problems.",
+    ),
+}
+LABEL = KINDS["data-pipeline"].label
+TITLE = KINDS["data-pipeline"].title
 
 
 class GhError(Exception):
@@ -53,6 +88,7 @@ class Run:
     event: str = ""
     dry_run: bool = False
     simulated: bool = False
+    kind: Kind = KINDS["data-pipeline"]
 
 
 # --- Pure logic ---------------------------------------------------------------------------
@@ -88,7 +124,7 @@ def failing_steps(jobs: object) -> list[str]:
 
 def failure_text(run: Run, steps: Sequence[str]) -> str:
     trigger = {"schedule": "The scheduled", "workflow_dispatch": "A manual"}.get(run.event, "A")
-    lines = [f"{trigger} run of `update-data.yml` failed: {run.run_url}", ""]
+    lines = [f"{trigger} run of `{run.kind.workflow}` failed: {run.run_url}", ""]
     if run.simulated:
         lines += [
             "> This failure was simulated (`simulate_failure=true`) to test this alert. "
@@ -99,8 +135,7 @@ def failure_text(run: Run, steps: Sequence[str]) -> str:
     lines += [f"- {step}" for step in steps]
     lines += [
         "",
-        "The `data` branch was not updated by this run unless its push step succeeded. "
-        "Until a run succeeds, readers get the last published data.",
+        run.kind.consequence,
         "",
         "This issue stays open until a run succeeds; later failures are added as comments.",
     ]
@@ -123,22 +158,22 @@ def _gh(args: Sequence[str]) -> str:
     return done.stdout
 
 
-def open_issue_number(gh: Gh, repo: str) -> int | None:
+def open_issue_number(gh: Gh, repo: str, label: str = LABEL) -> int | None:
     out = gh(
         [
-            *("issue", "list", "--repo", repo, "--label", LABEL, "--state", "open"),
+            *("issue", "list", "--repo", repo, "--label", label, "--state", "open"),
             *("--json", "number", "--jq", "[.[].number] | min // empty"),
         ]
     ).strip()
     return int(out) if out else None
 
 
-def ensure_label(gh: Gh, repo: str) -> None:
+def ensure_label(gh: Gh, repo: str, kind: Kind = KINDS["data-pipeline"]) -> None:
     try:
         gh(
             [
-                *("label", "create", LABEL, "--repo", repo),
-                *("--color", LABEL_COLOR, "--description", LABEL_DESCRIPTION),
+                *("label", "create", kind.label, "--repo", repo),
+                *("--color", kind.color, "--description", kind.description),
             ]
         )
     except GhError as exc:
@@ -148,7 +183,7 @@ def ensure_label(gh: Gh, repo: str) -> None:
 
 def report(run: Run, gh: Gh) -> str:
     """Act on the run's outcome. Returns a one-line summary of what was done."""
-    issue = open_issue_number(gh, run.repo)
+    issue = open_issue_number(gh, run.repo, run.kind.label)
     action = decide(run.outcome, issue, run.dry_run)
     if action is Action.NOTHING:
         return f"{run.outcome}: no issue to open or close"
@@ -165,11 +200,11 @@ def report(run: Run, gh: Gh) -> str:
     if action is Action.COMMENT:
         gh(["issue", "comment", str(issue), "--repo", run.repo, "--body", body])
         return f"failure: commented on issue #{issue}"
-    ensure_label(gh, run.repo)
+    ensure_label(gh, run.repo, run.kind)
     url = gh(
         [
-            *("issue", "create", "--repo", run.repo, "--title", TITLE),
-            *("--label", LABEL, "--body", body),
+            *("issue", "create", "--repo", run.repo, "--title", run.kind.title),
+            *("--label", run.kind.label, "--body", body),
         ]
     ).strip()
     return f"failure: opened {url}"
@@ -184,6 +219,7 @@ def main(argv: Sequence[str] | None = None, gh: Gh = _gh) -> int:
     parser.add_argument("--event", default="")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--simulated", action="store_true")
+    parser.add_argument("--kind", choices=sorted(KINDS), default="data-pipeline")
     args = parser.parse_args(argv)
     run = Run(
         outcome=args.outcome,
@@ -193,6 +229,7 @@ def main(argv: Sequence[str] | None = None, gh: Gh = _gh) -> int:
         event=args.event,
         dry_run=args.dry_run,
         simulated=args.simulated,
+        kind=KINDS[args.kind],
     )
     try:
         print(report(run, gh))
