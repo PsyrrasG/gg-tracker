@@ -91,6 +91,24 @@ test("the findings page renders its sections", async ({ page }) => {
   await expectNoA11yViolations(page);
 });
 
+test("the reports list opens a report", async ({ page }) => {
+  // The e2e build (--mode e2e) lists the grounding check's fixture report as 2026-W50.
+  await page.goto("./#/reports");
+  await expect(page.getByRole("heading", { level: 1, name: "Weekly reports" })).toBeVisible();
+  await expectNoA11yViolations(page);
+  await page.getByRole("link", { name: /Week 50, 2026/ }).click();
+  await expect(page).toHaveURL(/#\/reports\/2026-W50$/);
+  await expect(page.getByRole("heading", { level: 1, name: /^Week 50:/ })).toBeVisible();
+  for (const league of ["Premier League", "La Liga", "Serie A", "Bundesliga"]) {
+    await expect(page.getByRole("heading", { level: 2, name: league })).toBeVisible();
+  }
+  await expect(page).toHaveTitle("Week 50, 2026 · Weekly reports · gg-tracker");
+  await expectNoA11yViolations(page);
+  // A link into the site stays in the app.
+  await page.getByRole("link", { name: "findings page" }).first().click();
+  await expect(page.getByRole("heading", { level: 1, name: /Is a goal ever/ })).toBeVisible();
+});
+
 test("an unknown league shows a friendly message", async ({ page }) => {
   await page.goto("./#/league/XX");
   await expect(page.getByRole("alert")).toContainText("There's no league with that code");

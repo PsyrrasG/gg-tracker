@@ -31,6 +31,11 @@ export function Layout() {
                   Is a goal ever due?
                 </NavItem>
               </li>
+              <li>
+                <NavItem to="/reports" current={pathname.startsWith("/reports")}>
+                  Weekly reports
+                </NavItem>
+              </li>
             </ul>
           </nav>
         </div>

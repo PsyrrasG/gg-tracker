@@ -3,8 +3,11 @@ import { DataErrorView } from "./components/DataErrorView.tsx";
 import { Layout } from "./components/Layout.tsx";
 import { PageTitle } from "./components/PageTitle.tsx";
 import { loadFindings, loadLeaguePage, loadTeamPage } from "./data/loader.ts";
+import { loadReport } from "./data/reports.ts";
 import { FindingsPage } from "./pages/FindingsPage.tsx";
 import { LeaguePage } from "./pages/LeaguePage.tsx";
+import { ReportPage } from "./pages/ReportPage.tsx";
+import { ReportsPage } from "./pages/ReportsPage.tsx";
 import { TeamPage } from "./pages/TeamPage.tsx";
 
 /** The league shown at #/. */
@@ -51,6 +54,14 @@ export const routes: RouteObject[] = [
         path: "findings",
         element: <FindingsPage />,
         loader: ({ request }) => loadFindings(request.signal),
+        errorElement: <DataErrorView />,
+        hydrateFallbackElement: <p className="text-slate-600">Loading…</p>,
+      },
+      { path: "reports", element: <ReportsPage /> },
+      {
+        path: "reports/:week",
+        element: <ReportPage />,
+        loader: ({ params }) => loadReport(params.week),
         errorElement: <DataErrorView />,
         hydrateFallbackElement: <p className="text-slate-600">Loading…</p>,
       },
