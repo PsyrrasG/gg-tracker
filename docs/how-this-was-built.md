@@ -1204,6 +1204,17 @@ and only the allowed tools ran. Each run taught something:
 3. **Run 48683226280: the draft was right, the check too strict.** It wrote "over 2.5
    goals 48.6%", and 2.5 there names the measure rather than giving a figure. "Over 2.5"
    and "under 2.5" are now treated as labels; a bare 2.5 is still checked.
+4. **Run 48684379889: the first real report.** It opened #33 with
+   `reports/2026-W50.md`, and the `web` and `e2e` checks failed on it. The cause was
+   in the reports page (#28), not the report. Outside production the site lists the
+   fixture report as 2026-W50, and the published reports were spread over it, so the
+   real 2026-W50 replaced the fixture that the tests expect. Any real report would
+   have collided sooner or later. Now tests and the e2e build see only the fixture,
+   the dev server shows both, and production shows published reports only (#34).
+   After `main` was merged into #33 (through the REST API, since this `gh` has no
+   `pr update-branch`), its checks passed. Merging it redeployed Pages, and the
+   report went live. The lesson: test fixtures shouldn't share a key with real data
+   that will arrive later.
 
 #### My notes
 

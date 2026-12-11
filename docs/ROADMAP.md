@@ -248,7 +248,8 @@ only when the data changed), and CI blocks bad PRs.
 - [x] Web: `#/reports` lists the reports and `#/reports/<year>-W<week>` shows one, rendered
       with react-markdown (no raw HTML, allowlisted elements, http(s) links only). Reports
       are bundled at build time; a merged report redeploys the site
-- [ ] First report PR from a real run (dry run first, then the schedule)
+- [x] First report PR from a real run (2026-12-11): three dry runs, then run 48684379889
+      opened #33; merged and live at `#/reports/2026-W50`
 - [ ] Interactive `@claude` triggers, limited to the repo owner
 
 **Done when:** a weekly run opens a grounded report PR within Pro-plan limits.
