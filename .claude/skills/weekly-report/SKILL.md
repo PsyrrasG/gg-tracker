@@ -19,6 +19,11 @@ pull request before it is published. A report that fails the check is not publis
   - `window.fallback: true` means no snapshot was a week old, so the window is shorter.
     Say "since <previous results_through>" instead of "this week" in that case.
   - `new_results: 0` for a league means nothing new: say so in one bullet.
+  - A new result can carry an older date: football-data.co.uk sometimes adds a match
+    late. Give its date ("a result from 2026-10-10 was added") rather than calling it
+    this week's match.
+  - `results_listed: false` means the new results couldn't be told apart: use the count
+    only.
 - **gg-tracker MCP tools** (optional, read-only): `league_overview`, `team_stats`,
   `team_results`, `gg_by_matchday`, `screen_teams`, `findings`. Use them only for a
   figure facts.json lacks. Numbers they return also count as grounded.

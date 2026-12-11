@@ -33,7 +33,9 @@
       "results_through": "2026-12-03",
       "previous_results_through": "2026-11-23",
       "matches_played": 130,
+      "previous_matches_played": 110,
       "new_results": 20,
+      "results_listed": true,
       "results": [
         {
           "date": "2026-11-27",
@@ -364,7 +366,9 @@
       "results_through": "2026-12-02",
       "previous_results_through": "2026-11-23",
       "matches_played": 141,
+      "previous_matches_played": 129,
       "new_results": 12,
+      "results_listed": true,
       "results": [
         {
           "date": "2026-11-27",
@@ -612,7 +616,9 @@
       "results_through": "2026-11-30",
       "previous_results_through": "2026-11-23",
       "matches_played": 130,
+      "previous_matches_played": 120,
       "new_results": 10,
+      "results_listed": true,
       "results": [
         {
           "date": "2026-11-27",
@@ -835,7 +841,9 @@
       "results_through": "2026-11-29",
       "previous_results_through": "2026-11-22",
       "matches_played": 99,
+      "previous_matches_played": 90,
       "new_results": 9,
+      "results_listed": true,
       "results": [
         {
           "date": "2026-11-27",
