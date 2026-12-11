@@ -6,9 +6,9 @@
  * list needs only the file names and a report's text loads when it's opened. A merged
  * report changes `reports/**`, which redeploys the site (pages.yml).
  *
- * Development, tests and the e2e build (`--mode e2e`) also list the grounding check's
- * fixture report as 2026-W50, so the pages have something to show before a real report
- * exists. Production builds never include it.
+ * Outside production the grounding check's fixture report is listed as 2026-W50: tests
+ * and the e2e build (`--mode e2e`) see only the fixture, the dev server sees it with the
+ * published reports. Production builds never include it.
  *
  * The text is written by an AI agent: render it only with ReportMarkdown (no raw HTML).
  */
@@ -47,8 +47,16 @@ const fixture: ReportSources =
       }
     : {};
 
-/** The reports the site shows: published ones, plus the fixture outside production. */
-export const REPORTS: ReportSources = { ...fixture, ...published };
+/**
+ * The reports the site shows.
+ * - production: the published reports only;
+ * - tests and the e2e build: the fixture only, so they don't depend on which reports
+ *   have been published (a real 2026-W50 once replaced the fixture and broke them);
+ * - the dev server: both, a published report winning over the fixture for its week.
+ */
+const mode = import.meta.env.MODE;
+export const REPORTS: ReportSources =
+  mode === "test" || mode === "e2e" ? fixture : { ...fixture, ...published };
 
 /** "2026-W50" → { year: 2026, number: 50 }, or null for anything else. */
 export function parseWeek(week: string): ReportEntry | null {
