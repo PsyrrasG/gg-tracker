@@ -272,17 +272,23 @@ only when the data changed), and CI blocks bad PRs.
 
 ---
 
-## Stage 7: Polish
+## Stage 7: Polish ✅
 
 **Goal:** make the project presentable as a portfolio piece.
 
 **Deliverables**
 - [x] README: overview, screenshots, architecture diagram, quick start,
       data credit, honesty and backtest summary, responsible-gambling note (done early,
-      in step 3.6; refresh it with the MCP server)
-- [ ] `SECURITY.md`: secrets handling, least-privilege workflows, how to report issues
-- [ ] Demo GIF or short video of the site and the MCP server in Claude
-- [ ] Final pass on the dev log and the ADRs
+      in step 3.6; rewritten as a landing page in Stage 7 with badges, fresh screenshots
+      from a production preview, the weekly report and the MCP server)
+- [x] `SECURITY.md`: secrets handling, least-privilege workflows, how to report issues
+      (reviewed as a whole in Stage 7)
+- [x] Final pass on the dev log and the ADRs (links, statuses and outdated notes only)
+- [x] Repository description, homepage and topics; GitHub Releases for the 0.1.0 tags
+
+**Pending (manual):** the first live test of the `@claude` assistant (ADR-0014), as
+described in its PR: a throwaway issue, a comment without `@claude`, then a small task
+on a test PR.
 
 **Done when:** a newcomer can understand, run and trust the project from the README.
 
@@ -291,6 +297,9 @@ only when the data changed), and CI blocks bad PRs.
 ## Later / ideas
 
 Not planned for now. Kept here so they aren't lost; pick one up by moving it into a stage.
+
+- **Demo GIF or short video** of the site and the MCP server in Claude (moved from
+  Stage 7 on 2026-12-11; the README has screenshots instead).
 
 - **Longest scoring and conceding droughts** per team in a season (moved from Stage 1
   on 2026-12-09). The current streaks are done; this would add the season's longest.
