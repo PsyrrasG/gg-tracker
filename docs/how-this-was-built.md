@@ -1100,6 +1100,67 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 <!-- Your own reflections on step 4.3. -->
 
+
+## Stage 5: Weekly report agent (in progress)
+
+### Step 5.1: the weekly report agent, part 1: facts, skill, check, workflow (2026-12-11)
+
+#### What was built
+
+- **Facts:** `scripts/weekly_facts.py` reads two snapshots from the `data` branch's git
+  history (the latest, and the newest one at least six days older) and writes
+  `facts.json`. It covers new results, runs started or extended, droughts, and league
+  changes. Golden tests build the "week-earlier" snapshot from the committed CSVs, cut
+  at 2026-11-26, and commit both snapshots to a throwaway git repo with fixed dates.
+- **Skill:** `.claude/skills/weekly-report/SKILL.md`, which sets the format and the
+  descriptive-only rules.
+- **Grounding check:** `scripts/report_grounding.py` checks the report's numbers, bold
+  team names, headings, links, wording and format.
+- **Workflow:** `weekly-report.yml` has three jobs:
+  1. `write`: the AI job, read-only.
+  2. `propose`: no AI; runs the check and opens the PR.
+  3. `issue`: opens or closes the failure issue.
+
+  `scripts/agent_run.py` logs turns, tokens and duration, and fails the job if a tool
+  outside the allowlist ran. `pipeline_issue.py` gained `--kind weekly-report`.
+- **Docs:** ADR-0013, a SECURITY.md section on the agent, and the ROADMAP.
+
+#### How Claude Code was used
+
+- **Planned first, from evidence.** Before the plan, Claude read the `data` branch's
+  history and found it only starts on 2026-12-09, which is why the fallback exists.
+  It read the action's docs at the pinned commit and found two things:
+  - the default GitHub App path needs `id-token: write` and can write, so the job
+    passes its own read-only token instead;
+  - the default "auto" permission mode reviews unlisted calls rather than denying them,
+    so the job uses `dontAsk`.
+
+  It also read the action's source to confirm that `--max-turns`,
+  `--setting-sources` and the execution-file format work as the workflow expects.
+- **Ran the facts script on the real data** (a local clone of the `data` branch)
+  before writing tests. The first data commits have no `matches/` files, which led to
+  the date-based fallback.
+- **Wrote the check's tests as mutations of one good report:** each case breaks one
+  rule and expects exactly that problem to be reported.
+
+#### What went wrong
+
+1. **The fixture report passed for the wrong reason.** "51 new results" matched only
+   because a GG % of 50.8 rounds to 51. Facts now include the week's total, so the
+   headline's number really comes from the data.
+2. **The same tolerance makes small numbers weak.** A test using 99 as the "wrong"
+   number passed, because some decimal in the data rounds to 99. That limit is now
+   written down in the check's docstring and the ADR. The owner's review covers it.
+3. **The first commits had no matches files,** so `git show` failed on the oldest
+   snapshot. The facts now fall back to dates for those.
+4. **GitHub Actions may not open PRs in this repo** (`can_approve_pull_request_reviews`
+   is off). The propose job pushes the branch and prints a compare link if PR creation
+   is refused.
+
+#### My notes
+
+<!-- Your own reflections on step 5.1. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used

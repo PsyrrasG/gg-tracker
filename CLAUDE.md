@@ -41,9 +41,13 @@ scripts/              Standalone tools for workflows: publish_data.py (validate 
                       JSON, sync the data branch), schema_guard.py (breaking-change
                       check), pipeline_issue.py (failure issue), stage_site_data.py
                       (copy data into the site build), check_dist.py and
-                      smoke_release.py (release checks, ADR-0012); tests in scripts/tests/
+                      smoke_release.py (release checks, ADR-0012), weekly_facts.py,
+                      report_grounding.py and agent_run.py (weekly report, ADR-0013);
+                      tests in scripts/tests/
+.claude/skills/       weekly-report/SKILL.md: format and rules of the weekly report
+reports/              Merged weekly reports, <year>-W<week>.md (added by report PRs)
 .github/workflows/    CI on PRs, scheduled data update (update-data.yml), Pages deploy,
-                      Claude Code Action (owner-triggered), weekly report job
+                      release.yml (PyPI), weekly-report.yml (Claude Code Action, ADR-0013)
 docs/ROADMAP.md       Stage-by-stage plan
 docs/adr/             Architecture Decision Records (NNNN-title.md)
 docs/how-this-was-built.md   Dev log
@@ -124,6 +128,9 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
 | Release (PyPI)       | Tag `gg-tracker-stats-vX.Y.Z`, then `gg-tracker-mcp-vX.Y.Z` (owner approves each). Rehearse: `gh workflow run release.yml -f package=… -f testpypi=true`. Steps: `docs/RELEASING.md` |
 | Run MCP server       | `uv run gg-tracker-mcp` (stdio; registered as `gg-tracker` in `.mcp.json`). Local data: `GG_TRACKER_DATA_URL=<dir or http://localhost…>`. Inspect: `npx @modelcontextprotocol/inspector@2.18.0 uv run gg-tracker-mcp` |
 | MCP tests            | `uv run pytest apps/mcp` (golden fixtures, in-memory client session) |
+| Weekly facts         | `uv run python scripts/weekly_facts.py --data <data-branch clone with history> --out facts.json [--now ISO]` |
+| Grounding check      | `uv run python scripts/report_grounding.py report.md --facts facts.json [--tool-outputs tool_outputs.json]` |
+| Weekly report (CI)   | `gh workflow run weekly-report.yml -f dry_run=true [-f model=…]`, then `gh run watch`; without `dry_run` it opens a report PR (close and reopen it to run CI). Uses the owner's Claude plan |
 | MCP evals            | `uv run python evals/run.py [--only id,...] [--model haiku] [--repeat N]` (`claude -p` on golden data; **uses the owner's Claude plan**, never in CI; report in `evals/results/`) |
 
 ## Code conventions

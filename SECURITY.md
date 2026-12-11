@@ -31,10 +31,10 @@ reports within a week and will keep you updated until the issue is resolved.
   that was checked as free on PyPI before it was created. Workspace packages always resolve
   from the local workspace, and Dependabot ignores them, so a public package with the same
   name can't replace them (see [ADR-0002](docs/adr/0002-rename-ggstats-to-gg-tracker-stats.md)).
-- **Read-only MCP server and agents** *(planned)*: the MCP server exposes read-only tools
-  over our public JSON only, with no writes, no shell and no network access beyond
-  fetching that JSON. Any Claude Code Action job is owner-triggered and runs with minimal
-  per-job permissions.
+- **Read-only MCP server:** the MCP server exposes read-only tools over our public JSON
+  only, with no writes, no shell and no network access beyond fetching that JSON
+  ([ADR-0011](docs/adr/0011-mcp-server-design.md)).
+- **The weekly report agent can't write** (see below).
 - **Claude Code guardrails:** `.claude/settings.json` deny rules block reading `.env*` and
   `~/.ssh`, force-push, pushing to `main`, `rm -rf` and piping curl/wget to a shell. The
   `guard_bash.py` PreToolUse hook enforces the same rules (plus `sudo`) and explains why a
@@ -43,6 +43,40 @@ reports within a week and will keep you updated until the issue is resolved.
   hooks have their own tests.
 - **Validated input data** *(planned)*: CSV rows from football-data.co.uk are validated
   through Pydantic models at the boundary and fail loudly on schema drift.
+
+## The weekly report agent
+
+`weekly-report.yml` runs Claude Code each Tuesday to draft a weekly report
+([ADR-0013](docs/adr/0013-weekly-report-agent.md)). It runs without anyone watching
+and reads text that comes from outside sources (team names in football-data.co.uk's
+CSVs), so it is built on the assumption that its input may contain a prompt injection.
+
+- **The AI job can't write.** The `write` job, where Claude runs, has only
+  `contents: read`. The action gets the job's own read-only `GITHUB_TOKEN`, not the
+  Claude GitHub App token (which can write), and no `id-token`. The only secret it
+  holds is `CLAUDE_CODE_OAUTH_TOKEN`.
+- **Tools are allowlisted, not reviewed.** The session has only the `Read` and `Write`
+  tools: no Bash, no web fetch or search, no Edit. Permission mode `dontAsk` denies
+  anything not explicitly allowed. The allow rules cover:
+  - the seven read-only gg-tracker MCP tools, which read the local `data`-branch
+    checkout, so the server makes no network calls;
+  - reading `facts.json` and the skill;
+  - writing one file, `report-work/report.md`.
+- **No in-repo config in CI.** `--setting-sources user` and `--strict-mcp-config`
+  mean the repository's `.claude/settings.json`, hooks and `.mcp.json` aren't loaded
+  by the CI session.
+- **Bounded.** At most 12 turns, a 10-minute step timeout and a 15-minute job timeout.
+- **Checked after the run.** `scripts/agent_run.py` reads the session transcript and
+  fails the job if any tool outside the allowlist ran.
+- **Writing is a separate job, without AI.** `propose` holds `contents: write` and
+  `pull-requests: write`. It runs no model. It runs the grounding check
+  (`scripts/report_grounding.py`): every number, team name and link must match the
+  data, and predictive wording is rejected. Only then does it open a pull request from
+  a `report/<week>` branch. It never pushes to `main`.
+- **A person publishes.** A report reaches the site only when the owner merges its
+  pull request.
+- **Rendering** *(planned with the reports page)*: the site will render reports as
+  Markdown with raw HTML switched off.
 
 ## Responsible gambling
 

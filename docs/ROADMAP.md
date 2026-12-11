@@ -223,17 +223,31 @@ only when the data changed), and CI blocks bad PRs.
 **Goal:** a scheduled AI-written weekly round-up that stays grounded and gets human review.
 
 **Deliverables**
-- [ ] `weekly-report.yml`: a scheduled Claude Code Action that authenticates
-      with the owner's subscription token from an Actions secret. Interactive
-      `@claude` triggers are limited to the repo owner.
-- [ ] The agent runs read-only, with tools restricted to reading JSON and
-      writing only the report file on its branch
-- [ ] **Grounding check:** a script verifies that every number in the report matches
-      the JSON. The job fails if any number is not grounded.
-- [ ] **Cost and usage logging:** record turns and duration (and tokens if
-      exposed) per run, and cap max turns
-- [ ] **Human approval:** the report arrives as a PR and is published only on merge
-- [ ] Report template that includes the honesty note and the responsible-gambling note
+- [x] **Facts** (step 5.1): `scripts/weekly_facts.py` compares the latest `data`-branch
+      snapshot with the one from about a week earlier and writes `facts.json` per league:
+      new results, runs started/extended, droughts, GG % and goals-per-match changes,
+      matchday completeness. Golden tests on two fixture snapshots
+      ([ADR-0013](adr/0013-weekly-report-agent.md))
+- [x] **Skill:** `.claude/skills/weekly-report/SKILL.md`, a one-line headline plus one
+      short section per league, descriptive only, findings link when runs come up, and
+      the responsible-gambling line
+- [x] **Grounding check:** `scripts/report_grounding.py` matches every number to
+      facts.json or the recorded tool outputs (rounding tolerance), bold team names and
+      headings to the data, and links to an allowlist; rejects predictive wording. The
+      job fails and lists anything unmatched
+- [x] `weekly-report.yml`: Tuesday 07:43 UTC plus `workflow_dispatch` (`dry_run`,
+      `model`). The AI job (`write`) has `contents: read` only, the owner's subscription
+      token, no Bash or web, the gg-tracker MCP tools on the local data checkout, a turn
+      cap and timeouts. A separate job without AI (`propose`) runs the check and opens
+      the PR
+- [x] **Cost and usage logging:** turns, tokens, duration and tool calls in the job
+      summary (`scripts/agent_run.py`), which also fails the job if a tool outside the
+      allowlist ran
+- [x] **Human approval:** the report arrives as a PR (`reports/<year>-W<week>.md`) and is
+      published only on merge; failures open or update one `weekly-report` issue
+- [ ] Web: `#/reports` lists and shows the reports, with sanitised Markdown (no raw HTML)
+- [ ] First report PR from a real run (dry run first, then the schedule)
+- [ ] Interactive `@claude` triggers, limited to the repo owner
 
 **Done when:** a weekly run opens a grounded report PR within Pro-plan limits.
 
@@ -279,6 +293,11 @@ Not planned for now. Kept here so they aren't lost; pick one up by moving it int
   2026-12-09): Brier score or log loss and calibration of probability forecasts,
   comparing "due after a blank" with season averages as probabilities rather than
   selection rules.
+- **Upcoming fixtures and probability predictions** (added 2026-12-11): show the next
+  fixtures with a GG probability from season averages, published only with honest
+  evaluation: calibration plots and Brier scores on past seasons, compared with a
+  base-rate forecast. A different product from today's descriptive pages; it would need
+  its own honesty review and responsible-gambling framing.
 
 ## Non-goals
 
