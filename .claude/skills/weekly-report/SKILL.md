@@ -76,9 +76,11 @@ Write **one file**, the report path given in your task, with exactly this shape:
 - **Describe, never predict.** No "due", "will", "likely", "expected to", "next
   match", odds, tips, bets or stakes. A run or drought says what happened, not what
   comes next: our backtest found that "due after a blank" predicts nothing.
-- **When you mention a run, streak or drought, link the findings page** once in that
-  section, for example: "Runs describe the past only: see the
-  [findings page](https://psyrrasg.github.io/gg-tracker/#/findings)."
+- **If the words "run", "streak" or "drought" appear anywhere in the report, even as
+  "no runs changed", link the findings page** in that section, for example: "Runs
+  describe the past only: see the
+  [findings page](https://psyrrasg.github.io/gg-tracker/#/findings)." When no run or
+  drought changed, simply leave them out rather than saying so.
 - **No causes the data doesn't contain:** no form, chances, xG, injuries, suspensions,
   momentum, confidence or tactics.
 - **Pick what is notable:** the league's GG % and goals-per-match change, the longest

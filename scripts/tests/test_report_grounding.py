@@ -154,3 +154,19 @@ def test_main_exit_codes_and_summary(
     bad.write_text(report.replace("50.8", "52.3"), encoding="utf-8")
     assert main([str(bad), "--facts", str(FACTS)]) == 1
     assert "number: 52.3" in capsys.readouterr().err
+
+
+def test_saying_no_runs_changed_still_needs_the_findings_link(ground: Grounding) -> None:
+    """The first real dry run (2026-12-11) wrote "no runs or droughts changed" without it."""
+    sections = "".join(
+        f"## {name}\n\n- No new results.{' No runs or droughts changed.' if i == 0 else ''}\n\n"
+        for i, name in enumerate(ground.teams)
+    )
+    report = f"# No new results\n\n{sections}{RG_LINE}\n"
+    assert [p for p in check(report, ground) if p.startswith("findings:")]
+    linked = report.replace(
+        "changed.",
+        "changed. See the [findings page](https://psyrrasg.github.io/gg-tracker/#/findings).",
+        1,
+    )
+    assert check(linked, ground) == []
