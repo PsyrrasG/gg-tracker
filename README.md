@@ -114,9 +114,7 @@ Claude Code was used, and what went wrong. The
 [Architecture Decision Records](docs/adr/) explain the larger choices, and the
 [roadmap](docs/ROADMAP.md) has the stage-by-stage plan.
 
-<!-- YOUR WORDS: replace this paragraph with your own view of working with Claude Code:
-what worked, what surprised you, what you would do differently. -->
-*In my own words: to be written.*
+I built gg-tracker for two reasons. First, there was a "both teams to score" strategy I had wanted to test for a while: if a team that usually scores has just failed to, it's due a goal. I wanted to test it with proper data analysis rather than intuition, and the backtest over 16 seasons showed it doesn't hold up, which is exactly why it was worth checking. Second, I wanted hands-on practice with LLMs and the tooling around them: using Claude Code as a development partner, building and publishing an MCP server, and running an AI agent in production with real guardrails. I reviewed every plan and change along the way; the dev log records where I steered or overruled Claude.
 
 ## Use it from your AI assistant
 
