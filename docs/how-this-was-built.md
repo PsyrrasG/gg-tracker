@@ -1220,6 +1220,59 @@ and only the allowed tools ran. Each run taught something:
 
 <!-- Your own reflections on step 5.1. -->
 
+
+### Step 5.2: the @claude PR assistant (2026-12-11)
+
+#### What was built
+
+- **`claude.yml`.** The owner mentions `@claude` in an issue, a PR comment, a review
+  comment or a review. It has two jobs:
+  - a `gate` job with no secrets, whose job-level `if:` accepts only PsyrrasG, the
+    phrase and this repository, followed by `scripts/claude_gate.py`, which looks up
+    where an `issue_comment` PR comes from;
+  - the `claude` job, which runs claude-code-action with the job's own token, a short
+    Bash allowlist, no web, and the repo's local Claude settings kept out.
+- **CI by hand:** `ci.yml` gained `workflow_dispatch`, because the assistant's commits
+  don't start CI.
+- **Tests:** sample events for the owner, strangers, bots, look-alike logins and forks,
+  checked against the gate script and against the workflow's real `if:` conditions
+  through a small evaluator for GitHub expressions.
+- **Docs:** ADR-0014, SECURITY.md, CLAUDE.md and the ROADMAP.
+
+#### How Claude Code was used
+
+- **Read the docs and the source.** The docs say to install the Claude App and grant
+  `id-token: write`. The action's source at the pinned commit (`src/github/token.ts`,
+  `src/modes/tag/index.ts`) showed three things:
+  - `github_token` skips the App-token exchange;
+  - tag mode adds `--permission-mode auto` *before* the workflow's arguments, so our
+    `acceptEdits` wins;
+  - its push wrapper only updates the session's branch.
+- **Asked the owner to decide on the App.** It was a trade-off: no third-party write
+  access, against CI not starting by itself on the assistant's commits. The owner chose
+  `GITHUB_TOKEN`, and Sonnet as the default model.
+- **Found the gap in the obvious design.** An `issue_comment` payload doesn't say
+  whether a PR comes from a fork, and that event runs with secrets. A job-level `if:`
+  alone can't refuse forks there, hence the gate job.
+- **Mutation-tested the tests.** Claude removed the owner check, then the fork check,
+  from the workflow's `if:` and confirmed that the tests failed.
+
+#### What went wrong
+
+1. **The first fork mutation went unnoticed.** With the review events' fork check
+   removed, the tests still passed: the gate script refused those events anyway. That
+   was defense in depth working, but the spec asked for the job-level `if:` to stop
+   them before a runner starts. A test now asserts exactly that.
+2. **A test matched a comment.** "No `id-token` anywhere" found the words in the
+   workflow's header comment. It now checks the parsed permissions instead.
+3. **zizmor flags `issue_comment` as a dangerous trigger.** That's right in general,
+   and this repo uses it on purpose. The finding is suppressed on that line, with a
+   pointer to the gate and ADR-0014.
+
+#### My notes
+
+<!-- Your own reflections on step 5.2. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used

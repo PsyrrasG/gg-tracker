@@ -34,7 +34,8 @@ reports within a week and will keep you updated until the issue is resolved.
 - **Read-only MCP server:** the MCP server exposes read-only tools over our public JSON
   only, with no writes, no shell and no network access beyond fetching that JSON
   ([ADR-0011](docs/adr/0011-mcp-server-design.md)).
-- **The weekly report agent can't write** (see below).
+- **The weekly report agent can't write**, and **only the owner can start the @claude
+  assistant** (see below).
 - **Claude Code guardrails:** `.claude/settings.json` deny rules block reading `.env*` and
   `~/.ssh`, force-push, pushing to `main`, `rm -rf` and piping curl/wget to a shell. The
   `guard_bash.py` PreToolUse hook enforces the same rules (plus `sudo`) and explains why a
@@ -78,6 +79,38 @@ CSVs), so it is built on the assumption that its input may contain a prompt inje
 - **Rendering.** The site renders reports (`#/reports`) with react-markdown: raw HTML
   is dropped, only a fixed set of elements is allowed (headings, paragraphs, lists,
   bold, links), and only http(s) links are kept.
+
+## The @claude assistant
+
+`claude.yml` lets the owner mention `@claude` in an issue, a PR comment, a review comment
+or a review, and have Claude Code work on it
+([ADR-0014](docs/adr/0014-claude-pr-assistant.md)).
+
+- **Only the owner can start it.** The job-level `if:` requires the comment or review
+  author to be `PsyrrasG` and the text to contain `@claude`. Anyone else's comment, and
+  any bot's, skips the run before a runner starts. A gate job with no secrets and only
+  read permissions (`scripts/claude_gate.py`) repeats the check before the job that
+  holds the token can start. Nothing runs when a PR is opened.
+- **Forks never run, even when the owner asks.** On a fork's PR the checked-out code is
+  a stranger's, and the allowed tools (`pytest`, builds) would run it next to a write
+  token and the subscription token. `issue_comment` events run with secrets even for
+  fork PRs, and their payload doesn't say where the PR comes from. So the gate looks up
+  the PR's head repository and refuses anything but this repository, including when
+  the lookup fails. Review events from forks are refused by the `if:` itself. The
+  action's own fork refusal is a third layer.
+- **No third-party app with write access.** The action uses the job's own
+  `GITHUB_TOKEN` (`contents`, `pull-requests`, `issues: write`; no `id-token`), not the
+  Claude GitHub App. The token expires when the job ends.
+- **Limited tools.** Edits stay inside the checkout (`acceptEdits`); any Bash command
+  not on the list is denied. The list is `uv run pytest/ruff/mypy`,
+  `pnpm test/lint/typecheck/build` and `git status/diff/log`. The action's own git
+  wrappers commit and push, and push only to the session's branch. No web fetch or
+  search. At most 30 turns and 30 minutes.
+- **No in-repo Claude config in CI.** The repository's `.claude/settings.json`, hooks
+  and `.mcp.json` aren't loaded; CLAUDE.md is passed as instructions.
+- **Tested.** `scripts/tests/test_claude_workflow.py` evaluates the workflow's real
+  `if:` conditions on sample events: the owner, strangers, bots, look-alike logins and
+  forks, for each event type. `test_claude_gate.py` tests the gate script.
 
 ## Responsible gambling
 

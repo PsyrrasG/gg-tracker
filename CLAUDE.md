@@ -47,7 +47,8 @@ scripts/              Standalone tools for workflows: publish_data.py (validate 
 .claude/skills/       weekly-report/SKILL.md: format and rules of the weekly report
 reports/              Merged weekly reports, <year>-W<week>.md (added by report PRs)
 .github/workflows/    CI on PRs, scheduled data update (update-data.yml), Pages deploy,
-                      release.yml (PyPI), weekly-report.yml (Claude Code Action, ADR-0013)
+                      release.yml (PyPI), weekly-report.yml (Claude Code Action, ADR-0013),
+                      claude.yml (@claude assistant, owner only, ADR-0014)
 docs/ROADMAP.md       Stage-by-stage plan
 docs/adr/             Architecture Decision Records (NNNN-title.md)
 docs/how-this-was-built.md   Dev log
@@ -130,6 +131,8 @@ Run from the repo root. Fill in the *to be added* rows as each piece lands.
 | MCP tests            | `uv run pytest apps/mcp` (golden fixtures, in-memory client session) |
 | Weekly facts         | `uv run python scripts/weekly_facts.py --data <data-branch clone with history> --out facts.json [--now ISO]` |
 | Grounding check      | `uv run python scripts/report_grounding.py report.md --facts facts.json [--tool-outputs tool_outputs.json]` |
+| @claude gate tests   | `uv run pytest scripts/tests/test_claude_gate.py scripts/tests/test_claude_workflow.py` (the real `if:` conditions on sample events) |
+| CI on a branch       | `gh workflow run ci.yml --ref <branch>` (for commits pushed by @claude, which don't start CI) |
 | Weekly report (CI)   | `gh workflow run weekly-report.yml -f dry_run=true [-f model=…]`, then `gh run watch`; without `dry_run` it opens a report PR (close and reopen it to run CI). Uses the owner's Claude plan |
 | MCP evals            | `uv run python evals/run.py [--only id,...] [--model haiku] [--repeat N]` (`claude -p` on golden data; **uses the owner's Claude plan**, never in CI; report in `evals/results/`) |
 
@@ -199,6 +202,17 @@ understands quotes and heredocs (quoted text is data, not a command) and still c
 format and `ruff check --fix` on each edited `.py` file (`uv run --no-sync`). It blocks
 only on real lint findings; if ruff can't run, it reports that without blocking.
 Hook tests run as part of `uv run pytest`.
+
+**@claude on GitHub** (`claude.yml`, ADR-0014): only PsyrrasG can use it, and only on
+issues and on PRs from this repository (never forks). Write `@claude` and the task in an
+issue or PR comment, a review comment or a review (for example "@claude add a test for
+the empty-season case"). It answers in a comment, and when it changes code it commits on
+the PR's branch (or a `claude/…` branch for an issue). Its tools: edits in the checkout,
+`uv run pytest/ruff/mypy`, `pnpm test/lint/typecheck/build`, `git status/diff/log`; no
+other shell, no web; at most 30 turns. It follows this file. Its commits don't start CI:
+run `gh workflow run ci.yml --ref <branch>`, or close and reopen the PR. Model:
+`claude-sonnet-5-5`, or the repo variable `CLAUDE_PR_MODEL`. Each mention uses the
+owner's Claude plan, and nothing runs when a PR opens.
 
 **Playwright MCP** (`.mcp.json`, pinned `@playwright/mcp`): a headless Chromium for
 checking the dev site visually. It may only open `localhost:5173`, `127.0.0.1:5173` and
