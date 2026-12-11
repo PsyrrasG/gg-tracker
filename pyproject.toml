@@ -38,7 +38,7 @@ select = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["gg_tracker_stats", "gg_tracker_mcp", "check_dist", "smoke_release", "pipeline_issue", "publish_data", "schema_guard", "stage_site_data", "derive", "grading", "run"]
+known-first-party = ["gg_tracker_stats", "gg_tracker_mcp", "check_dist", "smoke_release", "pipeline_issue", "publish_data", "schema_guard", "stage_site_data", "weekly_facts", "weekly_snapshots", "report_grounding", "agent_run", "derive", "grading", "run"]
 
 # --- mypy ---------------------------------------------------------------------
 
@@ -46,14 +46,15 @@ known-first-party = ["gg_tracker_stats", "gg_tracker_mcp", "check_dist", "smoke_
 python_version = "3.13"
 strict = true
 warn_unreachable = true
-mypy_path = "scripts:evals"
+mypy_path = "scripts:scripts/tests:evals"
 
 # --- pytest -------------------------------------------------------------------
 
 [tool.pytest.ini_options]
 testpaths = ["packages", "apps/mcp", "scripts", "evals", ".claude/hooks/tests"]
-# scripts/ and evals/ hold standalone tools (not packages); their tests import them by name.
-pythonpath = ["scripts", "evals"]
+# scripts/ and evals/ hold standalone tools (not packages); their tests import them by name
+# (scripts/tests also holds shared test helpers such as weekly_snapshots).
+pythonpath = ["scripts", "scripts/tests", "evals"]
 addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
 xfail_strict = true
 markers = [
