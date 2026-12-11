@@ -58,6 +58,10 @@ describe("listReports and loadReport", () => {
     expect(await loadReport(undefined, sources)).toBeNull();
   });
 
+  it("shows tests only the fixture, whatever reports are published", () => {
+    expect(Object.keys(REPORTS)).toEqual(["2026-W50"]);
+  });
+
   it("includes the fixture report outside production", async () => {
     const report = await loadReport("2026-W50", REPORTS);
     expect(report?.markdown.startsWith("# Week 50:")).toBe(true);
