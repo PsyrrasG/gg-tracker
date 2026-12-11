@@ -430,7 +430,7 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 ---
 
-## Stage 2: GitHub Actions data pipeline (in progress)
+## Stage 2: GitHub Actions data pipeline
 
 ### Step 2.1: the data branch and `update-data.yml` (2026-12-09)
 
@@ -913,7 +913,7 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
 
 <!-- Your own reflections on step 3.6. -->
 
-## Stage 4: MCP server and tool evals (in progress)
+## Stage 4: MCP server and tool evals
 
 ### Step 4.1: the MCP server (2026-12-10)
 
