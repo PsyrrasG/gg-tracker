@@ -2,8 +2,10 @@
 
 ## Supported versions
 
-Only the latest code on `main` (and the most recent published release, once releases
-exist) receives security fixes.
+Security fixes go to `main` and to the latest release of each package on PyPI:
+[`gg-tracker-stats`](https://pypi.org/project/gg-tracker-stats/) and
+[`gg-tracker-mcp`](https://pypi.org/project/gg-tracker-mcp/). Older releases are not
+patched.
 
 ## Reporting a vulnerability
 
@@ -19,98 +21,106 @@ reports within a week and will keep you updated until the issue is resolved.
 
 ## Security design
 
-- **Secrets handling:** secrets live only in GitHub Actions secrets. Nothing secret is
-  committed, `.env*` files are gitignored, and Claude Code is denied read access to them.
-- **Least-privilege workflows:** every workflow defaults to `permissions: contents: read`
-  and widens permissions per job only when that job needs it. Checkout does not persist
-  credentials.
-- **Pinned actions:** every third-party GitHub Action is pinned to a full commit SHA with
-  a version comment. Dependabot keeps the pins and Python dependencies up to date
-  (`uv.lock` is committed and CI installs with `uv sync --locked`).
-- **No dependency confusion:** every workspace package has a unique `gg-tracker-*` name
-  that was checked as free on PyPI before it was created. Workspace packages always resolve
-  from the local workspace, and Dependabot ignores them, so a public package with the same
-  name can't replace them (see [ADR-0002](docs/adr/0002-rename-ggstats-to-gg-tracker-stats.md)).
-- **Read-only MCP server:** the MCP server exposes read-only tools over our public JSON
-  only, with no writes, no shell and no network access beyond fetching that JSON
-  ([ADR-0011](docs/adr/0011-mcp-server-design.md)).
-- **The weekly report agent can't write**, and **only the owner can start the @claude
-  assistant** (see below).
-- **Claude Code guardrails:** `.claude/settings.json` deny rules block reading `.env*` and
-  `~/.ssh`, force-push, pushing to `main`, `rm -rf` and piping curl/wget to a shell. The
-  `guard_bash.py` PreToolUse hook enforces the same rules (plus `sudo`) and explains why a
-  command was blocked. It parses quotes and heredocs, so quoted text isn't mistaken for a
-  command, and it still inspects command substitutions, `bash -c` scripts and `eval`. The
-  hooks have their own tests.
-- **Validated input data** *(planned)*: CSV rows from football-data.co.uk are validated
-  through Pydantic models at the boundary and fail loudly on schema drift.
+There is no backend and no database. The site is static, the data is public JSON, and
+the only secrets are in GitHub Actions secrets.
 
-## The weekly report agent
+### Secrets and code
 
-`weekly-report.yml` runs Claude Code each Tuesday to draft a weekly report
-([ADR-0013](docs/adr/0013-weekly-report-agent.md)). It runs without anyone watching
-and reads text that comes from outside sources (team names in football-data.co.uk's
-CSVs), so it is built on the assumption that its input may contain a prompt injection.
+- **Secrets** live only in GitHub Actions secrets, and each is used by the one job that
+  needs it. Nothing secret is committed, and `.env*` files are gitignored. Claude Code
+  is denied read access to `.env*` and `~/.ssh`.
+- **`main` is protected:** changes go in by pull request, with passing CI and a squash
+  merge. Nothing is ever force-pushed.
+- **Dependencies:** every GitHub Action is pinned to a full commit SHA with a version
+  comment. `uv.lock` and `pnpm-lock.yaml` are committed, and CI installs from them
+  exactly. Dependabot keeps pins and dependencies current. pnpm asks before a
+  dependency may run install scripts, and the answers are committed.
+- **No dependency confusion:** every workspace package has a unique `gg-tracker-*` name,
+  checked as free on PyPI before it was created. Workspace packages always resolve from
+  the workspace ([ADR-0002](docs/adr/0002-rename-ggstats-to-gg-tracker-stats.md)).
+- **CodeQL** scans the Python, TypeScript and workflow code.
 
-- **The AI job can't write.** The `write` job, where Claude runs, has only
-  `contents: read`. The action gets the job's own read-only `GITHUB_TOKEN`, not the
-  Claude GitHub App token (which can write), and no `id-token`. The only secret it
-  holds is `CLAUDE_CODE_OAUTH_TOKEN`.
-- **Tools are allowlisted, not reviewed.** The session has only the `Read` and `Write`
-  tools: no Bash, no web fetch or search, no Edit. Permission mode `dontAsk` denies
-  anything not explicitly allowed. The allow rules cover:
-  - the seven read-only gg-tracker MCP tools, which read the local `data`-branch
-    checkout, so the server makes no network calls;
-  - reading `facts.json` and the skill;
-  - writing one file, `report-work/report.md`.
-- **No in-repo config in CI.** `--setting-sources user` and `--strict-mcp-config`
-  mean the repository's `.claude/settings.json`, hooks and `.mcp.json` aren't loaded
-  by the CI session.
-- **Bounded.** At most 12 turns, a 10-minute step timeout and a 15-minute job timeout.
-- **Checked after the run.** `scripts/agent_run.py` reads the session transcript and
-  fails the job if any tool outside the allowlist ran.
-- **Writing is a separate job, without AI.** `propose` holds `contents: write` and
-  `pull-requests: write`. It runs no model. It runs the grounding check
+### Workflows
+
+- **Least privilege.** Each workflow's top-level permissions are `contents: read` or
+  none, and each job adds only what it needs. Checkouts don't keep credentials,
+  except the data branch checkout that pushes it (a job that uploads no artifacts).
+- **Data pipeline.** Only the `publish` job of `update-data.yml` can write, and it
+  pushes only to the `data` branch, after the JSON has been validated against the
+  schemas. A failure opens an issue from a separate job, the only one with
+  `issues: write`.
+- **Releases** ([ADR-0012](docs/adr/0012-release-process.md)). Packages are published
+  to PyPI with trusted publishing (OIDC): no PyPI token is stored. Each package has its
+  own environment that accepts only its release tag and needs the owner's approval. The
+  uploads carry build attestations, and a smoke test installs the published version
+  afterwards.
+
+### Input data
+
+CSV rows from football-data.co.uk are validated through Pydantic models at the
+boundary, and the build fails loudly on schema drift. The published JSON carries a
+`schema_version`. The site and the MCP server check it and ignore unknown fields.
+
+### The MCP server
+
+[`gg-tracker-mcp`](apps/mcp/README.md) exposes read-only tools over the published JSON
+only: no writes, no shell, and no network access beyond fetching that JSON
+([ADR-0011](docs/adr/0011-mcp-server-design.md)).
+
+### Claude Code, locally
+
+`.claude/settings.json` allowlists routine commands. It denies reading `.env*` and
+`~/.ssh`, force-pushing, pushing to `main`, `rm -rf` and piping curl or wget to a shell.
+The `guard_bash.py` hook enforces the same rules (plus `sudo`) and explains why a
+command was blocked. It understands quotes and heredocs, and still inspects command
+substitutions, `bash -c` and `eval`. The hooks have their own tests. The Playwright MCP
+may open only the local dev and preview servers.
+
+### Claude Code in CI
+
+Two workflows run Claude Code with the owner's subscription token. Both:
+
+- use the job's own short-lived `GITHUB_TOKEN`, not the Claude GitHub App, and have no
+  `id-token`;
+- allowlist their tools in a permission mode that denies anything not listed, and have
+  no web access;
+- don't load the repository's `.claude/settings.json`, hooks or `.mcp.json`;
+- are limited in turns and time.
+
+**The weekly report agent** (`weekly-report.yml`,
+[ADR-0013](docs/adr/0013-weekly-report-agent.md)) runs unattended and reads team
+names from outside data, so it assumes its input may contain a prompt injection.
+
+- The job where Claude runs has only `contents: read`. Its tools are the seven
+  read-only gg-tracker MCP tools (over a local data checkout), reading its inputs, and
+  writing one file, the draft. No Bash. At most 12 turns.
+- `scripts/agent_run.py` reads the session transcript afterwards and fails the run if
+  any tool outside the allowlist ran.
+- A separate job without AI holds the write permissions. It runs the grounding check
   (`scripts/report_grounding.py`): every number, team name and link must match the
-  data, and predictive wording is rejected. Only then does it open a pull request from
-  a `report/<week>` branch. It never pushes to `main`.
-- **A person publishes.** A report reaches the site only when the owner merges its
-  pull request.
-- **Rendering.** The site renders reports (`#/reports`) with react-markdown: raw HTML
-  is dropped, only a fixed set of elements is allowed (headings, paragraphs, lists,
-  bold, links), and only http(s) links are kept.
+  data, and predictive wording is rejected. Only then does it open a pull request.
+- A report reaches the site only when the owner merges it. The site renders reports
+  without raw HTML, with a fixed set of elements and http(s) links only.
 
-## The @claude assistant
+**The @claude assistant** (`claude.yml`,
+[ADR-0014](docs/adr/0014-claude-pr-assistant.md)) acts on comments in a public
+repository, so it must not run for anyone but the owner, or on anyone else's code.
 
-`claude.yml` lets the owner mention `@claude` in an issue, a PR comment, a review comment
-or a review, and have Claude Code work on it
-([ADR-0014](docs/adr/0014-claude-pr-assistant.md)).
-
-- **Only the owner can start it.** The job-level `if:` requires the comment or review
-  author to be `PsyrrasG` and the text to contain `@claude`. Anyone else's comment, and
-  any bot's, skips the run before a runner starts. A gate job with no secrets and only
-  read permissions (`scripts/claude_gate.py`) repeats the check before the job that
-  holds the token can start. Nothing runs when a PR is opened.
-- **Forks never run, even when the owner asks.** On a fork's PR the checked-out code is
-  a stranger's, and the allowed tools (`pytest`, builds) would run it next to a write
-  token and the subscription token. `issue_comment` events run with secrets even for
-  fork PRs, and their payload doesn't say where the PR comes from. So the gate looks up
-  the PR's head repository and refuses anything but this repository, including when
-  the lookup fails. Review events from forks are refused by the `if:` itself. The
-  action's own fork refusal is a third layer.
-- **No third-party app with write access.** The action uses the job's own
-  `GITHUB_TOKEN` (`contents`, `pull-requests`, `issues: write`; no `id-token`), not the
-  Claude GitHub App. The token expires when the job ends.
-- **Limited tools.** Edits stay inside the checkout (`acceptEdits`); any Bash command
-  not on the list is denied. The list is `uv run pytest/ruff/mypy`,
-  `pnpm test/lint/typecheck/build` and `git status/diff/log`. The action's own git
-  wrappers commit and push, and push only to the session's branch. No web fetch or
-  search. At most 30 turns and 30 minutes.
-- **No in-repo Claude config in CI.** The repository's `.claude/settings.json`, hooks
-  and `.mcp.json` aren't loaded; CLAUDE.md is passed as instructions.
-- **Tested.** `scripts/tests/test_claude_workflow.py` evaluates the workflow's real
-  `if:` conditions on sample events: the owner, strangers, bots, look-alike logins and
-  forks, for each event type. `test_claude_gate.py` tests the gate script.
+- Only `PsyrrasG` can start it. Any other comment, including a bot's, is skipped
+  before a runner starts. A gate job with no secrets and read-only permissions
+  (`scripts/claude_gate.py`) repeats the check before the job with the token runs.
+  Nothing runs when a pull request opens.
+- Fork pull requests never run, even when the owner asks. The allowed tools (tests,
+  builds) would run a stranger's code next to a write token. Comment events don't say
+  where a pull request comes from, so the gate looks it up and refuses anything but
+  this repository, including when the lookup fails.
+- Its token has `contents`, `pull-requests` and `issues: write`. It may edit files in
+  the checkout and run only `uv run pytest/ruff/mypy`, `pnpm test/lint/typecheck/build`
+  and `git status/diff/log`. The action's git wrappers push only to the session's own
+  branch. At most 30 turns and 30 minutes.
+- `scripts/tests/test_claude_workflow.py` evaluates the workflow's real `if:`
+  conditions on sample events (the owner, strangers, bots, look-alike logins and
+  forks, for each event type).
 
 ## Responsible gambling
 
