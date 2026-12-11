@@ -250,7 +250,9 @@ only when the data changed), and CI blocks bad PRs.
       are bundled at build time; a merged report redeploys the site
 - [x] First report PR from a real run (2026-12-11): three dry runs, then run 48684379889
       opened #33; merged and live at `#/reports/2026-W50`
-- [ ] Interactive `@claude` triggers, limited to the repo owner
+- [x] Interactive `@claude` triggers, limited to the repo owner (step 5.2): `claude.yml`,
+      gated to PsyrrasG on this repository (never forks), the job's own token, allowlisted
+      tools; tested on sample events ([ADR-0014](adr/0014-claude-pr-assistant.md))
 
 **Done when:** a weekly run opens a grounded report PR within Pro-plan limits.
 
