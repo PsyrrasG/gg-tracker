@@ -1184,6 +1184,27 @@ The plan is in [ROADMAP.md](ROADMAP.md), and the decisions are in [adr/](adr/).
    one lazy chart and then counted all five. With more test files running at once, it
    failed once. It now waits for all five.
 
+### Step 5.1, part 3: the dry runs (2026-12-11)
+
+Three `workflow_dispatch` dry runs on Haiku took 4 to 6 turns and about 14 s each,
+with roughly 53k input and 3k output tokens. The MCP server was connected each time,
+and only the allowed tools ran. Each run taught something:
+
+1. **Run 48680274453: the check caught the agent.** The draft said "no runs or
+   droughts changed" without the findings link. The skill now says that any mention of
+   runs needs the link, and that runs which didn't change are best left out (#30).
+2. **Run 48681666357: the check passed, but the facts were wrong.** La Liga's GG % moved
+   while the facts said there were 0 new results. football-data.co.uk had added a
+   result dated 2026-10-10 (Vallecano 0-5 Ath Bilbao) between the snapshots. The oldest
+   snapshot has no matches files, and the date cut-off missed it. New results now come
+   from each team's change in matches played, checked against the league total (#31).
+   The lesson: a report can pass the grounding check and still be incomplete. The check
+   confirms that what's written is in the data, not that everything in the data is in
+   the report. Reading the draft is what caught this.
+3. **Run 48683226280: the draft was right, the check too strict.** It wrote "over 2.5
+   goals 48.6%", and 2.5 there names the measure rather than giving a figure. "Over 2.5"
+   and "under 2.5" are now treated as labels; a bare 2.5 is still checked.
+
 #### My notes
 
 <!-- Your own reflections on step 5.1. -->

@@ -170,3 +170,16 @@ def test_saying_no_runs_changed_still_needs_the_findings_link(ground: Grounding)
         1,
     )
     assert check(linked, ground) == []
+
+
+def test_over_2_5_is_a_label_not_a_number(report: str, ground: Grounding) -> None:
+    """The third dry run (2026-12-11) wrote "over 2.5 goals 48.6%": 2.5 names the measure."""
+    labelled = report.replace(
+        "goals per match held at 2.75.", "goals per match held at 2.75, over 2.5 goals 48.5%."
+    )
+    assert check(labelled, ground) == []
+    # Only as the label: a bare 2.5 is still a number to check.
+    assert any(
+        p.startswith("number: 2.5")
+        for p in check(report.replace("held at 2.75", "held at 2.5"), ground)
+    )
