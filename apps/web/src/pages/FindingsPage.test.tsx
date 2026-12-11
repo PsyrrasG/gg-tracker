@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it } from "vitest";
 import { routes } from "../routes.tsx";
@@ -42,9 +42,10 @@ describe("FindingsPage", () => {
     stubGoldenFetch();
     renderAt("/findings");
     await screen.findByRole("table", { name: /GG rate by season/ }, { timeout: 5000 });
+    // Three team-rate charts, the rule comparison and the season chart. They load lazily,
+    // so wait for all five rather than assuming they arrive with the season table.
+    await waitFor(() => expect(screen.getAllByRole("img")).toHaveLength(5), { timeout: 5000 });
     const labels = screen.getAllByRole("img").map((el) => el.getAttribute("aria-label") ?? "");
-    // Three team-rate charts, the rule comparison and the season chart.
-    expect(labels).toHaveLength(5);
     expect(labels[0]).toMatch(
       /^Teams that usually score: did they score after a blank\? 0: 81\.7%/,
     );
