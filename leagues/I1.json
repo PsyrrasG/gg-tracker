@@ -6,21 +6,21 @@
   },
   "season": "2026-27",
   "overview": {
-    "matches": 140,
-    "last_date": "2026-12-07",
-    "gg_pct": 53.57142857142857,
-    "goals_per_match": 3.092857142857143,
+    "matches": 150,
+    "last_date": "2026-12-14",
+    "gg_pct": 54.0,
+    "goals_per_match": 3.066666666666667,
     "over25_pct": 60.0,
-    "home_win_pct": 48.57142857142857,
-    "draw_pct": 18.571428571428573,
-    "away_win_pct": 32.857142857142854,
+    "home_win_pct": 48.0,
+    "draw_pct": 19.333333333333332,
+    "away_win_pct": 32.666666666666664,
     "gg_runs": {
       "kind": "GG",
       "longest": 9,
       "holders": [
         "Fiorentina"
       ],
-      "average": 2.0833333333333335
+      "average": 2.025
     },
     "ng_runs": {
       "kind": "NG",
@@ -28,7 +28,7 @@
       "holders": [
         "Como"
       ],
-      "average": 1.7567567567567568
+      "average": 1.725
     }
   },
   "gg_by_matchday": [
@@ -157,6 +157,15 @@
       "teams_done": 20,
       "teams": 20,
       "complete": true
+    },
+    {
+      "matchday": 15,
+      "matches": 10,
+      "gg": 6,
+      "gg_pct": 60.0,
+      "teams_done": 20,
+      "teams": 20,
+      "complete": true
     }
   ],
   "teams": [
@@ -164,50 +173,50 @@
       "team": "Atalanta",
       "slug": "atalanta",
       "all": {
-        "matches": 14,
+        "matches": 15,
         "gg": 10,
-        "ng": 4,
-        "goals_for": 25,
+        "ng": 5,
+        "goals_for": 28,
         "goals_against": 27,
-        "goals_for_per_match": 1.7857142857142858,
-        "goals_against_per_match": 1.9285714285714286,
-        "gg_pct": 71.42857142857143,
+        "goals_for_per_match": 1.8666666666666667,
+        "goals_against_per_match": 1.8,
+        "gg_pct": 66.66666666666667,
         "current_run": {
-          "kind": "GG",
-          "length": 3
-        },
-        "last5": [
-          "GG",
-          "GG",
-          "GG",
-          "NG",
-          "NG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0
-      },
-      "home": {
-        "matches": 7,
-        "gg": 5,
-        "ng": 2,
-        "goals_for": 15,
-        "goals_against": 15,
-        "goals_for_per_match": 2.142857142857143,
-        "goals_against_per_match": 2.142857142857143,
-        "gg_pct": 71.42857142857143,
-        "current_run": {
-          "kind": "GG",
+          "kind": "NG",
           "length": 1
         },
         "last5": [
-          "GG",
           "NG",
           "GG",
+          "GG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 1
+      },
+      "home": {
+        "matches": 8,
+        "gg": 5,
+        "ng": 3,
+        "goals_for": 18,
+        "goals_against": 15,
+        "goals_for_per_match": 2.25,
+        "goals_against_per_match": 1.875,
+        "gg_pct": 62.5,
+        "current_run": {
+          "kind": "NG",
+          "length": 1
+        },
+        "last5": [
+          "NG",
+          "GG",
+          "NG",
           "GG",
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 1
       },
       "away": {
         "matches": 7,
@@ -233,38 +242,38 @@
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-06",
-        "opponent": "Lazio",
-        "venue": "away",
-        "goals_for": 2,
-        "goals_against": 2
+        "date": "2026-12-14",
+        "opponent": "Genoa",
+        "venue": "home",
+        "goals_for": 3,
+        "goals_against": 0
       }
     },
     {
       "team": "Bologna",
       "slug": "bologna",
       "all": {
-        "matches": 14,
-        "gg": 8,
+        "matches": 15,
+        "gg": 9,
         "ng": 6,
-        "goals_for": 18,
-        "goals_against": 15,
-        "goals_for_per_match": 1.2857142857142858,
-        "goals_against_per_match": 1.0714285714285714,
-        "gg_pct": 57.142857142857146,
+        "goals_for": 19,
+        "goals_against": 17,
+        "goals_for_per_match": 1.2666666666666666,
+        "goals_against_per_match": 1.1333333333333333,
+        "gg_pct": 60.0,
         "current_run": {
-          "kind": "NG",
-          "length": 2
+          "kind": "GG",
+          "length": 1
         },
         "last5": [
-          "NG",
-          "NG",
           "GG",
+          "NG",
+          "NG",
           "GG",
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 2
+        "no_concede_streak": 0
       },
       "home": {
         "matches": 7,
@@ -290,48 +299,14 @@
         "no_concede_streak": 1
       },
       "away": {
-        "matches": 7,
-        "gg": 3,
+        "matches": 8,
+        "gg": 4,
         "ng": 4,
-        "goals_for": 10,
-        "goals_against": 6,
-        "goals_for_per_match": 1.4285714285714286,
-        "goals_against_per_match": 0.8571428571428571,
-        "gg_pct": 42.857142857142854,
-        "current_run": {
-          "kind": "NG",
-          "length": 1
-        },
-        "last5": [
-          "NG",
-          "GG",
-          "GG",
-          "NG",
-          "GG"
-        ],
-        "no_score_streak": 1,
-        "no_concede_streak": 1
-      },
-      "last_match": {
-        "date": "2026-12-04",
-        "opponent": "Roma",
-        "venue": "home",
-        "goals_for": 1,
-        "goals_against": 0
-      }
-    },
-    {
-      "team": "Cagliari",
-      "slug": "cagliari",
-      "all": {
-        "matches": 14,
-        "gg": 5,
-        "ng": 9,
         "goals_for": 11,
-        "goals_against": 21,
-        "goals_for_per_match": 0.7857142857142857,
-        "goals_against_per_match": 1.5,
-        "gg_pct": 35.714285714285715,
+        "goals_against": 8,
+        "goals_for_per_match": 1.375,
+        "goals_against_per_match": 1.0,
+        "gg_pct": 50.0,
         "current_run": {
           "kind": "GG",
           "length": 1
@@ -339,35 +314,69 @@
         "last5": [
           "GG",
           "NG",
-          "NG",
-          "NG",
-          "GG"
+          "GG",
+          "GG",
+          "NG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0
       },
-      "home": {
-        "matches": 6,
-        "gg": 1,
-        "ng": 5,
-        "goals_for": 3,
-        "goals_against": 5,
-        "goals_for_per_match": 0.5,
-        "goals_against_per_match": 0.8333333333333334,
-        "gg_pct": 16.666666666666668,
+      "last_match": {
+        "date": "2026-12-12",
+        "opponent": "Como",
+        "venue": "away",
+        "goals_for": 1,
+        "goals_against": 2
+      }
+    },
+    {
+      "team": "Cagliari",
+      "slug": "cagliari",
+      "all": {
+        "matches": 15,
+        "gg": 5,
+        "ng": 10,
+        "goals_for": 11,
+        "goals_against": 21,
+        "goals_for_per_match": 0.7333333333333333,
+        "goals_against_per_match": 1.4,
+        "gg_pct": 33.333333333333336,
         "current_run": {
           "kind": "NG",
-          "length": 3
+          "length": 1
+        },
+        "last5": [
+          "NG",
+          "GG",
+          "NG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 1,
+        "no_concede_streak": 1
+      },
+      "home": {
+        "matches": 7,
+        "gg": 1,
+        "ng": 6,
+        "goals_for": 3,
+        "goals_against": 5,
+        "goals_for_per_match": 0.42857142857142855,
+        "goals_against_per_match": 0.7142857142857143,
+        "gg_pct": 14.285714285714286,
+        "current_run": {
+          "kind": "NG",
+          "length": 4
         },
         "last5": [
           "NG",
           "NG",
           "NG",
-          "GG",
-          "NG"
+          "NG",
+          "GG"
         ],
-        "no_score_streak": 1,
-        "no_concede_streak": 0
+        "no_score_streak": 2,
+        "no_concede_streak": 1
       },
       "away": {
         "matches": 8,
@@ -393,61 +402,61 @@
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-07",
-        "opponent": "Fiorentina",
-        "venue": "away",
-        "goals_for": 1,
-        "goals_against": 3
+        "date": "2026-12-12",
+        "opponent": "Venezia",
+        "venue": "home",
+        "goals_for": 0,
+        "goals_against": 0
       }
     },
     {
       "team": "Como",
       "slug": "como",
       "all": {
-        "matches": 14,
-        "gg": 6,
+        "matches": 15,
+        "gg": 7,
         "ng": 8,
-        "goals_for": 23,
-        "goals_against": 12,
-        "goals_for_per_match": 1.6428571428571428,
-        "goals_against_per_match": 0.8571428571428571,
-        "gg_pct": 42.857142857142854,
-        "current_run": {
-          "kind": "NG",
-          "length": 5
-        },
-        "last5": [
-          "NG",
-          "NG",
-          "NG",
-          "NG",
-          "NG"
-        ],
-        "no_score_streak": 1,
-        "no_concede_streak": 0
-      },
-      "home": {
-        "matches": 6,
-        "gg": 1,
-        "ng": 5,
-        "goals_for": 10,
-        "goals_against": 1,
+        "goals_for": 25,
+        "goals_against": 13,
         "goals_for_per_match": 1.6666666666666667,
-        "goals_against_per_match": 0.16666666666666666,
-        "gg_pct": 16.666666666666668,
+        "goals_against_per_match": 0.8666666666666667,
+        "gg_pct": 46.666666666666664,
         "current_run": {
-          "kind": "NG",
-          "length": 5
+          "kind": "GG",
+          "length": 1
         },
         "last5": [
-          "NG",
+          "GG",
           "NG",
           "NG",
           "NG",
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 5
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 7,
+        "gg": 2,
+        "ng": 5,
+        "goals_for": 12,
+        "goals_against": 2,
+        "goals_for_per_match": 1.7142857142857142,
+        "goals_against_per_match": 0.2857142857142857,
+        "gg_pct": 28.571428571428573,
+        "current_run": {
+          "kind": "GG",
+          "length": 1
+        },
+        "last5": [
+          "GG",
+          "NG",
+          "NG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
       },
       "away": {
         "matches": 8,
@@ -473,37 +482,37 @@
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-05",
-        "opponent": "Monza",
-        "venue": "away",
-        "goals_for": 0,
-        "goals_against": 2
+        "date": "2026-12-12",
+        "opponent": "Bologna",
+        "venue": "home",
+        "goals_for": 2,
+        "goals_against": 1
       }
     },
     {
       "team": "Fiorentina",
       "slug": "fiorentina",
       "all": {
-        "matches": 14,
+        "matches": 15,
         "gg": 10,
-        "ng": 4,
+        "ng": 5,
         "goals_for": 20,
-        "goals_against": 30,
-        "goals_for_per_match": 1.4285714285714286,
-        "goals_against_per_match": 2.142857142857143,
-        "gg_pct": 71.42857142857143,
+        "goals_against": 31,
+        "goals_for_per_match": 1.3333333333333333,
+        "goals_against_per_match": 2.066666666666667,
+        "gg_pct": 66.66666666666667,
         "current_run": {
-          "kind": "GG",
+          "kind": "NG",
           "length": 1
         },
         "last5": [
+          "NG",
           "GG",
           "NG",
           "NG",
-          "GG",
           "GG"
         ],
-        "no_score_streak": 0,
+        "no_score_streak": 1,
         "no_concede_streak": 0
       },
       "home": {
@@ -530,33 +539,33 @@
         "no_concede_streak": 0
       },
       "away": {
-        "matches": 7,
+        "matches": 8,
         "gg": 4,
-        "ng": 3,
+        "ng": 4,
         "goals_for": 10,
-        "goals_against": 16,
-        "goals_for_per_match": 1.4285714285714286,
-        "goals_against_per_match": 2.2857142857142856,
-        "gg_pct": 57.142857142857146,
+        "goals_against": 17,
+        "goals_for_per_match": 1.25,
+        "goals_against_per_match": 2.125,
+        "gg_pct": 50.0,
         "current_run": {
           "kind": "NG",
-          "length": 2
+          "length": 3
         },
         "last5": [
           "NG",
           "NG",
-          "GG",
+          "NG",
           "GG",
           "GG"
         ],
-        "no_score_streak": 2,
+        "no_score_streak": 3,
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-07",
-        "opponent": "Cagliari",
-        "venue": "home",
-        "goals_for": 3,
+        "date": "2026-12-13",
+        "opponent": "Parma",
+        "venue": "away",
+        "goals_for": 0,
         "goals_against": 1
       }
     },
@@ -564,23 +573,23 @@
       "team": "Frosinone",
       "slug": "frosinone",
       "all": {
-        "matches": 14,
-        "gg": 7,
+        "matches": 15,
+        "gg": 8,
         "ng": 7,
-        "goals_for": 32,
-        "goals_against": 24,
-        "goals_for_per_match": 2.2857142857142856,
-        "goals_against_per_match": 1.7142857142857142,
-        "gg_pct": 50.0,
+        "goals_for": 35,
+        "goals_against": 26,
+        "goals_for_per_match": 2.3333333333333335,
+        "goals_against_per_match": 1.7333333333333334,
+        "gg_pct": 53.333333333333336,
         "current_run": {
           "kind": "GG",
-          "length": 1
+          "length": 2
         },
         "last5": [
           "GG",
-          "NG",
           "GG",
           "NG",
+          "GG",
           "NG"
         ],
         "no_score_streak": 0,
@@ -610,60 +619,60 @@
         "no_concede_streak": 0
       },
       "away": {
-        "matches": 6,
-        "gg": 3,
+        "matches": 7,
+        "gg": 4,
         "ng": 3,
-        "goals_for": 9,
-        "goals_against": 14,
-        "goals_for_per_match": 1.5,
-        "goals_against_per_match": 2.3333333333333335,
-        "gg_pct": 50.0,
+        "goals_for": 12,
+        "goals_against": 16,
+        "goals_for_per_match": 1.7142857142857142,
+        "goals_against_per_match": 2.2857142857142856,
+        "gg_pct": 57.142857142857146,
         "current_run": {
           "kind": "GG",
-          "length": 1
+          "length": 2
         },
         "last5": [
           "GG",
-          "NG",
           "GG",
           "NG",
-          "GG"
+          "GG",
+          "NG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-05",
-        "opponent": "Inter",
-        "venue": "home",
-        "goals_for": 4,
-        "goals_against": 4
+        "date": "2026-12-11",
+        "opponent": "Udinese",
+        "venue": "away",
+        "goals_for": 3,
+        "goals_against": 2
       }
     },
     {
       "team": "Genoa",
       "slug": "genoa",
       "all": {
-        "matches": 14,
+        "matches": 15,
         "gg": 7,
-        "ng": 7,
+        "ng": 8,
         "goals_for": 15,
-        "goals_against": 22,
-        "goals_for_per_match": 1.0714285714285714,
-        "goals_against_per_match": 1.5714285714285714,
-        "gg_pct": 50.0,
+        "goals_against": 25,
+        "goals_for_per_match": 1.0,
+        "goals_against_per_match": 1.6666666666666667,
+        "gg_pct": 46.666666666666664,
         "current_run": {
-          "kind": "GG",
+          "kind": "NG",
           "length": 1
         },
         "last5": [
+          "NG",
           "GG",
           "NG",
           "NG",
-          "GG",
           "GG"
         ],
-        "no_score_streak": 0,
+        "no_score_streak": 1,
         "no_concede_streak": 0
       },
       "home": {
@@ -690,48 +699,71 @@
         "no_concede_streak": 0
       },
       "away": {
-        "matches": 6,
+        "matches": 7,
         "gg": 2,
-        "ng": 4,
+        "ng": 5,
         "goals_for": 5,
-        "goals_against": 10,
-        "goals_for_per_match": 0.8333333333333334,
-        "goals_against_per_match": 1.6666666666666667,
-        "gg_pct": 33.333333333333336,
+        "goals_against": 13,
+        "goals_for_per_match": 0.7142857142857143,
+        "goals_against_per_match": 1.8571428571428572,
+        "gg_pct": 28.571428571428573,
         "current_run": {
           "kind": "NG",
-          "length": 2
+          "length": 3
         },
         "last5": [
           "NG",
           "NG",
-          "GG",
           "NG",
-          "GG"
+          "GG",
+          "NG"
         ],
-        "no_score_streak": 1,
+        "no_score_streak": 2,
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-06",
-        "opponent": "Torino",
-        "venue": "home",
-        "goals_for": 2,
-        "goals_against": 2
+        "date": "2026-12-14",
+        "opponent": "Atalanta",
+        "venue": "away",
+        "goals_for": 0,
+        "goals_against": 3
       }
     },
     {
       "team": "Inter",
       "slug": "inter",
       "all": {
-        "matches": 14,
-        "gg": 9,
+        "matches": 15,
+        "gg": 10,
         "ng": 5,
-        "goals_for": 40,
-        "goals_against": 21,
-        "goals_for_per_match": 2.857142857142857,
-        "goals_against_per_match": 1.5,
-        "gg_pct": 64.28571428571429,
+        "goals_for": 43,
+        "goals_against": 24,
+        "goals_for_per_match": 2.8666666666666667,
+        "goals_against_per_match": 1.6,
+        "gg_pct": 66.66666666666667,
+        "current_run": {
+          "kind": "GG",
+          "length": 2
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "NG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 8,
+        "gg": 5,
+        "ng": 3,
+        "goals_for": 26,
+        "goals_against": 10,
+        "goals_for_per_match": 3.25,
+        "goals_against_per_match": 1.25,
+        "gg_pct": 62.5,
         "current_run": {
           "kind": "GG",
           "length": 1
@@ -739,35 +771,12 @@
         "last5": [
           "GG",
           "NG",
-          "GG",
           "NG",
-          "GG"
+          "GG",
+          "NG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0
-      },
-      "home": {
-        "matches": 7,
-        "gg": 4,
-        "ng": 3,
-        "goals_for": 23,
-        "goals_against": 7,
-        "goals_for_per_match": 3.2857142857142856,
-        "goals_against_per_match": 1.0,
-        "gg_pct": 57.142857142857146,
-        "current_run": {
-          "kind": "NG",
-          "length": 2
-        },
-        "last5": [
-          "NG",
-          "NG",
-          "GG",
-          "NG",
-          "GG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 2
       },
       "away": {
         "matches": 7,
@@ -793,61 +802,61 @@
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-05",
-        "opponent": "Frosinone",
-        "venue": "away",
-        "goals_for": 4,
-        "goals_against": 4
+        "date": "2026-12-13",
+        "opponent": "Torino",
+        "venue": "home",
+        "goals_for": 3,
+        "goals_against": 3
       }
     },
     {
       "team": "Juventus",
       "slug": "juventus",
       "all": {
-        "matches": 14,
-        "gg": 4,
+        "matches": 15,
+        "gg": 5,
         "ng": 10,
-        "goals_for": 23,
-        "goals_against": 15,
-        "goals_for_per_match": 1.6428571428571428,
-        "goals_against_per_match": 1.0714285714285714,
-        "gg_pct": 28.571428571428573,
+        "goals_for": 24,
+        "goals_against": 17,
+        "goals_for_per_match": 1.6,
+        "goals_against_per_match": 1.1333333333333333,
+        "gg_pct": 33.333333333333336,
         "current_run": {
-          "kind": "NG",
-          "length": 3
+          "kind": "GG",
+          "length": 1
         },
         "last5": [
-          "NG",
-          "NG",
-          "NG",
           "GG",
-          "NG"
+          "NG",
+          "NG",
+          "NG",
+          "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 1
+        "no_concede_streak": 0
       },
       "home": {
-        "matches": 7,
-        "gg": 1,
+        "matches": 8,
+        "gg": 2,
         "ng": 6,
-        "goals_for": 15,
-        "goals_against": 4,
-        "goals_for_per_match": 2.142857142857143,
-        "goals_against_per_match": 0.5714285714285714,
-        "gg_pct": 14.285714285714286,
+        "goals_for": 16,
+        "goals_against": 6,
+        "goals_for_per_match": 2.0,
+        "goals_against_per_match": 0.75,
+        "gg_pct": 25.0,
         "current_run": {
-          "kind": "NG",
-          "length": 5
+          "kind": "GG",
+          "length": 1
         },
         "last5": [
-          "NG",
+          "GG",
           "NG",
           "NG",
           "NG",
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 3
+        "no_concede_streak": 0
       },
       "away": {
         "matches": 7,
@@ -873,25 +882,48 @@
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-06",
-        "opponent": "Udinese",
+        "date": "2026-12-14",
+        "opponent": "Monza",
         "venue": "home",
-        "goals_for": 4,
-        "goals_against": 0
+        "goals_for": 1,
+        "goals_against": 2
       }
     },
     {
       "team": "Lazio",
       "slug": "lazio",
       "all": {
-        "matches": 14,
-        "gg": 9,
+        "matches": 15,
+        "gg": 10,
         "ng": 5,
-        "goals_for": 32,
-        "goals_against": 12,
-        "goals_for_per_match": 2.2857142857142856,
-        "goals_against_per_match": 0.8571428571428571,
-        "gg_pct": 64.28571428571429,
+        "goals_for": 34,
+        "goals_against": 13,
+        "goals_for_per_match": 2.2666666666666666,
+        "goals_against_per_match": 0.8666666666666667,
+        "gg_pct": 66.66666666666667,
+        "current_run": {
+          "kind": "GG",
+          "length": 3
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "GG",
+          "NG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 8,
+        "gg": 6,
+        "ng": 2,
+        "goals_for": 17,
+        "goals_against": 8,
+        "goals_for_per_match": 2.125,
+        "goals_against_per_match": 1.0,
+        "gg_pct": 75.0,
         "current_run": {
           "kind": "GG",
           "length": 2
@@ -900,29 +932,6 @@
           "GG",
           "GG",
           "NG",
-          "GG",
-          "GG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0
-      },
-      "home": {
-        "matches": 7,
-        "gg": 5,
-        "ng": 2,
-        "goals_for": 15,
-        "goals_against": 7,
-        "goals_for_per_match": 2.142857142857143,
-        "goals_against_per_match": 1.0,
-        "gg_pct": 71.42857142857143,
-        "current_run": {
-          "kind": "GG",
-          "length": 1
-        },
-        "last5": [
-          "GG",
-          "NG",
-          "GG",
           "GG",
           "GG"
         ],
@@ -953,25 +962,48 @@
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-06",
-        "opponent": "Atalanta",
+        "date": "2026-12-13",
+        "opponent": "Roma",
         "venue": "home",
         "goals_for": 2,
-        "goals_against": 2
+        "goals_against": 1
       }
     },
     {
       "team": "Lecce",
       "slug": "lecce",
       "all": {
-        "matches": 14,
+        "matches": 15,
         "gg": 6,
-        "ng": 8,
+        "ng": 9,
         "goals_for": 14,
-        "goals_against": 27,
-        "goals_for_per_match": 1.0,
-        "goals_against_per_match": 1.9285714285714286,
-        "gg_pct": 42.857142857142854,
+        "goals_against": 28,
+        "goals_for_per_match": 0.9333333333333333,
+        "goals_against_per_match": 1.8666666666666667,
+        "gg_pct": 40.0,
+        "current_run": {
+          "kind": "NG",
+          "length": 2
+        },
+        "last5": [
+          "NG",
+          "NG",
+          "GG",
+          "NG",
+          "GG"
+        ],
+        "no_score_streak": 1,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 7,
+        "gg": 4,
+        "ng": 3,
+        "goals_for": 6,
+        "goals_against": 15,
+        "goals_for_per_match": 0.8571428571428571,
+        "goals_against_per_match": 2.142857142857143,
+        "gg_pct": 57.142857142857146,
         "current_run": {
           "kind": "NG",
           "length": 1
@@ -979,34 +1011,11 @@
         "last5": [
           "NG",
           "GG",
-          "NG",
-          "GG",
-          "GG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 1
-      },
-      "home": {
-        "matches": 6,
-        "gg": 4,
-        "ng": 2,
-        "goals_for": 6,
-        "goals_against": 14,
-        "goals_for_per_match": 1.0,
-        "goals_against_per_match": 2.3333333333333335,
-        "gg_pct": 66.66666666666667,
-        "current_run": {
-          "kind": "GG",
-          "length": 2
-        },
-        "last5": [
-          "GG",
           "GG",
           "NG",
-          "GG",
           "GG"
         ],
-        "no_score_streak": 0,
+        "no_score_streak": 1,
         "no_concede_streak": 0
       },
       "away": {
@@ -1033,38 +1042,38 @@
         "no_concede_streak": 1
       },
       "last_match": {
-        "date": "2026-12-05",
-        "opponent": "Napoli",
-        "venue": "away",
-        "goals_for": 1,
-        "goals_against": 0
+        "date": "2026-12-12",
+        "opponent": "Sassuolo",
+        "venue": "home",
+        "goals_for": 0,
+        "goals_against": 1
       }
     },
     {
       "team": "Milan",
       "slug": "milan",
       "all": {
-        "matches": 14,
-        "gg": 9,
+        "matches": 15,
+        "gg": 10,
         "ng": 5,
-        "goals_for": 30,
-        "goals_against": 14,
-        "goals_for_per_match": 2.142857142857143,
+        "goals_for": 31,
+        "goals_against": 15,
+        "goals_for_per_match": 2.066666666666667,
         "goals_against_per_match": 1.0,
-        "gg_pct": 64.28571428571429,
+        "gg_pct": 66.66666666666667,
         "current_run": {
-          "kind": "NG",
-          "length": 2
+          "kind": "GG",
+          "length": 1
         },
         "last5": [
-          "NG",
-          "NG",
           "GG",
+          "NG",
+          "NG",
           "GG",
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 2
+        "no_concede_streak": 0
       },
       "home": {
         "matches": 7,
@@ -1090,61 +1099,61 @@
         "no_concede_streak": 1
       },
       "away": {
-        "matches": 7,
-        "gg": 5,
+        "matches": 8,
+        "gg": 6,
         "ng": 2,
-        "goals_for": 11,
-        "goals_against": 6,
-        "goals_for_per_match": 1.5714285714285714,
-        "goals_against_per_match": 0.8571428571428571,
-        "gg_pct": 71.42857142857143,
+        "goals_for": 12,
+        "goals_against": 7,
+        "goals_for_per_match": 1.5,
+        "goals_against_per_match": 0.875,
+        "gg_pct": 75.0,
         "current_run": {
-          "kind": "NG",
+          "kind": "GG",
           "length": 1
         },
         "last5": [
-          "NG",
           "GG",
           "NG",
           "GG",
+          "NG",
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 1
+        "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-06",
-        "opponent": "Parma",
-        "venue": "home",
+        "date": "2026-12-13",
+        "opponent": "Napoli",
+        "venue": "away",
         "goals_for": 1,
-        "goals_against": 0
+        "goals_against": 1
       }
     },
     {
       "team": "Monza",
       "slug": "monza",
       "all": {
-        "matches": 14,
-        "gg": 9,
+        "matches": 15,
+        "gg": 10,
         "ng": 5,
-        "goals_for": 22,
-        "goals_against": 29,
-        "goals_for_per_match": 1.5714285714285714,
-        "goals_against_per_match": 2.0714285714285716,
-        "gg_pct": 64.28571428571429,
+        "goals_for": 24,
+        "goals_against": 30,
+        "goals_for_per_match": 1.6,
+        "goals_against_per_match": 2.0,
+        "gg_pct": 66.66666666666667,
         "current_run": {
-          "kind": "NG",
-          "length": 4
+          "kind": "GG",
+          "length": 1
         },
         "last5": [
+          "GG",
           "NG",
           "NG",
           "NG",
-          "NG",
-          "GG"
+          "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 1
+        "no_concede_streak": 0
       },
       "home": {
         "matches": 7,
@@ -1170,83 +1179,83 @@
         "no_concede_streak": 2
       },
       "away": {
-        "matches": 7,
-        "gg": 6,
+        "matches": 8,
+        "gg": 7,
         "ng": 1,
-        "goals_for": 8,
-        "goals_against": 20,
-        "goals_for_per_match": 1.1428571428571428,
-        "goals_against_per_match": 2.857142857142857,
-        "gg_pct": 85.71428571428571,
+        "goals_for": 10,
+        "goals_against": 21,
+        "goals_for_per_match": 1.25,
+        "goals_against_per_match": 2.625,
+        "gg_pct": 87.5,
         "current_run": {
-          "kind": "NG",
+          "kind": "GG",
           "length": 1
         },
         "last5": [
-          "NG",
           "GG",
+          "NG",
           "GG",
           "GG",
           "GG"
         ],
-        "no_score_streak": 1,
+        "no_score_streak": 0,
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-05",
-        "opponent": "Como",
-        "venue": "home",
+        "date": "2026-12-14",
+        "opponent": "Juventus",
+        "venue": "away",
         "goals_for": 2,
-        "goals_against": 0
+        "goals_against": 1
       }
     },
     {
       "team": "Napoli",
       "slug": "napoli",
       "all": {
-        "matches": 14,
-        "gg": 6,
+        "matches": 15,
+        "gg": 7,
         "ng": 8,
-        "goals_for": 19,
-        "goals_against": 15,
-        "goals_for_per_match": 1.3571428571428572,
-        "goals_against_per_match": 1.0714285714285714,
-        "gg_pct": 42.857142857142854,
+        "goals_for": 20,
+        "goals_against": 16,
+        "goals_for_per_match": 1.3333333333333333,
+        "goals_against_per_match": 1.0666666666666667,
+        "gg_pct": 46.666666666666664,
         "current_run": {
-          "kind": "NG",
-          "length": 3
+          "kind": "GG",
+          "length": 1
         },
         "last5": [
-          "NG",
-          "NG",
-          "NG",
           "GG",
-          "NG"
+          "NG",
+          "NG",
+          "NG",
+          "GG"
         ],
-        "no_score_streak": 2,
+        "no_score_streak": 0,
         "no_concede_streak": 0
       },
       "home": {
-        "matches": 7,
-        "gg": 3,
+        "matches": 8,
+        "gg": 4,
         "ng": 4,
-        "goals_for": 10,
-        "goals_against": 7,
-        "goals_for_per_match": 1.4285714285714286,
+        "goals_for": 11,
+        "goals_against": 8,
+        "goals_for_per_match": 1.375,
         "goals_against_per_match": 1.0,
-        "gg_pct": 42.857142857142854,
+        "gg_pct": 50.0,
         "current_run": {
-          "kind": "NG",
-          "length": 2
+          "kind": "GG",
+          "length": 1
         },
         "last5": [
+          "GG",
           "NG",
           "NG",
           "GG",
-          "GG",
-          "NG"
+          "GG"
         ],
-        "no_score_streak": 1,
+        "no_score_streak": 0,
         "no_concede_streak": 0
       },
       "away": {
@@ -1273,10 +1282,10 @@
         "no_concede_streak": 1
       },
       "last_match": {
-        "date": "2026-12-05",
-        "opponent": "Lecce",
+        "date": "2026-12-13",
+        "opponent": "Milan",
         "venue": "home",
-        "goals_for": 0,
+        "goals_for": 1,
         "goals_against": 1
       }
     },
@@ -1284,50 +1293,50 @@
       "team": "Parma",
       "slug": "parma",
       "all": {
-        "matches": 14,
+        "matches": 15,
         "gg": 6,
-        "ng": 8,
-        "goals_for": 10,
+        "ng": 9,
+        "goals_for": 11,
         "goals_against": 26,
-        "goals_for_per_match": 0.7142857142857143,
-        "goals_against_per_match": 1.8571428571428572,
-        "gg_pct": 42.857142857142854,
+        "goals_for_per_match": 0.7333333333333333,
+        "goals_against_per_match": 1.7333333333333334,
+        "gg_pct": 40.0,
         "current_run": {
           "kind": "NG",
-          "length": 2
+          "length": 3
         },
         "last5": [
           "NG",
           "NG",
-          "GG",
-          "GG",
-          "NG"
-        ],
-        "no_score_streak": 2,
-        "no_concede_streak": 0
-      },
-      "home": {
-        "matches": 7,
-        "gg": 4,
-        "ng": 3,
-        "goals_for": 5,
-        "goals_against": 13,
-        "goals_for_per_match": 0.7142857142857143,
-        "goals_against_per_match": 1.8571428571428572,
-        "gg_pct": 57.142857142857146,
-        "current_run": {
-          "kind": "GG",
-          "length": 2
-        },
-        "last5": [
-          "GG",
-          "GG",
           "NG",
-          "NG",
+          "GG",
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 1
+      },
+      "home": {
+        "matches": 8,
+        "gg": 4,
+        "ng": 4,
+        "goals_for": 6,
+        "goals_against": 13,
+        "goals_for_per_match": 0.75,
+        "goals_against_per_match": 1.625,
+        "gg_pct": 50.0,
+        "current_run": {
+          "kind": "NG",
+          "length": 1
+        },
+        "last5": [
+          "NG",
+          "GG",
+          "GG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 1
       },
       "away": {
         "matches": 7,
@@ -1353,37 +1362,37 @@
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-06",
-        "opponent": "Milan",
-        "venue": "away",
-        "goals_for": 0,
-        "goals_against": 1
+        "date": "2026-12-13",
+        "opponent": "Fiorentina",
+        "venue": "home",
+        "goals_for": 1,
+        "goals_against": 0
       }
     },
     {
       "team": "Roma",
       "slug": "roma",
       "all": {
-        "matches": 14,
-        "gg": 6,
+        "matches": 15,
+        "gg": 7,
         "ng": 8,
-        "goals_for": 40,
-        "goals_against": 12,
-        "goals_for_per_match": 2.857142857142857,
-        "goals_against_per_match": 0.8571428571428571,
-        "gg_pct": 42.857142857142854,
+        "goals_for": 41,
+        "goals_against": 14,
+        "goals_for_per_match": 2.7333333333333334,
+        "goals_against_per_match": 0.9333333333333333,
+        "gg_pct": 46.666666666666664,
         "current_run": {
-          "kind": "NG",
-          "length": 2
+          "kind": "GG",
+          "length": 1
         },
         "last5": [
+          "GG",
           "NG",
           "NG",
           "GG",
-          "NG",
-          "GG"
+          "NG"
         ],
-        "no_score_streak": 1,
+        "no_score_streak": 0,
         "no_concede_streak": 0
       },
       "home": {
@@ -1410,48 +1419,14 @@
         "no_concede_streak": 2
       },
       "away": {
-        "matches": 7,
-        "gg": 3,
+        "matches": 8,
+        "gg": 4,
         "ng": 4,
-        "goals_for": 19,
-        "goals_against": 7,
-        "goals_for_per_match": 2.7142857142857144,
-        "goals_against_per_match": 1.0,
-        "gg_pct": 42.857142857142854,
-        "current_run": {
-          "kind": "NG",
-          "length": 1
-        },
-        "last5": [
-          "NG",
-          "GG",
-          "GG",
-          "GG",
-          "NG"
-        ],
-        "no_score_streak": 1,
-        "no_concede_streak": 0
-      },
-      "last_match": {
-        "date": "2026-12-04",
-        "opponent": "Bologna",
-        "venue": "away",
-        "goals_for": 0,
-        "goals_against": 1
-      }
-    },
-    {
-      "team": "Sassuolo",
-      "slug": "sassuolo",
-      "all": {
-        "matches": 14,
-        "gg": 10,
-        "ng": 4,
-        "goals_for": 17,
-        "goals_against": 33,
-        "goals_for_per_match": 1.2142857142857142,
-        "goals_against_per_match": 2.357142857142857,
-        "gg_pct": 71.42857142857143,
+        "goals_for": 20,
+        "goals_against": 9,
+        "goals_for_per_match": 2.5,
+        "goals_against_per_match": 1.125,
+        "gg_pct": 50.0,
         "current_run": {
           "kind": "GG",
           "length": 1
@@ -1459,12 +1434,46 @@
         "last5": [
           "GG",
           "NG",
-          "NG",
-          "NG",
+          "GG",
+          "GG",
           "GG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0
+      },
+      "last_match": {
+        "date": "2026-12-13",
+        "opponent": "Lazio",
+        "venue": "away",
+        "goals_for": 1,
+        "goals_against": 2
+      }
+    },
+    {
+      "team": "Sassuolo",
+      "slug": "sassuolo",
+      "all": {
+        "matches": 15,
+        "gg": 10,
+        "ng": 5,
+        "goals_for": 18,
+        "goals_against": 33,
+        "goals_for_per_match": 1.2,
+        "goals_against_per_match": 2.2,
+        "gg_pct": 66.66666666666667,
+        "current_run": {
+          "kind": "NG",
+          "length": 1
+        },
+        "last5": [
+          "NG",
+          "GG",
+          "NG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 1
       },
       "home": {
         "matches": 7,
@@ -1490,58 +1499,58 @@
         "no_concede_streak": 1
       },
       "away": {
-        "matches": 7,
+        "matches": 8,
         "gg": 5,
-        "ng": 2,
-        "goals_for": 7,
+        "ng": 3,
+        "goals_for": 8,
         "goals_against": 17,
         "goals_for_per_match": 1.0,
-        "goals_against_per_match": 2.4285714285714284,
-        "gg_pct": 71.42857142857143,
+        "goals_against_per_match": 2.125,
+        "gg_pct": 62.5,
         "current_run": {
-          "kind": "GG",
+          "kind": "NG",
           "length": 1
         },
         "last5": [
+          "NG",
           "GG",
           "NG",
           "NG",
-          "GG",
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 1
       },
       "last_match": {
-        "date": "2026-12-07",
-        "opponent": "Venezia",
+        "date": "2026-12-12",
+        "opponent": "Lecce",
         "venue": "away",
         "goals_for": 1,
-        "goals_against": 2
+        "goals_against": 0
       }
     },
     {
       "team": "Torino",
       "slug": "torino",
       "all": {
-        "matches": 14,
-        "gg": 10,
+        "matches": 15,
+        "gg": 11,
         "ng": 4,
-        "goals_for": 18,
-        "goals_against": 22,
-        "goals_for_per_match": 1.2857142857142858,
-        "goals_against_per_match": 1.5714285714285714,
-        "gg_pct": 71.42857142857143,
+        "goals_for": 21,
+        "goals_against": 25,
+        "goals_for_per_match": 1.4,
+        "goals_against_per_match": 1.6666666666666667,
+        "gg_pct": 73.33333333333333,
         "current_run": {
           "kind": "GG",
-          "length": 2
+          "length": 3
         },
         "last5": [
           "GG",
           "GG",
-          "NG",
           "GG",
-          "NG"
+          "NG",
+          "GG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0
@@ -1570,14 +1579,48 @@
         "no_concede_streak": 0
       },
       "away": {
-        "matches": 7,
-        "gg": 4,
+        "matches": 8,
+        "gg": 5,
         "ng": 3,
-        "goals_for": 9,
-        "goals_against": 9,
-        "goals_for_per_match": 1.2857142857142858,
-        "goals_against_per_match": 1.2857142857142858,
-        "gg_pct": 57.142857142857146,
+        "goals_for": 12,
+        "goals_against": 12,
+        "goals_for_per_match": 1.5,
+        "goals_against_per_match": 1.5,
+        "gg_pct": 62.5,
+        "current_run": {
+          "kind": "GG",
+          "length": 2
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "NG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "last_match": {
+        "date": "2026-12-13",
+        "opponent": "Inter",
+        "venue": "away",
+        "goals_for": 3,
+        "goals_against": 3
+      }
+    },
+    {
+      "team": "Udinese",
+      "slug": "udinese",
+      "all": {
+        "matches": 15,
+        "gg": 9,
+        "ng": 6,
+        "goals_for": 16,
+        "goals_against": 33,
+        "goals_for_per_match": 1.0666666666666667,
+        "goals_against_per_match": 2.2,
+        "gg_pct": 60.0,
         "current_run": {
           "kind": "GG",
           "length": 1
@@ -1586,68 +1629,34 @@
           "GG",
           "NG",
           "NG",
-          "NG",
+          "GG",
           "GG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0
       },
-      "last_match": {
-        "date": "2026-12-06",
-        "opponent": "Genoa",
-        "venue": "away",
-        "goals_for": 2,
-        "goals_against": 2
-      }
-    },
-    {
-      "team": "Udinese",
-      "slug": "udinese",
-      "all": {
-        "matches": 14,
-        "gg": 8,
-        "ng": 6,
-        "goals_for": 14,
-        "goals_against": 30,
-        "goals_for_per_match": 1.0,
-        "goals_against_per_match": 2.142857142857143,
-        "gg_pct": 57.142857142857146,
-        "current_run": {
-          "kind": "NG",
-          "length": 2
-        },
-        "last5": [
-          "NG",
-          "NG",
-          "GG",
-          "GG",
-          "GG"
-        ],
-        "no_score_streak": 1,
-        "no_concede_streak": 0
-      },
       "home": {
-        "matches": 7,
-        "gg": 3,
+        "matches": 8,
+        "gg": 4,
         "ng": 4,
-        "goals_for": 5,
-        "goals_against": 14,
-        "goals_for_per_match": 0.7142857142857143,
-        "goals_against_per_match": 2.0,
-        "gg_pct": 42.857142857142854,
+        "goals_for": 7,
+        "goals_against": 17,
+        "goals_for_per_match": 0.875,
+        "goals_against_per_match": 2.125,
+        "gg_pct": 50.0,
         "current_run": {
-          "kind": "NG",
+          "kind": "GG",
           "length": 1
         },
         "last5": [
-          "NG",
           "GG",
           "NG",
+          "GG",
           "NG",
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 1
+        "no_concede_streak": 0
       },
       "away": {
         "matches": 7,
@@ -1673,38 +1682,38 @@
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-06",
-        "opponent": "Juventus",
-        "venue": "away",
-        "goals_for": 0,
-        "goals_against": 4
+        "date": "2026-12-11",
+        "opponent": "Frosinone",
+        "venue": "home",
+        "goals_for": 2,
+        "goals_against": 3
       }
     },
     {
       "team": "Venezia",
       "slug": "venezia",
       "all": {
-        "matches": 14,
+        "matches": 15,
         "gg": 5,
-        "ng": 9,
+        "ng": 10,
         "goals_for": 10,
         "goals_against": 26,
-        "goals_for_per_match": 0.7142857142857143,
-        "goals_against_per_match": 1.8571428571428572,
-        "gg_pct": 35.714285714285715,
+        "goals_for_per_match": 0.6666666666666666,
+        "goals_against_per_match": 1.7333333333333334,
+        "gg_pct": 33.333333333333336,
         "current_run": {
-          "kind": "GG",
+          "kind": "NG",
           "length": 1
         },
         "last5": [
+          "NG",
           "GG",
           "NG",
           "NG",
-          "GG",
-          "NG"
+          "GG"
         ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_score_streak": 1,
+        "no_concede_streak": 1
       },
       "home": {
         "matches": 8,
@@ -1730,34 +1739,34 @@
         "no_concede_streak": 0
       },
       "away": {
-        "matches": 6,
+        "matches": 7,
         "gg": 2,
-        "ng": 4,
+        "ng": 5,
         "goals_for": 3,
         "goals_against": 14,
-        "goals_for_per_match": 0.5,
-        "goals_against_per_match": 2.3333333333333335,
-        "gg_pct": 33.333333333333336,
+        "goals_for_per_match": 0.42857142857142855,
+        "goals_against_per_match": 2.0,
+        "gg_pct": 28.571428571428573,
         "current_run": {
           "kind": "NG",
-          "length": 3
+          "length": 4
         },
         "last5": [
           "NG",
           "NG",
           "NG",
-          "GG",
+          "NG",
           "GG"
         ],
-        "no_score_streak": 3,
-        "no_concede_streak": 0
+        "no_score_streak": 4,
+        "no_concede_streak": 1
       },
       "last_match": {
-        "date": "2026-12-07",
-        "opponent": "Sassuolo",
-        "venue": "home",
-        "goals_for": 2,
-        "goals_against": 1
+        "date": "2026-12-12",
+        "opponent": "Cagliari",
+        "venue": "away",
+        "goals_for": 0,
+        "goals_against": 0
       }
     }
   ]

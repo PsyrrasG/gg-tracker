@@ -6,30 +6,31 @@
   },
   "season": "2026-27",
   "overview": {
-    "matches": 152,
-    "last_date": "2026-12-07",
-    "gg_pct": 58.55263157894737,
-    "goals_per_match": 3.0526315789473686,
-    "over25_pct": 58.55263157894737,
-    "home_win_pct": 41.44736842105263,
-    "draw_pct": 24.342105263157894,
-    "away_win_pct": 34.21052631578947,
+    "matches": 162,
+    "last_date": "2026-12-14",
+    "gg_pct": 58.02469135802469,
+    "goals_per_match": 3.0555555555555554,
+    "over25_pct": 57.407407407407405,
+    "home_win_pct": 40.74074074074074,
+    "draw_pct": 26.54320987654321,
+    "away_win_pct": 32.71604938271605,
     "gg_runs": {
       "kind": "GG",
       "longest": 8,
       "holders": [
         "Barcelona"
       ],
-      "average": 2.1707317073170733
+      "average": 2.2650602409638556
     },
     "ng_runs": {
       "kind": "NG",
       "longest": 5,
       "holders": [
         "Elche",
+        "Getafe",
         "Vallecano"
       ],
-      "average": 1.6153846153846154
+      "average": 1.6
     }
   },
   "gg_by_matchday": [
@@ -170,9 +171,18 @@
     },
     {
       "matchday": 16,
+      "matches": 10,
+      "gg": 8,
+      "gg_pct": 80.0,
+      "teams_done": 20,
+      "teams": 20,
+      "complete": true
+    },
+    {
+      "matchday": 17,
       "matches": 4,
-      "gg": 4,
-      "gg_pct": 100.0,
+      "gg": 1,
+      "gg_pct": 25.0,
       "teams_done": 4,
       "teams": 20,
       "complete": false
@@ -183,24 +193,24 @@
       "team": "Alaves",
       "slug": "alaves",
       "all": {
-        "matches": 15,
-        "gg": 10,
+        "matches": 16,
+        "gg": 11,
         "ng": 5,
-        "goals_for": 22,
-        "goals_against": 21,
-        "goals_for_per_match": 1.4666666666666666,
-        "goals_against_per_match": 1.4,
-        "gg_pct": 66.66666666666667,
+        "goals_for": 25,
+        "goals_against": 24,
+        "goals_for_per_match": 1.5625,
+        "goals_against_per_match": 1.5,
+        "gg_pct": 68.75,
         "current_run": {
           "kind": "GG",
-          "length": 3
+          "length": 4
         },
         "last5": [
           "GG",
           "GG",
           "GG",
-          "NG",
-          "GG"
+          "GG",
+          "NG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0
@@ -229,48 +239,14 @@
         "no_concede_streak": 0
       },
       "away": {
-        "matches": 7,
-        "gg": 5,
+        "matches": 8,
+        "gg": 6,
         "ng": 2,
-        "goals_for": 6,
-        "goals_against": 12,
-        "goals_for_per_match": 0.8571428571428571,
-        "goals_against_per_match": 1.7142857142857142,
-        "gg_pct": 71.42857142857143,
-        "current_run": {
-          "kind": "GG",
-          "length": 1
-        },
-        "last5": [
-          "GG",
-          "NG",
-          "GG",
-          "GG",
-          "NG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0
-      },
-      "last_match": {
-        "date": "2026-12-04",
-        "opponent": "Espanol",
-        "venue": "home",
-        "goals_for": 2,
-        "goals_against": 2
-      }
-    },
-    {
-      "team": "Ath Bilbao",
-      "slug": "ath-bilbao",
-      "all": {
-        "matches": 15,
-        "gg": 7,
-        "ng": 8,
-        "goals_for": 25,
-        "goals_against": 16,
-        "goals_for_per_match": 1.6666666666666667,
-        "goals_against_per_match": 1.0666666666666667,
-        "gg_pct": 46.666666666666664,
+        "goals_for": 9,
+        "goals_against": 15,
+        "goals_for_per_match": 1.125,
+        "goals_against_per_match": 1.875,
+        "gg_pct": 75.0,
         "current_run": {
           "kind": "GG",
           "length": 2
@@ -280,6 +256,40 @@
           "GG",
           "NG",
           "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "last_match": {
+        "date": "2026-12-12",
+        "opponent": "Levante",
+        "venue": "away",
+        "goals_for": 3,
+        "goals_against": 3
+      }
+    },
+    {
+      "team": "Ath Bilbao",
+      "slug": "ath-bilbao",
+      "all": {
+        "matches": 16,
+        "gg": 8,
+        "ng": 8,
+        "goals_for": 26,
+        "goals_against": 17,
+        "goals_for_per_match": 1.625,
+        "goals_against_per_match": 1.0625,
+        "gg_pct": 50.0,
+        "current_run": {
+          "kind": "GG",
+          "length": 3
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "GG",
+          "NG",
           "GG"
         ],
         "no_score_streak": 0,
@@ -309,32 +319,32 @@
         "no_concede_streak": 0
       },
       "away": {
-        "matches": 7,
-        "gg": 3,
+        "matches": 8,
+        "gg": 4,
         "ng": 4,
-        "goals_for": 13,
-        "goals_against": 9,
-        "goals_for_per_match": 1.8571428571428572,
-        "goals_against_per_match": 1.2857142857142858,
-        "gg_pct": 42.857142857142854,
+        "goals_for": 14,
+        "goals_against": 10,
+        "goals_for_per_match": 1.75,
+        "goals_against_per_match": 1.25,
+        "gg_pct": 50.0,
         "current_run": {
           "kind": "GG",
-          "length": 3
+          "length": 4
         },
         "last5": [
           "GG",
           "GG",
           "GG",
-          "NG",
+          "GG",
           "NG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-06",
-        "opponent": "Real Madrid",
-        "venue": "home",
+        "date": "2026-12-13",
+        "opponent": "La Coruna",
+        "venue": "away",
         "goals_for": 1,
         "goals_against": 1
       }
@@ -343,14 +353,37 @@
       "team": "Ath Madrid",
       "slug": "ath-madrid",
       "all": {
-        "matches": 16,
-        "gg": 8,
+        "matches": 17,
+        "gg": 9,
         "ng": 8,
-        "goals_for": 35,
-        "goals_against": 20,
-        "goals_for_per_match": 2.1875,
-        "goals_against_per_match": 1.25,
-        "gg_pct": 50.0,
+        "goals_for": 37,
+        "goals_against": 22,
+        "goals_for_per_match": 2.176470588235294,
+        "goals_against_per_match": 1.2941176470588236,
+        "gg_pct": 52.94117647058823,
+        "current_run": {
+          "kind": "GG",
+          "length": 4
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "GG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 8,
+        "gg": 5,
+        "ng": 3,
+        "goals_for": 19,
+        "goals_against": 13,
+        "goals_for_per_match": 2.375,
+        "goals_against_per_match": 1.625,
+        "gg_pct": 62.5,
         "current_run": {
           "kind": "GG",
           "length": 3
@@ -361,29 +394,6 @@
           "GG",
           "NG",
           "GG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0
-      },
-      "home": {
-        "matches": 7,
-        "gg": 4,
-        "ng": 3,
-        "goals_for": 17,
-        "goals_against": 11,
-        "goals_for_per_match": 2.4285714285714284,
-        "goals_against_per_match": 1.5714285714285714,
-        "gg_pct": 57.142857142857146,
-        "current_run": {
-          "kind": "GG",
-          "length": 2
-        },
-        "last5": [
-          "GG",
-          "GG",
-          "NG",
-          "GG",
-          "NG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0
@@ -412,38 +422,38 @@
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-06",
-        "opponent": "Betis",
+        "date": "2026-12-13",
+        "opponent": "Valencia",
         "venue": "home",
-        "goals_for": 5,
-        "goals_against": 6
+        "goals_for": 2,
+        "goals_against": 2
       }
     },
     {
       "team": "Barcelona",
       "slug": "barcelona",
       "all": {
-        "matches": 16,
+        "matches": 17,
         "gg": 12,
-        "ng": 4,
-        "goals_for": 62,
+        "ng": 5,
+        "goals_for": 68,
         "goals_against": 18,
-        "goals_for_per_match": 3.875,
-        "goals_against_per_match": 1.125,
-        "gg_pct": 75.0,
+        "goals_for_per_match": 4.0,
+        "goals_against_per_match": 1.0588235294117647,
+        "gg_pct": 70.58823529411765,
         "current_run": {
-          "kind": "GG",
-          "length": 8
+          "kind": "NG",
+          "length": 1
         },
         "last5": [
-          "GG",
+          "NG",
           "GG",
           "GG",
           "GG",
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 1
       },
       "home": {
         "matches": 9,
@@ -469,71 +479,14 @@
         "no_concede_streak": 0
       },
       "away": {
-        "matches": 7,
+        "matches": 8,
         "gg": 5,
-        "ng": 2,
-        "goals_for": 29,
+        "ng": 3,
+        "goals_for": 35,
         "goals_against": 7,
-        "goals_for_per_match": 4.142857142857143,
-        "goals_against_per_match": 1.0,
-        "gg_pct": 71.42857142857143,
-        "current_run": {
-          "kind": "GG",
-          "length": 5
-        },
-        "last5": [
-          "GG",
-          "GG",
-          "GG",
-          "GG",
-          "GG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0
-      },
-      "last_match": {
-        "date": "2026-12-05",
-        "opponent": "Celta",
-        "venue": "home",
-        "goals_for": 4,
-        "goals_against": 1
-      }
-    },
-    {
-      "team": "Betis",
-      "slug": "betis",
-      "all": {
-        "matches": 15,
-        "gg": 8,
-        "ng": 7,
-        "goals_for": 27,
-        "goals_against": 22,
-        "goals_for_per_match": 1.8,
-        "goals_against_per_match": 1.4666666666666666,
-        "gg_pct": 53.333333333333336,
-        "current_run": {
-          "kind": "GG",
-          "length": 1
-        },
-        "last5": [
-          "GG",
-          "NG",
-          "GG",
-          "NG",
-          "GG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0
-      },
-      "home": {
-        "matches": 7,
-        "gg": 3,
-        "ng": 4,
-        "goals_for": 12,
-        "goals_against": 9,
-        "goals_for_per_match": 1.7142857142857142,
-        "goals_against_per_match": 1.2857142857142858,
-        "gg_pct": 42.857142857142854,
+        "goals_for_per_match": 4.375,
+        "goals_against_per_match": 0.875,
+        "gg_pct": 62.5,
         "current_run": {
           "kind": "NG",
           "length": 1
@@ -543,9 +496,66 @@
           "GG",
           "GG",
           "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 1
+      },
+      "last_match": {
+        "date": "2026-12-12",
+        "opponent": "Malaga",
+        "venue": "away",
+        "goals_for": 6,
+        "goals_against": 0
+      }
+    },
+    {
+      "team": "Betis",
+      "slug": "betis",
+      "all": {
+        "matches": 16,
+        "gg": 9,
+        "ng": 7,
+        "goals_for": 28,
+        "goals_against": 23,
+        "goals_for_per_match": 1.75,
+        "goals_against_per_match": 1.4375,
+        "gg_pct": 56.25,
+        "current_run": {
+          "kind": "GG",
+          "length": 2
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "NG",
+          "GG",
           "NG"
         ],
-        "no_score_streak": 1,
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 8,
+        "gg": 4,
+        "ng": 4,
+        "goals_for": 13,
+        "goals_against": 10,
+        "goals_for_per_match": 1.625,
+        "goals_against_per_match": 1.25,
+        "gg_pct": 50.0,
+        "current_run": {
+          "kind": "GG",
+          "length": 1
+        },
+        "last5": [
+          "GG",
+          "NG",
+          "GG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
         "no_concede_streak": 0
       },
       "away": {
@@ -572,34 +582,34 @@
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-06",
-        "opponent": "Ath Madrid",
-        "venue": "away",
-        "goals_for": 6,
-        "goals_against": 5
+        "date": "2026-12-12",
+        "opponent": "Santander",
+        "venue": "home",
+        "goals_for": 1,
+        "goals_against": 1
       }
     },
     {
       "team": "Celta",
       "slug": "celta",
       "all": {
-        "matches": 15,
-        "gg": 7,
+        "matches": 16,
+        "gg": 8,
         "ng": 8,
-        "goals_for": 13,
-        "goals_against": 18,
-        "goals_for_per_match": 0.8666666666666667,
-        "goals_against_per_match": 1.2,
-        "gg_pct": 46.666666666666664,
+        "goals_for": 14,
+        "goals_against": 19,
+        "goals_for_per_match": 0.875,
+        "goals_against_per_match": 1.1875,
+        "gg_pct": 50.0,
         "current_run": {
           "kind": "GG",
-          "length": 3
+          "length": 4
         },
         "last5": [
           "GG",
           "GG",
           "GG",
-          "NG",
+          "GG",
           "NG"
         ],
         "no_score_streak": 0,
@@ -629,48 +639,71 @@
         "no_concede_streak": 0
       },
       "away": {
-        "matches": 7,
-        "gg": 3,
+        "matches": 8,
+        "gg": 4,
         "ng": 4,
-        "goals_for": 3,
-        "goals_against": 10,
-        "goals_for_per_match": 0.42857142857142855,
-        "goals_against_per_match": 1.4285714285714286,
-        "gg_pct": 42.857142857142854,
+        "goals_for": 4,
+        "goals_against": 11,
+        "goals_for_per_match": 0.5,
+        "goals_against_per_match": 1.375,
+        "gg_pct": 50.0,
         "current_run": {
           "kind": "GG",
-          "length": 2
+          "length": 3
         },
         "last5": [
           "GG",
           "GG",
+          "GG",
           "NG",
-          "NG",
-          "GG"
+          "NG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-05",
-        "opponent": "Barcelona",
+        "date": "2026-12-14",
+        "opponent": "Espanol",
         "venue": "away",
         "goals_for": 1,
-        "goals_against": 4
+        "goals_against": 1
       }
     },
     {
       "team": "Elche",
       "slug": "elche",
       "all": {
-        "matches": 15,
+        "matches": 16,
         "gg": 8,
-        "ng": 7,
+        "ng": 8,
         "goals_for": 17,
         "goals_against": 26,
-        "goals_for_per_match": 1.1333333333333333,
-        "goals_against_per_match": 1.7333333333333334,
-        "gg_pct": 53.333333333333336,
+        "goals_for_per_match": 1.0625,
+        "goals_against_per_match": 1.625,
+        "gg_pct": 50.0,
+        "current_run": {
+          "kind": "NG",
+          "length": 2
+        },
+        "last5": [
+          "NG",
+          "NG",
+          "GG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 2,
+        "no_concede_streak": 1
+      },
+      "home": {
+        "matches": 8,
+        "gg": 3,
+        "ng": 5,
+        "goals_for": 6,
+        "goals_against": 17,
+        "goals_for_per_match": 0.75,
+        "goals_against_per_match": 2.125,
+        "gg_pct": 37.5,
         "current_run": {
           "kind": "NG",
           "length": 1
@@ -678,35 +711,12 @@
         "last5": [
           "NG",
           "GG",
-          "GG",
+          "NG",
           "NG",
           "NG"
         ],
         "no_score_streak": 1,
-        "no_concede_streak": 0
-      },
-      "home": {
-        "matches": 7,
-        "gg": 3,
-        "ng": 4,
-        "goals_for": 6,
-        "goals_against": 17,
-        "goals_for_per_match": 0.8571428571428571,
-        "goals_against_per_match": 2.4285714285714284,
-        "gg_pct": 42.857142857142854,
-        "current_run": {
-          "kind": "GG",
-          "length": 1
-        },
-        "last5": [
-          "GG",
-          "NG",
-          "NG",
-          "NG",
-          "GG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 1
       },
       "away": {
         "matches": 8,
@@ -732,25 +742,48 @@
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-06",
-        "opponent": "Osasuna",
-        "venue": "away",
+        "date": "2026-12-11",
+        "opponent": "Sevilla",
+        "venue": "home",
         "goals_for": 0,
-        "goals_against": 2
+        "goals_against": 0
       }
     },
     {
       "team": "Espanol",
       "slug": "espanol",
       "all": {
-        "matches": 15,
-        "gg": 8,
+        "matches": 16,
+        "gg": 9,
         "ng": 7,
-        "goals_for": 16,
-        "goals_against": 16,
-        "goals_for_per_match": 1.0666666666666667,
-        "goals_against_per_match": 1.0666666666666667,
-        "gg_pct": 53.333333333333336,
+        "goals_for": 17,
+        "goals_against": 17,
+        "goals_for_per_match": 1.0625,
+        "goals_against_per_match": 1.0625,
+        "gg_pct": 56.25,
+        "current_run": {
+          "kind": "GG",
+          "length": 2
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "NG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 8,
+        "gg": 4,
+        "ng": 4,
+        "goals_for": 7,
+        "goals_against": 8,
+        "goals_for_per_match": 0.875,
+        "goals_against_per_match": 1.0,
+        "gg_pct": 50.0,
         "current_run": {
           "kind": "GG",
           "length": 1
@@ -760,33 +793,10 @@
           "NG",
           "NG",
           "NG",
-          "NG"
+          "GG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0
-      },
-      "home": {
-        "matches": 7,
-        "gg": 3,
-        "ng": 4,
-        "goals_for": 6,
-        "goals_against": 7,
-        "goals_for_per_match": 0.8571428571428571,
-        "goals_against_per_match": 1.0,
-        "gg_pct": 42.857142857142854,
-        "current_run": {
-          "kind": "NG",
-          "length": 3
-        },
-        "last5": [
-          "NG",
-          "NG",
-          "NG",
-          "GG",
-          "GG"
-        ],
-        "no_score_streak": 3,
-        "no_concede_streak": 2
       },
       "away": {
         "matches": 8,
@@ -812,37 +822,37 @@
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-04",
-        "opponent": "Alaves",
-        "venue": "away",
-        "goals_for": 2,
-        "goals_against": 2
+        "date": "2026-12-14",
+        "opponent": "Celta",
+        "venue": "home",
+        "goals_for": 1,
+        "goals_against": 1
       }
     },
     {
       "team": "Getafe",
       "slug": "getafe",
       "all": {
-        "matches": 15,
+        "matches": 16,
         "gg": 4,
-        "ng": 11,
+        "ng": 12,
         "goals_for": 8,
-        "goals_against": 24,
-        "goals_for_per_match": 0.5333333333333333,
-        "goals_against_per_match": 1.6,
-        "gg_pct": 26.666666666666668,
+        "goals_against": 26,
+        "goals_for_per_match": 0.5,
+        "goals_against_per_match": 1.625,
+        "gg_pct": 25.0,
         "current_run": {
           "kind": "NG",
-          "length": 4
+          "length": 5
         },
         "last5": [
           "NG",
           "NG",
           "NG",
           "NG",
-          "GG"
+          "NG"
         ],
-        "no_score_streak": 4,
+        "no_score_streak": 5,
         "no_concede_streak": 0
       },
       "home": {
@@ -869,17 +879,17 @@
         "no_concede_streak": 0
       },
       "away": {
-        "matches": 7,
+        "matches": 8,
         "gg": 0,
-        "ng": 7,
+        "ng": 8,
         "goals_for": 0,
-        "goals_against": 14,
+        "goals_against": 16,
         "goals_for_per_match": 0.0,
         "goals_against_per_match": 2.0,
         "gg_pct": 0.0,
         "current_run": {
           "kind": "NG",
-          "length": 7
+          "length": 8
         },
         "last5": [
           "NG",
@@ -888,52 +898,29 @@
           "NG",
           "NG"
         ],
-        "no_score_streak": 7,
-        "no_concede_streak": 1
+        "no_score_streak": 8,
+        "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-06",
-        "opponent": "Valencia",
-        "venue": "home",
+        "date": "2026-12-13",
+        "opponent": "Sociedad",
+        "venue": "away",
         "goals_for": 0,
-        "goals_against": 3
+        "goals_against": 2
       }
     },
     {
       "team": "La Coruna",
       "slug": "la-coruna",
       "all": {
-        "matches": 15,
-        "gg": 12,
+        "matches": 16,
+        "gg": 13,
         "ng": 3,
-        "goals_for": 19,
-        "goals_against": 23,
-        "goals_for_per_match": 1.2666666666666666,
-        "goals_against_per_match": 1.5333333333333334,
-        "gg_pct": 80.0,
-        "current_run": {
-          "kind": "GG",
-          "length": 3
-        },
-        "last5": [
-          "GG",
-          "GG",
-          "GG",
-          "NG",
-          "GG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0
-      },
-      "home": {
-        "matches": 7,
-        "gg": 6,
-        "ng": 1,
-        "goals_for": 9,
-        "goals_against": 11,
-        "goals_for_per_match": 1.2857142857142858,
-        "goals_against_per_match": 1.5714285714285714,
-        "gg_pct": 85.71428571428571,
+        "goals_for": 20,
+        "goals_against": 24,
+        "goals_for_per_match": 1.25,
+        "goals_against_per_match": 1.5,
+        "gg_pct": 81.25,
         "current_run": {
           "kind": "GG",
           "length": 4
@@ -944,6 +931,29 @@
           "GG",
           "GG",
           "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 8,
+        "gg": 7,
+        "ng": 1,
+        "goals_for": 10,
+        "goals_against": 12,
+        "goals_for_per_match": 1.25,
+        "goals_against_per_match": 1.5,
+        "gg_pct": 87.5,
+        "current_run": {
+          "kind": "GG",
+          "length": 5
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "GG",
+          "GG",
+          "GG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0
@@ -972,10 +982,10 @@
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-05",
-        "opponent": "Santander",
-        "venue": "away",
-        "goals_for": 2,
+        "date": "2026-12-13",
+        "opponent": "Ath Bilbao",
+        "venue": "home",
+        "goals_for": 1,
         "goals_against": 1
       }
     },
@@ -983,14 +993,37 @@
       "team": "Levante",
       "slug": "levante",
       "all": {
-        "matches": 15,
-        "gg": 10,
+        "matches": 16,
+        "gg": 11,
         "ng": 5,
-        "goals_for": 19,
-        "goals_against": 27,
-        "goals_for_per_match": 1.2666666666666666,
-        "goals_against_per_match": 1.8,
-        "gg_pct": 66.66666666666667,
+        "goals_for": 22,
+        "goals_against": 30,
+        "goals_for_per_match": 1.375,
+        "goals_against_per_match": 1.875,
+        "gg_pct": 68.75,
+        "current_run": {
+          "kind": "GG",
+          "length": 4
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "GG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "home": {
+        "matches": 8,
+        "gg": 7,
+        "ng": 1,
+        "goals_for": 18,
+        "goals_against": 19,
+        "goals_for_per_match": 2.25,
+        "goals_against_per_match": 2.375,
+        "gg_pct": 87.5,
         "current_run": {
           "kind": "GG",
           "length": 3
@@ -1000,29 +1033,6 @@
           "GG",
           "GG",
           "NG",
-          "NG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0
-      },
-      "home": {
-        "matches": 7,
-        "gg": 6,
-        "ng": 1,
-        "goals_for": 15,
-        "goals_against": 16,
-        "goals_for_per_match": 2.142857142857143,
-        "goals_against_per_match": 2.2857142857142856,
-        "gg_pct": 85.71428571428571,
-        "current_run": {
-          "kind": "GG",
-          "length": 2
-        },
-        "last5": [
-          "GG",
-          "GG",
-          "NG",
-          "GG",
           "GG"
         ],
         "no_score_streak": 0,
@@ -1052,60 +1062,60 @@
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-05",
-        "opponent": "Vallecano",
-        "venue": "away",
-        "goals_for": 1,
-        "goals_against": 2
+        "date": "2026-12-12",
+        "opponent": "Alaves",
+        "venue": "home",
+        "goals_for": 3,
+        "goals_against": 3
       }
     },
     {
       "team": "Malaga",
       "slug": "malaga",
       "all": {
-        "matches": 15,
+        "matches": 16,
         "gg": 10,
-        "ng": 5,
+        "ng": 6,
         "goals_for": 13,
-        "goals_against": 34,
-        "goals_for_per_match": 0.8666666666666667,
-        "goals_against_per_match": 2.2666666666666666,
-        "gg_pct": 66.66666666666667,
+        "goals_against": 40,
+        "goals_for_per_match": 0.8125,
+        "goals_against_per_match": 2.5,
+        "gg_pct": 62.5,
         "current_run": {
-          "kind": "GG",
-          "length": 2
+          "kind": "NG",
+          "length": 1
         },
         "last5": [
+          "NG",
           "GG",
           "GG",
           "NG",
-          "GG",
           "GG"
         ],
-        "no_score_streak": 0,
+        "no_score_streak": 1,
         "no_concede_streak": 0
       },
       "home": {
-        "matches": 7,
+        "matches": 8,
         "gg": 6,
-        "ng": 1,
+        "ng": 2,
         "goals_for": 9,
-        "goals_against": 16,
-        "goals_for_per_match": 1.2857142857142858,
-        "goals_against_per_match": 2.2857142857142856,
-        "gg_pct": 85.71428571428571,
+        "goals_against": 22,
+        "goals_for_per_match": 1.125,
+        "goals_against_per_match": 2.75,
+        "gg_pct": 75.0,
         "current_run": {
-          "kind": "GG",
-          "length": 5
+          "kind": "NG",
+          "length": 1
         },
         "last5": [
-          "GG",
+          "NG",
           "GG",
           "GG",
           "GG",
           "GG"
         ],
-        "no_score_streak": 0,
+        "no_score_streak": 1,
         "no_concede_streak": 0
       },
       "away": {
@@ -1132,10 +1142,10 @@
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-07",
-        "opponent": "Sevilla",
-        "venue": "away",
-        "goals_for": 1,
+        "date": "2026-12-12",
+        "opponent": "Barcelona",
+        "venue": "home",
+        "goals_for": 0,
         "goals_against": 6
       }
     },
@@ -1143,27 +1153,27 @@
       "team": "Osasuna",
       "slug": "osasuna",
       "all": {
-        "matches": 15,
+        "matches": 16,
         "gg": 7,
-        "ng": 8,
+        "ng": 9,
         "goals_for": 16,
-        "goals_against": 24,
-        "goals_for_per_match": 1.0666666666666667,
-        "goals_against_per_match": 1.6,
-        "gg_pct": 46.666666666666664,
+        "goals_against": 29,
+        "goals_for_per_match": 1.0,
+        "goals_against_per_match": 1.8125,
+        "gg_pct": 43.75,
         "current_run": {
           "kind": "NG",
-          "length": 1
+          "length": 2
         },
         "last5": [
           "NG",
-          "GG",
           "NG",
           "GG",
+          "NG",
           "GG"
         ],
-        "no_score_streak": 0,
-        "no_concede_streak": 1
+        "no_score_streak": 1,
+        "no_concede_streak": 0
       },
       "home": {
         "matches": 8,
@@ -1189,84 +1199,84 @@
         "no_concede_streak": 2
       },
       "away": {
-        "matches": 7,
+        "matches": 8,
         "gg": 5,
-        "ng": 2,
+        "ng": 3,
         "goals_for": 8,
-        "goals_against": 20,
-        "goals_for_per_match": 1.1428571428571428,
-        "goals_against_per_match": 2.857142857142857,
-        "gg_pct": 71.42857142857143,
+        "goals_against": 25,
+        "goals_for_per_match": 1.0,
+        "goals_against_per_match": 3.125,
+        "gg_pct": 62.5,
         "current_run": {
-          "kind": "GG",
-          "length": 2
+          "kind": "NG",
+          "length": 1
         },
         "last5": [
+          "NG",
           "GG",
           "GG",
           "NG",
-          "GG",
-          "NG"
+          "GG"
         ],
-        "no_score_streak": 0,
+        "no_score_streak": 1,
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-06",
-        "opponent": "Elche",
-        "venue": "home",
-        "goals_for": 2,
-        "goals_against": 0
+        "date": "2026-12-13",
+        "opponent": "Real Madrid",
+        "venue": "away",
+        "goals_for": 0,
+        "goals_against": 5
       }
     },
     {
       "team": "Real Madrid",
       "slug": "real-madrid",
       "all": {
-        "matches": 16,
+        "matches": 17,
         "gg": 10,
-        "ng": 6,
-        "goals_for": 39,
+        "ng": 7,
+        "goals_for": 44,
         "goals_against": 14,
-        "goals_for_per_match": 2.4375,
-        "goals_against_per_match": 0.875,
-        "gg_pct": 62.5,
+        "goals_for_per_match": 2.588235294117647,
+        "goals_against_per_match": 0.8235294117647058,
+        "gg_pct": 58.8235294117647,
         "current_run": {
-          "kind": "GG",
+          "kind": "NG",
           "length": 1
         },
         "last5": [
+          "NG",
           "GG",
           "NG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 1
+      },
+      "home": {
+        "matches": 8,
+        "gg": 5,
+        "ng": 3,
+        "goals_for": 25,
+        "goals_against": 6,
+        "goals_for_per_match": 3.125,
+        "goals_against_per_match": 0.75,
+        "gg_pct": 62.5,
+        "current_run": {
+          "kind": "NG",
+          "length": 1
+        },
+        "last5": [
+          "NG",
+          "GG",
           "GG",
           "GG",
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
-      },
-      "home": {
-        "matches": 7,
-        "gg": 5,
-        "ng": 2,
-        "goals_for": 20,
-        "goals_against": 6,
-        "goals_for_per_match": 2.857142857142857,
-        "goals_against_per_match": 0.8571428571428571,
-        "gg_pct": 71.42857142857143,
-        "current_run": {
-          "kind": "GG",
-          "length": 3
-        },
-        "last5": [
-          "GG",
-          "GG",
-          "GG",
-          "NG",
-          "GG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 1
       },
       "away": {
         "matches": 9,
@@ -1292,35 +1302,35 @@
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-06",
-        "opponent": "Ath Bilbao",
-        "venue": "away",
-        "goals_for": 1,
-        "goals_against": 1
+        "date": "2026-12-13",
+        "opponent": "Osasuna",
+        "venue": "home",
+        "goals_for": 5,
+        "goals_against": 0
       }
     },
     {
       "team": "Santander",
       "slug": "santander",
       "all": {
-        "matches": 15,
-        "gg": 11,
+        "matches": 16,
+        "gg": 12,
         "ng": 4,
-        "goals_for": 24,
-        "goals_against": 35,
-        "goals_for_per_match": 1.6,
-        "goals_against_per_match": 2.3333333333333335,
-        "gg_pct": 73.33333333333333,
+        "goals_for": 25,
+        "goals_against": 36,
+        "goals_for_per_match": 1.5625,
+        "goals_against_per_match": 2.25,
+        "gg_pct": 75.0,
         "current_run": {
           "kind": "GG",
-          "length": 4
+          "length": 5
         },
         "last5": [
           "GG",
           "GG",
           "GG",
           "GG",
-          "NG"
+          "GG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0
@@ -1349,48 +1359,14 @@
         "no_concede_streak": 0
       },
       "away": {
-        "matches": 7,
-        "gg": 4,
+        "matches": 8,
+        "gg": 5,
         "ng": 3,
-        "goals_for": 9,
-        "goals_against": 20,
-        "goals_for_per_match": 1.2857142857142858,
-        "goals_against_per_match": 2.857142857142857,
-        "gg_pct": 57.142857142857146,
-        "current_run": {
-          "kind": "GG",
-          "length": 2
-        },
-        "last5": [
-          "GG",
-          "GG",
-          "NG",
-          "NG",
-          "GG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0
-      },
-      "last_match": {
-        "date": "2026-12-05",
-        "opponent": "La Coruna",
-        "venue": "home",
-        "goals_for": 1,
-        "goals_against": 2
-      }
-    },
-    {
-      "team": "Sevilla",
-      "slug": "sevilla",
-      "all": {
-        "matches": 15,
-        "gg": 11,
-        "ng": 4,
-        "goals_for": 28,
-        "goals_against": 23,
-        "goals_for_per_match": 1.8666666666666667,
-        "goals_against_per_match": 1.5333333333333334,
-        "gg_pct": 73.33333333333333,
+        "goals_for": 10,
+        "goals_against": 21,
+        "goals_for_per_match": 1.25,
+        "goals_against_per_match": 2.625,
+        "gg_pct": 62.5,
         "current_run": {
           "kind": "GG",
           "length": 3
@@ -1400,10 +1376,44 @@
           "GG",
           "GG",
           "NG",
-          "GG"
+          "NG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0
+      },
+      "last_match": {
+        "date": "2026-12-12",
+        "opponent": "Betis",
+        "venue": "away",
+        "goals_for": 1,
+        "goals_against": 1
+      }
+    },
+    {
+      "team": "Sevilla",
+      "slug": "sevilla",
+      "all": {
+        "matches": 16,
+        "gg": 11,
+        "ng": 5,
+        "goals_for": 28,
+        "goals_against": 23,
+        "goals_for_per_match": 1.75,
+        "goals_against_per_match": 1.4375,
+        "gg_pct": 68.75,
+        "current_run": {
+          "kind": "NG",
+          "length": 1
+        },
+        "last5": [
+          "NG",
+          "GG",
+          "GG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 1,
+        "no_concede_streak": 1
       },
       "home": {
         "matches": 8,
@@ -1429,71 +1439,48 @@
         "no_concede_streak": 0
       },
       "away": {
-        "matches": 7,
+        "matches": 8,
         "gg": 6,
-        "ng": 1,
+        "ng": 2,
         "goals_for": 14,
         "goals_against": 14,
-        "goals_for_per_match": 2.0,
-        "goals_against_per_match": 2.0,
-        "gg_pct": 85.71428571428571,
+        "goals_for_per_match": 1.75,
+        "goals_against_per_match": 1.75,
+        "gg_pct": 75.0,
         "current_run": {
-          "kind": "GG",
-          "length": 4
+          "kind": "NG",
+          "length": 1
         },
         "last5": [
+          "NG",
           "GG",
           "GG",
           "GG",
-          "GG",
-          "NG"
+          "GG"
         ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_score_streak": 1,
+        "no_concede_streak": 1
       },
       "last_match": {
-        "date": "2026-12-07",
-        "opponent": "Malaga",
-        "venue": "home",
-        "goals_for": 6,
-        "goals_against": 1
+        "date": "2026-12-11",
+        "opponent": "Elche",
+        "venue": "away",
+        "goals_for": 0,
+        "goals_against": 0
       }
     },
     {
       "team": "Sociedad",
       "slug": "sociedad",
       "all": {
-        "matches": 16,
+        "matches": 17,
         "gg": 11,
-        "ng": 5,
-        "goals_for": 26,
+        "ng": 6,
+        "goals_for": 28,
         "goals_against": 34,
-        "goals_for_per_match": 1.625,
-        "goals_against_per_match": 2.125,
-        "gg_pct": 68.75,
-        "current_run": {
-          "kind": "GG",
-          "length": 1
-        },
-        "last5": [
-          "GG",
-          "NG",
-          "GG",
-          "GG",
-          "NG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0
-      },
-      "home": {
-        "matches": 8,
-        "gg": 4,
-        "ng": 4,
-        "goals_for": 10,
-        "goals_against": 15,
-        "goals_for_per_match": 1.25,
-        "goals_against_per_match": 1.875,
-        "gg_pct": 50.0,
+        "goals_for_per_match": 1.6470588235294117,
+        "goals_against_per_match": 2.0,
+        "gg_pct": 64.70588235294117,
         "current_run": {
           "kind": "NG",
           "length": 1
@@ -1505,8 +1492,31 @@
           "GG",
           "GG"
         ],
-        "no_score_streak": 1,
-        "no_concede_streak": 0
+        "no_score_streak": 0,
+        "no_concede_streak": 1
+      },
+      "home": {
+        "matches": 9,
+        "gg": 4,
+        "ng": 5,
+        "goals_for": 12,
+        "goals_against": 15,
+        "goals_for_per_match": 1.3333333333333333,
+        "goals_against_per_match": 1.6666666666666667,
+        "gg_pct": 44.44444444444444,
+        "current_run": {
+          "kind": "NG",
+          "length": 2
+        },
+        "last5": [
+          "NG",
+          "NG",
+          "GG",
+          "NG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 1
       },
       "away": {
         "matches": 8,
@@ -1532,38 +1542,38 @@
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-05",
-        "opponent": "Villarreal",
-        "venue": "away",
-        "goals_for": 1,
-        "goals_against": 3
+        "date": "2026-12-13",
+        "opponent": "Getafe",
+        "venue": "home",
+        "goals_for": 2,
+        "goals_against": 0
       }
     },
     {
       "team": "Valencia",
       "slug": "valencia",
       "all": {
-        "matches": 15,
-        "gg": 5,
+        "matches": 16,
+        "gg": 6,
         "ng": 10,
-        "goals_for": 13,
-        "goals_against": 21,
-        "goals_for_per_match": 0.8666666666666667,
-        "goals_against_per_match": 1.4,
-        "gg_pct": 33.333333333333336,
+        "goals_for": 15,
+        "goals_against": 23,
+        "goals_for_per_match": 0.9375,
+        "goals_against_per_match": 1.4375,
+        "gg_pct": 37.5,
         "current_run": {
-          "kind": "NG",
+          "kind": "GG",
           "length": 1
         },
         "last5": [
-          "NG",
           "GG",
           "NG",
+          "GG",
           "NG",
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 1
+        "no_concede_streak": 0
       },
       "home": {
         "matches": 8,
@@ -1589,48 +1599,14 @@
         "no_concede_streak": 0
       },
       "away": {
-        "matches": 7,
-        "gg": 2,
+        "matches": 8,
+        "gg": 3,
         "ng": 5,
-        "goals_for": 9,
-        "goals_against": 6,
-        "goals_for_per_match": 1.2857142857142858,
-        "goals_against_per_match": 0.8571428571428571,
-        "gg_pct": 28.571428571428573,
-        "current_run": {
-          "kind": "NG",
-          "length": 3
-        },
-        "last5": [
-          "NG",
-          "NG",
-          "NG",
-          "GG",
-          "NG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 3
-      },
-      "last_match": {
-        "date": "2026-12-06",
-        "opponent": "Getafe",
-        "venue": "away",
-        "goals_for": 3,
-        "goals_against": 0
-      }
-    },
-    {
-      "team": "Vallecano",
-      "slug": "vallecano",
-      "all": {
-        "matches": 15,
-        "gg": 9,
-        "ng": 6,
-        "goals_for": 18,
-        "goals_against": 28,
-        "goals_for_per_match": 1.2,
-        "goals_against_per_match": 1.8666666666666667,
-        "gg_pct": 60.0,
+        "goals_for": 11,
+        "goals_against": 8,
+        "goals_for_per_match": 1.375,
+        "goals_against_per_match": 1.0,
+        "gg_pct": 37.5,
         "current_run": {
           "kind": "GG",
           "length": 1
@@ -1640,9 +1616,43 @@
           "NG",
           "NG",
           "NG",
-          "NG"
+          "GG"
         ],
         "no_score_streak": 0,
+        "no_concede_streak": 0
+      },
+      "last_match": {
+        "date": "2026-12-13",
+        "opponent": "Ath Madrid",
+        "venue": "away",
+        "goals_for": 2,
+        "goals_against": 2
+      }
+    },
+    {
+      "team": "Vallecano",
+      "slug": "vallecano",
+      "all": {
+        "matches": 16,
+        "gg": 9,
+        "ng": 7,
+        "goals_for": 18,
+        "goals_against": 30,
+        "goals_for_per_match": 1.125,
+        "goals_against_per_match": 1.875,
+        "gg_pct": 56.25,
+        "current_run": {
+          "kind": "NG",
+          "length": 1
+        },
+        "last5": [
+          "NG",
+          "GG",
+          "NG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 1,
         "no_concede_streak": 0
       },
       "home": {
@@ -1669,84 +1679,84 @@
         "no_concede_streak": 0
       },
       "away": {
-        "matches": 7,
+        "matches": 8,
         "gg": 5,
-        "ng": 2,
+        "ng": 3,
         "goals_for": 7,
-        "goals_against": 14,
-        "goals_for_per_match": 1.0,
+        "goals_against": 16,
+        "goals_for_per_match": 0.875,
         "goals_against_per_match": 2.0,
-        "gg_pct": 71.42857142857143,
+        "gg_pct": 62.5,
         "current_run": {
           "kind": "NG",
-          "length": 2
+          "length": 3
         },
         "last5": [
           "NG",
           "NG",
-          "GG",
+          "NG",
           "GG",
           "GG"
         ],
-        "no_score_streak": 0,
-        "no_concede_streak": 1
+        "no_score_streak": 1,
+        "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-05",
-        "opponent": "Levante",
-        "venue": "home",
-        "goals_for": 2,
-        "goals_against": 1
+        "date": "2026-12-12",
+        "opponent": "Villarreal",
+        "venue": "away",
+        "goals_for": 0,
+        "goals_against": 2
       }
     },
     {
       "team": "Villarreal",
       "slug": "villarreal",
       "all": {
-        "matches": 15,
+        "matches": 16,
         "gg": 10,
-        "ng": 5,
-        "goals_for": 24,
+        "ng": 6,
+        "goals_for": 26,
         "goals_against": 20,
-        "goals_for_per_match": 1.6,
-        "goals_against_per_match": 1.3333333333333333,
-        "gg_pct": 66.66666666666667,
+        "goals_for_per_match": 1.625,
+        "goals_against_per_match": 1.25,
+        "gg_pct": 62.5,
         "current_run": {
-          "kind": "GG",
-          "length": 3
+          "kind": "NG",
+          "length": 1
         },
         "last5": [
+          "NG",
           "GG",
           "GG",
           "GG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 1
+      },
+      "home": {
+        "matches": 8,
+        "gg": 4,
+        "ng": 4,
+        "goals_for": 13,
+        "goals_against": 8,
+        "goals_for_per_match": 1.625,
+        "goals_against_per_match": 1.0,
+        "gg_pct": 50.0,
+        "current_run": {
+          "kind": "NG",
+          "length": 1
+        },
+        "last5": [
+          "NG",
+          "GG",
+          "NG",
           "NG",
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
-      },
-      "home": {
-        "matches": 7,
-        "gg": 4,
-        "ng": 3,
-        "goals_for": 11,
-        "goals_against": 8,
-        "goals_for_per_match": 1.5714285714285714,
-        "goals_against_per_match": 1.1428571428571428,
-        "gg_pct": 57.142857142857146,
-        "current_run": {
-          "kind": "GG",
-          "length": 1
-        },
-        "last5": [
-          "GG",
-          "NG",
-          "NG",
-          "NG",
-          "GG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 1
       },
       "away": {
         "matches": 8,
@@ -1772,11 +1782,11 @@
         "no_concede_streak": 0
       },
       "last_match": {
-        "date": "2026-12-05",
-        "opponent": "Sociedad",
+        "date": "2026-12-12",
+        "opponent": "Vallecano",
         "venue": "home",
-        "goals_for": 3,
-        "goals_against": 1
+        "goals_for": 2,
+        "goals_against": 0
       }
     }
   ]
