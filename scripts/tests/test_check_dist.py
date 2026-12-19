@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import io
 import tarfile
 import zipfile
@@ -187,6 +188,26 @@ def test_the_wheel_ships_only_the_package(tmp_path: Path, root: Path, extra: str
     make_wheel(d, extra=(extra,))
     make_sdist(d)
     assert extra in problems(d, root)
+
+
+def test_listed_package_data_may_ship_and_nothing_else(tmp_path: Path, root: Path) -> None:
+    with_config = dataclasses.replace(MCP, package_data=("gg_tracker_mcp/config.json",))
+    d = tmp_path / "dist"
+    make_wheel(d, extra=("gg_tracker_mcp/config.json",))
+    make_sdist(d, extra=("src/gg_tracker_mcp/config.json",))
+    assert check(d, with_config, None, root) == "0.1.0"
+    make_wheel(d, extra=("gg_tracker_mcp/config.json", "gg_tracker_mcp/other.json"))
+    with pytest.raises(DistError) as info:
+        check(d, with_config, None, root)
+    assert "should not ship gg_tracker_mcp/other.json" in str(info.value)
+    assert "config.json" not in str(info.value)
+
+
+def test_stats_package_data_lists_exactly_its_json_files() -> None:
+    src = ROOT / STATS.project_dir / "src"
+    on_disk = sorted(p.relative_to(src).as_posix() for p in src.rglob("*.json"))
+    assert sorted(STATS.package_data) == on_disk
+    assert MCP.package_data == ()
 
 
 def test_the_wheel_needs_py_typed_and_the_license(tmp_path: Path, root: Path) -> None:

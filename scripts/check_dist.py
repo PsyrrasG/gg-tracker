@@ -8,7 +8,8 @@
 - **Versions:** the name and version match the package's pyproject.toml, and the tag, when
   given (`gg-tracker-mcp-v0.1.0` must hold version 0.1.0).
 - **Contents:** the wheel holds only the package's module and its dist-info, with
-  `py.typed` and the license. Neither file carries tests, caches or data files.
+  `py.typed` and the license. Neither file carries tests, caches or data files, except
+  the config files a package lists by exact path in `package_data` (ADR-0015).
 - **Metadata:** Requires-Python, License-Expression, the three project URLs and a
   Markdown README that credits football-data.co.uk, carries the responsible-gambling link
   and has no relative links (they break on PyPI). Required dependencies are present, such
@@ -54,12 +55,24 @@ class Package:
     module: str
     requires: tuple[str, ...] = ()  # Requires-Dist lines that must be present exactly
     needs: tuple[str, str, str] | None = None  # (dependency, min, max) released first
+    # Data files the code reads at runtime, by exact path inside the wheel. Anything else
+    # with a forbidden suffix (.json, .csv, ...) still fails the check.
+    package_data: tuple[str, ...] = ()
 
 
 PACKAGES: Final = {
     p.name: p
     for p in (
-        Package("gg-tracker-stats", "stats", "packages/gg-tracker-stats", "gg_tracker_stats"),
+        Package(
+            "gg-tracker-stats",
+            "stats",
+            "packages/gg-tracker-stats",
+            "gg_tracker_stats",
+            package_data=(
+                "gg_tracker_stats/fixtures/competitions.json",
+                "gg_tracker_stats/fixtures/team_maps/football-data.org.json",
+            ),
+        ),
         Package(
             "gg-tracker-mcp",
             "mcp",
@@ -108,7 +121,9 @@ def tag_version(tag: str, package: Package) -> str:
     return name.removeprefix(prefix)
 
 
-def _bad_path(path: str) -> bool:
+def _bad_path(path: str, allowed: frozenset[str] = frozenset()) -> bool:
+    if path in allowed:
+        return False
     parts = PurePosixPath(path).parts
     return any(p in FORBIDDEN_PARTS or p.startswith("test_") for p in parts) or path.endswith(
         FORBIDDEN_SUFFIXES
@@ -119,7 +134,8 @@ def wheel_problems(names: Sequence[str], package: Package, version: str) -> list
     dist_info = f"{normalise(package.name)}-{version}.dist-info"
     allowed_tops = {package.module, dist_info}
     problems = [f"wheel: unexpected file {n}" for n in names if n.split("/")[0] not in allowed_tops]
-    problems += [f"wheel: should not ship {n}" for n in names if _bad_path(n)]
+    allowed = frozenset(package.package_data)
+    problems += [f"wheel: should not ship {n}" for n in names if _bad_path(n, allowed)]
     for required in (
         f"{package.module}/__init__.py",
         f"{package.module}/py.typed",
@@ -135,7 +151,8 @@ def wheel_problems(names: Sequence[str], package: Package, version: str) -> list
 def sdist_problems(names: Sequence[str], package: Package, version: str) -> list[str]:
     top = f"{normalise(package.name)}-{version}"
     problems = [f"sdist: outside {top}/: {n}" for n in names if n.split("/")[0] != top]
-    problems += [f"sdist: should not ship {n}" for n in names if _bad_path(n)]
+    allowed = frozenset(f"{top}/src/{p}" for p in package.package_data)
+    problems += [f"sdist: should not ship {n}" for n in names if _bad_path(n, allowed)]
     for n in names:
         rest = n.split("/", 1)[1] if "/" in n else ""
         if rest and "/" not in rest and rest not in SDIST_EXTRA | {"README.md", "LICENSE"}:
