@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 
 /** The site name, last in every document title. */
 export const SITE_NAME = "gg-tracker";
@@ -34,7 +34,8 @@ export function setMetaDescription(content: string, doc: Document = document): v
  */
 export function PageTitle({ parts, description }: { parts: string[]; description?: string }) {
   const content = description ?? DEFAULT_DESCRIPTION;
-  useEffect(() => {
+  // Layout effect: the tag changes in the same commit as the page, never a frame later.
+  useLayoutEffect(() => {
     setMetaDescription(content);
   }, [content]);
   return <title>{pageTitle(...parts)}</title>;
