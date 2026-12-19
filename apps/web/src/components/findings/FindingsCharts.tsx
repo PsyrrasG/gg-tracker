@@ -88,16 +88,16 @@ function RowsTable({
           <th scope="col" className="px-1 py-1 text-left font-medium">
             {labelHeader}
           </th>
-          <th scope="col" className={`px-1 py-1 text-right font-medium ${COL_LINE}`}>
+          <th scope="col" className={`px-1 py-1 text-left font-medium ${COL_LINE}`}>
             Rate
           </th>
-          <th scope="col" className={`px-1 py-1 text-right font-medium ${COL_LINE}`}>
+          <th scope="col" className={`px-1 py-1 text-left font-medium ${COL_LINE}`}>
             95% interval
           </th>
-          <th scope="col" className={`px-1 py-1 text-right font-medium ${COL_LINE}`}>
+          <th scope="col" className={`px-1 py-1 text-left font-medium ${COL_LINE}`}>
             Hits
           </th>
-          <th scope="col" className={`px-1 py-1 text-right font-medium ${COL_LINE}`}>
+          <th scope="col" className={`px-1 py-1 text-left font-medium ${COL_LINE}`}>
             Out of
           </th>
         </tr>
@@ -108,12 +108,12 @@ function RowsTable({
             <th scope="row" className="px-1 py-1 text-left font-normal">
               {r.label}
             </th>
-            <td className={`px-1 py-1 text-right ${COL_LINE}`}>{ratePct(r.rate)}%</td>
-            <td className={`px-1 py-1 text-right ${COL_LINE}`}>
+            <td className={`px-1 py-1 text-left ${COL_LINE}`}>{ratePct(r.rate)}%</td>
+            <td className={`px-1 py-1 text-left ${COL_LINE}`}>
               {r.interval ? `${ratePct(r.interval.low)}–${ratePct(r.interval.high)}%` : "–"}
             </td>
-            <td className={`px-1 py-1 text-right ${COL_LINE}`}>{r.hits.toLocaleString("en-GB")}</td>
-            <td className={`px-1 py-1 text-right ${COL_LINE}`}>{r.n.toLocaleString("en-GB")}</td>
+            <td className={`px-1 py-1 text-left ${COL_LINE}`}>{r.hits.toLocaleString("en-GB")}</td>
+            <td className={`px-1 py-1 text-left ${COL_LINE}`}>{r.n.toLocaleString("en-GB")}</td>
           </tr>
         ))}
       </tbody>
@@ -293,7 +293,7 @@ export function SeasonChart({ rules, summary }: { rules: RuleFinding[]; summary:
                 <th
                   key={r.id}
                   scope="col"
-                  className={`px-1 py-1 text-right font-medium ${COL_LINE}`}
+                  className={`px-1 py-1 text-left font-medium ${COL_LINE}`}
                 >
                   {RULE_LABELS[r.id]}
                 </th>
@@ -309,7 +309,7 @@ export function SeasonChart({ rules, summary }: { rules: RuleFinding[]; summary:
                 {rules.map((r) => {
                   const s = r.by_season[i];
                   return (
-                    <td key={r.id} className={`px-1 py-1 text-right ${COL_LINE}`}>
+                    <td key={r.id} className={`px-1 py-1 text-left ${COL_LINE}`}>
                       {s ? `${ratePct(s.rate)}% (${s.selected.toLocaleString("en-GB")})` : "–"}
                     </td>
                   );

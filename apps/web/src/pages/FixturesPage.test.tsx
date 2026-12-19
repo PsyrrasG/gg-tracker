@@ -149,6 +149,19 @@ describe("FixturesPage", () => {
     for (const td of rest) expect(td.className).toMatch(/border-[lr]/);
   });
 
+  it("aligns the home side right, the fixture centred and the away side left", async () => {
+    stubGoldenFetch();
+    renderAt("/fixtures/E0");
+    const table = await findTable();
+    const centre = within(table).getByRole("rowheader", { name: /Man City vs Man United/ });
+    const cells = Array.from(centre.parentElement?.querySelectorAll("td") ?? []);
+    expect(cells).toHaveLength(20);
+    for (const td of cells.slice(0, 10)) expect(td.className).toContain("text-right");
+    for (const td of cells.slice(10)) expect(td.className).toContain("text-left");
+    for (const td of cells) expect(td.className).toContain("tabular-nums");
+    expect(centre.className).toContain("text-center");
+  });
+
   it("says each Last 5 direction, the arrow pointing at the newest result", async () => {
     stubGoldenFetch();
     renderAt("/fixtures/E0");

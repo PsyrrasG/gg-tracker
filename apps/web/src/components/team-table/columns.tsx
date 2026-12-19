@@ -24,7 +24,7 @@ export type ColumnMeta = {
   dashedStart?: boolean;
   /** No light column line on the left: the team column, and what sits beside its edge. */
   noLine?: boolean;
-  /** Right-align numbers. */
+  /** A number column: tabular figures, so digits line up. */
   numeric?: boolean;
   /** Full name for the caption and the sort button's label, e.g. "GG % (home)". */
   label: string;

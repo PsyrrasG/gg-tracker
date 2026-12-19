@@ -45,7 +45,7 @@ export function ResultsTable({ teamName, league, leagueName, season, results }: 
             </th>
             <th
               scope="col"
-              className={`hidden px-1.5 py-2 sm:px-3 text-right font-medium sm:table-cell ${COL_LINE}`}
+              className={`hidden px-1.5 py-2 sm:px-3 text-left font-medium sm:table-cell ${COL_LINE}`}
             >
               <abbr title="Matchday" className="no-underline">
                 MD
@@ -58,7 +58,7 @@ export function ResultsTable({ teamName, league, leagueName, season, results }: 
             <th scope="col" className={`px-1.5 py-2 sm:px-3 text-left font-medium ${COL_LINE}`}>
               Opponent
             </th>
-            <th scope="col" className={`px-1.5 py-2 sm:px-3 text-right font-medium ${COL_LINE}`}>
+            <th scope="col" className={`px-1.5 py-2 sm:px-3 text-left font-medium ${COL_LINE}`}>
               Score
             </th>
             <th scope="col" className={`px-1.5 py-2 sm:px-3 text-left font-medium ${COL_LINE}`}>
@@ -81,7 +81,7 @@ export function ResultsTable({ teamName, league, leagueName, season, results }: 
                 </time>
               </th>
               <td
-                className={`hidden px-1.5 py-1.5 sm:px-3 text-right tabular-nums text-slate-600 sm:table-cell ${COL_LINE}`}
+                className={`hidden px-1.5 py-1.5 sm:px-3 text-left tabular-nums text-slate-600 sm:table-cell ${COL_LINE}`}
               >
                 {r.matchday}
               </td>
@@ -98,7 +98,7 @@ export function ResultsTable({ teamName, league, leagueName, season, results }: 
                 </Link>
               </td>
               <td
-                className={`px-1.5 py-1.5 sm:px-3 text-right font-medium tabular-nums whitespace-nowrap ${COL_LINE}`}
+                className={`px-1.5 py-1.5 sm:px-3 text-left font-medium tabular-nums whitespace-nowrap ${COL_LINE}`}
               >
                 {r.goalsFor}–{r.goalsAgainst}
               </td>

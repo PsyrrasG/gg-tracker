@@ -73,16 +73,16 @@ function DataTable({ days }: { days: readonly MatchdayStats[] }) {
           <th scope="col" className="px-1 py-1 text-left font-medium">
             Matchday
           </th>
-          <th scope="col" className={`px-1 py-1 text-right font-medium ${COL_LINE}`}>
+          <th scope="col" className={`px-1 py-1 text-left font-medium ${COL_LINE}`}>
             GG %
           </th>
-          <th scope="col" className={`px-1 py-1 text-right font-medium ${COL_LINE}`}>
+          <th scope="col" className={`px-1 py-1 text-left font-medium ${COL_LINE}`}>
             GG matches
           </th>
-          <th scope="col" className={`px-1 py-1 text-right font-medium ${COL_LINE}`}>
+          <th scope="col" className={`px-1 py-1 text-left font-medium ${COL_LINE}`}>
             Matches
           </th>
-          <th scope="col" className={`px-1 py-1 text-right font-medium ${COL_LINE}`}>
+          <th scope="col" className={`px-1 py-1 text-left font-medium ${COL_LINE}`}>
             Teams played
           </th>
         </tr>
@@ -93,10 +93,10 @@ function DataTable({ days }: { days: readonly MatchdayStats[] }) {
             <th scope="row" className="px-1 py-1 text-left font-normal">
               {d.matchday}
             </th>
-            <td className={`px-1 py-1 text-right ${COL_LINE}`}>{wholePct(d.gg_pct)}%</td>
-            <td className={`px-1 py-1 text-right ${COL_LINE}`}>{d.gg}</td>
-            <td className={`px-1 py-1 text-right ${COL_LINE}`}>{d.matches}</td>
-            <td className={`px-1 py-1 text-right ${COL_LINE}`}>
+            <td className={`px-1 py-1 text-left ${COL_LINE}`}>{wholePct(d.gg_pct)}%</td>
+            <td className={`px-1 py-1 text-left ${COL_LINE}`}>{d.gg}</td>
+            <td className={`px-1 py-1 text-left ${COL_LINE}`}>{d.matches}</td>
+            <td className={`px-1 py-1 text-left ${COL_LINE}`}>
               {d.teams_done} of {d.teams}
               {d.complete ? "" : " (not complete)"}
             </td>

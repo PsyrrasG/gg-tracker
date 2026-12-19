@@ -147,6 +147,17 @@ describe("TeamTable with the golden Premier League file", () => {
     expect(arsenal?.getAttribute("aria-label")).toBe("Last 5, newest first: GG, GG, GG, NG, NG");
   });
 
+  it("left-aligns every header and cell, numbers in tabular figures", () => {
+    render(<Harness teams={E0.teams} />);
+    for (const th of screen.getAllByRole("columnheader")) {
+      expect(th.className).toContain("text-left");
+      expect(th.className).not.toMatch(/text-(right|center)/);
+    }
+    const cells = within(rowFor("Arsenal")).getAllByRole("cell");
+    for (const td of cells) expect(td.className).toContain("text-left");
+    expect(cells[0]?.className).toContain("tabular-nums"); // M
+  });
+
   it("draws a line between every column and under both header rows", () => {
     render(<Harness teams={E0.teams} />);
     const [first, ...rest] = within(rowFor("Arsenal")).getAllByRole("cell");

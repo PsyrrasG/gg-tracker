@@ -53,7 +53,7 @@ export function FiguresTable({ team }: { team: TeamStats }) {
               <th
                 key={key}
                 scope="col"
-                className={`px-2 py-2 sm:px-3 text-right font-medium ${COL_LINE}`}
+                className={`px-2 py-2 sm:px-3 text-left font-medium ${COL_LINE}`}
               >
                 {label}
               </th>
@@ -69,9 +69,9 @@ export function FiguresTable({ team }: { team: TeamStats }) {
               {VIEWS.map(([key]) => (
                 <td
                   key={key}
-                  className={`px-2 py-1.5 text-right tabular-nums whitespace-nowrap sm:px-3 ${COL_LINE}`}
+                  className={`px-2 py-1.5 text-left tabular-nums whitespace-nowrap sm:px-3 ${COL_LINE}`}
                 >
-                  <span className="inline-flex justify-end">{row.cell(team[key])}</span>
+                  <span className="inline-flex">{row.cell(team[key])}</span>
                 </td>
               ))}
             </tr>

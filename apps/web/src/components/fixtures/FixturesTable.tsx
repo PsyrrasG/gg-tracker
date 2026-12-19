@@ -28,6 +28,12 @@ function borderFor(cell: SideCell, side: Side): string {
   return COL_LINE;
 }
 
+/** Mirrored alignment: the home side reads towards the fixture, the away side away from it. */
+const ALIGN: Record<Side, { text: string; justify: string }> = {
+  home: { text: "text-right", justify: "justify-end" },
+  away: { text: "text-left", justify: "justify-start" },
+};
+
 /** The header's first row: Pos, M, the group labels, the fixture, then the mirror. */
 function GroupHeaders({ side }: { side: Side }) {
   const groups: { scope: "all" | Side; label: string }[] =
@@ -46,7 +52,7 @@ function GroupHeaders({ side }: { side: Side }) {
       scope="col"
       rowSpan={2}
       title={longLabel(cell)}
-      className={`px-[3px] py-1 align-bottom text-xs font-medium text-slate-700 ${borderFor(cell, side)}`}
+      className={`px-[3px] py-1 align-bottom text-xs font-medium text-slate-700 ${ALIGN[side].text} ${borderFor(cell, side)}`}
     >
       {shortLabel(cell)}
       <span className="sr-only">, {sideName(side)}</span>
@@ -58,7 +64,7 @@ function GroupHeaders({ side }: { side: Side }) {
       key={g.scope}
       scope="colgroup"
       colSpan={4}
-      className={`px-1 pt-1.5 text-center text-[11px] font-semibold tracking-wide text-slate-700 uppercase ${GROUP_BORDER[side]} ${side === "away" ? COL_LINE : ""}`}
+      className={`px-1 pt-1.5 ${ALIGN[side].text} text-[11px] font-semibold tracking-wide text-slate-700 uppercase ${GROUP_BORDER[side]} ${side === "away" ? COL_LINE : ""}`}
     >
       <span className="sr-only">{sideName(side)}, </span>
       {g.label}
@@ -90,7 +96,7 @@ function ColumnHeaders({ side }: { side: Side }) {
           key={cell.id}
           scope="col"
           title={longLabel(cell)}
-          className={`px-[3px] pb-1 text-center text-xs font-medium whitespace-nowrap text-slate-700 ${borderFor(cell, side)}`}
+          className={`px-[3px] pb-1 ${ALIGN[side].text} text-xs font-medium whitespace-nowrap text-slate-700 ${borderFor(cell, side)}`}
         >
           {cell.kind === "last5" ? (
             <Last5Heading label={shortLabel(cell)} order={cell.order} />
@@ -136,7 +142,7 @@ export function FixturesTable({ groups, caption, timeZone }: Props) {
             <th
               scope="col"
               rowSpan={2}
-              className="border-x-2 border-x-slate-300 px-2 py-1 align-bottom text-xs font-medium text-slate-700"
+              className="border-x-2 border-x-slate-300 px-2 py-1 text-center align-bottom text-xs font-medium text-slate-700"
             >
               Kick-off and fixture
             </th>
@@ -166,9 +172,9 @@ export function FixturesTable({ groups, caption, timeZone }: Props) {
                 {sideCells(home, "home").map((cell) => (
                   <td
                     key={cell.id}
-                    className={`px-[3px] py-1.5 text-center whitespace-nowrap tabular-nums ${borderFor(cell, "home")}`}
+                    className={`px-[3px] py-1.5 ${ALIGN.home.text} whitespace-nowrap tabular-nums ${borderFor(cell, "home")}`}
                   >
-                    <span className="inline-flex justify-center">
+                    <span className={`inline-flex ${ALIGN.home.justify}`}>
                       <CellValue cell={cell} compact />
                     </span>
                   </td>
@@ -189,9 +195,9 @@ export function FixturesTable({ groups, caption, timeZone }: Props) {
                 {sideCells(away, "away").map((cell) => (
                   <td
                     key={cell.id}
-                    className={`px-[3px] py-1.5 text-center whitespace-nowrap tabular-nums ${borderFor(cell, "away")}`}
+                    className={`px-[3px] py-1.5 ${ALIGN.away.text} whitespace-nowrap tabular-nums ${borderFor(cell, "away")}`}
                   >
-                    <span className="inline-flex justify-center">
+                    <span className={`inline-flex ${ALIGN.away.justify}`}>
                       <CellValue cell={cell} compact />
                     </span>
                   </td>

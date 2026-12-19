@@ -87,7 +87,7 @@ export function TeamTable({ leagueName, leagueCode, teams, sorting, onSortingCha
                       key={header.id}
                       scope="colgroup"
                       colSpan={header.colSpan}
-                      className={`px-2 py-2 text-center text-xs font-semibold tracking-wide text-slate-700 uppercase ${borderClasses(meta)}`}
+                      className={`px-2 py-2 text-left text-xs font-semibold tracking-wide text-slate-700 uppercase ${borderClasses(meta)}`}
                     >
                       {label}
                     </th>
@@ -104,9 +104,7 @@ export function TeamTable({ leagueName, leagueCode, teams, sorting, onSortingCha
                     scope="col"
                     rowSpan={rowSpan}
                     aria-sort={canSort ? ariaSort : undefined}
-                    className={`px-2 py-1.5 font-medium whitespace-nowrap text-slate-700 ${
-                      meta?.numeric ? "text-right" : "text-left"
-                    } ${borderClasses(meta)} ${isTeam ? `${STICKY} bg-slate-50` : ""}`}
+                    className={`px-2 py-1.5 text-left font-medium whitespace-nowrap text-slate-700 ${borderClasses(meta)} ${isTeam ? `${STICKY} bg-slate-50` : ""}`}
                   >
                     {canSort ? (
                       <button
@@ -142,8 +140,9 @@ export function TeamTable({ leagueName, leagueCode, teams, sorting, onSortingCha
               <tr key={row.id} className="group border-t border-slate-200">
                 {row.getAllCells().map((cell) => {
                   const meta = cell.column.columnDef.meta;
-                  const base = `px-2 py-1.5 whitespace-nowrap group-hover:bg-sky-50 ${
-                    meta?.numeric ? "text-right tabular-nums" : "text-left"
+                  // Every column left-aligned; numbers in tabular figures so they line up.
+                  const base = `px-2 py-1.5 text-left whitespace-nowrap group-hover:bg-sky-50 ${
+                    meta?.numeric ? "tabular-nums" : ""
                   } ${borderClasses(meta)}`;
                   if (cell.column.id === "team") {
                     return (
