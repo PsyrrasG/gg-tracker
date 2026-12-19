@@ -1,5 +1,6 @@
 import type { DateGroup, Side, SideCell } from "../../data/fixtures.ts";
 import { sideCells } from "../../data/fixtures.ts";
+import { COL_LINE, HEAD_LINE } from "../tableLines.ts";
 import { Last5Heading } from "../team-table/cells.tsx";
 import { CellValue, FixtureTeamName, Kickoff, longLabel, shortLabel, sideName } from "./parts.tsx";
 
@@ -15,10 +16,16 @@ const GROUP_BORDER = {
 
 /**
  * Thick borders between groups, mirrored: on the left they start each group (its
- * "For" column), on the right they end it (also its "For" column).
+ * "For" column), on the right they end it (also its "For" column). Every other cell
+ * gets the light column line, except the row's first (the home Pos).
  */
 function borderFor(cell: SideCell, side: Side): string {
-  return cell.kind === "for" ? GROUP_BORDER[side] : "";
+  if (cell.kind === "for") {
+    // The away side's group border is on the right, so its left still gets the line.
+    return side === "home" ? GROUP_BORDER.home : `${GROUP_BORDER.away} ${COL_LINE}`;
+  }
+  if (side === "home" && cell.kind === "pos") return "";
+  return COL_LINE;
 }
 
 /** The header's first row: Pos, M, the group labels, the fixture, then the mirror. */
@@ -39,7 +46,7 @@ function GroupHeaders({ side }: { side: Side }) {
       scope="col"
       rowSpan={2}
       title={longLabel(cell)}
-      className="px-1 py-1 align-bottom text-xs font-medium text-slate-700"
+      className={`px-[3px] py-1 align-bottom text-xs font-medium text-slate-700 ${borderFor(cell, side)}`}
     >
       {shortLabel(cell)}
       <span className="sr-only">, {sideName(side)}</span>
@@ -51,7 +58,7 @@ function GroupHeaders({ side }: { side: Side }) {
       key={g.scope}
       scope="colgroup"
       colSpan={4}
-      className={`px-1 pt-1.5 text-center text-[11px] font-semibold tracking-wide text-slate-700 uppercase ${GROUP_BORDER[side]}`}
+      className={`px-1 pt-1.5 text-center text-[11px] font-semibold tracking-wide text-slate-700 uppercase ${GROUP_BORDER[side]} ${side === "away" ? COL_LINE : ""}`}
     >
       <span className="sr-only">{sideName(side)}, </span>
       {g.label}
@@ -83,7 +90,7 @@ function ColumnHeaders({ side }: { side: Side }) {
           key={cell.id}
           scope="col"
           title={longLabel(cell)}
-          className={`px-1 pb-1 text-center text-xs font-medium whitespace-nowrap text-slate-700 ${borderFor(cell, side)}`}
+          className={`px-[3px] pb-1 text-center text-xs font-medium whitespace-nowrap text-slate-700 ${borderFor(cell, side)}`}
         >
           {cell.kind === "last5" ? (
             <Last5Heading label={shortLabel(cell)} order={cell.order} />
@@ -124,7 +131,7 @@ export function FixturesTable({ groups, caption, timeZone }: Props) {
       <table className="w-full border-collapse text-xs">
         <caption className="sr-only">{caption}</caption>
         <thead className="bg-slate-50">
-          <tr>
+          <tr className={HEAD_LINE}>
             <GroupHeaders side="home" />
             <th
               scope="col"
@@ -135,7 +142,7 @@ export function FixturesTable({ groups, caption, timeZone }: Props) {
             </th>
             <GroupHeaders side="away" />
           </tr>
-          <tr>
+          <tr className={HEAD_LINE}>
             <ColumnHeaders side="home" />
             <ColumnHeaders side="away" />
           </tr>
@@ -159,7 +166,7 @@ export function FixturesTable({ groups, caption, timeZone }: Props) {
                 {sideCells(home, "home").map((cell) => (
                   <td
                     key={cell.id}
-                    className={`px-1 py-1.5 text-center whitespace-nowrap tabular-nums ${borderFor(cell, "home")}`}
+                    className={`px-[3px] py-1.5 text-center whitespace-nowrap tabular-nums ${borderFor(cell, "home")}`}
                   >
                     <span className="inline-flex justify-center">
                       <CellValue cell={cell} compact />
@@ -182,7 +189,7 @@ export function FixturesTable({ groups, caption, timeZone }: Props) {
                 {sideCells(away, "away").map((cell) => (
                   <td
                     key={cell.id}
-                    className={`px-1 py-1.5 text-center whitespace-nowrap tabular-nums ${borderFor(cell, "away")}`}
+                    className={`px-[3px] py-1.5 text-center whitespace-nowrap tabular-nums ${borderFor(cell, "away")}`}
                   >
                     <span className="inline-flex justify-center">
                       <CellValue cell={cell} compact />

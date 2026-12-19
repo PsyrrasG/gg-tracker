@@ -1,5 +1,6 @@
 import { flexRender, type SortingState, type Updater, useTable } from "@tanstack/react-table";
 import type { League, TeamStats } from "../../types/generated.ts";
+import { COL_LINE, HEAD_LINE } from "../tableLines.ts";
 import { Last5Heading } from "./cells.tsx";
 import { type ColumnMeta, columns, features } from "./columns.tsx";
 import { TeamLinkLeague } from "./TeamName.tsx";
@@ -15,10 +16,12 @@ type Props = {
 
 type AriaSort = "ascending" | "descending" | "none";
 
+/** One left border per cell: a group's, the dashed "w/o" one, or the light column line. */
 function borderClasses(meta: ColumnMeta | undefined): string {
   if (meta?.groupStart) return "border-l-2 border-l-slate-400";
   if (meta?.dashedStart) return "border-l border-dashed border-l-slate-400";
-  return "";
+  if (meta?.noLine) return "";
+  return COL_LINE;
 }
 
 /** Sticky first column: it needs its own background so scrolled cells don't show through. */
@@ -64,7 +67,7 @@ export function TeamTable({ leagueName, leagueCode, teams, sorting, onSortingCha
         <caption className="sr-only">{caption}</caption>
         <thead className="bg-slate-50">
           {table.getHeaderGroups().map((group) => (
-            <tr key={group.id}>
+            <tr key={group.id} className={HEAD_LINE}>
               {group.headers.map((header) => {
                 // Team is shallower than the grouped columns: TanStack puts a
                 // placeholder above it with rowSpan 2 and gives the real header below

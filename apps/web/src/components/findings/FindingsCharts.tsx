@@ -21,6 +21,7 @@ import {
 import { ratePct } from "../../format.ts";
 import type { RuleFinding } from "../../types/generated.ts";
 import { CHART_FOCUS } from "../charts/focus.ts";
+import { COL_LINE, HEAD_LINE } from "../tableLines.ts";
 import { type Row, RULE_LABELS, rowDetail } from "./text.ts";
 
 const BAR = "var(--color-emerald-500)";
@@ -83,20 +84,20 @@ function RowsTable({
     <table className="mt-2 w-full text-xs tabular-nums">
       <caption className="sr-only">{caption}</caption>
       <thead className="text-slate-500">
-        <tr>
+        <tr className={HEAD_LINE}>
           <th scope="col" className="px-1 py-1 text-left font-medium">
             {labelHeader}
           </th>
-          <th scope="col" className="px-1 py-1 text-right font-medium">
+          <th scope="col" className={`px-1 py-1 text-right font-medium ${COL_LINE}`}>
             Rate
           </th>
-          <th scope="col" className="px-1 py-1 text-right font-medium">
+          <th scope="col" className={`px-1 py-1 text-right font-medium ${COL_LINE}`}>
             95% interval
           </th>
-          <th scope="col" className="px-1 py-1 text-right font-medium">
+          <th scope="col" className={`px-1 py-1 text-right font-medium ${COL_LINE}`}>
             Hits
           </th>
-          <th scope="col" className="px-1 py-1 text-right font-medium">
+          <th scope="col" className={`px-1 py-1 text-right font-medium ${COL_LINE}`}>
             Out of
           </th>
         </tr>
@@ -107,12 +108,12 @@ function RowsTable({
             <th scope="row" className="px-1 py-1 text-left font-normal">
               {r.label}
             </th>
-            <td className="px-1 py-1 text-right">{ratePct(r.rate)}%</td>
-            <td className="px-1 py-1 text-right">
+            <td className={`px-1 py-1 text-right ${COL_LINE}`}>{ratePct(r.rate)}%</td>
+            <td className={`px-1 py-1 text-right ${COL_LINE}`}>
               {r.interval ? `${ratePct(r.interval.low)}–${ratePct(r.interval.high)}%` : "–"}
             </td>
-            <td className="px-1 py-1 text-right">{r.hits.toLocaleString("en-GB")}</td>
-            <td className="px-1 py-1 text-right">{r.n.toLocaleString("en-GB")}</td>
+            <td className={`px-1 py-1 text-right ${COL_LINE}`}>{r.hits.toLocaleString("en-GB")}</td>
+            <td className={`px-1 py-1 text-right ${COL_LINE}`}>{r.n.toLocaleString("en-GB")}</td>
           </tr>
         ))}
       </tbody>
@@ -284,12 +285,16 @@ export function SeasonChart({ rules, summary }: { rules: RuleFinding[]; summary:
             GG rate by season for each rule (matches picked in brackets)
           </caption>
           <thead className="text-slate-500">
-            <tr>
+            <tr className={HEAD_LINE}>
               <th scope="col" className="px-1 py-1 text-left font-medium">
                 Season
               </th>
               {rules.map((r) => (
-                <th key={r.id} scope="col" className="px-1 py-1 text-right font-medium">
+                <th
+                  key={r.id}
+                  scope="col"
+                  className={`px-1 py-1 text-right font-medium ${COL_LINE}`}
+                >
                   {RULE_LABELS[r.id]}
                 </th>
               ))}
@@ -304,7 +309,7 @@ export function SeasonChart({ rules, summary }: { rules: RuleFinding[]; summary:
                 {rules.map((r) => {
                   const s = r.by_season[i];
                   return (
-                    <td key={r.id} className="px-1 py-1 text-right">
+                    <td key={r.id} className={`px-1 py-1 text-right ${COL_LINE}`}>
                       {s ? `${ratePct(s.rate)}% (${s.selected.toLocaleString("en-GB")})` : "–"}
                     </td>
                   );

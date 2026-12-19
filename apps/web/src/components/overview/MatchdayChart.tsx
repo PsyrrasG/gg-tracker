@@ -14,6 +14,7 @@ import {
 import { leaguePct, wholePct } from "../../format.ts";
 import type { MatchdayStats } from "../../types/generated.ts";
 import { CHART_FOCUS } from "../charts/focus.ts";
+import { COL_LINE, HEAD_LINE } from "../tableLines.ts";
 import { chartSummary, tooltipLines } from "./text.ts";
 
 // The same emerald as the GG pills in the table.
@@ -68,20 +69,20 @@ function DataTable({ days }: { days: readonly MatchdayStats[] }) {
     <table className="mt-2 w-full text-xs tabular-nums">
       <caption className="sr-only">GG % by matchday</caption>
       <thead className="text-slate-500">
-        <tr>
+        <tr className={HEAD_LINE}>
           <th scope="col" className="px-1 py-1 text-left font-medium">
             Matchday
           </th>
-          <th scope="col" className="px-1 py-1 text-right font-medium">
+          <th scope="col" className={`px-1 py-1 text-right font-medium ${COL_LINE}`}>
             GG %
           </th>
-          <th scope="col" className="px-1 py-1 text-right font-medium">
+          <th scope="col" className={`px-1 py-1 text-right font-medium ${COL_LINE}`}>
             GG matches
           </th>
-          <th scope="col" className="px-1 py-1 text-right font-medium">
+          <th scope="col" className={`px-1 py-1 text-right font-medium ${COL_LINE}`}>
             Matches
           </th>
-          <th scope="col" className="px-1 py-1 text-right font-medium">
+          <th scope="col" className={`px-1 py-1 text-right font-medium ${COL_LINE}`}>
             Teams played
           </th>
         </tr>
@@ -92,10 +93,10 @@ function DataTable({ days }: { days: readonly MatchdayStats[] }) {
             <th scope="row" className="px-1 py-1 text-left font-normal">
               {d.matchday}
             </th>
-            <td className="px-1 py-1 text-right">{wholePct(d.gg_pct)}%</td>
-            <td className="px-1 py-1 text-right">{d.gg}</td>
-            <td className="px-1 py-1 text-right">{d.matches}</td>
-            <td className="px-1 py-1 text-right">
+            <td className={`px-1 py-1 text-right ${COL_LINE}`}>{wholePct(d.gg_pct)}%</td>
+            <td className={`px-1 py-1 text-right ${COL_LINE}`}>{d.gg}</td>
+            <td className={`px-1 py-1 text-right ${COL_LINE}`}>{d.matches}</td>
+            <td className={`px-1 py-1 text-right ${COL_LINE}`}>
               {d.teams_done} of {d.teams}
               {d.complete ? "" : " (not complete)"}
             </td>

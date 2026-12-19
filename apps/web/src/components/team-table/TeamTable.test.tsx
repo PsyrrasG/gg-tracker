@@ -147,6 +147,22 @@ describe("TeamTable with the golden Premier League file", () => {
     expect(arsenal?.getAttribute("aria-label")).toBe("Last 5, newest first: GG, GG, GG, NG, NG");
   });
 
+  it("draws a line between every column and under both header rows", () => {
+    render(<Harness teams={E0.teams} />);
+    const [first, ...rest] = within(rowFor("Arsenal")).getAllByRole("cell");
+    // The first cell sits against the sticky team column's own edge.
+    expect(first?.className).not.toMatch(/border-l/);
+    for (const td of rest) expect(td.className).toMatch(/border-l/);
+    const thead = screen.getByRole("table").querySelector("thead");
+    const headerRows = Array.from(thead?.querySelectorAll("tr") ?? []);
+    expect(headerRows).toHaveLength(2);
+    for (const tr of headerRows) expect(tr.className).toContain("border-b-slate-300");
+    // Group starts keep the stronger line.
+    expect(screen.getByRole("columnheader", { name: "Home matches + GG/NG" }).className).toContain(
+      "border-l-2",
+    );
+  });
+
   it("keeps the team column sticky, with one edge before the first group", () => {
     render(<Harness teams={E0.teams} />);
     const team = screen.getByRole("rowheader", { name: "Arsenal" });

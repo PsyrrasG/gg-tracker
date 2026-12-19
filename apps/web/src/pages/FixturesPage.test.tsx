@@ -135,6 +135,20 @@ describe("FixturesPage", () => {
     }
   });
 
+  it("draws a line between every column and under both header rows", async () => {
+    stubGoldenFetch();
+    renderAt("/fixtures/E0");
+    const table = await findTable();
+    const headerRows = Array.from(table.querySelectorAll("thead tr"));
+    expect(headerRows).toHaveLength(2);
+    for (const tr of headerRows) expect(tr.className).toContain("border-b-slate-300");
+    const row = within(table).getByRole("rowheader", { name: /Man City vs Man United/ })
+      .parentElement as HTMLElement;
+    const [first, ...rest] = Array.from(row.querySelectorAll("td"));
+    expect(first?.className).not.toMatch(/border-l/);
+    for (const td of rest) expect(td.className).toMatch(/border-[lr]/);
+  });
+
   it("says each Last 5 direction, the arrow pointing at the newest result", async () => {
     stubGoldenFetch();
     renderAt("/fixtures/E0");

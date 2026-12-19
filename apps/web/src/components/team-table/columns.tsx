@@ -22,6 +22,8 @@ export type ColumnMeta = {
   groupStart?: boolean;
   /** Dashed left border: the home/away "w/o" columns start here. */
   dashedStart?: boolean;
+  /** No light column line on the left: the team column, and what sits beside its edge. */
+  noLine?: boolean;
   /** Right-align numbers. */
   numeric?: boolean;
   /** Full name for the caption and the sort button's label, e.g. "GG % (home)". */
@@ -56,7 +58,7 @@ function stat(venue: Venue, key: keyof VenueStats, header: string, label: string
 }
 
 /** M, For, Against, GG %, Current run, Last 5 for one venue. */
-function matchColumns(venue: Venue, opts: { groupStart: boolean }) {
+function matchColumns(venue: Venue, opts: { groupStart: boolean; noLine?: boolean }) {
   const pick = (t: TeamStats) => t[venue];
   const name = VENUE_NAME[venue];
   const m = stat(venue, "matches", "M", `Matches (${name})`);
@@ -69,7 +71,12 @@ function matchColumns(venue: Venue, opts: { groupStart: boolean }) {
     helper.accessor((t) => pick(t).matches, {
       id: m.id,
       header: m.header,
-      meta: { label: m.label, numeric: true, groupStart: opts.groupStart },
+      meta: {
+        label: m.label,
+        numeric: true,
+        groupStart: opts.groupStart,
+        ...(opts.noLine ? { noLine: true } : {}),
+      },
       ...numberSort,
     }),
     helper.accessor((t) => orUndefined(pick(t).goals_for_per_match), {
@@ -146,7 +153,7 @@ export const columns = helper.columns([
   helper.accessor("team", {
     id: DEFAULT_SORT_ID,
     header: "Team",
-    meta: { label: "Team" },
+    meta: { label: "Team", noLine: true },
     sortFn: (a, b) => compareText(a.original.team, b.original.team),
     sortDescFirst: false,
     cell: (ctx) => <TeamName team={ctx.row.original} />,
@@ -155,8 +162,8 @@ export const columns = helper.columns([
     id: "all",
     header: "All matches + GG/NG",
     // No groupStart: the sticky team column's own edge separates this group.
-    meta: { label: "All matches" },
-    columns: matchColumns("all", { groupStart: false }),
+    meta: { label: "All matches", noLine: true },
+    columns: matchColumns("all", { groupStart: false, noLine: true }),
   }),
   helper.group({
     id: "streaks",

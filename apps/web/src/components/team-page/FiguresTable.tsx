@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { perMatch, wholePct } from "../../format.ts";
 import type { TeamStats, VenueStats } from "../../types/generated.ts";
+import { COL_LINE, HEAD_LINE } from "../tableLines.ts";
 import { RunPill, StreakValue } from "../team-table/cells.tsx";
 
 const VIEWS = [
@@ -44,12 +45,16 @@ export function FiguresTable({ team }: { team: TeamStats }) {
       <table className="w-full text-sm">
         <caption className="sr-only">{team.team}: all, home and away figures this season</caption>
         <thead className="bg-slate-50 text-slate-600">
-          <tr>
+          <tr className={HEAD_LINE}>
             <th scope="col" className="px-2 py-2 sm:px-3 text-left font-medium">
               <span className="sr-only">Measure</span>
             </th>
             {VIEWS.map(([key, label]) => (
-              <th key={key} scope="col" className="px-2 py-2 sm:px-3 text-right font-medium">
+              <th
+                key={key}
+                scope="col"
+                className={`px-2 py-2 sm:px-3 text-right font-medium ${COL_LINE}`}
+              >
                 {label}
               </th>
             ))}
@@ -64,7 +69,7 @@ export function FiguresTable({ team }: { team: TeamStats }) {
               {VIEWS.map(([key]) => (
                 <td
                   key={key}
-                  className="px-2 py-1.5 text-right tabular-nums whitespace-nowrap sm:px-3"
+                  className={`px-2 py-1.5 text-right tabular-nums whitespace-nowrap sm:px-3 ${COL_LINE}`}
                 >
                   <span className="inline-flex justify-end">{row.cell(team[key])}</span>
                 </td>
