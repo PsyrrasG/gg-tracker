@@ -29,11 +29,19 @@ Python 3.13 or later.
 gg-tracker fetch --seasons 2627               # download and cache this season's CSVs
 gg-tracker build --season 2627 --out site-data  # write the static JSON
 gg-tracker backtest --rule rule.json --seasons 1011-2526
+gg-tracker fixtures --out site-data            # this window's fixtures (football-data.org)
 gg-tracker --help
 ```
 
 `fetch` sets a timeout, caches each CSV and pauses between downloads, to be polite to
 football-data.co.uk.
+
+`fixtures` writes `fixtures.json` with the upcoming fixtures of the current weekend
+(Friday to Monday) or midweek (Tuesday to Thursday) window, in UK time. Use `--window`
+to pick one and `--now` to fix the clock. It reads a
+[football-data.org](https://www.football-data.org/) API token from the
+`FOOTBALL_DATA_ORG_TOKEN` environment variable and makes one request per league, at
+least 7 seconds apart.
 
 ## As a library
 
@@ -65,6 +73,7 @@ some signal. Read the full write-up at
 ---
 
 *Data: [football-data.co.uk](https://www.football-data.co.uk/), which publishes it for
-free. Many thanks. This is descriptive statistics, not betting advice. Past results,
+free, and fixtures from [football-data.org](https://www.football-data.org/)'s free API.
+Many thanks. This is descriptive statistics, not betting advice. Past results,
 streaks and runs do not tell you what will happen next. If you bet, only stake what you
 can afford to lose. For help, visit [BeGambleAware](https://www.begambleaware.org/).*

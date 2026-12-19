@@ -206,6 +206,11 @@ Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), u
 with thanks. The CSVs are downloaded politely: they are cached, fetched with timeouts
 and a generic User-Agent, and refreshed only three times a week.
 
+Upcoming fixtures come from [football-data.org](https://www.football-data.org/)'s free
+API, used with thanks. Its free tier publishes schedules with a delay, so a late
+kick-off change may show up late. The API is called at build time only, with a few
+requests at least 7 seconds apart, and the token stays in the build environment.
+
 ## Responsible gambling
 
 gg-tracker shows descriptive statistics, not betting advice. Past results, streaks and

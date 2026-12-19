@@ -1327,6 +1327,64 @@ and only the allowed tools ran. Each run taught something:
 
 <!-- Your own reflections on Stage 7. -->
 
+
+## Stage 8: Upcoming fixtures
+
+### Step 8.1: fixtures data (2026-12-19)
+
+#### What was built
+
+- **`gg-tracker fixtures`** writes `fixtures.json`, the upcoming fixtures of the current
+  window for E0, SP1, I1 and D1, from football-data.org's free v4 API
+  ([ADR-0015](adr/0015-upcoming-fixtures.md)). The file is new and additive, with
+  `schema_version` 1, its own schema, and generated TypeScript types.
+- **Windows in London time:** weekend Fri 00:00 to Tue 00:00, midweek Tue 00:00 to
+  Fri 00:00, half-open, stored in UTC. `--window` and `--now` override the defaults.
+  Hypothesis checks the tiling, the boundaries and every clock change from 2020 to 2040.
+- **Provider design:** a `FixtureProvider` protocol, a `competitions.json` config (our
+  code to provider code and kind), and a committed id-keyed team mapping. An unmapped
+  team fails with one message that lists them all.
+- **Statuses:** `TIMED` and `SCHEDULED` are kept as `scheduled` (with
+  `time_confirmed`), `POSTPONED` is kept as `postponed`, and cancelled, awarded or
+  already-started matches are dropped. An unknown status fails.
+- **`tzdata`** became a runtime dependency, so Europe/London resolves everywhere.
+
+#### How Claude Code was used
+
+- **Plan first, docs before code.** The plan was approved before any code. Claude read
+  the API's docs (through the web-fetch agent) instead of guessing. That surfaced three
+  things: the docs contradict themselves on whether `dateTo` is inclusive (so we ask for
+  a wider range and filter ourselves), the rate-limit headers are `X-RequestsAvailable`
+  and `X-RequestCounter-Reset`, and no attribution is required (we credit anyway).
+- **The token never entered the session.** The owner didn't want the token in Claude's
+  environment. Claude wrote a stdlib-only script to list team ids and names, and the
+  owner reviewed it and ran it in their own terminal. Claude then read only the output
+  file and built the 78-team mapping from it, checked against the golden season's names
+  and slugs.
+- **A leak path closed on the way.** Typer's pretty tracebacks can print local variables.
+  This version defaults that off, but the CLI now sets it explicitly and a test pins it,
+  so a later upgrade can't expose the token.
+
+#### What went wrong
+
+1. **A planned change wasn't needed.** The plan said `publish_data.py validate` would
+   crash on `fixtures.json` in `site-data/`. On reading the code, `data_files` only
+   collects the files it knows, so the script was left alone. The pipeline step will add
+   the file on purpose.
+2. **A folder and a module clashed.** The mapping folder `teams/` would have sat next to
+   `teams.py`. It was renamed `team_maps/` before anything imported it.
+3. **The release check rejected the package data.** `check_dist.py` bans `.json` in the
+   wheel, to keep data files out of PyPI. Building the wheel locally caught it before CI
+   did. The stats package now lists its two config files by exact path, a test ties that
+   list to the files on disk, and every other `.json` is still refused.
+4. **A golden-file helper used `hash()`**, which changes between runs for strings. It
+   didn't affect the output (the parser ignores match ids), but it was replaced with a
+   constant.
+
+#### My notes
+
+<!-- Your own reflections on step 8.1. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used

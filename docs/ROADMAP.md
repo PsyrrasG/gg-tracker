@@ -19,7 +19,8 @@ Project context and working rules for Claude are in [../CLAUDE.md](../CLAUDE.md)
   GitHub tiers. No always-on backend.
 
 > **Data credit:** match data comes from
-> [football-data.co.uk](https://www.football-data.co.uk/), used with thanks.
+> [football-data.co.uk](https://www.football-data.co.uk/), and upcoming fixtures from
+> [football-data.org](https://www.football-data.org/), both used with thanks.
 >
 > **Responsible gambling:** gg-tracker shows descriptive statistics, not betting
 > advice. Past results do not guarantee future outcomes. If you bet, only stake
@@ -294,6 +295,31 @@ on a test PR.
 
 ---
 
+## Stage 8: Upcoming fixtures
+
+**Goal:** show the coming round's fixtures next to both teams' season figures, as
+descriptive context only: no predictions, no "due" framing.
+
+**Deliverables**
+- [x] **8.1 Fixtures data:** `gg-tracker fixtures` writes `fixtures.json` (schema
+      version 1, a new additive file) for the current weekend or midweek window, in
+      Europe/London time. Fixtures come from football-data.org's free API, through a
+      small provider interface and a competitions config. Teams are mapped by provider id
+      to our names and slugs. The command runs polite HTTP, needs a token from the
+      environment, and fails loudly on unmapped teams or unknown statuses
+      ([ADR-0015](adr/0015-upcoming-fixtures.md))
+- [ ] **8.2 Fixtures page:** a site page that reads `fixtures.json` and joins each team
+      with `leagues/{code}.json` by slug, shows postponed and provisional times, and
+      carries the data credits and the responsible-gambling note
+- [ ] **8.3 Pipeline:** build `fixtures.json` in the scheduled workflow, with the token as
+      an Actions secret, then validate and publish it to the `data` branch and stage it
+      for the site
+
+**Done when:** the live site shows the current window's fixtures, refreshed by the
+pipeline, with both teams' figures and honest framing.
+
+---
+
 ## Later / ideas
 
 Not planned for now. Kept here so they aren't lost; pick one up by moving it into a stage.
@@ -307,9 +333,9 @@ Not planned for now. Kept here so they aren't lost; pick one up by moving it int
   2026-12-09): Brier score or log loss and calibration of probability forecasts,
   comparing "due after a blank" with season averages as probabilities rather than
   selection rules.
-- **Upcoming fixtures and probability predictions** (added 2026-12-11): show the next
-  fixtures with a GG probability from season averages, published only with honest
-  evaluation: calibration plots and Brier scores on past seasons, compared with a
+- **Probability predictions for upcoming fixtures** (added 2026-12-11; the fixtures
+  themselves moved into Stage 8 on 2026-12-19): a GG probability from season averages
+  for each fixture, published only with honest evaluation: calibration plots and Brier scores on past seasons, compared with a
   base-rate forecast. A different product from today's descriptive pages; it would need
   its own honesty review and responsible-gambling framing.
 
@@ -317,7 +343,8 @@ Not planned for now. Kept here so they aren't lost; pick one up by moving it int
 
 - No always-on backend, database or paid hosting.
 - No betting tips, odds recommendations or "due a goal" predictions.
-- No scraping beyond football-data.co.uk's published CSVs.
+- No scraping: data comes only from football-data.co.uk's published CSVs and
+  football-data.org's documented API (Stage 8).
 
 ## Open questions
 
