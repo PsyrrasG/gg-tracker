@@ -3,6 +3,7 @@ by httpx.MockTransport serving small synthetic bodies (team ids from our committ
 mapping; no real API data). The output is compared with a golden file."""
 
 import json
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -164,11 +165,30 @@ def test_missing_token_is_a_clear_error_before_any_request(
     assert not (tmp_path / "fixtures.json").exists()
 
 
-@pytest.mark.parametrize("value", ["2026-12-19T12:00:00", "2026-12-19", "Saturday"])
-def test_now_must_be_an_aware_iso_datetime(tmp_path: Path, value: str) -> None:
+def plain(output: str) -> str:
+    """Typer's error box without colour codes, borders or line wrapping.
+
+    Rich colours the box when it thinks it has a terminal (as on CI), and wraps it at
+    the console width, so compare words, not raw text."""
+    text = re.sub(r"\x1b\[[0-9;]*m", "", output)
+    return " ".join(re.sub(r"[│╭╮╰╯─]", " ", text).split())
+
+
+@pytest.mark.parametrize(
+    ("value", "reason"),
+    [
+        ("2026-12-19T12:00:00", "has no time zone"),
+        ("2026-12-19", "has no time zone"),
+        ("Saturday", "is not an ISO 8601 date-time"),
+    ],
+)
+def test_now_must_be_an_aware_iso_datetime(tmp_path: Path, value: str, reason: str) -> None:
     code, output = run("--now", value, "--out", str(tmp_path))
     assert code == 2
-    assert "--now" in output
+    text = plain(output)
+    assert "--now" in text
+    assert f"'{value}' {reason}" in text
+    assert not (tmp_path / "fixtures.json").exists()
 
 
 def test_unmapped_teams_fail_listing_each_one(
