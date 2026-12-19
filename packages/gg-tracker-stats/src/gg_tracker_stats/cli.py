@@ -7,11 +7,15 @@
     gg-tracker completed-seasons [--season 2627]
     gg-tracker backtest --rule rule.json [--seasons 1011-2526] [--data-dir data/raw] [--json]
     gg-tracker schemas  [--out schemas]
+    gg-tracker fixtures [--now ISO] [--window weekend|midweek] [--out site-data]
 
-Data source: football-data.co.uk (https://www.football-data.co.uk/).
+Data source: football-data.co.uk (https://www.football-data.co.uk/). Upcoming fixtures:
+football-data.org (https://www.football-data.org/), with the API token read from the
+FOOTBALL_DATA_ORG_TOKEN environment variable.
 """
 
 import datetime as dt
+import os
 import re
 import time
 from collections.abc import Sequence
@@ -24,9 +28,20 @@ from pydantic import ValidationError
 
 from gg_tracker_stats import __version__
 from gg_tracker_stats.backtest import BacktestResult, Rule, Summary, run_backtest
-from gg_tracker_stats.export import export_findings, export_site, write_schemas
+from gg_tracker_stats.export import export_findings, export_fixtures, export_site, write_schemas
 from gg_tracker_stats.fetch import PAUSE_BETWEEN_FILES_SECONDS, FetchStatus, fetch_season
 from gg_tracker_stats.findings import findings
+from gg_tracker_stats.fixtures.build import TeamMappingError, build_fixtures
+from gg_tracker_stats.fixtures.competitions import ProviderName, load_competitions
+from gg_tracker_stats.fixtures.football_data_org import (
+    PROVIDER_NAME,
+    TOKEN_ENV,
+    ApiToken,
+    FootballDataOrg,
+)
+from gg_tracker_stats.fixtures.provider import FixtureProvider, ProviderError
+from gg_tracker_stats.fixtures.teams import TeamMap, load_team_map
+from gg_tracker_stats.fixtures.windows import LONDON, WindowKind, window_for
 from gg_tracker_stats.loader import MatchDataError, load_matches
 from gg_tracker_stats.models import League, Match
 
@@ -50,6 +65,8 @@ app = typer.Typer(
     help="Fetch football-data.co.uk CSVs, build the site's JSON, and backtest GG rules.",
     no_args_is_help=True,
     add_completion=False,
+    # A traceback must never print local variables: one of them can be the API token.
+    pretty_exceptions_show_locals=False,
 )
 
 
@@ -309,12 +326,98 @@ def schemas(
         typer.echo(f"wrote {path}")
 
 
+@app.command("fixtures")
+def fixtures_command(
+    now: Annotated[
+        str | None,
+        typer.Option(
+            "--now",
+            help="Use this instant instead of the clock: ISO 8601 with a time zone, "
+            "like 2026-12-19T12:00:00Z.",
+            show_default=False,
+        ),
+    ] = None,
+    window: Annotated[
+        WindowKind | None,
+        typer.Option(
+            "--window",
+            help="Default: the window containing now (Tue-Thu midweek, Fri-Mon weekend). "
+            "Otherwise that kind's current or next window.",
+            show_default=False,
+        ),
+    ] = None,
+    out: Annotated[Path, typer.Option("--out", help="Where to write fixtures.json.")] = (
+        DEFAULT_SITE_DIR
+    ),
+) -> None:
+    """Write fixtures.json: the current window's upcoming fixtures, from football-data.org.
+
+    Needs a football-data.org API token in the FOOTBALL_DATA_ORG_TOKEN environment
+    variable. Makes one request per competition, at least 7 s apart.
+    """
+    clock = _parse_now(now) if now is not None else _now()
+    token = os.environ.get(TOKEN_ENV, "")
+    if not token.strip():
+        raise _fail(
+            f"{TOKEN_ENV} is not set. Put your football-data.org API token (a free account "
+            "at https://www.football-data.org/) in that environment variable."
+        )
+    target = window_for(clock, window)
+    competitions = load_competitions()
+    team_maps: dict[ProviderName, TeamMap] = {
+        name: load_team_map(name) for name in sorted({c.provider for c in competitions})
+    }
+    start, end = target.start.astimezone(LONDON), target.end.astimezone(LONDON)
+    typer.echo(
+        f"Window: {target.kind.value}, {start:%a %d %b %Y %H:%M} until {end:%a %d %b %H:%M} "
+        "(Europe/London)"
+    )
+    try:
+        with _http_client() as client:
+            providers: dict[ProviderName, FixtureProvider] = {
+                PROVIDER_NAME: FootballDataOrg(client, ApiToken(token), sleep=_sleep)
+            }
+            results = {c.code: providers[c.provider].fetch(c, target) for c in competitions}
+        built = build_fixtures(
+            competitions=competitions,
+            results=results,
+            team_maps=team_maps,
+            window=target,
+            now=clock,
+        )
+    except (ProviderError, TeamMappingError) as exc:
+        raise _fail(str(exc)) from None
+    path = export_fixtures(built, out)
+    for competition in built.competitions:
+        count = len(competition.fixtures)
+        typer.echo(
+            f"{competition.code.value} {competition.name}: "
+            f"{count} fixture{'' if count == 1 else 's'}"
+        )
+    typer.echo(f"Wrote {path}")
+    typer.echo("Fixtures from football-data.org, for information only. Not betting advice.")
+
+
 # --- Helpers ----------------------------------------------------------------------------
 
 
 def _fail(message: str) -> typer.Exit:
     typer.echo(f"Error: {message}", err=True)
     return typer.Exit(1)
+
+
+def _parse_now(text: str) -> dt.datetime:
+    try:
+        value = dt.datetime.fromisoformat(text.strip())
+    except ValueError:
+        raise typer.BadParameter(
+            f"{text!r} is not an ISO 8601 date-time", param_hint="--now"
+        ) from None
+    if value.tzinfo is None or value.utcoffset() is None:
+        raise typer.BadParameter(
+            f"{text!r} has no time zone: add Z or an offset like +00:00", param_hint="--now"
+        )
+    return value
 
 
 def _history_codes(code: str) -> list[str]:
