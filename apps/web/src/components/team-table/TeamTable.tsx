@@ -61,7 +61,7 @@ export function TeamTable({ leagueName, leagueCode, teams, sorting, onSortingCha
       // Focusable so keyboard users can scroll it sideways on narrow screens.
       // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be focusable
       tabIndex={0}
-      className="overflow-x-auto rounded-lg border border-slate-200 bg-white focus:outline-2 focus:outline-sky-600"
+      className="relative overflow-x-auto rounded-lg border border-slate-200 bg-white focus:outline-2 focus:outline-sky-600"
     >
       <table className="min-w-max border-collapse text-sm">
         <caption className="sr-only">{caption}</caption>

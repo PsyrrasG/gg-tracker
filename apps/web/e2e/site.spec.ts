@@ -22,6 +22,12 @@ test("/ redirects to the Premier League", async ({ page }) => {
   await expect(page).toHaveURL(/#\/league\/E0$/);
   await leagueSettled(page, "Premier League");
   await expect(page).toHaveTitle(/Premier League/);
+  // The wide table scrolls inside its own box; nothing in it (screen-reader text
+  // included) may widen the page.
+  const pageOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(pageOverflow).toBe(0);
   await expectNoA11yViolations(page);
 });
 

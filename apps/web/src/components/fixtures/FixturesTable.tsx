@@ -132,7 +132,7 @@ export function FixturesTable({ groups, caption, timeZone }: Props) {
       // Focusable in case it ever has to scroll sideways (it fits from 1280 px).
       // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be focusable
       tabIndex={0}
-      className="overflow-x-auto rounded-lg border border-slate-200 bg-white focus:outline-2 focus:outline-sky-600"
+      className="relative overflow-x-auto rounded-lg border border-slate-200 bg-white focus:outline-2 focus:outline-sky-600"
     >
       <table className="w-full border-collapse text-xs">
         <caption className="sr-only">{caption}</caption>
