@@ -1,0 +1,551 @@
+{
+  "provider": "football-data.org",
+  "teams": [
+    {
+      "id": "57",
+      "league": "E0",
+      "provider_name": "Arsenal FC",
+      "name": "Arsenal",
+      "slug": "arsenal"
+    },
+    {
+      "id": "58",
+      "league": "E0",
+      "provider_name": "Aston Villa FC",
+      "name": "Aston Villa",
+      "slug": "aston-villa"
+    },
+    {
+      "id": "1044",
+      "league": "E0",
+      "provider_name": "AFC Bournemouth",
+      "name": "Bournemouth",
+      "slug": "bournemouth"
+    },
+    {
+      "id": "402",
+      "league": "E0",
+      "provider_name": "Brentford FC",
+      "name": "Brentford",
+      "slug": "brentford"
+    },
+    {
+      "id": "397",
+      "league": "E0",
+      "provider_name": "Brighton & Hove Albion FC",
+      "name": "Brighton",
+      "slug": "brighton"
+    },
+    {
+      "id": "61",
+      "league": "E0",
+      "provider_name": "Chelsea FC",
+      "name": "Chelsea",
+      "slug": "chelsea"
+    },
+    {
+      "id": "1076",
+      "league": "E0",
+      "provider_name": "Coventry City FC",
+      "name": "Coventry",
+      "slug": "coventry"
+    },
+    {
+      "id": "354",
+      "league": "E0",
+      "provider_name": "Crystal Palace FC",
+      "name": "Crystal Palace",
+      "slug": "crystal-palace"
+    },
+    {
+      "id": "62",
+      "league": "E0",
+      "provider_name": "Everton FC",
+      "name": "Everton",
+      "slug": "everton"
+    },
+    {
+      "id": "63",
+      "league": "E0",
+      "provider_name": "Fulham FC",
+      "name": "Fulham",
+      "slug": "fulham"
+    },
+    {
+      "id": "322",
+      "league": "E0",
+      "provider_name": "Hull City AFC",
+      "name": "Hull",
+      "slug": "hull"
+    },
+    {
+      "id": "349",
+      "league": "E0",
+      "provider_name": "Ipswich Town FC",
+      "name": "Ipswich",
+      "slug": "ipswich"
+    },
+    {
+      "id": "341",
+      "league": "E0",
+      "provider_name": "Leeds United FC",
+      "name": "Leeds",
+      "slug": "leeds"
+    },
+    {
+      "id": "64",
+      "league": "E0",
+      "provider_name": "Liverpool FC",
+      "name": "Liverpool",
+      "slug": "liverpool"
+    },
+    {
+      "id": "65",
+      "league": "E0",
+      "provider_name": "Manchester City FC",
+      "name": "Man City",
+      "slug": "man-city"
+    },
+    {
+      "id": "66",
+      "league": "E0",
+      "provider_name": "Manchester United FC",
+      "name": "Man United",
+      "slug": "man-united"
+    },
+    {
+      "id": "67",
+      "league": "E0",
+      "provider_name": "Newcastle United FC",
+      "name": "Newcastle",
+      "slug": "newcastle"
+    },
+    {
+      "id": "351",
+      "league": "E0",
+      "provider_name": "Nottingham Forest FC",
+      "name": "Nott'm Forest",
+      "slug": "nottm-forest"
+    },
+    {
+      "id": "71",
+      "league": "E0",
+      "provider_name": "Sunderland AFC",
+      "name": "Sunderland",
+      "slug": "sunderland"
+    },
+    {
+      "id": "73",
+      "league": "E0",
+      "provider_name": "Tottenham Hotspur FC",
+      "name": "Tottenham",
+      "slug": "tottenham"
+    },
+    {
+      "id": "263",
+      "league": "SP1",
+      "provider_name": "Deportivo Alavés",
+      "name": "Alaves",
+      "slug": "alaves"
+    },
+    {
+      "id": "77",
+      "league": "SP1",
+      "provider_name": "Athletic Club",
+      "name": "Ath Bilbao",
+      "slug": "ath-bilbao"
+    },
+    {
+      "id": "78",
+      "league": "SP1",
+      "provider_name": "Club Atlético de Madrid",
+      "name": "Ath Madrid",
+      "slug": "ath-madrid"
+    },
+    {
+      "id": "81",
+      "league": "SP1",
+      "provider_name": "FC Barcelona",
+      "name": "Barcelona",
+      "slug": "barcelona"
+    },
+    {
+      "id": "90",
+      "league": "SP1",
+      "provider_name": "Real Betis Balompié",
+      "name": "Betis",
+      "slug": "betis"
+    },
+    {
+      "id": "558",
+      "league": "SP1",
+      "provider_name": "RC Celta de Vigo",
+      "name": "Celta",
+      "slug": "celta"
+    },
+    {
+      "id": "285",
+      "league": "SP1",
+      "provider_name": "Elche CF",
+      "name": "Elche",
+      "slug": "elche"
+    },
+    {
+      "id": "80",
+      "league": "SP1",
+      "provider_name": "RCD Espanyol de Barcelona",
+      "name": "Espanol",
+      "slug": "espanol"
+    },
+    {
+      "id": "82",
+      "league": "SP1",
+      "provider_name": "Getafe CF",
+      "name": "Getafe",
+      "slug": "getafe"
+    },
+    {
+      "id": "560",
+      "league": "SP1",
+      "provider_name": "RC Deportivo La Coruña",
+      "name": "La Coruna",
+      "slug": "la-coruna"
+    },
+    {
+      "id": "88",
+      "league": "SP1",
+      "provider_name": "Levante UD",
+      "name": "Levante",
+      "slug": "levante"
+    },
+    {
+      "id": "84",
+      "league": "SP1",
+      "provider_name": "Málaga CF",
+      "name": "Malaga",
+      "slug": "malaga"
+    },
+    {
+      "id": "79",
+      "league": "SP1",
+      "provider_name": "CA Osasuna",
+      "name": "Osasuna",
+      "slug": "osasuna"
+    },
+    {
+      "id": "86",
+      "league": "SP1",
+      "provider_name": "Real Madrid CF",
+      "name": "Real Madrid",
+      "slug": "real-madrid"
+    },
+    {
+      "id": "5335",
+      "league": "SP1",
+      "provider_name": "Real Racing Club de Santander",
+      "name": "Santander",
+      "slug": "santander"
+    },
+    {
+      "id": "559",
+      "league": "SP1",
+      "provider_name": "Sevilla FC",
+      "name": "Sevilla",
+      "slug": "sevilla"
+    },
+    {
+      "id": "92",
+      "league": "SP1",
+      "provider_name": "Real Sociedad de Fútbol",
+      "name": "Sociedad",
+      "slug": "sociedad"
+    },
+    {
+      "id": "95",
+      "league": "SP1",
+      "provider_name": "Valencia CF",
+      "name": "Valencia",
+      "slug": "valencia"
+    },
+    {
+      "id": "87",
+      "league": "SP1",
+      "provider_name": "Rayo Vallecano de Madrid",
+      "name": "Vallecano",
+      "slug": "vallecano"
+    },
+    {
+      "id": "94",
+      "league": "SP1",
+      "provider_name": "Villarreal CF",
+      "name": "Villarreal",
+      "slug": "villarreal"
+    },
+    {
+      "id": "102",
+      "league": "I1",
+      "provider_name": "Atalanta BC",
+      "name": "Atalanta",
+      "slug": "atalanta"
+    },
+    {
+      "id": "103",
+      "league": "I1",
+      "provider_name": "Bologna FC 1909",
+      "name": "Bologna",
+      "slug": "bologna"
+    },
+    {
+      "id": "104",
+      "league": "I1",
+      "provider_name": "Cagliari Calcio",
+      "name": "Cagliari",
+      "slug": "cagliari"
+    },
+    {
+      "id": "7397",
+      "league": "I1",
+      "provider_name": "Como 1907",
+      "name": "Como",
+      "slug": "como"
+    },
+    {
+      "id": "99",
+      "league": "I1",
+      "provider_name": "ACF Fiorentina",
+      "name": "Fiorentina",
+      "slug": "fiorentina"
+    },
+    {
+      "id": "470",
+      "league": "I1",
+      "provider_name": "Frosinone Calcio",
+      "name": "Frosinone",
+      "slug": "frosinone"
+    },
+    {
+      "id": "107",
+      "league": "I1",
+      "provider_name": "Genoa CFC",
+      "name": "Genoa",
+      "slug": "genoa"
+    },
+    {
+      "id": "108",
+      "league": "I1",
+      "provider_name": "FC Internazionale Milano",
+      "name": "Inter",
+      "slug": "inter"
+    },
+    {
+      "id": "109",
+      "league": "I1",
+      "provider_name": "Juventus FC",
+      "name": "Juventus",
+      "slug": "juventus"
+    },
+    {
+      "id": "110",
+      "league": "I1",
+      "provider_name": "SS Lazio",
+      "name": "Lazio",
+      "slug": "lazio"
+    },
+    {
+      "id": "5890",
+      "league": "I1",
+      "provider_name": "US Lecce",
+      "name": "Lecce",
+      "slug": "lecce"
+    },
+    {
+      "id": "98",
+      "league": "I1",
+      "provider_name": "AC Milan",
+      "name": "Milan",
+      "slug": "milan"
+    },
+    {
+      "id": "5911",
+      "league": "I1",
+      "provider_name": "AC Monza",
+      "name": "Monza",
+      "slug": "monza"
+    },
+    {
+      "id": "113",
+      "league": "I1",
+      "provider_name": "SSC Napoli",
+      "name": "Napoli",
+      "slug": "napoli"
+    },
+    {
+      "id": "112",
+      "league": "I1",
+      "provider_name": "Parma Calcio 1913",
+      "name": "Parma",
+      "slug": "parma"
+    },
+    {
+      "id": "100",
+      "league": "I1",
+      "provider_name": "AS Roma",
+      "name": "Roma",
+      "slug": "roma"
+    },
+    {
+      "id": "471",
+      "league": "I1",
+      "provider_name": "US Sassuolo Calcio",
+      "name": "Sassuolo",
+      "slug": "sassuolo"
+    },
+    {
+      "id": "586",
+      "league": "I1",
+      "provider_name": "Torino FC",
+      "name": "Torino",
+      "slug": "torino"
+    },
+    {
+      "id": "115",
+      "league": "I1",
+      "provider_name": "Udinese Calcio",
+      "name": "Udinese",
+      "slug": "udinese"
+    },
+    {
+      "id": "454",
+      "league": "I1",
+      "provider_name": "Venezia FC",
+      "name": "Venezia",
+      "slug": "venezia"
+    },
+    {
+      "id": "16",
+      "league": "D1",
+      "provider_name": "FC Augsburg",
+      "name": "Augsburg",
+      "slug": "augsburg"
+    },
+    {
+      "id": "5",
+      "league": "D1",
+      "provider_name": "FC Bayern München",
+      "name": "Bayern Munich",
+      "slug": "bayern-munich"
+    },
+    {
+      "id": "4",
+      "league": "D1",
+      "provider_name": "Borussia Dortmund",
+      "name": "Dortmund",
+      "slug": "dortmund"
+    },
+    {
+      "id": "19",
+      "league": "D1",
+      "provider_name": "Eintracht Frankfurt",
+      "name": "Ein Frankfurt",
+      "slug": "ein-frankfurt"
+    },
+    {
+      "id": "719",
+      "league": "D1",
+      "provider_name": "SV 07 Elversberg",
+      "name": "Elversberg",
+      "slug": "elversberg"
+    },
+    {
+      "id": "1",
+      "league": "D1",
+      "provider_name": "1. FC Köln",
+      "name": "FC Koln",
+      "slug": "fc-koln"
+    },
+    {
+      "id": "17",
+      "league": "D1",
+      "provider_name": "SC Freiburg",
+      "name": "Freiburg",
+      "slug": "freiburg"
+    },
+    {
+      "id": "7",
+      "league": "D1",
+      "provider_name": "Hamburger SV",
+      "name": "Hamburg",
+      "slug": "hamburg"
+    },
+    {
+      "id": "2",
+      "league": "D1",
+      "provider_name": "TSG 1899 Hoffenheim",
+      "name": "Hoffenheim",
+      "slug": "hoffenheim"
+    },
+    {
+      "id": "3",
+      "league": "D1",
+      "provider_name": "Bayer 04 Leverkusen",
+      "name": "Leverkusen",
+      "slug": "leverkusen"
+    },
+    {
+      "id": "18",
+      "league": "D1",
+      "provider_name": "Borussia Mönchengladbach",
+      "name": "M'gladbach",
+      "slug": "mgladbach"
+    },
+    {
+      "id": "15",
+      "league": "D1",
+      "provider_name": "1. FSV Mainz 05",
+      "name": "Mainz",
+      "slug": "mainz"
+    },
+    {
+      "id": "29",
+      "league": "D1",
+      "provider_name": "SC Paderborn 07",
+      "name": "Paderborn",
+      "slug": "paderborn"
+    },
+    {
+      "id": "721",
+      "league": "D1",
+      "provider_name": "RB Leipzig",
+      "name": "RB Leipzig",
+      "slug": "rb-leipzig"
+    },
+    {
+      "id": "6",
+      "league": "D1",
+      "provider_name": "FC Schalke 04",
+      "name": "Schalke 04",
+      "slug": "schalke-04"
+    },
+    {
+      "id": "10",
+      "league": "D1",
+      "provider_name": "VfB Stuttgart",
+      "name": "Stuttgart",
+      "slug": "stuttgart"
+    },
+    {
+      "id": "28",
+      "league": "D1",
+      "provider_name": "1. FC Union Berlin",
+      "name": "Union Berlin",
+      "slug": "union-berlin"
+    },
+    {
+      "id": "12",
+      "league": "D1",
+      "provider_name": "SV Werder Bremen",
+      "name": "Werder Bremen",
+      "slug": "werder-bremen"
+    }
+  ]
+}
