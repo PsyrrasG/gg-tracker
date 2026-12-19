@@ -1,7 +1,8 @@
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { dataUrl } from "./src/data/loader.ts";
-import config, { DATA_PREFIX, resolveDataPath } from "./vite.config.ts";
+import config, { DATA_PREFIX, DEV_SPECIAL_FILES, resolveDataPath } from "./vite.config.ts";
 
 const root = path.resolve("/srv/fixtures");
 
@@ -13,6 +14,16 @@ describe("vite config", () => {
   it("serves dev data where the production loader looks for it", () => {
     expect(DATA_PREFIX).toBe("/gg-tracker/data/");
     expect(dataUrl("index.json", config.base)).toBe(`${DATA_PREFIX}index.json`);
+  });
+});
+
+describe("dev data outside the season export", () => {
+  it("serves findings.json and fixtures.json from their own golden files", () => {
+    expect(Object.keys(DEV_SPECIAL_FILES).sort()).toEqual([
+      `${DATA_PREFIX}findings.json`,
+      `${DATA_PREFIX}fixtures.json`,
+    ]);
+    for (const file of Object.values(DEV_SPECIAL_FILES)) expect(existsSync(file)).toBe(true);
   });
 });
 

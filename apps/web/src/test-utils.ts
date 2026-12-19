@@ -1,12 +1,13 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { vi } from "vitest";
-import { DEV_DATA_DIR, DEV_FINDINGS_FILE } from "../vite.config.ts";
+import { DEV_DATA_DIR, DEV_FINDINGS_FILE, DEV_FIXTURES_FILE } from "../vite.config.ts";
 
 /** A golden file (the Python tests' expected export) as text. findings.json is the
- * real 16-season file, as the dev server serves it. */
+ * real 16-season file and fixtures.json the CLI's golden file, as the dev server serves them. */
 export function golden(file: string): string {
   if (file === "findings.json") return readFileSync(DEV_FINDINGS_FILE, "utf8");
+  if (file === "fixtures.json") return readFileSync(DEV_FIXTURES_FILE, "utf8");
   return readFileSync(path.join(DEV_DATA_DIR, file), "utf8");
 }
 
@@ -48,4 +49,9 @@ export function goldenFindings(): import("./types/generated.ts").FindingsFile {
 /** The golden matches file, parsed. */
 export function goldenMatches(code: string): import("./types/generated.ts").MatchesFile {
   return JSON.parse(golden(`matches/${code}.json`));
+}
+
+/** The golden fixtures.json, parsed. */
+export function goldenFixtures(): import("./types/generated.ts").FixturesFile {
+  return JSON.parse(golden("fixtures.json"));
 }
