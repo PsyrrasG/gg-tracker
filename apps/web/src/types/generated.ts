@@ -16,6 +16,23 @@ export type League = "E0" | "SP1" | "I1" | "D1";
 export type Outcome = "GG" | "NG";
 /**
  * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "WindowKind".
+ */
+export type WindowKind = "weekend" | "midweek";
+/**
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "CompetitionKind".
+ */
+export type CompetitionKind = "league" | "cup";
+/**
+ * Ours, not the provider's: what a reader needs to know about an upcoming match.
+ *
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "FixtureStatus".
+ */
+export type FixtureStatus = "scheduled" | "postponed";
+/**
+ * This interface was referenced by `SiteData`'s JSON-Schema
  * via the `definition` "Venue".
  */
 export type Venue = "home" | "away";
@@ -25,6 +42,7 @@ export type Venue = "home" | "away";
  */
 export interface SiteData {
   findings: FindingsFile;
+  fixtures: FixturesFile;
   index: IndexFile;
   league: LeagueFile;
   matches: MatchesFile;
@@ -271,6 +289,116 @@ export interface RuleSeason {
    */
   baseline_rate: number | null;
   season: string;
+}
+/**
+ * fixtures.json: the upcoming fixtures of the current match window.
+ *
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "FixturesFile".
+ */
+export interface FixturesFile {
+  schema_version?: 1;
+  /**
+   * When the file was built, in UTC.
+   */
+  generated_at: string;
+  source?: FixturesSource;
+  window: FixtureWindow;
+  /**
+   * Every competition listed, even with no fixtures in the window.
+   */
+  competitions: FixtureCompetition[];
+}
+/**
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "FixturesSource".
+ */
+export interface FixturesSource {
+  name?: "football-data.org";
+  url?: "https://www.football-data.org/";
+  credit?: string;
+  /**
+   * How current the times are.
+   */
+  freshness?: string;
+  /**
+   * Responsible-gambling note.
+   */
+  note?: string;
+}
+/**
+ * The match window the fixtures were listed for (ADR-0015).
+ *
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "FixtureWindow".
+ */
+export interface FixtureWindow {
+  kind: WindowKind;
+  /**
+   * First instant of the window, in UTC.
+   */
+  start: string;
+  /**
+   * End of the window, in UTC; not included.
+   */
+  end: string;
+  /**
+   * The time zone the window's days are taken in.
+   */
+  timezone?: "Europe/London";
+}
+/**
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "FixtureCompetition".
+ */
+export interface FixtureCompetition {
+  code: League;
+  name: string;
+  kind: CompetitionKind;
+  /**
+   * Sorted by kick-off, then home and away slug.
+   */
+  fixtures: Fixture[];
+}
+/**
+ * One upcoming match.
+ *
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "Fixture".
+ */
+export interface Fixture {
+  /**
+   * Kick-off in UTC.
+   */
+  kickoff: string;
+  status: FixtureStatus;
+  /**
+   * False while the provider has only a provisional date or time.
+   */
+  time_confirmed: boolean;
+  /**
+   * The provider's matchday, if it gives one.
+   */
+  matchday: number | null;
+  home: FixtureTeam;
+  away: FixtureTeam;
+}
+/**
+ * A team, identified across competitions by (league, slug).
+ *
+ * This interface was referenced by `SiteData`'s JSON-Schema
+ * via the `definition` "FixtureTeam".
+ */
+export interface FixtureTeam {
+  league: League;
+  /**
+   * URL slug for the team, unique within its league (ADR-0009).
+   */
+  slug: string;
+  /**
+   * Our name for the team (football-data.co.uk's).
+   */
+  name: string;
 }
 /**
  * index.json: what was exported, when, and from where.
