@@ -30,6 +30,9 @@ describe("LeaguePage", () => {
     expect(router.state.location.pathname).toBe("/league/E0");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Premier League 2026-27");
     expect(document.title).toBe("Premier League GG/NG stats · gg-tracker");
+    expect(
+      document.head.querySelector<HTMLMetaElement>('meta[name="description"]')?.content,
+    ).toContain("Premier League 2026-27: GG/NG rates");
     const tab = screen.getByRole("link", { name: "Premier League" });
     expect(tab.getAttribute("aria-current")).toBe("page");
   });

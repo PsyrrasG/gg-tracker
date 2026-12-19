@@ -18,6 +18,9 @@ describe("TeamPage", () => {
     renderAt("/league/E0/team/arsenal");
     expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe("Arsenal");
     expect(document.title).toBe("Arsenal · Premier League · gg-tracker");
+    expect(
+      document.head.querySelector<HTMLMetaElement>('meta[name="description"]')?.content,
+    ).toContain("Arsenal in the Premier League 2026-27");
     expect(screen.getByText(/Premier League 2026-27 · 13 matches/)).toBeTruthy();
 
     const figures = screen.getByRole("table", { name: /all, home and away figures/ });
