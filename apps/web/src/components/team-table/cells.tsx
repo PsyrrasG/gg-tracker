@@ -6,12 +6,16 @@ const OUTCOME_STYLE: Record<Outcome, string> = {
   NG: "bg-slate-200 text-slate-800 ring-slate-300",
 };
 
-/** The current run as a pill: "GG 3". The text carries the meaning, not just the colour. */
-export function RunPill({ run }: { run: Run | null }) {
+/**
+ * The current run as a pill: "GG 3". The text carries the meaning, not just the colour.
+ * `compact` trims the padding for dense tables (the fixtures page).
+ */
+export function RunPill({ run, compact = false }: { run: Run | null; compact?: boolean }) {
   if (run === null) return <span>{MISSING}</span>;
+  const size = compact ? "px-1.5 text-[11px] leading-4" : "px-2 py-0.5 text-xs";
   return (
     <span
-      className={`inline-block whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold ring-1 ${OUTCOME_STYLE[run.kind]}`}
+      className={`inline-block whitespace-nowrap rounded-full font-semibold ring-1 ${size} ${OUTCOME_STYLE[run.kind]}`}
     >
       {run.kind} {run.length}
     </span>
@@ -29,21 +33,35 @@ export function OutcomeChip({ outcome }: { outcome: Outcome }) {
   );
 }
 
-/** The last five outcomes as small chips, newest on the left. */
-export function Last5Chips({ outcomes }: { outcomes: Outcome[] }) {
+/**
+ * The last outcomes as small chips, in the order given: newest first (the default, as
+ * the data stores them) or oldest first. The label says which, so the order is never
+ * conveyed by position alone.
+ */
+export function Last5Chips({
+  outcomes,
+  order = "newest-first",
+  compact = false,
+}: {
+  outcomes: Outcome[];
+  order?: "newest-first" | "oldest-first";
+  /** Narrower chips for dense tables (the fixtures page). */
+  compact?: boolean;
+}) {
   if (outcomes.length === 0) return <span>{MISSING}</span>;
+  const which = order === "newest-first" ? "newest first" : "oldest first";
   return (
     <ol
-      className="flex gap-0.5"
-      aria-label={`Last ${outcomes.length}, newest first: ${outcomes.join(", ")}`}
+      className={`flex ${compact ? "gap-px" : "gap-0.5"}`}
+      aria-label={`Last ${outcomes.length}, ${which}: ${outcomes.join(", ")}`}
     >
       {outcomes.map((outcome, i) => (
         <li
-          // Position is the identity here: newest first, the order never changes.
+          // Position is the identity here: the order is fixed for each list.
           // biome-ignore lint/suspicious/noArrayIndexKey: fixed-order list
           key={i}
           aria-hidden="true"
-          className={`rounded px-1 text-[10px] leading-4 font-semibold ring-1 ${OUTCOME_STYLE[outcome]}`}
+          className={`rounded text-[10px] leading-4 font-semibold ring-1 ${compact ? "px-0.5" : "px-1"} ${OUTCOME_STYLE[outcome]}`}
         >
           {outcome}
         </li>

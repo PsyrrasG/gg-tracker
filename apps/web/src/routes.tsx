@@ -1,10 +1,12 @@
 import { Navigate, type RouteObject } from "react-router";
 import { DataErrorView } from "./components/DataErrorView.tsx";
+import type { RouteHandle } from "./components/Layout.tsx";
 import { Layout } from "./components/Layout.tsx";
 import { PageTitle } from "./components/PageTitle.tsx";
-import { loadFindings, loadLeaguePage, loadTeamPage } from "./data/loader.ts";
+import { loadFindings, loadFixturesPage, loadLeaguePage, loadTeamPage } from "./data/loader.ts";
 import { loadReport } from "./data/reports.ts";
 import { FindingsPage } from "./pages/FindingsPage.tsx";
+import { FixturesPage } from "./pages/FixturesPage.tsx";
 import { LeaguePage } from "./pages/LeaguePage.tsx";
 import { ReportPage } from "./pages/ReportPage.tsx";
 import { ReportsPage } from "./pages/ReportsPage.tsx";
@@ -49,6 +51,16 @@ export const routes: RouteObject[] = [
         loader: ({ params, request }) => loadTeamPage(params.code, params.slug, request.signal),
         errorElement: <DataErrorView />,
         hydrateFallbackElement: <p className="text-slate-600">Loading…</p>,
+      },
+      { path: "fixtures", element: <Navigate to={`/fixtures/${DEFAULT_LEAGUE}`} replace /> },
+      {
+        path: "fixtures/:code",
+        element: <FixturesPage />,
+        loader: ({ params, request }) => loadFixturesPage(params.code, request.signal),
+        errorElement: <DataErrorView />,
+        hydrateFallbackElement: <p className="text-slate-600">Loading…</p>,
+        // The mirrored table needs the whole window on a laptop.
+        handle: { fullWidth: true } satisfies RouteHandle,
       },
       {
         path: "findings",

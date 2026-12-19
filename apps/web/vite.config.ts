@@ -98,6 +98,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), devData()],
   test: {
     environment: "jsdom",
+    // Pages that show local times (fixtures) render in one known zone in every test.
+    env: { TZ: "Europe/London" },
     setupFiles: ["src/test-setup.ts"],
     include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.ts", "*.test.ts"],
   },
