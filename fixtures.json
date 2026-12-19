@@ -1,0 +1,671 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-19T23:18:03.873658Z",
+  "source": {
+    "name": "football-data.org",
+    "url": "https://www.football-data.org/",
+    "credit": "Fixtures come from football-data.org's free API. Many thanks.",
+    "freshness": "football-data.org's free tier publishes schedules with a delay, so a late change to a kick-off time may not show here yet. Check the official league site before relying on it.",
+    "note": "This is descriptive statistics, not betting advice. Past results, streaks and runs do not tell you what will happen next. If you bet, only stake what you can afford to lose. For help, visit BeGambleAware: https://www.begambleaware.org/"
+  },
+  "window": {
+    "kind": "weekend",
+    "start": "2026-12-18T00:00:00Z",
+    "end": "2026-12-22T00:00:00Z",
+    "timezone": "Europe/London"
+  },
+  "competitions": [
+    {
+      "code": "E0",
+      "name": "Premier League",
+      "kind": "league",
+      "fixtures": [
+        {
+          "kickoff": "2026-12-19T12:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 16,
+          "home": {
+            "league": "E0",
+            "slug": "brentford",
+            "name": "Brentford"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "newcastle",
+            "name": "Newcastle"
+          }
+        },
+        {
+          "kickoff": "2026-12-19T15:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 16,
+          "home": {
+            "league": "E0",
+            "slug": "bournemouth",
+            "name": "Bournemouth"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "coventry",
+            "name": "Coventry"
+          }
+        },
+        {
+          "kickoff": "2026-12-19T15:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 16,
+          "home": {
+            "league": "E0",
+            "slug": "leeds",
+            "name": "Leeds"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "fulham",
+            "name": "Fulham"
+          }
+        },
+        {
+          "kickoff": "2026-12-19T15:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 16,
+          "home": {
+            "league": "E0",
+            "slug": "man-city",
+            "name": "Man City"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "hull",
+            "name": "Hull"
+          }
+        },
+        {
+          "kickoff": "2026-12-19T17:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 16,
+          "home": {
+            "league": "E0",
+            "slug": "liverpool",
+            "name": "Liverpool"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "tottenham",
+            "name": "Tottenham"
+          }
+        },
+        {
+          "kickoff": "2026-12-20T14:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 16,
+          "home": {
+            "league": "E0",
+            "slug": "brighton",
+            "name": "Brighton"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "ipswich",
+            "name": "Ipswich"
+          }
+        },
+        {
+          "kickoff": "2026-12-20T14:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 16,
+          "home": {
+            "league": "E0",
+            "slug": "nottm-forest",
+            "name": "Nott'm Forest"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "everton",
+            "name": "Everton"
+          }
+        },
+        {
+          "kickoff": "2026-12-20T14:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 16,
+          "home": {
+            "league": "E0",
+            "slug": "sunderland",
+            "name": "Sunderland"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "crystal-palace",
+            "name": "Crystal Palace"
+          }
+        },
+        {
+          "kickoff": "2026-12-20T16:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 16,
+          "home": {
+            "league": "E0",
+            "slug": "arsenal",
+            "name": "Arsenal"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "man-united",
+            "name": "Man United"
+          }
+        },
+        {
+          "kickoff": "2026-12-21T20:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 16,
+          "home": {
+            "league": "E0",
+            "slug": "chelsea",
+            "name": "Chelsea"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "aston-villa",
+            "name": "Aston Villa"
+          }
+        }
+      ]
+    },
+    {
+      "code": "SP1",
+      "name": "La Liga",
+      "kind": "league",
+      "fixtures": [
+        {
+          "kickoff": "2026-12-19T13:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "SP1",
+            "slug": "sevilla",
+            "name": "Sevilla"
+          },
+          "away": {
+            "league": "SP1",
+            "slug": "santander",
+            "name": "Santander"
+          }
+        },
+        {
+          "kickoff": "2026-12-19T15:15:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "SP1",
+            "slug": "valencia",
+            "name": "Valencia"
+          },
+          "away": {
+            "league": "SP1",
+            "slug": "espanol",
+            "name": "Espanol"
+          }
+        },
+        {
+          "kickoff": "2026-12-19T17:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "SP1",
+            "slug": "osasuna",
+            "name": "Osasuna"
+          },
+          "away": {
+            "league": "SP1",
+            "slug": "villarreal",
+            "name": "Villarreal"
+          }
+        },
+        {
+          "kickoff": "2026-12-19T20:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "SP1",
+            "slug": "barcelona",
+            "name": "Barcelona"
+          },
+          "away": {
+            "league": "SP1",
+            "slug": "sociedad",
+            "name": "Sociedad"
+          }
+        },
+        {
+          "kickoff": "2026-12-20T13:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "SP1",
+            "slug": "vallecano",
+            "name": "Vallecano"
+          },
+          "away": {
+            "league": "SP1",
+            "slug": "malaga",
+            "name": "Malaga"
+          }
+        },
+        {
+          "kickoff": "2026-12-20T15:15:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "SP1",
+            "slug": "celta",
+            "name": "Celta"
+          },
+          "away": {
+            "league": "SP1",
+            "slug": "ath-madrid",
+            "name": "Ath Madrid"
+          }
+        },
+        {
+          "kickoff": "2026-12-20T17:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "SP1",
+            "slug": "alaves",
+            "name": "Alaves"
+          },
+          "away": {
+            "league": "SP1",
+            "slug": "elche",
+            "name": "Elche"
+          }
+        },
+        {
+          "kickoff": "2026-12-20T17:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "SP1",
+            "slug": "getafe",
+            "name": "Getafe"
+          },
+          "away": {
+            "league": "SP1",
+            "slug": "levante",
+            "name": "Levante"
+          }
+        },
+        {
+          "kickoff": "2026-12-20T20:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "SP1",
+            "slug": "la-coruna",
+            "name": "La Coruna"
+          },
+          "away": {
+            "league": "SP1",
+            "slug": "real-madrid",
+            "name": "Real Madrid"
+          }
+        },
+        {
+          "kickoff": "2026-12-21T20:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "SP1",
+            "slug": "ath-bilbao",
+            "name": "Ath Bilbao"
+          },
+          "away": {
+            "league": "SP1",
+            "slug": "betis",
+            "name": "Betis"
+          }
+        }
+      ]
+    },
+    {
+      "code": "I1",
+      "name": "Serie A",
+      "kind": "league",
+      "fixtures": [
+        {
+          "kickoff": "2026-12-18T17:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 16,
+          "home": {
+            "league": "I1",
+            "slug": "frosinone",
+            "name": "Frosinone"
+          },
+          "away": {
+            "league": "I1",
+            "slug": "lazio",
+            "name": "Lazio"
+          }
+        },
+        {
+          "kickoff": "2026-12-18T19:45:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 16,
+          "home": {
+            "league": "I1",
+            "slug": "lecce",
+            "name": "Lecce"
+          },
+          "away": {
+            "league": "I1",
+            "slug": "inter",
+            "name": "Inter"
+          }
+        },
+        {
+          "kickoff": "2026-12-19T14:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 16,
+          "home": {
+            "league": "I1",
+            "slug": "sassuolo",
+            "name": "Sassuolo"
+          },
+          "away": {
+            "league": "I1",
+            "slug": "parma",
+            "name": "Parma"
+          }
+        },
+        {
+          "kickoff": "2026-12-19T17:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 16,
+          "home": {
+            "league": "I1",
+            "slug": "milan",
+            "name": "Milan"
+          },
+          "away": {
+            "league": "I1",
+            "slug": "como",
+            "name": "Como"
+          }
+        },
+        {
+          "kickoff": "2026-12-19T19:45:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 16,
+          "home": {
+            "league": "I1",
+            "slug": "roma",
+            "name": "Roma"
+          },
+          "away": {
+            "league": "I1",
+            "slug": "juventus",
+            "name": "Juventus"
+          }
+        },
+        {
+          "kickoff": "2026-12-20T11:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 16,
+          "home": {
+            "league": "I1",
+            "slug": "fiorentina",
+            "name": "Fiorentina"
+          },
+          "away": {
+            "league": "I1",
+            "slug": "bologna",
+            "name": "Bologna"
+          }
+        },
+        {
+          "kickoff": "2026-12-20T14:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 16,
+          "home": {
+            "league": "I1",
+            "slug": "torino",
+            "name": "Torino"
+          },
+          "away": {
+            "league": "I1",
+            "slug": "cagliari",
+            "name": "Cagliari"
+          }
+        },
+        {
+          "kickoff": "2026-12-20T14:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 16,
+          "home": {
+            "league": "I1",
+            "slug": "venezia",
+            "name": "Venezia"
+          },
+          "away": {
+            "league": "I1",
+            "slug": "monza",
+            "name": "Monza"
+          }
+        },
+        {
+          "kickoff": "2026-12-20T17:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 16,
+          "home": {
+            "league": "I1",
+            "slug": "genoa",
+            "name": "Genoa"
+          },
+          "away": {
+            "league": "I1",
+            "slug": "udinese",
+            "name": "Udinese"
+          }
+        },
+        {
+          "kickoff": "2026-12-20T19:45:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 16,
+          "home": {
+            "league": "I1",
+            "slug": "atalanta",
+            "name": "Atalanta"
+          },
+          "away": {
+            "league": "I1",
+            "slug": "napoli",
+            "name": "Napoli"
+          }
+        }
+      ]
+    },
+    {
+      "code": "D1",
+      "name": "Bundesliga",
+      "kind": "league",
+      "fixtures": [
+        {
+          "kickoff": "2026-12-18T19:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 14,
+          "home": {
+            "league": "D1",
+            "slug": "bayern-munich",
+            "name": "Bayern Munich"
+          },
+          "away": {
+            "league": "D1",
+            "slug": "werder-bremen",
+            "name": "Werder Bremen"
+          }
+        },
+        {
+          "kickoff": "2026-12-19T14:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 14,
+          "home": {
+            "league": "D1",
+            "slug": "augsburg",
+            "name": "Augsburg"
+          },
+          "away": {
+            "league": "D1",
+            "slug": "paderborn",
+            "name": "Paderborn"
+          }
+        },
+        {
+          "kickoff": "2026-12-19T14:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 14,
+          "home": {
+            "league": "D1",
+            "slug": "elversberg",
+            "name": "Elversberg"
+          },
+          "away": {
+            "league": "D1",
+            "slug": "hamburg",
+            "name": "Hamburg"
+          }
+        },
+        {
+          "kickoff": "2026-12-19T14:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 14,
+          "home": {
+            "league": "D1",
+            "slug": "leverkusen",
+            "name": "Leverkusen"
+          },
+          "away": {
+            "league": "D1",
+            "slug": "ein-frankfurt",
+            "name": "Ein Frankfurt"
+          }
+        },
+        {
+          "kickoff": "2026-12-19T14:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 14,
+          "home": {
+            "league": "D1",
+            "slug": "mainz",
+            "name": "Mainz"
+          },
+          "away": {
+            "league": "D1",
+            "slug": "fc-koln",
+            "name": "FC Koln"
+          }
+        },
+        {
+          "kickoff": "2026-12-19T17:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 14,
+          "home": {
+            "league": "D1",
+            "slug": "rb-leipzig",
+            "name": "RB Leipzig"
+          },
+          "away": {
+            "league": "D1",
+            "slug": "dortmund",
+            "name": "Dortmund"
+          }
+        },
+        {
+          "kickoff": "2026-12-20T14:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 14,
+          "home": {
+            "league": "D1",
+            "slug": "freiburg",
+            "name": "Freiburg"
+          },
+          "away": {
+            "league": "D1",
+            "slug": "stuttgart",
+            "name": "Stuttgart"
+          }
+        },
+        {
+          "kickoff": "2026-12-20T16:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 14,
+          "home": {
+            "league": "D1",
+            "slug": "union-berlin",
+            "name": "Union Berlin"
+          },
+          "away": {
+            "league": "D1",
+            "slug": "hoffenheim",
+            "name": "Hoffenheim"
+          }
+        },
+        {
+          "kickoff": "2026-12-20T18:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 14,
+          "home": {
+            "league": "D1",
+            "slug": "schalke-04",
+            "name": "Schalke 04"
+          },
+          "away": {
+            "league": "D1",
+            "slug": "mgladbach",
+            "name": "M'gladbach"
+          }
+        }
+      ]
+    }
+  ]
+}
