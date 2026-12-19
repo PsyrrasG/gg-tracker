@@ -308,9 +308,14 @@ descriptive context only: no predictions, no "due" framing.
       to our names and slugs. The command runs polite HTTP, needs a token from the
       environment, and fails loudly on unmapped teams or unknown statuses
       ([ADR-0015](adr/0015-upcoming-fixtures.md))
-- [ ] **8.2 Fixtures page:** a site page that reads `fixtures.json` and joins each team
-      with `leagues/{code}.json` by slug, shows postponed and provisional times, and
-      carries the data credits and the responsible-gambling note
+- [x] **8.2 Fixtures page:** `#/fixtures/:code` reads `fixtures.json` and joins each team
+      with `leagues/{code}.json` by slug (a missing team shows "–"). Fixtures are grouped
+      by local date, in the visitor's time zone, and hidden 3 h after kick-off. From
+      1280 px a mirrored table puts the home team's overall and home figures left of the
+      fixture and the away team's away and overall figures right of it, newest Last 5
+      result nearest the centre; below that, a card per fixture. Postponed and
+      provisional times are labelled, an unpublished file or an empty window gets a
+      friendly note, and the footer credits football-data.org
 - [ ] **8.3 Pipeline:** build `fixtures.json` in the scheduled workflow, with the token as
       an Actions secret, then validate and publish it to the `data` branch and stage it
       for the site

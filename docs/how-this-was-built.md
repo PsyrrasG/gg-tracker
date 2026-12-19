@@ -1385,6 +1385,56 @@ and only the allowed tools ran. Each run taught something:
 
 <!-- Your own reflections on step 8.1. -->
 
+### Step 8.2: the Fixtures page (2026-12-19)
+
+#### What was built
+
+- **`#/fixtures/:code`**, a new nav item. It loads the index, the league file and
+  `fixtures.json` in parallel and joins each team by slug. A team missing from the league
+  file shows "–" for its side and has no link, instead of failing the page.
+- **A mirrored row.** From 1280 px each fixture is one table row: `Pos | M | Overall |
+  Home | kick-off and teams | Away | Overall | M | Pos`. Last 5 reads oldest to newest on
+  the left and newest to oldest on the right, so the newest result is always next to the
+  fixture; each chip list's label says which order it uses. Pos is a "–" placeholder.
+- **Local time.** Dates and kick-offs are shown in the visitor's time zone, which the page
+  names; the window itself is described in London time, as the file defines it. Fixtures
+  that kicked off more than 3 h ago are hidden.
+- **Cards below 1280 px**, built from the same cell list as the table, so the two
+  layouts can't disagree.
+- **States:** an unpublished `fixtures.json` (404, as on the live site until step 8.3)
+  says "No fixtures published yet"; an empty league names the window and its dates.
+- **Per-route meta descriptions** through `PageTitle`, and the football-data.org credit
+  in the footer.
+
+#### How Claude Code was used
+
+- **One function for the mirror.** `sideCells(team, side)` returns a side's cells in
+  display order; the table, the cards and the unit tests all use it, so the mirror rule
+  is tested once instead of in three places.
+- **Looking before committing.** The Playwright MCP showed the first version overflowing
+  by about 120 px at 1280: the chips and run pills were the wide parts. They gained a
+  `compact` size used only on this page, and an e2e test now measures the overflow.
+- **A fixed clock for the e2e tests and the screenshot.** The golden fixtures are dated
+  December 2026, so the e2e tests pin the browser clock and time zone. The MCP can't set
+  the clock (its evaluate tool is denied), so the README screenshot came from a
+  throwaway Playwright script against the e2e build.
+
+#### What went wrong
+
+1. **A commit went in with a failing test.** The commit was chained after a `grep` of
+   the test output, so it ran even though one test failed. The failure was flaky and
+   load-dependent: with the new test file in the parallel run, the league page's first
+   `findBy` sometimes passed Testing Library's 1 s default, and the meta description was
+   set a frame after the page. A follow-up commit switches `PageTitle` to a layout effect
+   and raises the async timeout to 5 s; eight full runs in a row then passed.
+2. **Wrong expectations in my own tests**, twice: a Tokyo grouping case, and Man City's
+   overall Last 5, which reads the same both ways, so "reversed" looked unchanged.
+3. **A `<dl>` holding headings** would have failed axe; the cards use one `dl` per group.
+
+#### My notes
+
+<!-- Your own reflections on step 8.2. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used

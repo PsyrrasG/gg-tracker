@@ -36,6 +36,7 @@ packages/gg-tracker-stats/   Python stats engine (import gg_tracker_stats) + Typ
                       the provider code, competitions.json and team_maps/ (ADR-0015)
 apps/web/             React + TS + Vite static site (GitHub Pages, hash routing, ADR-0007),
                       reads static JSON; dev serves the golden fixtures at /gg-tracker/data/
+                      (fixtures.json from tests/fixtures/expected_fixtures/, Dec 2026)
 apps/mcp/             Python MCP server `gg-tracker-mcp` (uv workspace member, `mcp` SDK v2
                       MCPServer, stdio, ADR-0011): read-only tools over our public JSON,
                       tolerant reader (ignores unknown fields); published to PyPI later
