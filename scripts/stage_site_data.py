@@ -5,15 +5,16 @@
 
 Run by the `build` job of pages.yml after `pnpm build`. It copies `index.json` and
 the league and matches files it lists into `SITE_DIST/data/`, where the site reads them
-(`/gg-tracker/data/`), plus `findings.json` when the branch has it. Nothing else from
-the branch is copied: no README, no `.git`.
+(`/gg-tracker/data/`), plus `findings.json` and `fixtures.json` when the branch has
+them. Nothing else from the branch is copied: no README, no `.git`.
 
 It refuses to stage data the site can't read: a missing checkout or `index.json`, a
 `schema_version` other than the one in `schemas/index.schema.json` (for example right
 after a bump, before update-data.yml has republished), or a listed league file that is
 missing or has an unsafe path. A `findings.json` with a different `schema_version` is
-refused too. One that is absent (before its first publish) is only noted: the findings
-page then says it isn't published yet.
+refused too, and so is a `fixtures.json` whose `schema_version` differs from
+`schemas/fixtures.schema.json`. Either one absent (before its first publish) is only
+noted: its page then says it isn't published yet.
 
 Only the standard library is used (it runs on the runner's system Python).
 """
@@ -31,7 +32,9 @@ from pathlib import Path, PurePosixPath
 
 INDEX = "index.json"
 FINDINGS = "findings.json"
+FIXTURES = "fixtures.json"
 INDEX_SCHEMA = "index.schema.json"
+FIXTURES_SCHEMA = "fixtures.schema.json"
 DATA_FOLDER = "data"
 
 
@@ -46,6 +49,7 @@ class Staged:
     schema_version: int
     files: list[str]
     findings: bool = False
+    fixtures: bool = False
 
 
 def _read_json(path: Path, what: str) -> object:
@@ -57,14 +61,14 @@ def _read_json(path: Path, what: str) -> object:
         raise StageError(f"{what} at {path} can't be read as JSON: {exc}") from exc
 
 
-def expected_version(schemas: Path) -> int:
-    """The `schema_version` const pinned by schemas/index.schema.json."""
-    schema = _read_json(schemas / INDEX_SCHEMA, "index schema")
+def expected_version(schemas: Path, name: str = INDEX_SCHEMA) -> int:
+    """The `schema_version` const pinned by a schema (default schemas/index.schema.json)."""
+    schema = _read_json(schemas / name, name)
     props = schema.get("properties") if isinstance(schema, dict) else None
     field = props.get("schema_version") if isinstance(props, dict) else None
     const = field.get("const") if isinstance(field, dict) else None
     if not isinstance(const, int) or isinstance(const, bool):
-        raise StageError(f"{schemas / INDEX_SCHEMA} has no integer schema_version const")
+        raise StageError(f"{schemas / name} has no integer schema_version const")
     return const
 
 
@@ -126,6 +130,18 @@ def stage(checkout: Path, dist: Path, schemas: Path) -> Staged:
             )
         files.append(FINDINGS)
 
+    has_fixtures = (checkout / FIXTURES).is_file()
+    if has_fixtures:
+        fixtures = _read_json(checkout / FIXTURES, "data branch fixtures.json")
+        version = fixtures.get("schema_version") if isinstance(fixtures, dict) else None
+        want_fixtures = expected_version(schemas, FIXTURES_SCHEMA)
+        if version != want_fixtures:
+            raise StageError(
+                f"data branch fixtures.json has schema_version {version!r} but this site "
+                f"expects {want_fixtures}. Run update-fixtures.yml to republish it."
+            )
+        files.append(FIXTURES)
+
     target = dist / DATA_FOLDER
     if target.exists():
         shutil.rmtree(target)
@@ -138,6 +154,7 @@ def stage(checkout: Path, dist: Path, schemas: Path) -> Staged:
         schema_version=want,
         files=[INDEX, *files],
         findings=has_findings,
+        fixtures=has_fixtures,
     )
 
 
@@ -166,6 +183,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"  {name}")
     if not staged.findings:
         print(f"Note: no {FINDINGS} on the data branch yet; the findings page will say so.")
+    if not staged.fixtures:
+        print(f"Note: no {FIXTURES} on the data branch yet; the fixtures page will say so.")
     output = os.environ.get("GITHUB_OUTPUT")
     if args.github_output and output:
         with open(output, "a", encoding="utf-8") as handle:

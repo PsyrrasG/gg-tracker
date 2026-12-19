@@ -8,12 +8,23 @@ from pathlib import Path
 
 import pytest
 
-from publish_data import DataError, commit_message, has_real_changes, main, sync, validate
+from publish_data import (
+    DataError,
+    commit_message,
+    fixtures_message,
+    has_real_changes,
+    main,
+    sync,
+    sync_fixtures,
+    validate,
+    validate_fixtures,
+)
 
 REPO = Path(__file__).resolve().parents[2]
 SCHEMAS = REPO / "schemas"
 GOLDEN = REPO / "packages" / "gg-tracker-stats" / "tests" / "fixtures" / "expected"
 DATA_README = REPO / "docs" / "data-branch" / "README.md"
+FIXTURES_GOLDEN = GOLDEN.parent / "expected_fixtures" / "fixtures.json"
 
 
 @pytest.fixture
@@ -333,3 +344,152 @@ def test_sync_publishes_matches_and_drops_stale_ones(site: Path, published: Path
     assert sync(site, published, DATA_README) is not None
     assert not (published / "matches" / "D1.json").exists()
     assert read(published / "matches" / "E0.json")["season"] == "2099-00"
+
+
+# --- fixtures.json: two writers on one branch ------------------------------------------
+
+
+@pytest.fixture
+def fixtures_site(tmp_path: Path) -> Path:
+    """A fixtures build: site-data holding only fixtures.json, as update-fixtures.yml has."""
+    out = tmp_path / "fixtures-site"
+    out.mkdir()
+    shutil.copyfile(FIXTURES_GOLDEN, out / "fixtures.json")
+    return out
+
+
+def snapshot(root: Path) -> dict[str, bytes]:
+    return {
+        str(p.relative_to(root)): p.read_bytes() for p in sorted(root.rglob("*")) if p.is_file()
+    }
+
+
+def test_a_results_sync_keeps_the_published_fixtures(site: Path, published: Path) -> None:
+    shutil.copyfile(FIXTURES_GOLDEN, published / "fixtures.json")
+    league = read(site / "leagues" / "E0.json")
+    league["season"] = "changed"
+    write(site / "leagues" / "E0.json", league)
+    assert sync(site, published, DATA_README) is not None
+    assert (published / "fixtures.json").read_bytes() == FIXTURES_GOLDEN.read_bytes()
+
+
+def test_a_results_build_with_only_fixtures_changed_is_no_change(
+    site: Path, published: Path
+) -> None:
+    shutil.copyfile(FIXTURES_GOLDEN, published / "fixtures.json")
+    assert not has_real_changes(site, published, DATA_README)
+
+
+def test_sync_fixtures_adds_only_fixtures_json(fixtures_site: Path, published: Path) -> None:
+    before = snapshot(published)
+    message = sync_fixtures(fixtures_site, published, DATA_README)
+    assert message is not None
+    after = snapshot(published)
+    assert after.pop("fixtures.json") == FIXTURES_GOLDEN.read_bytes()
+    assert after == before  # every results file, and the README, byte for byte
+
+
+def test_sync_fixtures_ignores_a_new_timestamp(fixtures_site: Path, published: Path) -> None:
+    assert sync_fixtures(fixtures_site, published, DATA_README) is not None
+    fx = read(fixtures_site / "fixtures.json")
+    fx["generated_at"] = "2026-12-19T13:00:00Z"
+    write(fixtures_site / "fixtures.json", fx)
+    before = (published / "fixtures.json").read_bytes()
+    assert sync_fixtures(fixtures_site, published, DATA_README) is None
+    assert (published / "fixtures.json").read_bytes() == before
+
+
+def test_sync_fixtures_publishes_a_real_change(fixtures_site: Path, published: Path) -> None:
+    assert sync_fixtures(fixtures_site, published, DATA_README) is not None
+    fx = read(fixtures_site / "fixtures.json")
+    competitions = fx["competitions"]
+    assert isinstance(competitions, list)
+    competitions[0]["fixtures"][0]["status"] = "postponed"
+    write(fixtures_site / "fixtures.json", fx)
+    assert sync_fixtures(fixtures_site, published, DATA_README) is not None
+    assert read(published / "fixtures.json") == fx
+
+
+def test_sync_fixtures_updates_the_readme(
+    fixtures_site: Path, published: Path, tmp_path: Path
+) -> None:
+    assert sync_fixtures(fixtures_site, published, DATA_README) is not None
+    readme = tmp_path / "README.md"
+    readme.write_text("new text\n", encoding="utf-8")
+    assert sync_fixtures(fixtures_site, published, readme) is not None
+    assert (published / "README.md").read_text(encoding="utf-8") == "new text\n"
+
+
+def test_sync_fixtures_refuses_a_branch_without_results(
+    fixtures_site: Path, tmp_path: Path
+) -> None:
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    with pytest.raises(DataError, match=r"Run update-data\.yml first"):
+        sync_fixtures(fixtures_site, empty, DATA_README)
+    assert list(empty.iterdir()) == []
+
+
+def test_sync_fixtures_needs_a_fixtures_file(site: Path, published: Path) -> None:
+    with pytest.raises(DataError, match=r"fixtures\.json is missing"):
+        sync_fixtures(site, published, DATA_README)
+
+
+def test_fixtures_message_names_the_window_and_counts() -> None:
+    message = fixtures_message(read(FIXTURES_GOLDEN), "https://example.test/run/1")
+    assert message.splitlines() == [
+        "chore(data): fixtures, weekend 2026-12-18 to 2026-12-21, 7 fixtures",
+        "",
+        "E0 Premier League: 4 fixtures",
+        "SP1 La Liga: 2 fixtures",
+        "I1 Serie A: 0 fixtures",
+        "D1 Bundesliga: 1 fixtures",
+        "",
+        "Generated at 2026-12-19T12:00:00Z.",
+        "Workflow run: https://example.test/run/1",
+        "Upcoming fixtures from football-data.org (https://www.football-data.org/).",
+    ]
+
+
+def test_fixtures_message_uses_london_dates_in_summer() -> None:
+    fx = read(FIXTURES_GOLDEN)
+    fx["window"] = {
+        "kind": "midweek",
+        "start": "2027-04-05T23:00:00Z",  # Tue 6 Apr 00:00 BST
+        "end": "2027-04-08T23:00:00Z",  # Fri 9 Apr 00:00 BST, excluded
+        "timezone": "Europe/London",
+    }
+    subject = fixtures_message(fx).splitlines()[0]
+    assert subject.startswith("chore(data): fixtures, midweek 2027-04-06 to 2027-04-08,")
+
+
+def test_validate_fixtures(fixtures_site: Path, tmp_path: Path) -> None:
+    assert validate_fixtures(fixtures_site, SCHEMAS) == []
+    fx = read(fixtures_site / "fixtures.json")
+    fx["window"] = {"kind": "fortnight"}
+    write(fixtures_site / "fixtures.json", fx)
+    problems = validate_fixtures(fixtures_site, SCHEMAS)
+    assert problems and all(p.startswith("fixtures.json: window") for p in problems)
+    assert validate_fixtures(tmp_path, SCHEMAS) == [f"{tmp_path / 'fixtures.json'} is missing"]
+
+
+def test_cli_sync_fixtures_writes_the_message_only_on_change(
+    fixtures_site: Path, published: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    message = tmp_path / "message.txt"
+    args = ["sync-fixtures", str(fixtures_site), str(published)]
+    args += ["--readme", str(DATA_README), "--message-file", str(message)]
+    assert main(args) == 0
+    assert message.read_text(encoding="utf-8").startswith("chore(data): fixtures, weekend")
+    message.unlink()
+    assert main(args) == 0
+    assert not message.exists()
+    assert "nothing to publish" in capsys.readouterr().out
+
+
+def test_cli_validate_fixtures(
+    fixtures_site: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(["validate-fixtures", str(fixtures_site), "--schemas", str(SCHEMAS)]) == 0
+    assert main(["validate-fixtures", str(tmp_path), "--schemas", str(SCHEMAS)]) == 1
+    assert "is missing" in capsys.readouterr().err

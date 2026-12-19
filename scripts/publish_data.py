@@ -2,19 +2,30 @@
 
     python scripts/publish_data.py validate SITE_DIR [--schemas schemas]
     python scripts/publish_data.py sync SITE_DIR DATA_DIR --readme FILE --message-file FILE
+    python scripts/publish_data.py validate-fixtures SITE_DIR [--schemas schemas]
+    python scripts/publish_data.py sync-fixtures SITE_DIR DATA_DIR --readme FILE \
+        --message-file FILE
 
-`validate` checks every file against `schemas/` (needs `jsonschema`, a dev dependency,
-so run it with `uv run`). `sync` uses only the standard library and runs on the
-runner's system Python (3.12 or newer) in the job that holds the write token. It
-copies files only when the data really changed: a rebuild that changes nothing but
-`generated_at` leaves the data branch alone, so every commit there is a real update.
+`validate` and `validate-fixtures` check files against `schemas/` (they need
+`jsonschema`, a dev dependency, so run them with `uv run`). The two `sync` commands use
+only the standard library and run on the runner's system Python (3.12 or newer) in the
+job that holds the write token. They copy files only when the data really changed: a
+rebuild that changes nothing but `generated_at` leaves the data branch alone, so every
+commit there is a real update.
 
-Match data comes from football-data.co.uk (https://www.football-data.co.uk/).
+The data branch has two writers (ADR-0006 amendment 2): update-data.yml publishes the
+results files with `sync`, update-fixtures.yml publishes `fixtures.json` with
+`sync-fixtures`. Each touches only its own files (and the shared README), so neither
+drops the other's.
+
+Match data comes from football-data.co.uk (https://www.football-data.co.uk/); fixtures
+from football-data.org (https://www.football-data.org/).
 """
 
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import shutil
 import sys
@@ -23,6 +34,7 @@ from pathlib import Path
 
 INDEX = "index.json"
 FINDINGS = "findings.json"
+FIXTURES = "fixtures.json"
 LEAGUES = "leagues"
 MATCHES = "matches"
 README = "README.md"
@@ -30,7 +42,9 @@ INDEX_SCHEMA = "index.schema.json"
 LEAGUE_SCHEMA = "league.schema.json"
 FINDINGS_SCHEMA = "findings.schema.json"
 MATCHES_SCHEMA = "matches.schema.json"
+FIXTURES_SCHEMA = "fixtures.schema.json"
 VOLATILE_KEYS = ("generated_at",)
+HALF_DAY = dt.timedelta(hours=12)
 """Keys ignored when deciding whether index.json or findings.json really changed."""
 
 # A JSON object as json.loads returns it. Values stay `object` so callers must check.
@@ -45,7 +59,11 @@ class DataError(Exception):
 
 
 def data_files(root: Path) -> list[str]:
-    """Paths of the site's JSON files under root, relative and sorted. Ignores the rest."""
+    """Paths of the results JSON files under root, relative and sorted. Ignores the rest.
+
+    `fixtures.json` is deliberately not one of them: `sync` deletes and replaces exactly
+    these files, and the results build has no fixtures.json, so listing it here would
+    unpublish the fixtures on every results run. `sync-fixtures` handles it instead."""
     found = [name for name in (INDEX, FINDINGS) if (root / name).is_file()]
     for folder in (LEAGUES, MATCHES):
         if (root / folder).is_dir():
@@ -224,6 +242,93 @@ def sync(new: Path, old: Path, readme: Path, run_url: str = "") -> str | None:
     return message
 
 
+# --- fixtures.json ---------------------------------------------------------------------
+
+
+def validate_fixtures(site: Path, schemas: Path) -> list[str]:
+    """Every problem with `site/fixtures.json`, or an empty list if it is valid."""
+    from jsonschema import Draft202012Validator  # dev dependency; only validation needs it
+
+    if not (site / FIXTURES).is_file():
+        return [f"{site / FIXTURES} is missing"]
+    try:
+        data = load_object(site / FIXTURES)
+    except DataError as exc:
+        return [str(exc)]
+    validator = Draft202012Validator(load_object(schemas / FIXTURES_SCHEMA))
+    return [
+        f"{FIXTURES}: {'/'.join(str(p) for p in error.path) or '(root)'}: {error.message}"
+        for error in sorted(validator.iter_errors(data), key=lambda e: list(e.path))
+    ]
+
+
+def _fixtures_comparable(root: Path) -> object:
+    data = load_object(root / FIXTURES)
+    return {k: v for k, v in data.items() if k not in VOLATILE_KEYS}
+
+
+def fixtures_message(fixtures: JsonObject, run_url: str = "") -> str:
+    """A commit message naming the window and the fixture count per competition."""
+    window = fixtures.get("window")
+    if not isinstance(window, dict):
+        raise DataError("fixtures.json has no window")
+    competitions = fixtures.get("competitions")
+    if not isinstance(competitions, list):
+        raise DataError("fixtures.json has no competitions list")
+    counts = [
+        (str(c.get("code")), str(c.get("name")), len(c.get("fixtures") or []))
+        for c in competitions
+        if isinstance(c, dict)
+    ]
+    total = sum(n for _, _, n in counts)
+    # Window bounds are London midnights stored in UTC (23:00Z the day before in summer).
+    # London is at most an hour off UTC, so 12 h inside each bound is on the right date.
+    try:
+        start = dt.datetime.fromisoformat(str(window.get("start"))) + HALF_DAY
+        last = dt.datetime.fromisoformat(str(window.get("end"))) - HALF_DAY
+    except ValueError as exc:
+        raise DataError(f"fixtures.json window has a bad date: {exc}") from exc
+    subject = (
+        f"chore(data): fixtures, {window.get('kind')} {start:%Y-%m-%d} to {last:%Y-%m-%d}, "
+        f"{total} fixtures"
+    )
+    lines = [subject, ""]
+    lines += [f"{code} {name}: {n} fixtures" for code, name, n in counts]
+    lines += ["", f"Generated at {fixtures.get('generated_at')}."]
+    if run_url:
+        lines.append(f"Workflow run: {run_url}")
+    lines.append("Upcoming fixtures from football-data.org (https://www.football-data.org/).")
+    return "\n".join(lines) + "\n"
+
+
+def sync_fixtures(new: Path, old: Path, readme: Path, run_url: str = "") -> str | None:
+    """Copy `new/fixtures.json` (and the README) onto the data checkout `old` if it really
+    changed. Touches no other file. Returns the commit message, or None when there is
+    nothing to publish (and `old` is left untouched).
+
+    Refuses a checkout without index.json: fixtures are published next to the results,
+    never onto an empty branch."""
+    if not (old / INDEX).is_file():
+        raise DataError(
+            f"{old / INDEX} is missing: the data branch has no results yet. "
+            "Run update-data.yml first; fixtures are never published on their own."
+        )
+    if not (new / FIXTURES).is_file():
+        raise DataError(f"{new / FIXTURES} is missing")
+    new_fixtures = load_object(new / FIXTURES)
+    message = fixtures_message(new_fixtures, run_url)
+    old_readme = old / README
+    same_readme = old_readme.is_file() and old_readme.read_bytes() == readme.read_bytes()
+    same_fixtures = (old / FIXTURES).is_file() and _fixtures_comparable(
+        new
+    ) == _fixtures_comparable(old)
+    if same_readme and same_fixtures:
+        return None
+    shutil.copyfile(new / FIXTURES, old / FIXTURES)
+    shutil.copyfile(readme, old / README)
+    return message
+
+
 # --- CLI ---------------------------------------------------------------------------------
 
 
@@ -239,6 +344,19 @@ def main(argv: Sequence[str] | None = None) -> int:
     copy.add_argument("--readme", type=Path, required=True)
     copy.add_argument("--message-file", type=Path, required=True)
     copy.add_argument("--run-url", default="")
+    check_fx = commands.add_parser(
+        "validate-fixtures", help="Validate fixtures.json against its schema."
+    )
+    check_fx.add_argument("site", type=Path)
+    check_fx.add_argument("--schemas", type=Path, default=Path("schemas"))
+    copy_fx = commands.add_parser(
+        "sync-fixtures", help="Copy fixtures.json onto a data-branch checkout."
+    )
+    copy_fx.add_argument("site", type=Path)
+    copy_fx.add_argument("data", type=Path)
+    copy_fx.add_argument("--readme", type=Path, required=True)
+    copy_fx.add_argument("--message-file", type=Path, required=True)
+    copy_fx.add_argument("--run-url", default="")
     args = parser.parse_args(argv)
 
     try:
@@ -250,7 +368,18 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return 1
             print(f"{len(data_files(args.site))} files in {args.site} match {args.schemas}")
             return 0
-        message = sync(args.site, args.data, args.readme, args.run_url)
+        if args.command == "validate-fixtures":
+            problems = validate_fixtures(args.site, args.schemas)
+            for problem in problems:
+                print(f"invalid: {problem}", file=sys.stderr)
+            if problems:
+                return 1
+            print(f"{args.site / FIXTURES} matches {args.schemas / FIXTURES_SCHEMA}")
+            return 0
+        if args.command == "sync-fixtures":
+            message = sync_fixtures(args.site, args.data, args.readme, args.run_url)
+        else:
+            message = sync(args.site, args.data, args.readme, args.run_url)
     except DataError as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1

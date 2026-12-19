@@ -229,6 +229,33 @@ def test_kind_flag_selects_the_weekly_report_issue() -> None:
     assert gh.verbs() == ["issue list", "issue close"]
 
 
+def test_fixtures_kind_uses_its_own_label_title_and_text() -> None:
+    gh = FakeGh()
+    report(Run("failure", REPO, "42", URL, event="schedule", kind=KINDS["fixtures-pipeline"]), gh)
+    listed = gh.call("issue list")
+    assert listed[listed.index("--label") + 1] == "fixtures-pipeline"
+    assert gh.call("label create")[2] == "fixtures-pipeline"
+    created = gh.call("issue create")
+    assert created[created.index("--title") + 1] == "Fixtures pipeline failing: update-fixtures.yml"
+    body = created[created.index("--body") + 1]
+    assert body.startswith(f"The scheduled run of `update-fixtures.yml` failed: {URL}")
+    assert "fixtures.json" in body
+
+
+def test_a_fixtures_success_never_closes_the_data_pipeline_issue() -> None:
+    """The two workflows run on the same mornings; each closes only its own issue."""
+    gh = FakeGh(open_issue=9)
+    args = ["--outcome", "success", "--repo", REPO, "--run-id", "42", "--run-url", URL]
+    assert main([*args, "--kind", "fixtures-pipeline"], gh=gh) == 0
+    listed = gh.call("issue list")
+    assert listed[listed.index("--label") + 1] == "fixtures-pipeline"
+
+
+def test_every_kind_has_its_own_label_and_workflow() -> None:
+    assert len({k.label for k in KINDS.values()}) == len(KINDS)
+    assert len({k.workflow for k in KINDS.values()}) == len(KINDS)
+
+
 def test_default_kind_is_the_data_pipeline() -> None:
     assert run().kind is KINDS["data-pipeline"]
     assert LABEL == "data-pipeline"
