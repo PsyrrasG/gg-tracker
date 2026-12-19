@@ -21,7 +21,13 @@ describe("TeamPage", () => {
     expect(
       document.head.querySelector<HTMLMetaElement>('meta[name="description"]')?.content,
     ).toContain("Arsenal in the Premier League 2026-27");
-    expect(screen.getByText(/Premier League 2026-27 · 13 matches/)).toBeTruthy();
+    // The league line starts with the league's flag, so match the paragraph's text.
+    const line = screen.getByText((_, el) =>
+      el?.tagName === "P"
+        ? /^Premier League 2026-27 · 13 matches/.test(el.textContent ?? "")
+        : false,
+    );
+    expect(line.querySelector("svg")?.dataset.icon).toBe("eng");
 
     const figures = screen.getByRole("table", { name: /all, home and away figures/ });
     const headers = within(figures)

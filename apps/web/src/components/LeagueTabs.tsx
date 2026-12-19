@@ -1,5 +1,6 @@
 import { NavLink, useLocation } from "react-router";
 import type { LeagueIndexEntry } from "../types/generated.ts";
+import { LeagueLabel } from "./LeagueIcon.tsx";
 
 /**
  * Links to each league's page under `basePath` (the tables at /league, the fixtures at
@@ -29,7 +30,7 @@ export function LeagueTabs({
                 }`
               }
             >
-              {league.name}
+              <LeagueLabel code={league.code} name={league.name} />
             </NavLink>
           </li>
         ))}

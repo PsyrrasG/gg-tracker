@@ -1,6 +1,7 @@
 import type { SortingState } from "@tanstack/react-table";
 import { lazy, Suspense, useEffect } from "react";
 import { useLoaderData, useSearchParams } from "react-router";
+import { LeagueIcon } from "../components/LeagueIcon.tsx";
 import { LeagueTabs } from "../components/LeagueTabs.tsx";
 import { ChartPlaceholder } from "../components/overview/ChartPlaceholder.tsx";
 import { OverviewPanel } from "../components/overview/OverviewPanel.tsx";
@@ -41,8 +42,11 @@ export function LeaguePage() {
         description={`${league.league.name} ${league.season}: GG/NG rates, goals, over 2.5, runs and recent results for every team. Descriptive statistics, not betting advice.`}
       />
       <div>
-        <h1 className="text-2xl font-semibold">
-          {league.league.name} <span className="text-slate-500">{league.season}</span>
+        <h1 className="flex items-center gap-2 text-2xl font-semibold">
+          <LeagueIcon code={league.league.code} size="lg" />
+          <span>
+            {league.league.name} <span className="text-slate-500">{league.season}</span>
+          </span>
         </h1>
         <p className="mt-1 text-sm text-slate-600">
           Data updated {formatUpdated(index.generated_at)} · {league.overview.matches} matches, last

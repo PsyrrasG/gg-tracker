@@ -1,4 +1,5 @@
 import { Link, useLoaderData } from "react-router";
+import { LeagueIcon, LeagueLabel } from "../components/LeagueIcon.tsx";
 import { PageTitle } from "../components/PageTitle.tsx";
 import { FiguresTable } from "../components/team-page/FiguresTable.tsx";
 import { ResultsTable } from "../components/team-page/ResultsTable.tsx";
@@ -15,8 +16,12 @@ export function TeamPage() {
   const code = league.league.code;
   const leagueName = league.league.name;
   const back = (
-    <Link to={`/league/${code}`} className={`text-sm text-slate-600 ${linkClass}`}>
-      <span aria-hidden="true">← </span>
+    <Link
+      to={`/league/${code}`}
+      className={`inline-flex items-center gap-1.5 text-sm text-slate-600 ${linkClass}`}
+    >
+      <span aria-hidden="true">←</span>
+      <LeagueIcon code={code} />
       {leagueName} table
     </Link>
   );
@@ -53,8 +58,8 @@ export function TeamPage() {
         {back}
         <h1 className="text-2xl font-semibold">{team.team}</h1>
         <p className="text-sm text-slate-600">
-          {leagueName} {league.season} · {team.all.matches} matches · data updated{" "}
-          {formatUpdated(index.generated_at)}
+          <LeagueLabel code={code} name={leagueName} /> {league.season} · {team.all.matches} matches
+          · data updated {formatUpdated(index.generated_at)}
         </p>
       </div>
 

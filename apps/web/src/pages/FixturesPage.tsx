@@ -1,6 +1,7 @@
 import { useLoaderData } from "react-router";
 import { FixtureCards } from "../components/fixtures/FixtureCards.tsx";
 import { FixturesTable } from "../components/fixtures/FixturesTable.tsx";
+import { LeagueIcon } from "../components/LeagueIcon.tsx";
 import { LeagueTabs } from "../components/LeagueTabs.tsx";
 import { PageTitle } from "../components/PageTitle.tsx";
 import {
@@ -39,8 +40,11 @@ export function FixturesPage() {
         parts={[`${name} fixtures`]}
         description={`This window's ${name} fixtures with both teams' GG/NG, goals and recent results. Descriptive statistics, not betting advice.`}
       />
-      <h1 className="text-2xl font-semibold">
-        {name} fixtures <span className="text-slate-500">{league.season}</span>
+      <h1 className="flex items-center gap-2 text-2xl font-semibold">
+        <LeagueIcon code={league.league.code} size="lg" />
+        <span>
+          {name} fixtures <span className="text-slate-500">{league.season}</span>
+        </span>
       </h1>
     </>
   );
