@@ -51,7 +51,8 @@ scripts/              Standalone tools for workflows: publish_data.py (validate 
                       tests in scripts/tests/
 .claude/skills/       weekly-report/SKILL.md: format and rules of the weekly report
 reports/              Merged weekly reports, <year>-W<week>.md (added by report PRs)
-.github/workflows/    CI on PRs, scheduled data update (update-data.yml), Pages deploy,
+.github/workflows/    CI on PRs, scheduled data updates (update-data.yml for results,
+                      update-fixtures.yml for fixtures), Pages deploy,
                       release.yml (PyPI), weekly-report.yml (Claude Code Action, ADR-0013),
                       claude.yml (@claude assistant, owner only, ADR-0014)
 docs/ROADMAP.md       Stage-by-stage plan
@@ -64,21 +65,33 @@ then static JSON, which the web app and the MCP server read. A hosted MCP server
 in Docker is an optional later stage.
 
 **Where the data lives (ADR-0006):** the published JSON is on the orphan **`data`
-branch** (`index.json`, `leagues/*.json`, `matches/*.json`, `findings.json`, `README.md`;
-no code), never
+branch** (`index.json`, `leagues/*.json`, `matches/*.json`, `findings.json`,
+`fixtures.json`, `README.md`; no code), never
 on `main`. `findings.json` (ADR-0008) is built from every completed season since
 2010-11; the workflow keeps those CSVs in `actions/cache`.
-`update-data.yml` writes it on Mon, Tue and Fri at 06:17 UTC and commits only when the data
-really changed. Raw CSVs (`data/raw/`) and local builds (`site-data/`) are gitignored.
-Run it manually with `gh workflow run update-data.yml` (add `-f dry_run=true` to build
-and commit without pushing), then `gh run watch`. A failed run opens one issue labelled
-`data-pipeline`, and the next successful run closes it. To test that without touching
-the data, pass `-f simulate_failure=true`.
+Two workflows write it, sharing the `data-branch` concurrency group, and each commits
+only when its data really changed (ADR-0006 amendment 2):
+- `update-data.yml` (results) runs Tue and Fri at 06:17 UTC, after each window
+  (Fri–Mon, Tue–Thu) closes. Before publishing it checks that every fixture of the ended
+  window (the `fixtures.json` on `data`) has a result
+  (`scripts/check_results_complete.py`); if not, it publishes nothing and fails with the
+  list. Rerun later, or by hand with `-f skip_completeness=true` for a match postponed
+  after the fixtures were published.
+- `update-fixtures.yml` runs Tue and Fri at 07:47 UTC and publishes the starting
+  window's `fixtures.json` (ADR-0015). It needs the repository secret
+  `FOOTBALL_DATA_ORG_TOKEN`, used by one step only.
+
+Raw CSVs (`data/raw/`) and local builds (`site-data/`) are gitignored. Run either by
+hand with `gh workflow run <file>` (add `-f dry_run=true` to build and commit without
+pushing), then `gh run watch`. A failed run opens one issue, labelled `data-pipeline` or
+`fixtures-pipeline`, and that workflow's next successful run closes it. To test that
+without touching the data, pass `-f simulate_failure=true`.
 
 **The live site** is https://psyrrasg.github.io/gg-tracker/, deployed by `pages.yml`. It
 reads `/gg-tracker/data/`, which is copied from the `data` branch at deploy time; in
 development the same path serves the golden fixtures. Deploys run on site changes
-pushed to `main` and after each real data push (`update-data.yml` → `workflow_call`).
+pushed to `main` and after each real data push (`update-data.yml` or
+`update-fixtures.yml` → `workflow_call`).
 To redeploy by hand: `gh workflow run pages.yml`, then `gh run watch`. The deploy
 smoke-checks the live `data/index.json`.
 
@@ -122,7 +135,9 @@ Run from the repo root.
 | Fixtures             | `uv run gg-tracker fixtures [--now ISO] [--window weekend\|midweek] [--out site-data]` (needs `FOOTBALL_DATA_ORG_TOKEN` in the env; 4 requests, ≥7 s apart; an unmapped team fails: update `fixtures/team_maps/football-data.org.json`) |
 | Validate site JSON   | `uv run python scripts/publish_data.py validate site-data` |
 | Schema guard (CI on PRs) | `uv run python scripts/schema_guard.py [--base origin/main]` |
-| Update data branch   | `gh workflow run update-data.yml [-f dry_run=true]` |
+| Update data branch   | `gh workflow run update-data.yml [-f dry_run=true] [-f skip_completeness=true]` |
+| Update fixtures      | `gh workflow run update-fixtures.yml [-f dry_run=true]` (needs the `FOOTBALL_DATA_ORG_TOKEN` secret) |
+| Completeness check   | `uv run python scripts/check_results_complete.py --site site-data --fixtures <data-branch fixtures.json> [--now ISO]` |
 | Gen TS types         | `pnpm gen:types` (from `schemas/`; CI: `pnpm check:types`) |
 | Web install / dev    | `pnpm install && pnpm dev` (http://localhost:5173/gg-tracker/) |
 | Web lint / types     | `pnpm lint` (Biome; fix: `pnpm --filter gg-tracker-web format`) and `pnpm typecheck` |

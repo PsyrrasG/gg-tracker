@@ -118,6 +118,57 @@ next `update-data.yml` run republishes the data with the new version (a real cha
 so it's committed) and calls the deploy. The site and its data therefore change
 together, and the site never serves data it can't read.
 
+
+## Amendment 2 (2026-12-19): two writers, results at the end of each window
+
+Step 8.3 publishes `fixtures.json` (ADR-0015) on the same branch and moves the results
+update to the morning after each window closes.
+
+- **Two workflows write the branch.** `update-data.yml` publishes the results files
+  (`index.json`, `leagues/`, `matches/`, `findings.json`) with `publish_data.py sync`.
+  `update-fixtures.yml` publishes `fixtures.json` with `publish_data.py sync-fixtures`.
+  Each one replaces only its own files, plus the shared README, and commits only on a
+  real change (`generated_at` ignored). `sync` deletes and copies exactly the files
+  `data_files()` lists, and `fixtures.json` is deliberately not one of them, so a results
+  run never drops the fixtures. Tests pin this in both directions. `sync-fixtures`
+  refuses a checkout without `index.json`: the fixtures workflow never creates the
+  branch.
+- **One concurrency group, `data-branch`,** shared by both workflows with
+  `cancel-in-progress: false`, so they never push at the same time. GitHub keeps at most
+  one *pending* run per group, and a newer pending run replaces it. The schedules are 90
+  minutes apart and a run takes a few minutes, so only several manual runs stacked up
+  could lose one; rerun it if so.
+- **Schedule.** Results run Tuesday and Friday at 06:17 UTC; Monday's run is gone.
+  Tuesday closes the weekend window (Fri–Mon) and Friday the midweek one (Tue–Thu). The
+  windows end at London midnight, which is 00:00 or 23:00 UTC, so 06:17 is after the end
+  all year, even though GitHub's cron can't follow summer time. Fixtures follow at
+  07:47 UTC.
+- **Completeness check.** Before validating, the results build fetches the
+  `fixtures.json` currently on the branch (read-only, through the contents API). That
+  file lists the window that just ended. `scripts/check_results_complete.py` then
+  requires every league fixture not marked postponed to have a match in the new
+  `matches/{code}.json` with the same home and away team, on a London date inside the
+  window. If any is missing, the build fails before the upload, nothing is published,
+  the step summary lists the matches, and the `data-pipeline` issue links the run. The
+  check is skipped with a notice in three cases: no file yet (the first run), a window
+  that hasn't ended (a manual run mid-window), or a window that ended more than 8 days
+  ago (fixtures publishing has stopped, which its own issue reports). A manual run with
+  `skip_completeness` publishes anyway. That is for a match postponed or abandoned after
+  the fixtures were published, which football-data.org may still list as scheduled. The
+  summary and the commit message then say the check was skipped.
+- **Separate failure issues.** `pipeline_issue.py` closes its issue when a run
+  succeeds, so the fixtures workflow uses its own kind and label, `fixtures-pipeline`.
+  Otherwise its 07:47 success would close the issue that a 06:17 completeness failure
+  had just opened.
+- **Staging.** `stage_site_data.py` copies `fixtures.json` when present, refusing a
+  `schema_version` other than `schemas/fixtures.schema.json`'s. Without it, the
+  Fixtures page says none are published yet.
+
+**Trade-off:** a Tuesday run fails if football-data.co.uk hasn't added Monday night's
+results by 06:17 UTC, and then Saturday's and Sunday's results wait too. We chose a
+complete round over a partial one. The issue makes the delay visible, and a later
+manual run recovers.
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used

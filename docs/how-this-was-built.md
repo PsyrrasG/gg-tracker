@@ -1435,6 +1435,59 @@ and only the allowed tools ran. Each run taught something:
 
 <!-- Your own reflections on step 8.2. -->
 
+### Step 8.3: the fixtures pipeline (2026-12-19)
+
+#### What was built
+
+- **`update-fixtures.yml`**, Tuesday and Friday at 07:47 UTC, publishes the starting
+  window's `fixtures.json` to the `data` branch. The football-data.org token is a
+  repository secret, visible to one step. The workflow publishes only on a real change,
+  redeploys the site, and has its own `fixtures-pipeline` failure issue.
+- **Results moved to the end of each window:** `update-data.yml` now runs Tuesday and
+  Friday at 06:17 UTC; the Monday run is gone.
+- **A completeness check** (`scripts/check_results_complete.py`): before publishing
+  results, every fixture of the window that just ended must have a result in the new
+  build. If one is missing, nothing is published, and the run lists the missing
+  matches. A manual `skip_completeness` covers a match postponed after the fixtures
+  were published.
+- **Two writers, one branch:** a shared `data-branch` concurrency group, and syncs that
+  each touch only their own files. `stage_site_data.py` now stages `fixtures.json`, so
+  e2e uses the real path.
+
+#### How Claude Code was used
+
+- **Reading before planning paid off twice.**
+  - `publish_data.py sync` only replaces the files it knows, so the results publish
+    already kept `fixtures.json`. The plan pinned that with a test instead of changing
+    code, and recorded why `fixtures.json` must never join that list.
+  - `pipeline_issue.py` closes its issue on any success. That decided the
+    two-workflow design: in one workflow, the 07:47 fixtures success would have closed
+    the issue a 06:17 completeness failure had just opened.
+- **An assumption corrected while coding.** The plan matched a fixture to a result by
+  home and away team alone, on the grounds that a pair meets once per league season.
+  Writing the tests showed that this is only safe with the date: the check now also
+  requires a London date inside the window.
+- **Workflow tests on the YAML itself** pin the schedules, the shared concurrency
+  group, the permissions, the pinned SHAs, the step order, and that the token appears
+  exactly once, in one step's `env`. actionlint (through `uvx`) is clean.
+
+#### What went wrong
+
+1. **The same chaining slip as in 8.2.** A commit ran after `ruff check … | tail -1`.
+   `tail` exits 0, so a lint error didn't stop it. The commit was local and was amended
+   at once; checks now run with `set -o pipefail`.
+2. **A summer-time bug caught in review of my own code.** The fixtures commit message
+   first took the window's dates from the UTC timestamps, which in summer start at
+   23:00 the day before. It now moves 12 hours inside each bound before taking the date,
+   and a test covers a BST window.
+3. **The format hook removed imports** from a test file written in two steps (helpers
+   first, so the imports were unused for a moment). A rerun showed `NameError`
+   straight away.
+
+#### My notes
+
+<!-- Your own reflections on step 8.3. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used

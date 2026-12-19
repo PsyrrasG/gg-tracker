@@ -316,9 +316,13 @@ descriptive context only: no predictions, no "due" framing.
       result nearest the centre; below that, a card per fixture. Postponed and
       provisional times are labelled, an unpublished file or an empty window gets a
       friendly note, and the footer credits football-data.org
-- [ ] **8.3 Pipeline:** build `fixtures.json` in the scheduled workflow, with the token as
-      an Actions secret, then validate and publish it to the `data` branch and stage it
-      for the site
+- [x] **8.3 Pipeline:** `update-fixtures.yml` (Tue and Fri 07:47 UTC) builds
+      `fixtures.json` with the token as an Actions secret in one step, validates it and
+      publishes only that file to the `data` branch on a real change; the site stages it.
+      Results (`update-data.yml`) moved to Tue and Fri 06:17 UTC, after each window,
+      with a completeness check against the ended window's fixtures. Shared concurrency
+      group, separate failure issues ([ADR-0006](adr/0006-data-branch.md) amendment 2,
+      [ADR-0015](adr/0015-upcoming-fixtures.md) amendment 1)
 
 **Done when:** the live site shows the current window's fixtures, refreshed by the
 pipeline, with both teams' figures and honest framing.
