@@ -219,32 +219,33 @@ def test_client_errors_fail_at_once_with_the_message(
 # --- Parsing -----------------------------------------------------------------------------
 
 
-def test_statuses_are_mapped_and_unplayable_matches_dropped() -> None:
+def test_statuses_are_mapped_and_matches_without_a_normal_result_dropped() -> None:
     kept = [
         match("SCHEDULED", home=(1, "A")),
         match("TIMED", home=(3, "B")),
         match("POSTPONED", home=(5, "C")),
     ]
-    dropped = [
-        match(status, home=(10 + i, f"X{i}"))
+    # Kicked off: kept as scheduled; build drops them by kick-off time against now.
+    started = [
+        match(status, home=(20 + i, status))
         for i, status in enumerate(
-            [
-                "CANCELLED",
-                "AWARDED",
-                "IN_PLAY",
-                "PAUSED",
-                "EXTRA_TIME",
-                "PENALTY_SHOOTOUT",
-                "SUSPENDED",
-                "FINISHED",
-            ]
+            ["IN_PLAY", "PAUSED", "EXTRA_TIME", "PENALTY_SHOOTOUT", "FINISHED"]
         )
     ]
-    fixtures, _ = fetch([ok(*kept, *dropped)])
+    dropped = [
+        match(status, home=(10 + i, f"X{i}"))
+        for i, status in enumerate(["CANCELLED", "AWARDED", "SUSPENDED"])
+    ]
+    fixtures, _ = fetch([ok(*kept, *started, *dropped)])
     assert [(f.home.name, f.status, f.time_confirmed) for f in fixtures] == [
         ("A", FixtureStatus.SCHEDULED, False),
         ("B", FixtureStatus.SCHEDULED, True),
         ("C", FixtureStatus.POSTPONED, False),
+        ("IN_PLAY", FixtureStatus.SCHEDULED, True),
+        ("PAUSED", FixtureStatus.SCHEDULED, True),
+        ("EXTRA_TIME", FixtureStatus.SCHEDULED, True),
+        ("PENALTY_SHOOTOUT", FixtureStatus.SCHEDULED, True),
+        ("FINISHED", FixtureStatus.SCHEDULED, True),
     ]
 
 

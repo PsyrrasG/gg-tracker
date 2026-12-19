@@ -1,7 +1,8 @@
 """Turn provider results into the ``fixtures.json`` export model (ADR-0015).
 
 Pure: no I/O and no clock. The same for every provider:
-- keep fixtures that kick off inside the window and after ``now``;
+- keep fixtures that kick off inside the window and after ``now`` (whatever the
+  provider says their status is today, so a backdated ``now`` gives the whole window);
 - map each team through its provider's committed mapping, and fail with one error that
   lists every unmapped team (in every competition) so the mapping can be fixed at once;
 - sort by kick-off, then home slug, then away slug, so the output is deterministic.
@@ -43,10 +44,17 @@ def build_fixtures(
     team_maps: Mapping[ProviderName, TeamMap],
     window: Window,
     now: dt.datetime,
+    generated_at: dt.datetime | None = None,
 ) -> FixturesFile:
-    """The fixtures file for ``window`` as seen at ``now`` (also its ``generated_at``)."""
+    """The fixtures file for ``window`` as seen at ``now``.
+
+    ``generated_at`` is when the file was really made; it defaults to ``now``.
+    """
     if now.tzinfo is None or now.utcoffset() is None:
         raise ValueError("now must be timezone-aware")
+    made = now if generated_at is None else generated_at
+    if made.tzinfo is None or made.utcoffset() is None:
+        raise ValueError("generated_at must be timezone-aware")
     problems: set[_Problem] = set()
     listed: list[FixtureCompetition] = []
     for competition in competitions:
@@ -83,7 +91,7 @@ def build_fixtures(
     if problems:
         raise TeamMappingError(_describe(problems))
     return FixturesFile(
-        generated_at=now.astimezone(dt.UTC),
+        generated_at=made.astimezone(dt.UTC),
         window=FixtureWindow(kind=window.kind, start=window.start, end=window.end),
         competitions=listed,
     )

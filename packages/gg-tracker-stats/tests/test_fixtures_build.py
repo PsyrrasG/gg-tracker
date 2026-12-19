@@ -57,10 +57,16 @@ def build(
     results: dict[League, list[ProviderFixture]],
     competitions: list[Competition] = COMPETITIONS,
     now: dt.datetime = NOW,
+    generated_at: dt.datetime | None = None,
 ) -> FixturesFile:
     full = {lg: results.get(lg, []) for lg in League}
     return build_fixtures(
-        competitions=competitions, results=full, team_maps=TEAM_MAPS, window=WINDOW, now=now
+        competitions=competitions,
+        results=full,
+        team_maps=TEAM_MAPS,
+        window=WINDOW,
+        now=now,
+        generated_at=generated_at,
     )
 
 
@@ -102,6 +108,25 @@ def test_drops_kickoffs_already_past_or_outside_the_window() -> None:
         ("chelsea", "arsenal"),
         ("tottenham", "liverpool"),
     ]
+
+
+def test_a_backdated_now_keeps_the_whole_window_but_generated_at_stays_real() -> None:
+    # As at the window's start, Friday night's match (finished by NOW) was still to come.
+    start = WINDOW.start
+    out = build(
+        {League.E0: [fx(ARSENAL, CHELSEA, at(18, 20)), fx(LIVERPOOL, SPURS, start)]},
+        now=start,
+        generated_at=NOW,
+    )
+    assert [(f.home.slug, f.away.slug) for f in out.competitions[0].fixtures] == [
+        ("arsenal", "chelsea")
+    ]
+    assert out.generated_at == NOW
+
+
+def test_generated_at_must_be_aware() -> None:
+    with pytest.raises(ValueError, match="generated_at must be timezone-aware"):
+        build({}, generated_at=dt.datetime(2026, 12, 19, 12))
 
 
 def test_postponed_and_provisional_fixtures_are_kept_with_their_status() -> None:

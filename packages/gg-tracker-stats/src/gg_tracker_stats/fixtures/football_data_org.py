@@ -57,17 +57,20 @@ _KEEP: Final[dict[str, tuple[FixtureStatus, bool]]] = {
     "SCHEDULED": (FixtureStatus.SCHEDULED, False),  # a rough date, no exact time yet
     "TIMED": (FixtureStatus.SCHEDULED, True),  # exact date and time set
     "POSTPONED": (FixtureStatus.POSTPONED, False),  # listed at its original date
+    # Kicked off already. Kept as scheduled: build drops every match that kicked off at
+    # or before ``now``, so these only survive a backdated ``--now`` (a window
+    # republished from its start), when, as of ``now``, they were still to be played.
+    "IN_PLAY": (FixtureStatus.SCHEDULED, True),
+    "PAUSED": (FixtureStatus.SCHEDULED, True),
+    "EXTRA_TIME": (FixtureStatus.SCHEDULED, True),
+    "PENALTY_SHOOTOUT": (FixtureStatus.SCHEDULED, True),
+    "FINISHED": (FixtureStatus.SCHEDULED, True),
 }
 _DROP: Final = frozenset(
     {
         "CANCELLED",  # won't be played
         "AWARDED",  # result given without a match
-        "IN_PLAY",  # the rest have kicked off already
-        "PAUSED",
-        "EXTRA_TIME",
-        "PENALTY_SHOOTOUT",
-        "SUSPENDED",
-        "FINISHED",
+        "SUSPENDED",  # stopped and not finished: no normal result to wait for
     }
 )
 

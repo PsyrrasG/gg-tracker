@@ -2,10 +2,11 @@
 
 A provider fetches one competition's fixtures for a window and returns them in a
 provider-neutral shape: the provider's team ids and names, kick-off in UTC, and our own
-status. It drops matches that won't be played or have already started, and fails
-loudly (``ProviderError``) on anything it doesn't understand. Mapping teams to ours,
-clipping to the window and sorting happen later, in ``build``, the same way for every
-provider.
+status. It drops matches that won't be played or have no normal result (cancelled,
+awarded, suspended); matches that have kicked off are dropped by ``build``, against
+``now``, not by the provider's current status. It fails loudly (``ProviderError``) on
+anything it doesn't understand. Mapping teams to ours, clipping to the window and
+sorting happen later, in ``build``, the same way for every provider.
 """
 
 import datetime as dt
