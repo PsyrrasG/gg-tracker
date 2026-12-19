@@ -7,7 +7,10 @@ export function ReportsPage() {
   const reports = listReports();
   return (
     <div className="max-w-3xl space-y-6">
-      <PageTitle parts={["Weekly reports"]} />
+      <PageTitle
+        parts={["Weekly reports"]}
+        description="Weekly round-ups of GG/NG and goals figures in the top four leagues, written from the published data. Descriptive statistics, not betting advice."
+      />
       <header className="space-y-3">
         <h1 className="text-3xl font-semibold">Weekly reports</h1>
         <p className="text-slate-700">

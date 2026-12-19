@@ -45,7 +45,10 @@ export function TeamPage() {
   const results = teamResults(matches.matches, team.slug ?? slug);
   return (
     <section className="mx-auto max-w-4xl space-y-6">
-      <PageTitle parts={[team.team, leagueName]} />
+      <PageTitle
+        parts={[team.team, leagueName]}
+        description={`${team.team} in the ${leagueName} ${league.season}: GG/NG, goals for and against, home and away, and every result so far. Descriptive statistics, not betting advice.`}
+      />
       <div className="space-y-2">
         {back}
         <h1 className="text-2xl font-semibold">{team.team}</h1>

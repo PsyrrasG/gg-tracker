@@ -126,7 +126,10 @@ export function FindingsPage() {
 
   return (
     <article className="mx-auto max-w-5xl space-y-10">
-      <PageTitle parts={['Is a goal ever "due"?']} />
+      <PageTitle
+        parts={['Is a goal ever "due"?']}
+        description="Sixteen seasons of the top four leagues tested: a team going without a goal is not more likely to score next time, while season averages carry some signal."
+      />
       <header className="space-y-3">
         <h1 className="text-3xl font-semibold">Is a goal ever &quot;due&quot;?</h1>
         <p className="max-w-3xl text-slate-700">

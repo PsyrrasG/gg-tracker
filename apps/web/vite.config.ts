@@ -27,12 +27,29 @@ export const DEV_FINDINGS_FILE = path.resolve(
 );
 
 /**
- * Map a request path under `${BASE}data/` to a file in `root`, or null if it is not a
- * data request or would escape `root` (for example `..` or an encoded `%2e%2e`).
+ * fixtures.json for development: the golden file the Python CLI test pins (ADR-0015).
+ * Its window is the weekend of 18-21 Dec 2026: in real time the page shows those
+ * fixtures until then, and the "no fixtures in this window" state after.
  */
+export const DEV_FIXTURES_FILE = path.resolve(
+  here,
+  "../../packages/gg-tracker-stats/tests/fixtures/expected_fixtures/fixtures.json",
+);
+
+/** Files served from outside DEV_DATA_DIR, by request path. */
 /** Where the site reads its data: the same path in development and on Pages. */
 export const DATA_PREFIX = `${BASE}data/`;
 
+/** Files served from outside DEV_DATA_DIR, by request path. */
+export const DEV_SPECIAL_FILES: Record<string, string> = {
+  [`${DATA_PREFIX}findings.json`]: DEV_FINDINGS_FILE,
+  [`${DATA_PREFIX}fixtures.json`]: DEV_FIXTURES_FILE,
+};
+
+/**
+ * Map a request path under `${BASE}data/` to a file in `root`, or null if it is not a
+ * data request or would escape `root` (for example `..` or an encoded `%2e%2e`).
+ */
 export function resolveDataPath(urlPath: string, root: string): string | null {
   const prefix = DATA_PREFIX;
   if (!urlPath.startsWith(prefix)) return null;
@@ -60,10 +77,7 @@ function devData(root: string = DEV_DATA_DIR): Plugin {
       server.middlewares.use((req, res, next) => {
         const urlPath = (req.url ?? "").split("?")[0] ?? "";
         if (!urlPath.startsWith(DATA_PREFIX)) return next();
-        const file =
-          urlPath === `${DATA_PREFIX}findings.json`
-            ? DEV_FINDINGS_FILE
-            : resolveDataPath(urlPath, root);
+        const file = DEV_SPECIAL_FILES[urlPath] ?? resolveDataPath(urlPath, root);
         const notFound = () => {
           res.statusCode = 404;
           res.end("Not found");
@@ -84,6 +98,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), devData()],
   test: {
     environment: "jsdom",
+    // Pages that show local times (fixtures) render in one known zone in every test.
+    env: { TZ: "Europe/London" },
     setupFiles: ["src/test-setup.ts"],
     include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.ts", "*.test.ts"],
   },

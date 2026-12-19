@@ -4,6 +4,8 @@ import {
   DataError,
   dataUrl,
   loadFindings,
+  loadFixtures,
+  loadFixturesPage,
   loadIndex,
   loadLeague,
   loadMatches,
@@ -183,5 +185,56 @@ describe("team pages", () => {
   it("checks the matches file's shape", async () => {
     stubFetch(JSON.stringify({ schema_version: SCHEMA_VERSION, matches: "none" }));
     expect((await failure(loadMatches("E0"))).kind).toBe("parse");
+  });
+});
+
+describe("fixtures pages", () => {
+  it("loads the index, league and fixtures files together", async () => {
+    const fetch = stubGoldenFetch();
+    const data = await loadFixturesPage("E0");
+    expect(data.league.league.code).toBe("E0");
+    expect(data.fixtures?.window.kind).toBe("weekend");
+    const urls = fetch.mock.calls.map(([url]) => url.split("/data/")[1]);
+    expect(urls.sort()).toEqual(["fixtures.json", "index.json", "leagues/E0.json"]);
+  });
+
+  it("treats a fixtures.json that isn't published yet as no fixtures, not an error", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) =>
+        url.endsWith("/fixtures.json")
+          ? new Response("Not found", { status: 404 })
+          : new Response(golden(url.split("/data/")[1] ?? "")),
+      ),
+    );
+    const data = await loadFixturesPage("SP1");
+    expect(data.fixtures).toBeNull();
+    expect(data.league.league.code).toBe("SP1");
+  });
+
+  it("still fails on other fixtures.json errors", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) =>
+        url.endsWith("/fixtures.json")
+          ? new Response("oops", { status: 500 })
+          : new Response(golden(url.split("/data/")[1] ?? "")),
+      ),
+    );
+    expect((await failure(loadFixturesPage("E0"))).kind).toBe("http");
+  });
+
+  it("rejects an unknown league with a 404", async () => {
+    stubGoldenFetch();
+    const error: unknown = await loadFixturesPage("XX").catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(Response);
+    expect((error as Response).status).toBe(404);
+  });
+
+  it("checks the fixtures file's version and shape", async () => {
+    stubFetch(JSON.stringify({ schema_version: SCHEMA_VERSION, competitions: {} }));
+    expect((await failure(loadFixtures())).kind).toBe("parse");
+    stubFetch(JSON.stringify({ schema_version: 2, competitions: [] }));
+    expect((await failure(loadFixtures())).kind).toBe("version");
   });
 });

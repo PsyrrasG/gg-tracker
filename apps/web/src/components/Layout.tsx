@@ -1,5 +1,14 @@
 import type { ReactNode } from "react";
-import { Link, Outlet, useLocation } from "react-router";
+import { Link, Outlet, useLocation, useMatches } from "react-router";
+
+/** A route's `handle`: `fullWidth` lets a wide page use the whole window. */
+export type RouteHandle = { fullWidth?: boolean };
+
+function isFullWidth(handle: unknown): boolean {
+  return (
+    typeof handle === "object" && handle !== null && (handle as RouteHandle).fullWidth === true
+  );
+}
 
 /**
  * Header and footer for every page. The footer is static text, not read from the
@@ -7,6 +16,7 @@ import { Link, Outlet, useLocation } from "react-router";
  */
 export function Layout() {
   const { pathname } = useLocation();
+  const fullWidth = useMatches().some((match) => isFullWidth(match.handle));
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
@@ -27,6 +37,11 @@ export function Layout() {
                 </NavItem>
               </li>
               <li>
+                <NavItem to="/fixtures/E0" current={pathname.startsWith("/fixtures")}>
+                  Fixtures
+                </NavItem>
+              </li>
+              <li>
                 <NavItem to="/findings" current={pathname === "/findings"}>
                   Is a goal ever due?
                 </NavItem>
@@ -40,7 +55,7 @@ export function Layout() {
           </nav>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-screen-2xl flex-1 px-4 py-8">
+      <main className={`mx-auto w-full flex-1 px-4 py-8 ${fullWidth ? "" : "max-w-screen-2xl"}`}>
         <Outlet />
       </main>
       <Footer />
@@ -74,6 +89,10 @@ export function Footer() {
           Match data comes from{" "}
           <a className="underline" href="https://www.football-data.co.uk/">
             football-data.co.uk
+          </a>
+          , used with thanks. Upcoming fixtures come from{" "}
+          <a className="underline" href="https://www.football-data.org/">
+            football-data.org
           </a>
           , used with thanks.
         </p>

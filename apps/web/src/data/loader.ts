@@ -9,6 +9,7 @@
  */
 import type {
   FindingsFile,
+  FixturesFile,
   IndexFile,
   League,
   LeagueFile,
@@ -23,7 +24,8 @@ import type {
 export const SCHEMA_VERSION: NonNullable<IndexFile["schema_version"]> &
   NonNullable<LeagueFile["schema_version"]> &
   NonNullable<FindingsFile["schema_version"]> &
-  NonNullable<MatchesFile["schema_version"]> = 1;
+  NonNullable<MatchesFile["schema_version"]> &
+  NonNullable<FixturesFile["schema_version"]> = 1;
 
 /** "unpublished": the file isn't there yet (404), e.g. findings.json before its first run. */
 export type DataErrorKind = "network" | "http" | "unpublished" | "parse" | "version";
@@ -176,4 +178,41 @@ export async function loadLeague(code: League, signal?: AbortSignal): Promise<Le
   requireArray(data, "teams", url);
   requireArray(data, "gg_by_matchday", url);
   return data as unknown as LeagueFile;
+}
+
+/** fixtures.json: the upcoming fixtures of the current match window (ADR-0015). */
+export async function loadFixtures(signal?: AbortSignal): Promise<FixturesFile> {
+  const url = dataUrl("fixtures.json");
+  const data = await fetchJson(url, signal);
+  requireArray(data, "competitions", url);
+  return data as unknown as FixturesFile;
+}
+
+export type FixturesPageData = LeaguePageData & {
+  /** null while fixtures.json isn't published yet (404): the page says so. */
+  fixtures: FixturesFile | null;
+};
+
+/**
+ * Data for a fixtures page: the index (tabs), the league file (the teams' stats) and
+ * fixtures.json, fetched in parallel. An unknown league code throws a 404 Response. A
+ * fixtures.json that isn't there yet is not an error: the pipeline publishes it from
+ * step 8.3 on, so until then the page shows a friendly note.
+ */
+export async function loadFixturesPage(
+  code: string | undefined,
+  signal?: AbortSignal,
+): Promise<FixturesPageData> {
+  if (!isLeague(code)) {
+    throw new Response("No such league", { status: 404, statusText: "No such league" });
+  }
+  const [index, league, fixtures] = await Promise.all([
+    loadIndex(signal),
+    loadLeague(code, signal),
+    loadFixtures(signal).catch((error: unknown) => {
+      if (error instanceof DataError && error.kind === "unpublished") return null;
+      throw error;
+    }),
+  ]);
+  return { index, league, fixtures };
 }
