@@ -5,7 +5,7 @@ import type { Outcome, Run } from "../../types/generated.ts";
 
 const OUTCOME_STYLE: Record<Outcome, string> = {
   GG: "bg-emerald-100 text-emerald-900 ring-emerald-300",
-  NG: "bg-slate-200 text-slate-800 ring-slate-300",
+  NG: "bg-rose-100 text-rose-900 ring-rose-300",
 };
 
 /**
