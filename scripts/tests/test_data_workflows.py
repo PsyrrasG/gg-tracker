@@ -1,10 +1,14 @@
 """Dry checks of the two workflows that write the data branch (ADR-0006 amendment 2,
 ADR-0015 amendment 1): schedules, shared concurrency, permissions, where the API token
-may appear, pinned actions, and the order of the results checks."""
+may appear, pinned actions, the order of the results checks, and the `now` input check
+(run with bash)."""
 
 from __future__ import annotations
 
+import os
 import re
+import shutil
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -95,7 +99,10 @@ def test_the_token_reaches_only_the_fetch_step() -> None:
     ]
     assert holders == [("build", "Fetch fixtures (football-data.org)")]
     step = next(s for s in steps(doc, "build") if s["name"] == holders[0][1])
-    assert step["env"] == {"FOOTBALL_DATA_ORG_TOKEN": "${{ secrets.FOOTBALL_DATA_ORG_TOKEN }}"}
+    assert step["env"] == {
+        "FOOTBALL_DATA_ORG_TOKEN": "${{ secrets.FOOTBALL_DATA_ORG_TOKEN }}",
+        "NOW": "${{ steps.now.outputs.now }}",
+    }
     assert "env" not in doc and "env" not in doc["jobs"]["build"]
 
 
@@ -129,3 +136,76 @@ def test_the_completeness_check_can_only_be_skipped_by_hand() -> None:
     )
     assert check["if"] == "${{ !inputs.skip_completeness }}"
     assert "scripts/check_results_complete.py" in check["run"]
+
+
+def by_name(doc: dict[Any, Any], name: str) -> dict[str, Any]:
+    [step] = [s for s in steps(doc, "build") if s.get("name") == name]
+    return step
+
+
+def test_now_is_an_optional_manual_input_checked_before_anything_runs() -> None:
+    doc = load(FIXTURES)
+    now = triggers(doc)["workflow_dispatch"]["inputs"]["now"]
+    assert now["type"] == "string"
+    assert now["default"] == ""
+    assert not now.get("required", False)
+    assert text(FIXTURES).count("inputs.now") == 1
+    check = by_name(doc, "Check the now input")
+    fetch = by_name(doc, "Fetch fixtures (football-data.org)")
+    assert check["id"] == "now"
+    assert check["env"] == {"REQUESTED": "${{ inputs.now }}"}
+    assert fetch["env"]["NOW"] == "${{ steps.now.outputs.now }}"
+    for step in (check, fetch):
+        assert "${{" not in step["run"]
+    assert fetch["run"] == 'uv run gg-tracker fixtures --out site-data ${NOW:+--now "$NOW"}'
+    names = step_names(doc, "build")
+    assert names.index("Check the now input") < names.index("Check out main")
+    assert names.index("Check the now input") < names.index(fetch["name"])
+
+
+def run_now_check(tmp_path: Path, value: str) -> tuple[int, str, str]:
+    script = by_name(load(FIXTURES), "Check the now input")["run"]
+    output = tmp_path / "github_output"
+    output.write_text("", encoding="utf-8")
+    bash = shutil.which("bash")
+    assert bash is not None
+    done = subprocess.run(
+        [bash, "-e", "-c", script],
+        env={"PATH": os.environ.get("PATH", ""), "REQUESTED": value, "GITHUB_OUTPUT": str(output)},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return done.returncode, done.stdout, output.read_text(encoding="utf-8")
+
+
+needs_bash = pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
+
+
+@needs_bash
+@pytest.mark.parametrize("value", ["", "2026-12-18T00:00:00Z"])
+def test_the_now_check_accepts_empty_or_a_utc_timestamp(tmp_path: Path, value: str) -> None:
+    code, stdout, output = run_now_check(tmp_path, value)
+    assert code == 0, stdout
+    assert output == f"now={value}\n"
+
+
+@needs_bash
+@pytest.mark.parametrize(
+    "value",
+    [
+        "2026-12-18",
+        "2026-12-18T00:00:00",
+        "2026-12-18T00:00:00+00:00",
+        "2026-12-18 00:00:00Z",
+        "2026-12-18T00:00:00.000Z",
+        "Saturday",
+        "2026-12-18T00:00:00Z; echo hi",
+        "2026-12-18T00:00:00Z\nnow=1999-01-01T00:00:00Z",
+    ],
+)
+def test_the_now_check_rejects_anything_else(tmp_path: Path, value: str) -> None:
+    code, stdout, output = run_now_check(tmp_path, value)
+    assert code == 1
+    assert stdout.startswith("::error title=Bad now input::Not a UTC timestamp")
+    assert output == ""

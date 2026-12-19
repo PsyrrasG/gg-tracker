@@ -31,6 +31,10 @@ on:
         description: "Test only: fail the build at once, to test the failure issue"
         type: boolean
         default: false
+      now:
+        description: "Manual runs only: treat this instant as now, ISO 8601 UTC like 2026-12-18T00:00:00Z, to (re)publish a window from its start (played matches included). Empty: the clock"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -53,6 +57,20 @@ jobs:
           echo "::error::simulate_failure=true: failing on purpose to test the fixtures-pipeline issue"
           exit 1
 
+      # Like weekly-report.yml's model check: fail at once, before anything is installed
+      # and before the step with the token. Shape only (the CLI rejects impossible
+      # dates); the anchored pattern also rules out newlines in $GITHUB_OUTPUT.
+      - name: Check the now input
+        id: now
+        env:
+          REQUESTED: ${{ inputs.now }}
+        run: |
+          if [[ -n "$REQUESTED" && ! "$REQUESTED" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]]; then
+            echo "::error title=Bad now input::Not a UTC timestamp like 2026-12-18T00:00:00Z: $REQUESTED"
+            exit 1
+          fi
+          echo "now=$REQUESTED" >> "$GITHUB_OUTPUT"
+
       - name: Check out main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -68,11 +86,13 @@ jobs:
         run: uv sync --locked
 
       # The only step that sees the token. gg-tracker sends it in a header and never
-      # prints it; 4 requests, at least 7 s apart.
+      # prints it; 4 requests, at least 7 s apart. NOW is the checked `now` input
+      # (empty on a schedule); it goes through env, never into the script.
       - name: Fetch fixtures (football-data.org)
         env:
           FOOTBALL_DATA_ORG_TOKEN: ${{ secrets.FOOTBALL_DATA_ORG_TOKEN }}
-        run: uv run gg-tracker fixtures --out site-data
+          NOW: ${{ steps.now.outputs.now }}
+        run: uv run gg-tracker fixtures --out site-data ${NOW:+--now "$NOW"}
 
       - name: Validate fixtures.json against schemas/
         run: uv run python scripts/publish_data.py validate-fixtures site-data --schemas schemas

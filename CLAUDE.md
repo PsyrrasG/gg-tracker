@@ -136,7 +136,7 @@ Run from the repo root.
 | Validate site JSON   | `uv run python scripts/publish_data.py validate site-data` |
 | Schema guard (CI on PRs) | `uv run python scripts/schema_guard.py [--base origin/main]` |
 | Update data branch   | `gh workflow run update-data.yml [-f dry_run=true] [-f skip_completeness=true]` |
-| Update fixtures      | `gh workflow run update-fixtures.yml [-f dry_run=true]` (needs the `FOOTBALL_DATA_ORG_TOKEN` secret) |
+| Update fixtures      | `gh workflow run update-fixtures.yml [-f dry_run=true] [-f now=2026-12-18T00:00:00Z]` (needs the `FOOTBALL_DATA_ORG_TOKEN` secret; `now`, UTC with `Z`, republishes a window from its start, played matches included) |
 | Completeness check   | `uv run python scripts/check_results_complete.py --site site-data --fixtures <data-branch fixtures.json> [--now ISO]` |
 | Gen TS types         | `pnpm gen:types` (from `schemas/`; CI: `pnpm check:types`) |
 | Web install / dev    | `pnpm install && pnpm dev` (http://localhost:5173/gg-tracker/) |
