@@ -10,6 +10,7 @@ import {
   rowSortingFeature,
   tableFeatures,
 } from "@tanstack/react-table";
+import type { Last5Order } from "../../data/fixtures.ts";
 import { opponentLabel, perMatch, runKey, scoreLabel, wholePct } from "../../format.ts";
 import type { TeamStats, VenueStats } from "../../types/generated.ts";
 import { Last5Chips, RunPill, StreakValue } from "./cells.tsx";
@@ -25,6 +26,8 @@ export type ColumnMeta = {
   numeric?: boolean;
   /** Full name for the caption and the sort button's label, e.g. "GG % (home)". */
   label: string;
+  /** A Last 5 column: the header shows this order's direction under its label. */
+  last5Order?: Last5Order;
 };
 
 export const features = tableFeatures({
@@ -100,8 +103,9 @@ function matchColumns(venue: Venue, opts: { groupStart: boolean }) {
     helper.display({
       id: last5.id,
       header: last5.header,
-      meta: { label: last5.label },
-      cell: (ctx) => <Last5Chips outcomes={pick(ctx.row.original).last5} />,
+      // The data's order, newest first: the header says "New ← Old".
+      meta: { label: last5.label, last5Order: "newest-first" },
+      cell: (ctx) => <Last5Chips outcomes={pick(ctx.row.original).last5} order="newest-first" />,
       enableSorting: false,
     }),
   ]);

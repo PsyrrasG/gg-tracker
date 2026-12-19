@@ -118,9 +118,14 @@ describe("FixturesPage", () => {
     ]);
     const colgroups = groups.filter((th) => th.getAttribute("scope") === "colgroup");
     expect(colgroups.map((th) => th.getAttribute("colspan"))).toEqual(["4", "4", "4", "4"]);
+    // The visible label: the first text, or the first line of a Last 5 header.
     const names = within(columnRow)
       .getAllByRole("columnheader")
-      .map((th) => th.firstChild?.textContent);
+      .map((th) =>
+        th.firstChild?.nodeType === Node.TEXT_NODE
+          ? th.firstChild.textContent
+          : th.firstChild?.firstChild?.textContent,
+      );
     expect(names).toEqual([
       ...["For", "Against", "Run", "Last 5", "For", "Against", "Run", "Last 5"],
       ...["Last 5", "Run", "Against", "For", "Last 5", "Run", "Against", "For"],
@@ -128,6 +133,29 @@ describe("FixturesPage", () => {
     for (const th of within(columnRow).getAllByRole("columnheader")) {
       expect(th.getAttribute("scope")).toBe("col");
     }
+  });
+
+  it("says each Last 5 direction, the arrow pointing at the newest result", async () => {
+    stubGoldenFetch();
+    renderAt("/fixtures/E0");
+    const table = await findTable();
+    const columnRow = within(table).getAllByRole("row")[1];
+    if (!columnRow) throw new Error("missing column row");
+    const last5 = within(columnRow)
+      .getAllByRole("columnheader")
+      .filter((th) => th.textContent?.startsWith("Last 5"));
+    expect(last5.map((th) => th.querySelector('[aria-hidden="true"]')?.textContent)).toEqual([
+      "Old → New",
+      "Old → New",
+      "New ← Old",
+      "New ← Old",
+    ]);
+    expect(last5.map((th) => th.textContent)).toEqual([
+      "Last 5Old → New, oldest first (home team, Last 5 GG/NG, overall)",
+      "Last 5Old → New, oldest first (home team, Last 5 GG/NG, at home)",
+      "Last 5New ← Old, newest first (away team, Last 5 GG/NG, away)",
+      "Last 5New ← Old, newest first (away team, Last 5 GG/NG, overall)",
+    ]);
   });
 
   it("groups fixtures under local date headings, earliest first", async () => {
@@ -234,6 +262,11 @@ describe("FixturesPage", () => {
       "Last 5, newest first: GG, NG, NG, GG, NG", // United overall
       "Last 5, newest first: GG, NG, NG, GG, GG", // United away
     ]);
+    const labels = within(card)
+      .getAllByRole("term")
+      .filter((dt) => dt.textContent?.startsWith("Last 5"))
+      .map((dt) => dt.querySelector('[aria-hidden="true"]')?.textContent);
+    expect(labels).toEqual([" · Old → New", " · Old → New", " · New ← Old", " · New ← Old"]);
     expect(screen.getByRole("heading", { level: 2, name: "Saturday 19 December" })).toBeTruthy();
   });
 

@@ -1,5 +1,6 @@
 import type { DateGroup, Side, SideCell } from "../../data/fixtures.ts";
 import { sideCells } from "../../data/fixtures.ts";
+import { Last5Heading } from "../team-table/cells.tsx";
 import { CellValue, FixtureTeamName, Kickoff, longLabel, shortLabel, sideName } from "./parts.tsx";
 
 /** Columns on each side: Pos, M and two groups of four. */
@@ -84,7 +85,11 @@ function ColumnHeaders({ side }: { side: Side }) {
           title={longLabel(cell)}
           className={`px-1 pb-1 text-center text-xs font-medium whitespace-nowrap text-slate-700 ${borderFor(cell, side)}`}
         >
-          {shortLabel(cell)}
+          {cell.kind === "last5" ? (
+            <Last5Heading label={shortLabel(cell)} order={cell.order} />
+          ) : (
+            shortLabel(cell)
+          )}
           <span className="sr-only">
             {" "}
             ({sideName(side)}, {longLabel(cell)})

@@ -133,6 +133,20 @@ describe("TeamTable with the golden Premier League file", () => {
     expect(screen.getByRole("region", { name: "Premier League team table" }).tabIndex).toBe(0);
   });
 
+  it("labels each Last 5 header New ← Old: newest first, as the chips show", () => {
+    render(<Harness teams={E0.teams} />);
+    const last5 = screen
+      .getAllByRole("columnheader")
+      .filter((th) => th.textContent?.startsWith("Last 5"));
+    expect(last5).toHaveLength(3);
+    for (const th of last5) {
+      expect(th.querySelector('[aria-hidden="true"]')?.textContent).toBe("New ← Old");
+      expect(th.textContent).toBe("Last 5New ← Old, newest first");
+    }
+    const arsenal = within(rowFor("Arsenal")).getAllByRole("list")[0];
+    expect(arsenal?.getAttribute("aria-label")).toBe("Last 5, newest first: GG, GG, GG, NG, NG");
+  });
+
   it("keeps the team column sticky, with one edge before the first group", () => {
     render(<Harness teams={E0.teams} />);
     const team = screen.getByRole("rowheader", { name: "Arsenal" });
@@ -188,7 +202,7 @@ describe("TeamTable with the golden Premier League file", () => {
     fireEvent.click(button);
     expect(th?.getAttribute("aria-sort")).toBe("ascending");
     // Last 5 can't be sorted: no button, no aria-sort.
-    const last5 = screen.getAllByRole("columnheader", { name: "Last 5" })[0];
+    const last5 = screen.getAllByRole("columnheader", { name: /^Last 5/ })[0];
     expect(last5?.hasAttribute("aria-sort")).toBe(false);
     expect(last5 && within(last5).queryByRole("button")).toBeNull();
   });

@@ -1,5 +1,6 @@
 import { flexRender, type SortingState, type Updater, useTable } from "@tanstack/react-table";
 import type { League, TeamStats } from "../../types/generated.ts";
+import { Last5Heading } from "./cells.tsx";
 import { type ColumnMeta, columns, features } from "./columns.tsx";
 import { TeamLinkLeague } from "./TeamName.tsx";
 
@@ -119,6 +120,10 @@ export function TeamTable({ leagueName, leagueCode, teams, sorting, onSortingCha
                           {sorted === "asc" ? "▲" : sorted === "desc" ? "▼" : ""}
                         </span>
                       </button>
+                    ) : meta?.last5Order ? (
+                      <span title={meta.label}>
+                        <Last5Heading label={label} order={meta.last5Order} />
+                      </span>
                     ) : (
                       <span title={meta?.label}>{label}</span>
                     )}

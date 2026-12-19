@@ -98,8 +98,8 @@ export function FixturesPage() {
       <div className="max-w-3xl space-y-2 text-sm text-slate-600">
         <p>
           For and Against are goals per match this season, Run is the current GG/NG run and Last 5
-          the latest five results. In the table, the newest result on each side is the one nearest
-          the fixture; each list also says its order. These describe matches already played, not
+          the latest five results. The arrow in each Last 5 header points at the newest result; in
+          the table, that's the one nearest the fixture. These describe matches already played, not
           what will happen in this one. Our backtest found that streaks don&apos;t predict the next
           result; season averages carry more signal.
         </p>

@@ -1,6 +1,7 @@
 import type { DateGroup, Side, SideCell } from "../../data/fixtures.ts";
 import { kickoffTime, sideCells } from "../../data/fixtures.ts";
 import type { Fixture, TeamStats } from "../../types/generated.ts";
+import { last5Direction, last5OrderWords } from "../team-table/cells.tsx";
 import { CellValue, FixtureTeamName, Kickoff, longLabel, shortLabel } from "./parts.tsx";
 
 const LIST = "grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs";
@@ -61,6 +62,15 @@ function Item({ cell }: { cell: SideCell }) {
     <div className="col-span-2 grid grid-cols-subgrid items-center">
       <dt className="text-slate-600" title={longLabel(cell)}>
         {shortLabel(cell)}
+        {cell.kind === "last5" && (
+          <>
+            <span aria-hidden="true" className="whitespace-nowrap">
+              {" "}
+              · {last5Direction(cell.order)}
+            </span>
+            <span className="sr-only">, {last5OrderWords(cell.order)}</span>
+          </>
+        )}
         <span className="sr-only"> ({longLabel(cell)})</span>
       </dt>
       <dd className="tabular-nums">

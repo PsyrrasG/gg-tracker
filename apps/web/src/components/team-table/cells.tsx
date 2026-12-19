@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+import type { Last5Order } from "../../data/fixtures.ts";
 import { MISSING } from "../../format.ts";
 import type { Outcome, Run } from "../../types/generated.ts";
 
@@ -44,7 +46,7 @@ export function Last5Chips({
   compact = false,
 }: {
   outcomes: Outcome[];
-  order?: "newest-first" | "oldest-first";
+  order?: Last5Order;
   /** Narrower chips for dense tables (the fixtures page). */
   compact?: boolean;
 }) {
@@ -82,6 +84,32 @@ export function StreakValue({ value }: { value: number }) {
       className="inline-block min-w-6 rounded bg-amber-100 px-1 font-semibold text-amber-900"
     >
       {value}
+    </span>
+  );
+}
+
+/** The visible direction: the arrow points at the newest result. */
+export function last5Direction(order: Last5Order): string {
+  return order === "newest-first" ? "New ← Old" : "Old → New";
+}
+
+/** The same in words, for screen readers (an arrow would be read as "left arrow"). */
+export function last5OrderWords(order: Last5Order): string {
+  return order === "newest-first" ? "newest first" : "oldest first";
+}
+
+/**
+ * A Last 5 column header: the label, then the direction on a second, smaller line.
+ * The arrow is hidden from screen readers, which hear "newest first" or "oldest first".
+ */
+export function Last5Heading({ label, order }: { label: ReactNode; order: Last5Order }) {
+  return (
+    <span className="inline-flex flex-col leading-tight">
+      <span>{label}</span>
+      <span aria-hidden="true" className="text-[10px] font-normal whitespace-nowrap text-slate-600">
+        {last5Direction(order)}
+      </span>
+      <span className="sr-only">, {last5OrderWords(order)}</span>
     </span>
   );
 }
