@@ -1488,6 +1488,17 @@ and only the allowed tools ran. Each run taught something:
 
 <!-- Your own reflections on step 8.3. -->
 
+#### Follow-up: publishing the first window mid-weekend (2026-12-20)
+
+The first `fixtures.json` was due on Tuesday, so that weekend would never have been
+checked. Asked whether `--now 2026-12-18T00:00:00Z` would give the whole weekend, Claude
+read the code first and answered no: the provider dropped matches by the API's status
+*today* (finished, in play), before `--now` was looked at, and `generated_at` would have
+claimed 18 December. The fix keeps started matches and lets `build`'s existing
+kick-off filter decide against `now`, so a normal run is unchanged. `generated_at` now
+always comes from the clock, and `update-fixtures.yml` takes an optional `now` input for
+manual runs, passed through `env` only. Tests pin both, and the golden file didn't move.
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used

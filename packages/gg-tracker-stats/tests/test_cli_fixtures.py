@@ -134,6 +134,26 @@ def test_the_clock_is_used_without_now(monkeypatch: pytest.MonkeyPatch, tmp_path
     assert (tmp_path / "fixtures.json").read_bytes() == GOLDEN.read_bytes()
 
 
+def test_a_backdated_now_republishes_the_whole_window(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    serve(monkeypatch, Api())
+    code, output = run("--now", "2026-12-18T00:00:00Z", "--out", str(tmp_path))
+    assert code == 0, output
+    assert "E0 Premier League: 6 fixtures" in output
+    assert "D1 Bundesliga: 2 fixtures" in output
+    data = json.loads((tmp_path / "fixtures.json").read_text(encoding="utf-8"))
+    assert data["generated_at"] == "2026-12-19T12:00:00Z"  # the clock, not --now
+    assert data["window"]["start"] == "2026-12-18T00:00:00Z"
+    e0 = data["competitions"][0]["fixtures"]
+    assert [(f["home"]["slug"], f["status"]) for f in e0[:2]] == [
+        ("arsenal", "scheduled"),  # FINISHED today, still to come at --now
+        ("coventry", "scheduled"),  # IN_PLAY today
+    ]
+    d1 = data["competitions"][3]["fixtures"]
+    assert d1[0]["home"]["slug"] == "dortmund"
+
+
 def test_window_override_asks_for_the_next_midweek(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:

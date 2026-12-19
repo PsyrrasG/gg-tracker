@@ -202,6 +202,17 @@ side are in ADR-0006, amendment 2).
   match postponed later in the window isn't reflected until the next run, on top of the
   free tier's own delay. The page already says times can lag. A postponement after the
   snapshot also trips the results completeness check, which has a manual override.
+- **Republishing a window from its start** (added 2026-12-20, for the first publish,
+  mid-weekend): a manual dispatch may pass `-f now=2026-12-18T00:00:00Z`, which reaches
+  the fetch step through `env` and becomes `--now`. A first step checks it is empty or
+  `YYYY-MM-DDTHH:MM:SSZ` and fails at once otherwise, before anything is installed (as
+  `weekly-report.yml` checks `model`). Scheduled runs pass nothing. To make
+  that useful, matches are no longer dropped by the provider's *current* status:
+  started ones (in play, finished and so on) are kept as scheduled, and `build` drops
+  everything that kicked off at or before `now`. With the real clock this drops exactly
+  what was dropped before. Cancelled, awarded and suspended matches are still dropped,
+  so the completeness check doesn't wait for a result they won't have. `generated_at`
+  is always the real time of the run, not `--now`.
 
 ---
 

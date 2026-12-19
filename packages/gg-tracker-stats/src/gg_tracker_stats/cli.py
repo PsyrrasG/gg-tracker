@@ -332,8 +332,9 @@ def fixtures_command(
         str | None,
         typer.Option(
             "--now",
-            help="Use this instant instead of the clock: ISO 8601 with a time zone, "
-            "like 2026-12-19T12:00:00Z.",
+            help="Treat this instant as now: it picks the window and drops matches "
+            "that kicked off before it (generated_at stays the real time). ISO 8601 with "
+            "a time zone, like 2026-12-18T00:00:00Z for the whole weekend window.",
             show_default=False,
         ),
     ] = None,
@@ -384,6 +385,7 @@ def fixtures_command(
             team_maps=team_maps,
             window=target,
             now=clock,
+            generated_at=_now(),
         )
     except (ProviderError, TeamMappingError) as exc:
         raise _fail(str(exc)) from None
