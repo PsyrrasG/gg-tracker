@@ -1,0 +1,209 @@
+# Publish the coming window's fixtures (fixtures.json) to the orphan `data` branch
+# (ADR-0015, amendment 1; ADR-0006, amendment 2).
+#
+# build:   run `gg-tracker fixtures` against football-data.org's free API and validate
+#          fixtures.json against schemas/. Read-only token. The API token is a
+#          repository secret, given to the one step that calls the API and nothing else.
+# publish: copy fixtures.json (and the data README) onto the `data` branch and push, but
+#          only if it really changed (not just generated_at). Never touches the results
+#          files, and never creates the branch: update-data.yml must have published
+#          first. Has contents: write, and runs only the stdlib script
+#          scripts/publish_data.py on the runner's system Python.
+# deploy-site: after a real push, call pages.yml (workflow_call) to redeploy the site.
+# report:  open, update or close the issue labelled fixtures-pipeline
+#          (scripts/pipeline_issue.py). Its own issue, separate from update-data.yml's.
+name: Update fixtures
+
+on:
+  schedule:
+    # 07:47 UTC on Tuesday and Friday: the window containing that moment is the one
+    # just starting (Tue-Thu midweek, Fri-Mon weekend, London time), and none of its
+    # matches has kicked off yet. After update-data.yml (06:17), which needs the old
+    # fixtures.json to check the window that just ended.
+    - cron: "47 7 * * 2,5"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Fetch, validate and commit locally, but don't push"
+        type: boolean
+        default: false
+      simulate_failure:
+        description: "Test only: fail the build at once, to test the failure issue"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  # Shared with update-data.yml: one writer to the data branch at a time; queued, not
+  # cancelled (ADR-0006, amendment 2).
+  group: data-branch
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Simulate a failure (test only)
+        if: inputs.simulate_failure
+        run: |
+          echo "::error::simulate_failure=true: failing on purpose to test the fixtures-pipeline issue"
+          exit 1
+
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      # The only step that sees the token. gg-tracker sends it in a header and never
+      # prints it; 4 requests, at least 7 s apart.
+      - name: Fetch fixtures (football-data.org)
+        env:
+          FOOTBALL_DATA_ORG_TOKEN: ${{ secrets.FOOTBALL_DATA_ORG_TOKEN }}
+        run: uv run gg-tracker fixtures --out site-data
+
+      - name: Validate fixtures.json against schemas/
+        run: uv run python scripts/publish_data.py validate-fixtures site-data --schemas schemas
+
+      - name: Upload fixtures.json
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fixtures
+          path: site-data/fixtures.json
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: publish
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # push to the data branch only
+    outputs:
+      pushed: ${{ steps.push.outcome == 'success' }}
+    env:
+      DRY_RUN: ${{ inputs.dry_run || false }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Check out main (publish script and data README)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: main
+          persist-credentials: false
+
+      - name: Download fixtures.json
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: fixtures
+          path: site-data
+
+      - name: Check the data branch exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh api "repos/${GITHUB_REPOSITORY}/branches/data" --silent; then
+            echo "::error title=No data branch::Fixtures are published next to the results. Run update-data.yml first (gh workflow run update-data.yml)."
+            exit 1
+          fi
+
+      # Keeps credentials for the push; this job uploads no artifacts.
+      - name: Check out data branch # zizmor: ignore[artipacked]
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: data
+          path: data
+
+      - name: Copy fixtures.json onto the data branch if it really changed
+        run: |
+          python3 -I main/scripts/publish_data.py sync-fixtures site-data data \
+            --readme main/docs/data-branch/README.md \
+            --message-file "$RUNNER_TEMP/commit-message.txt" \
+            --run-url "$RUN_URL"
+
+      - name: Commit
+        id: commit
+        working-directory: data
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            echo "### No fixture changes" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -F "$RUNNER_TEMP/commit-message.txt"
+          git show --stat --format=%B HEAD
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Fixtures commit$([ "$DRY_RUN" = true ] && echo ' (dry run, not pushed)')"
+            echo '```'
+            git show --stat --format=%B HEAD
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Push to data branch
+        id: push
+        if: steps.commit.outputs.committed == 'true' && env.DRY_RUN != 'true'
+        working-directory: data
+        run: git push origin HEAD:refs/heads/data
+
+  deploy-site:
+    name: deploy-site
+    needs: publish
+    if: needs.publish.outputs.pushed == 'true'
+    permissions:
+      contents: read
+      pages: write # granted to pages.yml's deploy job
+      id-token: write # deploy-pages verifies the deployment with OIDC
+    # Job-level reusable workflow: GitHub resolves ./ from this same commit, not from
+    # a runner's workspace, so nothing a step checks out can change what runs.
+    uses: ./.github/workflows/pages.yml # zizmor: ignore[self-repository]
+
+  report:
+    name: report
+    needs: [build, publish, deploy-site]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read # check out the script
+      actions: read # read which step failed
+      issues: write # open, comment on and close the fixtures-pipeline issue
+    steps:
+      - name: Check out main (report script)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: scripts
+
+      - name: Open, update or close the fixtures-pipeline issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # deploy-site is skipped when nothing was pushed; only a failed deploy counts.
+          OUTCOME: ${{ needs.build.result == 'success' && needs.publish.result == 'success' && needs.deploy-site.result != 'failure' && 'success' || 'failure' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+          SIMULATED: ${{ inputs.simulate_failure || false }}
+        run: |
+          flags=()
+          [ "$DRY_RUN" = true ] && flags+=(--dry-run)
+          [ "$SIMULATED" = true ] && flags+=(--simulated)
+          python3 -I scripts/pipeline_issue.py --kind fixtures-pipeline --outcome "$OUTCOME" \
+            --repo "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --run-url "$RUN_URL" \
+            --event "$GITHUB_EVENT_NAME" "${flags[@]}" | tee -a "$GITHUB_STEP_SUMMARY"

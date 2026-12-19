@@ -27,8 +27,9 @@ carried some signal. The full results, with their limits, are on
 - **The site.** For each league: GG %, goals per match, over 2.5 %, the results split,
   the longest and average GG and NG runs, and GG % by matchday. For each team: home and
   away goals for and against, current runs, the last 5 results, matches in a row
-  without scoring or conceding, and every result of the season. The data is updated
-  three times a week.
+  without scoring or conceding, and every result of the season. Results are updated twice a
+  week, the morning after each round's window closes (Tuesday and Friday), and a
+  Fixtures page shows the coming window's matches next to both teams' figures.
 - **A weekly report, written by Claude.** Every Tuesday a GitHub Actions job drafts a
   short round-up of the week's results. Every number, team name and link is checked
   against the data before a pull request is opened, and a report is published only
@@ -58,13 +59,17 @@ Everything is descriptive: it shows what happened, not what will happen.
 ```mermaid
 flowchart LR
     FD["football-data.co.uk<br/>season CSVs"] --> UD
+    FO["football-data.org<br/>fixtures API"] --> UF
     subgraph GA["GitHub Actions"]
-        UD["update-data.yml<br/>Mon, Tue, Fri<br/>fetch → build → validate"]
+        UD["update-data.yml<br/>Tue, Fri 06:17 UTC<br/>fetch → build → completeness → validate"]
+        UF["update-fixtures.yml<br/>Tue, Fri 07:47 UTC<br/>fetch fixtures → validate"]
         WR["weekly-report.yml<br/>Tuesdays<br/>Claude drafts (read-only)<br/>→ grounding check"]
         PG["pages.yml<br/>build site + copy data"]
     end
     UD -- "commit only on real changes" --> DB[("data branch<br/>static JSON")]
+    UF -- "commit only on real changes" --> DB
     UD -- "workflow_call" --> PG
+    UF -- "workflow_call" --> PG
     DB --> PG
     DB --> WR
     WR -- "pull request" --> RV{"owner reviews<br/>and merges"}
@@ -206,7 +211,7 @@ bundle budget, package checks, and browser end-to-end tests with a WCAG 2.1 AA s
 
 Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used
 with thanks. The CSVs are downloaded politely: they are cached, fetched with timeouts
-and a generic User-Agent, and refreshed only three times a week.
+and a generic User-Agent, and refreshed only twice a week.
 
 Upcoming fixtures come from [football-data.org](https://www.football-data.org/)'s free
 API, used with thanks. Its free tier publishes schedules with a delay, so a late

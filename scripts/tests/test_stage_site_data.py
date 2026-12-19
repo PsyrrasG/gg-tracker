@@ -221,3 +221,37 @@ def test_a_listed_matches_file_must_exist(checkout: Path, dist: Path) -> None:
     (checkout / "matches" / "I1.json").unlink()
     with pytest.raises(StageError, match=r"matches/I1\.json"):
         stage(checkout, dist, SCHEMAS)
+
+
+# --- fixtures.json ------------------------------------------------------------------------
+
+FIXTURES_GOLDEN = GOLDEN.parent / "expected_fixtures" / "fixtures.json"
+
+
+def test_fixtures_are_staged_when_the_branch_has_them(checkout: Path, dist: Path) -> None:
+    shutil.copyfile(FIXTURES_GOLDEN, checkout / "fixtures.json")
+    staged = stage(checkout, dist, SCHEMAS)
+    assert staged.fixtures
+    assert staged.files[-1] == "fixtures.json"
+    assert (dist / "data" / "fixtures.json").read_bytes() == FIXTURES_GOLDEN.read_bytes()
+
+
+def test_missing_fixtures_are_only_noted(
+    checkout: Path, dist: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main([str(checkout), str(dist), "--schemas", str(SCHEMAS)]) == 0
+    assert not (dist / "data" / "fixtures.json").exists()
+    assert "no fixtures.json on the data branch yet" in capsys.readouterr().out
+
+
+def test_fixtures_with_another_schema_version_are_refused(checkout: Path, dist: Path) -> None:
+    fixtures = json.loads(FIXTURES_GOLDEN.read_text(encoding="utf-8"))
+    fixtures["schema_version"] = 2
+    (checkout / "fixtures.json").write_text(json.dumps(fixtures), encoding="utf-8")
+    with pytest.raises(StageError, match=r"fixtures\.json has schema_version 2"):
+        stage(checkout, dist, SCHEMAS)
+    assert not (dist / "data").exists()
+
+
+def test_fixtures_version_comes_from_their_own_schema() -> None:
+    assert expected_version(SCHEMAS, "fixtures.schema.json") == 1

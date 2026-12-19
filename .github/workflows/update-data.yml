@@ -1,10 +1,16 @@
 # Refresh the site JSON and publish it to the orphan `data` branch (ADR-0006).
 #
+# Results only: fixtures.json is published by update-fixtures.yml (ADR-0015), and a
+# results publish never touches it. Both write the data branch, so they share one
+# concurrency group (ADR-0006, amendment 2).
+#
 # build:   fetch football-data.co.uk CSVs, build the JSON (including findings.json from
-#          completed seasons) and validate it against schemas/. Read-only token; this
-#          is the only job that installs dependencies. Completed seasons' CSVs come from
-#          an actions/cache keyed by the season range, so only missing ones are
-#          downloaded (ADR-0008).
+#          completed seasons), check that every fixture of the window that just ended
+#          has a result (scripts/check_results_complete.py, against the fixtures.json
+#          on the data branch), and validate the JSON against schemas/. Read-only
+#          token; this is the only job that installs dependencies. Completed seasons'
+#          CSVs come from an actions/cache keyed by the season range, so only missing
+#          ones are downloaded (ADR-0008).
 # publish: copy the JSON onto the `data` branch and push, but only if it really
 #          changed (not just generated_at). Has contents: write, and runs only the
 #          stdlib script scripts/publish_data.py on the runner's system Python.
@@ -19,9 +25,11 @@ name: Update data
 
 on:
   schedule:
-    # 06:17 UTC on Monday (weekend games), Tuesday (Monday games) and Friday
-    # (midweek games). Off the hour to avoid the top-of-hour rush on Actions.
-    - cron: "17 6 * * 1,2,5"
+    # 06:17 UTC on Tuesday (the Fri-Mon weekend window has ended) and Friday (the
+    # Tue-Thu midweek window has ended). Windows end at London midnight, 00:00 or 23:00
+    # UTC, so both runs are after the end all year. Off the hour to avoid the
+    # top-of-hour rush on Actions. update-fixtures.yml follows at 07:47.
+    - cron: "17 6 * * 2,5"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -32,13 +40,19 @@ on:
         description: "Test only: fail the build at once, to test the failure issue"
         type: boolean
         default: false
+      skip_completeness:
+        description: "Publish even if fixtures of the ended window have no result (e.g. postponed after the fixtures were published)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  # One run at a time; a second run waits instead of racing the push.
-  group: update-data
+  # Shared with update-fixtures.yml: one writer to the data branch at a time; a second
+  # run waits instead of racing the push. GitHub keeps one pending run per group, so a
+  # third run queued behind it replaces the pending one (only stacked manual runs can).
+  group: data-branch
   cancel-in-progress: false
 
 jobs:
@@ -98,6 +112,39 @@ jobs:
       - name: Build JSON
         run: uv run gg-tracker build --out site-data --require-findings
 
+      # The fixtures.json on the data branch lists the window that just ended (published
+      # when it opened). A 404 means none is published yet; any other error fails, so a
+      # GitHub hiccup can't silently skip the check.
+      - name: Fetch the published fixtures (the window that just ended)
+        if: ${{ !inputs.skip_completeness }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous="$RUNNER_TEMP/previous-fixtures.json"
+          if gh api -H "Accept: application/vnd.github.raw" \
+              "repos/${GITHUB_REPOSITORY}/contents/fixtures.json?ref=data" \
+              > "$previous" 2> "$RUNNER_TEMP/gh-error.txt"; then
+            echo "Fetched fixtures.json from the data branch."
+          elif grep -q "HTTP 404" "$RUNNER_TEMP/gh-error.txt"; then
+            rm -f "$previous"
+            echo "No fixtures.json on the data branch yet."
+          else
+            cat "$RUNNER_TEMP/gh-error.txt" >&2
+            exit 1
+          fi
+
+      - name: Check every fixture of the ended window has a result
+        if: ${{ !inputs.skip_completeness }}
+        run: |
+          uv run python scripts/check_results_complete.py --site site-data \
+            --fixtures "$RUNNER_TEMP/previous-fixtures.json"
+
+      - name: Completeness check skipped by hand
+        if: ${{ inputs.skip_completeness }}
+        run: |
+          echo "::warning title=Completeness check skipped::skip_completeness=true: publishing without checking the ended window's results"
+          echo "### Completeness check skipped by hand (skip_completeness)" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Validate JSON against schemas/
         run: uv run python scripts/publish_data.py validate site-data --schemas schemas
 
@@ -120,6 +167,7 @@ jobs:
       pushed: ${{ steps.push.outcome == 'success' }}
     env:
       DRY_RUN: ${{ inputs.dry_run || false }}
+      SKIPPED_CHECK: ${{ inputs.skip_completeness || false }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - name: Check out main (publish script and data README)
@@ -187,6 +235,10 @@ jobs:
             echo "committed=false" >> "$GITHUB_OUTPUT"
             echo "### No data changes" >> "$GITHUB_STEP_SUMMARY"
             exit 0
+          fi
+          if [ "$SKIPPED_CHECK" = true ]; then
+            printf '\nResults completeness check skipped by hand (skip_completeness).\n' \
+              >> "$RUNNER_TEMP/commit-message.txt"
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

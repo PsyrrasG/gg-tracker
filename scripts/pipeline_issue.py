@@ -2,11 +2,12 @@
 
     python scripts/pipeline_issue.py --outcome failure|success --repo OWNER/NAME \\
         --run-id ID --run-url URL [--event schedule] [--dry-run] [--simulated] \\
-        [--kind data-pipeline|weekly-report]
+        [--kind data-pipeline|fixtures-pipeline|weekly-report]
 
 Run after every run that wasn't cancelled: by the `report` job of update-data.yml
-(kind data-pipeline, the default) and the `issue` job of weekly-report.yml (kind
-weekly-report). Each kind has its own label and issue.
+(kind data-pipeline, the default), the `report` job of update-fixtures.yml (kind
+fixtures-pipeline) and the `issue` job of weekly-report.yml (kind weekly-report). Each
+kind has its own label and issue, so one workflow recovering never closes another's.
 
 - failure: open an issue with the kind's label, the run link and the failing
   steps, or comment on the open one, so repeated failures never pile up duplicates;
@@ -48,7 +49,19 @@ KINDS = {
         title="Data pipeline failing: update-data.yml",
         workflow="update-data.yml",
         consequence="The `data` branch was not updated by this run unless its push step "
-        "succeeded. Until a run succeeds, readers get the last published data.",
+        "succeeded. Until a run succeeds, readers get the last published data. If the "
+        "results completeness check failed, the run's summary lists the matches of the "
+        "ended window that have no result yet.",
+    ),
+    "fixtures-pipeline": Kind(
+        label="fixtures-pipeline",
+        color="FBCA04",
+        description="Failures of the scheduled fixtures update (update-fixtures.yml)",
+        title="Fixtures pipeline failing: update-fixtures.yml",
+        workflow="update-fixtures.yml",
+        consequence="`fixtures.json` on the `data` branch was not updated by this run unless "
+        "its push step succeeded. Until a run succeeds, the site shows the last published "
+        "fixtures, or none if they were never published.",
     ),
     "weekly-report": Kind(
         label="weekly-report",

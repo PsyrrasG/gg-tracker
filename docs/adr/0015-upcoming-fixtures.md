@@ -174,6 +174,35 @@ the pipeline step adds it on purpose.
   the time zone is one constant (`windows.TIMEZONE`), but changing it changes the
   contract's meaning, so it would be a schema decision.
 
+
+## Amendment 1 (2026-12-19): the fixtures pipeline
+
+Step 8.3 publishes `fixtures.json` from a scheduled workflow (details of the data branch
+side are in ADR-0006, amendment 2).
+
+- **`update-fixtures.yml`** runs Tuesday and Friday at 07:47 UTC, and on manual dispatch
+  (`dry_run`, `simulate_failure`). It is a second workflow, not a second schedule in
+  `update-data.yml`. That gives each its own failure issue, keeps a results failure from
+  blocking the next window's fixtures (and the reverse), keeps the token out of the
+  results workflow, and avoids `if:` conditions on every job.
+- **Which window:** `gg-tracker fixtures` with no `--window`, so the window containing
+  the run. At 07:47 on Tuesday that is the midweek window just started; on Friday, the
+  weekend window. No match in it has kicked off yet.
+- **The token** is the repository secret `FOOTBALL_DATA_ORG_TOKEN`, given through `env`
+  to the one step that runs `gg-tracker fixtures`. It is not set on the workflow or the
+  job, and the publish job never sees it. A test pins this. Without the secret, the step
+  fails with "missing token" and the `fixtures-pipeline` issue opens.
+- **Publishing:** the build job (read-only) validates the file against
+  `fixtures.schema.json` (`publish_data.py validate-fixtures`). The publish job
+  (`contents: write`, stdlib only) copies only `fixtures.json` and the README, and only
+  on a real change. Then `pages.yml` redeploys through `workflow_call`.
+- **Staging:** `stage_site_data.py` copies the file into the site, so e2e now uses the
+  real staging path instead of copying the golden file in by hand.
+- **The snapshot ages.** The file is fetched when a window opens. A kick-off moved or a
+  match postponed later in the window isn't reflected until the next run, on top of the
+  free tier's own delay. The page already says times can lag. A postponement after the
+  snapshot also trips the results completeness check, which has a manual override.
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), and
