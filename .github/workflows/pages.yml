@@ -7,8 +7,9 @@
 # deploy: deploy the artifact, then smoke-check the live data/index.json. The only
 #         job with pages: write and id-token: write.
 #
-# Triggers: site changes on main (including a merged weekly report), a manual run, and update-data.yml (workflow_call)
-# after it pushes new data. A GITHUB_TOKEN push can't trigger a workflow itself.
+# Triggers: site changes on main (including a merged weekly report), a manual run, and
+# update-data.yml or update-fixtures.yml (workflow_call) after they push new data. A
+# GITHUB_TOKEN push can't trigger a workflow itself.
 name: Deploy site
 
 on:
