@@ -1,0 +1,32 @@
+{
+  "competitions": [
+    {
+      "code": "E0",
+      "name": "Premier League",
+      "kind": "league",
+      "provider": "football-data.org",
+      "provider_code": "PL"
+    },
+    {
+      "code": "SP1",
+      "name": "La Liga",
+      "kind": "league",
+      "provider": "football-data.org",
+      "provider_code": "PD"
+    },
+    {
+      "code": "I1",
+      "name": "Serie A",
+      "kind": "league",
+      "provider": "football-data.org",
+      "provider_code": "SA"
+    },
+    {
+      "code": "D1",
+      "name": "Bundesliga",
+      "kind": "league",
+      "provider": "football-data.org",
+      "provider_code": "BL1"
+    }
+  ]
+}

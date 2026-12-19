@@ -23,6 +23,7 @@ dependencies = [
     "httpx>=0.28",
     "pydantic>=2",
     "typer>=0.29.3",
+    "tzdata>=2025.2",
 ]
 
 [project.scripts]

@@ -125,6 +125,7 @@ def test_committed_schemas_match_the_models() -> None:
     documents = schema_documents()
     assert sorted(documents) == [
         "findings.schema.json",
+        "fixtures.schema.json",
         "index.schema.json",
         "league.schema.json",
         "matches.schema.json",
@@ -279,6 +280,19 @@ def test_schema_type_names_are_the_agreed_contract_names() -> None:
         "TeamStats",
         "Venue",
         "VenueStats",
+    ]
+    fixtures = json.loads(schema_documents()["fixtures.schema.json"])
+    assert fixtures["title"] == "FixturesFile"
+    assert sorted(fixtures["$defs"]) == [
+        "CompetitionKind",
+        "Fixture",
+        "FixtureCompetition",
+        "FixtureStatus",
+        "FixtureTeam",
+        "FixtureWindow",
+        "FixturesSource",
+        "League",
+        "WindowKind",
     ]
 
 

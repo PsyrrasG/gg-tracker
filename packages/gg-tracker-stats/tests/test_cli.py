@@ -104,7 +104,7 @@ def test_season_name() -> None:
 def test_help_lists_every_command() -> None:
     result = runner.invoke(cli.app, ["--help"])
     assert result.exit_code == 0
-    for command in ("fetch", "build", "backtest", "schemas"):
+    for command in ("fetch", "build", "backtest", "schemas", "fixtures"):
         assert command in result.output
 
 

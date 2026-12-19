@@ -14,6 +14,9 @@ Premier League, La Liga, Serie A and Bundesliga.
   and GG % by matchday.
 - **Data:** free CSVs from [football-data.co.uk](https://www.football-data.co.uk/).
   Always credit them on the site, in the README and in the MCP server's docs.
+- **Fixtures (Stage 8):** upcoming fixtures from [football-data.org](https://www.football-data.org/)'s
+  free API (ADR-0015); token only in `FOOTBALL_DATA_ORG_TOKEN`, never logged or in a URL.
+  Credit it wherever fixtures appear.
 
 ## Honesty principle (non-negotiable)
 
@@ -29,7 +32,8 @@ Premier League, La Liga, Serie A and Bundesliga.
 
 ```
 packages/gg-tracker-stats/   Python stats engine (import gg_tracker_stats) + Typer CLI
-                      `gg-tracker` (fetch / build / backtest)
+                      `gg-tracker` (fetch / build / backtest / fixtures); fixtures/ holds
+                      the provider code, competitions.json and team_maps/ (ADR-0015)
 apps/web/             React + TS + Vite static site (GitHub Pages, hash routing, ADR-0007),
                       reads static JSON; dev serves the golden fixtures at /gg-tracker/data/
 apps/mcp/             Python MCP server `gg-tracker-mcp` (uv workspace member, `mcp` SDK v2
@@ -114,6 +118,7 @@ Run from the repo root.
 | Build JSON           | `uv run gg-tracker build [--season 2627] [--out site-data] [--require-findings]` (findings.json needs every completed season's CSVs) |
 | Run backtest         | `uv run gg-tracker backtest --rule docs/examples/rule-season-averages.json [--seasons 1011-2526] [--json]` |
 | Export JSON Schema   | `uv run gg-tracker schemas` (writes `schemas/`) |
+| Fixtures             | `uv run gg-tracker fixtures [--now ISO] [--window weekend\|midweek] [--out site-data]` (needs `FOOTBALL_DATA_ORG_TOKEN` in the env; 4 requests, ≥7 s apart; an unmapped team fails: update `fixtures/team_maps/football-data.org.json`) |
 | Validate site JSON   | `uv run python scripts/publish_data.py validate site-data` |
 | Schema guard (CI on PRs) | `uv run python scripts/schema_guard.py [--base origin/main]` |
 | Update data branch   | `gh workflow run update-data.yml [-f dry_run=true]` |

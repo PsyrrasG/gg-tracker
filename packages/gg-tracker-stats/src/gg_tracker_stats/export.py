@@ -26,6 +26,9 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from gg_tracker_stats.backtest import Summary
 from gg_tracker_stats.findings import Findings, RateTable
+from gg_tracker_stats.fixtures.competitions import CompetitionKind
+from gg_tracker_stats.fixtures.provider import FixtureStatus
+from gg_tracker_stats.fixtures.windows import TIMEZONE, WindowKind
 from gg_tracker_stats.models import League, Match
 from gg_tracker_stats.slugs import SLUG_PATTERN, team_slugs
 from gg_tracker_stats.stats.league import gg_by_matchday, league_overview, match_matchdays
@@ -34,6 +37,12 @@ from gg_tracker_stats.stats.team import Outcome, Venue, league_team_stats
 __all__ = [
     "SCHEMA_VERSION",
     "FindingsFile",
+    "Fixture",
+    "FixtureCompetition",
+    "FixtureTeam",
+    "FixtureWindow",
+    "FixturesFile",
+    "FixturesSource",
     "IndexFile",
     "LastMatch",
     "LeagueFile",
@@ -50,6 +59,7 @@ __all__ = [
     "TeamStats",
     "VenueStats",
     "export_findings",
+    "export_fixtures",
     "export_site",
     "findings_file",
     "render",
@@ -71,6 +81,14 @@ SOURCE_NOTE: Final = (
     "This is descriptive statistics, not betting advice. Past results, streaks and runs "
     "do not tell you what will happen next. If you bet, only stake what you can afford "
     "to lose. For help, visit BeGambleAware: https://www.begambleaware.org/"
+)
+
+FIXTURES_SOURCE_NAME: Final = "football-data.org"
+FIXTURES_SOURCE_URL: Final = "https://www.football-data.org/"
+FIXTURES_CREDIT: Final = "Fixtures come from football-data.org's free API. Many thanks."
+FIXTURES_FRESHNESS: Final = (
+    "football-data.org's free tier publishes schedules with a delay, so a late change to "
+    "a kick-off time may not show here yet. Check the official league site before relying on it."
 )
 
 Count = Annotated[int, Field(ge=0)]
@@ -449,6 +467,77 @@ def export_findings(
     return _write(Path(out_dir) / "findings.json", findings_file(findings, generated_at))
 
 
+# --- fixtures.json ----------------------------------------------------------------------
+
+
+class FixturesSource(_ExportModel):
+    name: Literal["football-data.org"] = FIXTURES_SOURCE_NAME
+    url: Literal["https://www.football-data.org/"] = FIXTURES_SOURCE_URL
+    credit: str = FIXTURES_CREDIT
+    freshness: str = Field(default=FIXTURES_FRESHNESS, description="How current the times are.")
+    note: str = Field(default=SOURCE_NOTE, description="Responsible-gambling note.")
+
+
+class FixtureWindow(_ExportModel):
+    """The match window the fixtures were listed for (ADR-0015)."""
+
+    kind: WindowKind = Field(
+        description="weekend: Friday to Monday; midweek: Tuesday to Thursday (London time)."
+    )
+    start: AwareDatetime = Field(description="First instant of the window, in UTC.")
+    end: AwareDatetime = Field(description="End of the window, in UTC; not included.")
+    timezone: Literal["Europe/London"] = Field(
+        default=TIMEZONE, description="The time zone the window's days are taken in."
+    )
+
+
+class FixtureTeam(_ExportModel):
+    """A team, identified across competitions by (league, slug)."""
+
+    league: League = Field(description="The team's own league, which has its stats.")
+    slug: Slug
+    name: str = Field(description="Our name for the team (football-data.co.uk's).")
+
+
+class Fixture(_ExportModel):
+    """One upcoming match."""
+
+    kickoff: AwareDatetime = Field(description="Kick-off in UTC.")
+    status: FixtureStatus = Field(
+        description="postponed: not played at this time; listed at its original date."
+    )
+    time_confirmed: bool = Field(
+        description="False while the provider has only a provisional date or time."
+    )
+    matchday: Positive | None = Field(description="The provider's matchday, if it gives one.")
+    home: FixtureTeam
+    away: FixtureTeam
+
+
+class FixtureCompetition(_ExportModel):
+    code: League
+    name: str
+    kind: CompetitionKind
+    fixtures: list[Fixture] = Field(description="Sorted by kick-off, then home and away slug.")
+
+
+class FixturesFile(_ExportModel):
+    """fixtures.json: the upcoming fixtures of the current match window."""
+
+    schema_version: Literal[1] = SCHEMA_VERSION
+    generated_at: AwareDatetime = Field(description="When the file was built, in UTC.")
+    source: FixturesSource = FixturesSource()
+    window: FixtureWindow
+    competitions: list[FixtureCompetition] = Field(
+        description="Every competition listed, even with no fixtures in the window."
+    )
+
+
+def export_fixtures(fixtures: FixturesFile, out_dir: str | os.PathLike[str]) -> Path:
+    """Write fixtures.json into out_dir. Returns its path."""
+    return _write(Path(out_dir) / "fixtures.json", fixtures)
+
+
 # --- Writing -----------------------------------------------------------------------------
 
 
@@ -568,6 +657,7 @@ _SCHEMA_MODELS: Final[dict[str, type[BaseModel]]] = {
     "league.schema.json": LeagueFile,
     "matches.schema.json": MatchesFile,
     "findings.schema.json": FindingsFile,
+    "fixtures.schema.json": FixturesFile,
 }
 
 
