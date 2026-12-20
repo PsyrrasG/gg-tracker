@@ -1572,6 +1572,54 @@ Web only, in three rounds of review on one branch.
 
 <!-- Your own reflections on step 8.4. -->
 
+### Step 8.6: points and results in the league tables (2026-12-20)
+
+#### What was built
+
+- **Data:** `wins`, `draws`, `losses`, `points` and `goal_difference` in each team's all,
+  home and away figures. They are optional in the contract (`null` by default), because the
+  schema guard counts a new required field as breaking. The exporter always fills them.
+  The MCP server didn't change.
+- **Table:** a P column, then Overall, Home and Away, each split into Results (M, W, D, L)
+  and Goals, under three header rows. The default order is points, goal difference, goals
+  for, name.
+- **Group switch:** All Groups, Overall, Home or Away, kept in the URL as `?view=`.
+
+#### How Claude Code was used
+
+- **Measuring before planning.** The brief asked for a table that fits 1280 px. Claude
+  measured the existing one while still planning: about 2,620 px in a 1,248 px box. It gave
+  options instead of shrinking fonts. The owner kept sideways scrolling and asked for a
+  switch to one group as well. One group fits at 1280 px, and an e2e test checks it for all
+  four leagues.
+- **An independent check of the figures.** Points, wins and goal difference in the new
+  golden files were recomputed from the CSVs' own full-time result column for all 78 teams,
+  with no mismatch.
+- **Headers for screen readers.** `scope` alone is unreliable with two group levels, so
+  each cell also lists its team, group, sub-group and column headers by id. A unit test
+  resolves those ids.
+
+#### What went wrong
+
+1. **axe rejected "Sort by Points" on a button showing "P".** The unit test missed it,
+   because "points" contains the letter "p". The button is now "Sort by P: Points", and the
+   test compares whole words.
+2. **The switch first hid only the headers.** The rows still rendered every cell; the new
+   view tests caught it.
+3. **The weekly facts golden file changed** too, though only in its two commit ids: they are
+   hashes of a test repository built from the league files.
+
+#### Decisions
+
+- **Team A→Z now needs `?sort=team&dir=asc`**, since no parameters means points.
+- **The "Sorted by points…" sentence** shows only while that is the order.
+- **Data without the new fields** shows "–", keeps A→Z and drops the note, so the site works
+  between the merge and the next data run.
+
+#### My notes
+
+<!-- Your own reflections on step 8.6. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used
