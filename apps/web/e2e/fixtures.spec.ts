@@ -81,7 +81,9 @@ test.describe("on a laptop (1280 px)", () => {
     const tooltip = page.getByTestId("kickoff-tooltip");
     await expect(tooltip).toHaveCount(0);
     await cell.hover();
-    await expect(tooltip).toHaveText("Sunday 20 December, 14:00 (provisional)");
+    await expect(tooltip).toHaveText(
+      "Nott'm Forest vs Brighton Sunday 20 December, 14:00 (provisional)",
+    );
     await page.mouse.move(0, 0);
     await expect(tooltip).toHaveCount(0);
     await cell.focus();
@@ -89,6 +91,41 @@ test.describe("on a laptop (1280 px)", () => {
     await expectNoA11yViolations(page); // scanned with the tooltip open
     await page.keyboard.press("Escape");
     await expect(tooltip).toHaveCount(0);
+  });
+
+  test("every vs sits on one centreline, and a long name is truncated", async ({ page }) => {
+    const longName = "A Football Club With A Remarkably Long Name";
+    await page.route("**/data/fixtures.json", async (route) => {
+      const response = await route.fetch();
+      const text = await response.text();
+      await route.fulfill({ response, body: text.replaceAll('"Tottenham"', `"${longName}"`) });
+    });
+    await page.goto("./#/fixtures/E0");
+    const table = fixturesTable(page);
+    const vs = table.getByText("vs", { exact: true });
+    await expect(vs).toHaveCount(4); // the long name and the postponed fixture included
+    const centres = await vs.evaluateAll((els) =>
+      els.map((el) => {
+        const box = el.getBoundingClientRect();
+        return box.x + box.width / 2;
+      }),
+    );
+    expect(Math.max(...centres) - Math.min(...centres)).toBeLessThan(1);
+
+    const link = table.getByRole("link", { name: longName });
+    const cut = (el: Element) => el.scrollWidth > el.clientWidth;
+    expect(await link.evaluate(cut)).toBe(true);
+    await expect(link).toHaveCSS("text-overflow", "ellipsis");
+    for (const name of ["Nott'm Forest", "Man United"]) {
+      expect(await table.getByRole("link", { name }).evaluate(cut), name).toBe(false);
+    }
+    await page.keyboard.press("Tab"); // so that focus() counts as keyboard focus
+    await link.focus();
+    await expect(page.getByTestId("kickoff-tooltip")).toContainText(`Liverpool vs ${longName}`);
+    await expect(link).toHaveCSS("text-decoration-line", "none");
+    await expect(link).toHaveCSS("outline-style", "solid");
+    await expect(link).toHaveCSS("outline-width", "2px");
+    await expectNoA11yViolations(page);
   });
 
   test("a team name opens its team page", async ({ page }) => {
@@ -132,7 +169,9 @@ test.describe("on a touch screen wide enough for the table", () => {
     const cell = fixturesTable(page).getByRole("rowheader", { name: /Liverpool\s+vs\s+Tottenham/ });
     // Tap the cell's edge, away from the team links.
     await cell.tap({ position: { x: 4, y: 4 } });
-    await expect(page.getByTestId("kickoff-tooltip")).toHaveText("Saturday 19 December, 15:00");
+    await expect(page.getByTestId("kickoff-tooltip")).toHaveText(
+      "Liverpool vs Tottenham Saturday 19 December, 15:00",
+    );
     await expect(page).toHaveURL(/#\/fixtures\/E0$/);
   });
 });
