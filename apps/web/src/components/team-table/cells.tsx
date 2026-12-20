@@ -1,9 +1,11 @@
+import type { ReactNode } from "react";
+import type { Last5Order } from "../../data/fixtures.ts";
 import { MISSING } from "../../format.ts";
 import type { Outcome, Run } from "../../types/generated.ts";
 
 const OUTCOME_STYLE: Record<Outcome, string> = {
   GG: "bg-emerald-100 text-emerald-900 ring-emerald-300",
-  NG: "bg-slate-200 text-slate-800 ring-slate-300",
+  NG: "bg-rose-100 text-rose-900 ring-rose-300",
 };
 
 /**
@@ -44,7 +46,7 @@ export function Last5Chips({
   compact = false,
 }: {
   outcomes: Outcome[];
-  order?: "newest-first" | "oldest-first";
+  order?: Last5Order;
   /** Narrower chips for dense tables (the fixtures page). */
   compact?: boolean;
 }) {
@@ -82,6 +84,45 @@ export function StreakValue({ value }: { value: number }) {
       className="inline-block min-w-6 rounded bg-amber-100 px-1 font-semibold text-amber-900"
     >
       {value}
+    </span>
+  );
+}
+
+/** The visible direction: the arrow points at the newest result. */
+export function last5Direction(order: Last5Order): string {
+  return order === "newest-first" ? "New ← Old" : "Old → New";
+}
+
+/** The same in words, for screen readers (an arrow would be read as "left arrow"). */
+export function last5OrderWords(order: Last5Order): string {
+  return order === "newest-first" ? "newest first" : "oldest first";
+}
+
+/**
+ * A Last 5 column header: the label, then the direction on a second, smaller line.
+ * The arrow is hidden from screen readers, which hear "newest first" or "oldest first".
+ */
+export function Last5Heading({ label, order }: { label: ReactNode; order: Last5Order }) {
+  return (
+    <span className="inline-flex flex-col leading-tight">
+      <span>{label}</span>
+      <span aria-hidden="true" className="text-[10px] font-normal whitespace-nowrap text-slate-600">
+        {last5Direction(order)}
+      </span>
+      <span className="sr-only">, {last5OrderWords(order)}</span>
+    </span>
+  );
+}
+
+/**
+ * A header with a small, light word above it, styled like the Last 5 direction line,
+ * e.g. "without" over "Scoring". The space keeps the accessible text "without Scoring".
+ */
+export function StackedHeading({ over, label }: { over: string; label: ReactNode }) {
+  return (
+    <span className="inline-flex flex-col leading-tight">
+      <span className="text-[10px] font-normal whitespace-nowrap text-slate-600">{over}</span>{" "}
+      <span>{label}</span>
     </span>
   );
 }

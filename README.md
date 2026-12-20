@@ -50,7 +50,7 @@ Everything is descriptive: it shows what happened, not what will happen.
   </tr>
 </table>
 
-<a href="docs/images/fixtures.png"><img src="docs/images/fixtures.png" alt="The Fixtures page: this weekend's Premier League fixtures by date, each row showing the home team's overall and home figures, the kick-off and teams in the centre, and the away team's away and overall figures mirrored on the right"></a>
+<a href="docs/images/fixtures.png"><img src="docs/images/fixtures.png" alt="The Fixtures page: this weekend's Premier League fixtures, one row each, with the home team's overall and home figures on the left, the teams in the centre (kick-off time on hover or focus), and the away team's away and overall figures mirrored on the right"></a>
 
 <p align="center"><img src="docs/images/league-table-mobile.png" width="260" alt="The team table on a 390 px phone screen, with the team column fixed while the table scrolls sideways"></p>
 

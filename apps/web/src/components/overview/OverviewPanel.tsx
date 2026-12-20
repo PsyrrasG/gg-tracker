@@ -32,24 +32,24 @@ export function OverviewPanel({ overview }: { overview: LeagueOverview }) {
       className="rounded-lg border border-slate-200 bg-white p-4"
     >
       <h2 id={headingId} className="text-sm font-semibold text-slate-900">
-        League overview
+        League Overview
       </h2>
       <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
-        <Stat label="GG matches">{leaguePct(overview.gg_pct)}%</Stat>
-        <Stat label="Goals per match">{leagueGoalsPerMatch(overview.goals_per_match)}</Stat>
-        <Stat label="Over 2.5 goals">{leaguePct(overview.over25_pct)}%</Stat>
-        <Stat label="Home win · draw · away win">
+        <Stat label="GG Matches">{leaguePct(overview.gg_pct)}%</Stat>
+        <Stat label="Goals Per Match">{leagueGoalsPerMatch(overview.goals_per_match)}</Stat>
+        <Stat label="Over 2.5 Goals">{leaguePct(overview.over25_pct)}%</Stat>
+        <Stat label="Home Win · Draw · Away Win">
           {wholePct(overview.home_win_pct)}% · {wholePct(overview.draw_pct)}% ·{" "}
           {wholePct(overview.away_win_pct)}%
         </Stat>
-        <Stat label="Longest GG run">
+        <Stat label="Longest GG Run">
           <Longest record={gg} />
         </Stat>
-        <Stat label="Average GG run">{averageRun(gg?.average ?? null)}</Stat>
-        <Stat label="Longest NG run">
+        <Stat label="Average GG Run">{averageRun(gg?.average ?? null)}</Stat>
+        <Stat label="Longest NG Run">
           <Longest record={ng} />
         </Stat>
-        <Stat label="Average NG run">{averageRun(ng?.average ?? null)}</Stat>
+        <Stat label="Average NG Run">{averageRun(ng?.average ?? null)}</Stat>
       </dl>
     </section>
   );

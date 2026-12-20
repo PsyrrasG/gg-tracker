@@ -1,8 +1,8 @@
 /**
  * The team table's columns, in the brief's order:
- * All matches + GG/NG | In a row without… | Home matches + GG/NG | Away matches + GG/NG
- * | Last match. Accessors return full-precision numbers (or undefined when missing);
- * cells format for display.
+ * Overall | Home | Away (each: M, For, Against, GG %, run, last 5, then w/o scoring
+ * and w/o conceding) | Last match. Accessors return full-precision numbers (or
+ * undefined when missing); cells format for display.
  */
 import {
   createColumnHelper,
@@ -10,6 +10,7 @@ import {
   rowSortingFeature,
   tableFeatures,
 } from "@tanstack/react-table";
+import type { Last5Order } from "../../data/fixtures.ts";
 import { opponentLabel, perMatch, runKey, scoreLabel, wholePct } from "../../format.ts";
 import type { TeamStats, VenueStats } from "../../types/generated.ts";
 import { Last5Chips, RunPill, StreakValue } from "./cells.tsx";
@@ -21,10 +22,16 @@ export type ColumnMeta = {
   groupStart?: boolean;
   /** Dashed left border: the home/away "w/o" columns start here. */
   dashedStart?: boolean;
-  /** Right-align numbers. */
+  /** No light column line on the left: the team column, and what sits beside its edge. */
+  noLine?: boolean;
+  /** A number column: tabular figures, so digits line up. */
   numeric?: boolean;
   /** Full name for the caption and the sort button's label, e.g. "GG % (home)". */
   label: string;
+  /** A Last 5 column: the header shows this order's direction under its label. */
+  last5Order?: Last5Order;
+  /** A small word shown above the header, e.g. "without" over "Scoring". */
+  over?: string;
 };
 
 export const features = tableFeatures({
@@ -53,20 +60,25 @@ function stat(venue: Venue, key: keyof VenueStats, header: string, label: string
 }
 
 /** M, For, Against, GG %, Current run, Last 5 for one venue. */
-function matchColumns(venue: Venue, opts: { groupStart: boolean }) {
+function matchColumns(venue: Venue, opts: { groupStart: boolean; noLine?: boolean }) {
   const pick = (t: TeamStats) => t[venue];
   const name = VENUE_NAME[venue];
   const m = stat(venue, "matches", "M", `Matches (${name})`);
   const gf = stat(venue, "goals_for_per_match", "For", `Goals for per match (${name})`);
   const ga = stat(venue, "goals_against_per_match", "Against", `Goals against per match (${name})`);
   const gg = stat(venue, "gg_pct", "GG %", `GG % (${name})`);
-  const run = stat(venue, "current_run", "Current run", `Current run (${name})`);
+  const run = stat(venue, "current_run", "Current Run", `Current Run (${name})`);
   const last5 = stat(venue, "last5", "Last 5", `Last 5 (${name})`);
   return helper.columns([
     helper.accessor((t) => pick(t).matches, {
       id: m.id,
       header: m.header,
-      meta: { label: m.label, numeric: true, groupStart: opts.groupStart },
+      meta: {
+        label: m.label,
+        numeric: true,
+        groupStart: opts.groupStart,
+        ...(opts.noLine ? { noLine: true } : {}),
+      },
       ...numberSort,
     }),
     helper.accessor((t) => orUndefined(pick(t).goals_for_per_match), {
@@ -100,36 +112,38 @@ function matchColumns(venue: Venue, opts: { groupStart: boolean }) {
     helper.display({
       id: last5.id,
       header: last5.header,
-      meta: { label: last5.label },
-      cell: (ctx) => <Last5Chips outcomes={pick(ctx.row.original).last5} />,
+      // The data's order, newest first: the header says "New ← Old".
+      meta: { label: last5.label, last5Order: "newest-first" },
+      cell: (ctx) => <Last5Chips outcomes={pick(ctx.row.original).last5} order="newest-first" />,
       enableSorting: false,
     }),
   ]);
 }
 
-/** "W/o scoring" and "w/o conceding" counts for one venue. */
-function streakColumns(venue: Venue, opts: { first: "groupStart" | "dashedStart" }) {
+/** "without Scoring" and "without Conceding" counts for one venue, after a dashed separator. */
+function streakColumns(venue: Venue) {
   const pick = (t: TeamStats) => t[venue];
   const name = VENUE_NAME[venue];
-  const short = venue === "all";
   return helper.columns([
     helper.accessor((t) => pick(t).no_score_streak, {
       id: `${venue}.no_score_streak`,
-      header: short ? "scoring" : "w/o scoring",
+      header: "Scoring",
       meta: {
         // The accessible name must contain the visible header (WCAG 2.5.3).
-        label: `${short ? "" : "w/o scoring: "}Matches in a row without scoring (${name})`,
+        over: "without",
+        label: `without Scoring: matches in a row without scoring (${name})`,
         numeric: true,
-        [opts.first]: true,
+        dashedStart: true,
       },
       cell: (ctx) => <StreakValue value={pick(ctx.row.original).no_score_streak} />,
       ...numberSort,
     }),
     helper.accessor((t) => pick(t).no_concede_streak, {
       id: `${venue}.no_concede_streak`,
-      header: short ? "conceding" : "w/o conceding",
+      header: "Conceding",
       meta: {
-        label: `${short ? "" : "w/o conceding: "}Matches in a row without conceding (${name})`,
+        over: "without",
+        label: `without Conceding: matches in a row without conceding (${name})`,
         numeric: true,
       },
       cell: (ctx) => <StreakValue value={pick(ctx.row.original).no_concede_streak} />,
@@ -142,51 +156,48 @@ export const columns = helper.columns([
   helper.accessor("team", {
     id: DEFAULT_SORT_ID,
     header: "Team",
-    meta: { label: "Team" },
+    meta: { label: "Team", noLine: true },
     sortFn: (a, b) => compareText(a.original.team, b.original.team),
     sortDescFirst: false,
     cell: (ctx) => <TeamName team={ctx.row.original} />,
   }),
   helper.group({
     id: "all",
-    header: "All matches + GG/NG",
+    header: "Overall",
     // No groupStart: the sticky team column's own edge separates this group.
-    meta: { label: "All matches" },
-    columns: matchColumns("all", { groupStart: false }),
-  }),
-  helper.group({
-    id: "streaks",
-    header: "In a row without…",
-    meta: { label: "In a row without", groupStart: true },
-    columns: streakColumns("all", { first: "groupStart" }),
+    meta: { label: "All matches", noLine: true },
+    columns: helper.columns([
+      ...matchColumns("all", { groupStart: false, noLine: true }),
+      ...streakColumns("all"),
+    ]),
   }),
   helper.group({
     id: "home",
-    header: "Home matches + GG/NG",
+    header: "Home",
     meta: { label: "Home matches", groupStart: true },
     columns: helper.columns([
       ...matchColumns("home", { groupStart: true }),
-      ...streakColumns("home", { first: "dashedStart" }),
+      ...streakColumns("home"),
     ]),
   }),
   helper.group({
     id: "away",
-    header: "Away matches + GG/NG",
+    header: "Away",
     meta: { label: "Away matches", groupStart: true },
     columns: helper.columns([
       ...matchColumns("away", { groupStart: true }),
-      ...streakColumns("away", { first: "dashedStart" }),
+      ...streakColumns("away"),
     ]),
   }),
   helper.group({
     id: "last",
-    header: "Last match",
+    header: "Last Match",
     meta: { label: "Last match", groupStart: true },
     columns: helper.columns([
       helper.accessor((t) => t.last_match?.date, {
         id: "last_match",
-        header: "Opponent and score",
-        meta: { label: "Opponent and score of the last match (sorts by date)", groupStart: true },
+        header: "Opponent And Score",
+        meta: { label: "Opponent And Score of the last match (sorts by date)", groupStart: true },
         cell: (ctx) => {
           const match = ctx.row.original.last_match;
           if (!match) return "–";

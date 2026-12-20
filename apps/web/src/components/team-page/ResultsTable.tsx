@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { matchDate } from "../../format.ts";
 import type { League } from "../../types/generated.ts";
+import { COL_LINE, HEAD_LINE } from "../tableLines.ts";
 import { OutcomeChip } from "../team-table/cells.tsx";
 import type { TeamResult } from "./results.ts";
 
@@ -38,29 +39,29 @@ export function ResultsTable({ teamName, league, leagueName, season, results }: 
           &apos;s goals first.
         </caption>
         <thead className="text-slate-600">
-          <tr className="border-b border-slate-200">
+          <tr className={HEAD_LINE}>
             <th scope="col" className="px-1.5 py-2 sm:px-3 text-left font-medium">
               Date
             </th>
             <th
               scope="col"
-              className="hidden px-1.5 py-2 sm:px-3 text-right font-medium sm:table-cell"
+              className={`hidden px-1.5 py-2 sm:px-3 text-left font-medium sm:table-cell ${COL_LINE}`}
             >
               <abbr title="Matchday" className="no-underline">
                 MD
               </abbr>
             </th>
-            <th scope="col" className="px-1.5 py-2 sm:px-3 text-left font-medium">
+            <th scope="col" className={`px-1.5 py-2 sm:px-3 text-left font-medium ${COL_LINE}`}>
               <span aria-hidden="true">H/A</span>
               <span className="sr-only">Home or away</span>
             </th>
-            <th scope="col" className="px-1.5 py-2 sm:px-3 text-left font-medium">
+            <th scope="col" className={`px-1.5 py-2 sm:px-3 text-left font-medium ${COL_LINE}`}>
               Opponent
             </th>
-            <th scope="col" className="px-1.5 py-2 sm:px-3 text-right font-medium">
+            <th scope="col" className={`px-1.5 py-2 sm:px-3 text-left font-medium ${COL_LINE}`}>
               Score
             </th>
-            <th scope="col" className="px-1.5 py-2 sm:px-3 text-left font-medium">
+            <th scope="col" className={`px-1.5 py-2 sm:px-3 text-left font-medium ${COL_LINE}`}>
               GG/NG
             </th>
           </tr>
@@ -79,14 +80,16 @@ export function ResultsTable({ teamName, league, leagueName, season, results }: 
                   <MatchDate isoDate={r.date} />
                 </time>
               </th>
-              <td className="hidden px-1.5 py-1.5 sm:px-3 text-right tabular-nums text-slate-600 sm:table-cell">
+              <td
+                className={`hidden px-1.5 py-1.5 sm:px-3 text-left tabular-nums text-slate-600 sm:table-cell ${COL_LINE}`}
+              >
                 {r.matchday}
               </td>
-              <td className="px-1.5 py-1.5 sm:px-3">
+              <td className={`px-1.5 py-1.5 sm:px-3 ${COL_LINE}`}>
                 <span aria-hidden="true">{r.venue === "home" ? "H" : "A"}</span>
                 <span className="sr-only">{r.venue === "home" ? "Home" : "Away"}</span>
               </td>
-              <td className="px-1.5 py-1.5 sm:px-3">
+              <td className={`px-1.5 py-1.5 sm:px-3 ${COL_LINE}`}>
                 <Link
                   to={`/league/${league}/team/${r.opponent.slug}`}
                   className="underline decoration-slate-300 underline-offset-2 hover:decoration-slate-900 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-sky-600"
@@ -94,10 +97,12 @@ export function ResultsTable({ teamName, league, leagueName, season, results }: 
                   {r.opponent.name}
                 </Link>
               </td>
-              <td className="px-1.5 py-1.5 sm:px-3 text-right font-medium tabular-nums whitespace-nowrap">
+              <td
+                className={`px-1.5 py-1.5 sm:px-3 text-left font-medium tabular-nums whitespace-nowrap ${COL_LINE}`}
+              >
                 {r.goalsFor}–{r.goalsAgainst}
               </td>
-              <td className="px-1.5 py-1.5 sm:px-3">
+              <td className={`px-1.5 py-1.5 sm:px-3 ${COL_LINE}`}>
                 <OutcomeChip outcome={r.outcome} />
               </td>
             </tr>

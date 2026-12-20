@@ -19,22 +19,21 @@ const fixturesTable = (page: Page) => page.getByRole("table", { name: /Premier L
 test.describe("on a laptop (1280 px)", () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test("#/fixtures opens the Premier League table, which fits without scrolling", async ({
+  test("#/fixtures opens the Premier League Table, which scrolls in its own box", async ({
     page,
   }) => {
     await page.goto("./#/fixtures");
     await expect(page).toHaveURL(/#\/fixtures\/E0$/);
-    await expect(page).toHaveTitle("Premier League fixtures · gg-tracker");
+    await expect(page).toHaveTitle("Premier League Fixtures · gg-tracker");
     const table = fixturesTable(page);
     await expect(table).toBeVisible();
     await expect(page.getByRole("article")).toHaveCount(0); // the cards are hidden
 
     const region = page.getByRole("region", { name: "Fixtures table" });
-    const { scrollWidth, clientWidth } = await region.evaluate((el) => ({
-      scrollWidth: el.scrollWidth,
-      clientWidth: el.clientWidth,
-    }));
-    expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
+    // Names on one line make the table wider than a laptop: it scrolls sideways inside
+    // its focusable region, and the page itself never does.
+    await expect(region).toHaveAttribute("tabindex", "0");
+    await expect(region).toHaveCSS("overflow-x", "auto");
     const pageOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
@@ -48,31 +47,48 @@ test.describe("on a laptop (1280 px)", () => {
     await page.goto("./#/fixtures/E0");
     const table = fixturesTable(page);
     await expect(table).toBeVisible();
-    const dates = table.locator('th[scope="rowgroup"]');
-    await expect(dates).toHaveText([
-      "Saturday 19 December",
-      "Sunday 20 December",
-      "Monday 21 December",
-    ]);
-    const first = table.locator("tbody tr").nth(1); // after the first date row
-    await expect(first.locator('th[scope="row"]')).toHaveText(/12:30\s*Man City vs Man United/);
+    // No date rows: the date is in each fixture's row header (tooltip and name).
+    await expect(table.locator('th[scope="rowgroup"]')).toHaveCount(0);
+    await expect(table.locator("tbody")).toHaveCount(3); // one per day
+    const first = table.locator("tbody tr").first();
+    // The time is not shown in the cell (it's in a tooltip and in screen-reader text).
+    await expect(first.locator('th[scope="row"]')).toHaveText(/12:30,\s*Man City vs Man United/);
+    await expect(first.locator('th[scope="row"] time')).toHaveCount(0);
     const cells = first.locator("td, th");
-    await expect(cells).toHaveCount(21);
-    // Pos, M at the outer edges on both sides.
-    await expect(cells.nth(1)).toHaveText("13");
-    await expect(cells.nth(19)).toHaveText("13");
+    await expect(cells).toHaveCount(19);
+    // Matches at the outer edges on both sides.
+    await expect(cells.nth(0)).toHaveText("13");
+    await expect(cells.nth(18)).toHaveText("13");
     // The home venue's Last 5 sits just left of the centre, oldest first; the away
     // venue's just right of it, newest first.
-    await expect(cells.nth(9).getByRole("list")).toHaveAttribute(
+    await expect(cells.nth(8).getByRole("list")).toHaveAttribute(
       "aria-label",
       "Last 5, oldest first: GG, GG, NG, GG, NG",
     );
-    await expect(cells.nth(11).getByRole("list")).toHaveAttribute(
+    await expect(cells.nth(10).getByRole("list")).toHaveAttribute(
       "aria-label",
       "Last 5, newest first: GG, NG, NG, GG, GG",
     );
-    await expect(table.getByText("Postponed")).toBeVisible();
-    await expect(table.getByText("(provisional)")).toBeVisible();
+    await expect(table.getByText("Postponed", { exact: true })).toBeVisible();
+  });
+
+  test("the match cell shows the kick-off in a tooltip on hover and keyboard focus", async ({
+    page,
+  }) => {
+    await page.goto("./#/fixtures/E0");
+    const table = fixturesTable(page);
+    const cell = table.getByRole("rowheader", { name: /Nott'm Forest\s+vs\s+Brighton/ });
+    const tooltip = page.getByTestId("kickoff-tooltip");
+    await expect(tooltip).toHaveCount(0);
+    await cell.hover();
+    await expect(tooltip).toHaveText("Sunday 20 December, 14:00 (provisional)");
+    await page.mouse.move(0, 0);
+    await expect(tooltip).toHaveCount(0);
+    await cell.focus();
+    await expect(tooltip).toBeVisible();
+    await expectNoA11yViolations(page); // scanned with the tooltip open
+    await page.keyboard.press("Escape");
+    await expect(tooltip).toHaveCount(0);
   });
 
   test("a team name opens its team page", async ({ page }) => {
@@ -105,6 +121,19 @@ test.describe("on a laptop (1280 px)", () => {
     await expect(page.getByText("No fixtures published yet.", { exact: false })).toBeVisible();
     await expect(page.getByRole("alert")).toHaveCount(0);
     await expectNoA11yViolations(page);
+  });
+});
+
+test.describe("on a touch screen wide enough for the table", () => {
+  test.use({ viewport: { width: 1280, height: 800 }, hasTouch: true });
+
+  test("tapping a match cell shows its kick-off", async ({ page }) => {
+    await page.goto("./#/fixtures/E0");
+    const cell = fixturesTable(page).getByRole("rowheader", { name: /Liverpool\s+vs\s+Tottenham/ });
+    // Tap the cell's edge, away from the team links.
+    await cell.tap({ position: { x: 4, y: 4 } });
+    await expect(page.getByTestId("kickoff-tooltip")).toHaveText("Saturday 19 December, 15:00");
+    await expect(page).toHaveURL(/#\/fixtures\/E0$/);
   });
 });
 

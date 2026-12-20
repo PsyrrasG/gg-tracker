@@ -10,7 +10,7 @@ function renderAt(path: string) {
   return router;
 }
 
-/** The team table, once loaded (the chart's "Show data" table is another one). */
+/** The team table, once loaded (the chart's "Show Data" table is another one). */
 const findTeamTable = () => screen.findByRole("table", { name: /teams, sorted by/ });
 
 /** Team names in table order. */
@@ -23,13 +23,13 @@ const firstTeams = (n: number) =>
     .map((th) => th.textContent);
 
 describe("LeaguePage", () => {
-  it("redirects / to the Premier League table", async () => {
+  it("redirects / to the Premier League Table", async () => {
     stubGoldenFetch();
     const router = renderAt("/");
     expect(await findTeamTable()).toBeTruthy();
     expect(router.state.location.pathname).toBe("/league/E0");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Premier League 2026-27");
-    expect(document.title).toBe("Premier League GG/NG stats · gg-tracker");
+    expect(document.title).toBe("Premier League GG/NG Stats · gg-tracker");
     expect(
       document.head.querySelector<HTMLMetaElement>('meta[name="description"]')?.content,
     ).toContain("Premier League 2026-27: GG/NG rates");
@@ -41,7 +41,7 @@ describe("LeaguePage", () => {
     stubGoldenFetch();
     renderAt("/league/E0?sort=all.current_run&dir=desc");
     await findTeamTable();
-    const runTh = screen.getByRole("button", { name: "Sort by Current run (all)" }).closest("th");
+    const runTh = screen.getByRole("button", { name: "Sort by Current Run (all)" }).closest("th");
     expect(runTh?.getAttribute("aria-sort")).toBe("descending");
     // Brighton's NG 10 is the longest NG run, so it's last when sorted high to low.
     expect(teamRows().at(-1)?.textContent).toBe("Brighton");
@@ -89,7 +89,7 @@ describe("LeaguePage", () => {
     renderAt("/league/XX");
     const alert = await screen.findByRole("alert");
     expect(within(alert).getByText(/no league with that code/)).toBeTruthy();
-    expect(document.title).toBe("League not found · gg-tracker");
+    expect(document.title).toBe("League Not Found · gg-tracker");
     expect(within(screen.getByRole("contentinfo")).getByText(/not betting advice/)).toBeTruthy();
   });
 
@@ -97,9 +97,9 @@ describe("LeaguePage", () => {
     stubGoldenFetch();
     renderAt("/league/SP1");
     const table = await findTeamTable();
-    const overview = screen.getByRole("region", { name: "League overview" });
+    const overview = screen.getByRole("region", { name: "League Overview" });
     // The chart is lazy-loaded, so wait for it.
-    const chart = await screen.findByRole("region", { name: "GG % by matchday" });
+    const chart = await screen.findByRole("region", { name: "GG % By Matchday" });
     const precedes = (a: Node, b: Node) =>
       Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
     expect(precedes(overview, chart) && precedes(chart, table)).toBe(true);

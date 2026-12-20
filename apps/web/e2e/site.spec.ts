@@ -10,18 +10,24 @@ import { expectNoA11yViolations } from "./a11y.ts";
 /** Wait until a league page has its table and its lazy-loaded chart. */
 async function leagueSettled(page: Page, name: string): Promise<void> {
   await expect(page.getByRole("heading", { level: 1, name: new RegExp(name) })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "GG % by matchday" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "GG % By Matchday" })).toBeVisible();
   await expect(page.locator(".recharts-surface").first()).toBeVisible();
 }
 
 const currentRunSort = (page: Page) =>
-  page.getByRole("button", { name: /^Sort by Current run \(all/ });
+  page.getByRole("button", { name: /^Sort by Current Run \(all/ });
 
 test("/ redirects to the Premier League", async ({ page }) => {
   await page.goto("./");
   await expect(page).toHaveURL(/#\/league\/E0$/);
   await leagueSettled(page, "Premier League");
   await expect(page).toHaveTitle(/Premier League/);
+  // The wide table scrolls inside its own box; nothing in it (screen-reader text
+  // included) may widen the page.
+  const pageOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(pageOverflow).toBe(0);
   await expectNoA11yViolations(page);
 });
 
@@ -81,20 +87,20 @@ test("a team name opens its page, and an opponent link opens the opponent's", as
 
 test("the findings page renders its sections", async ({ page }) => {
   await page.goto("./#/findings");
-  await expect(page.getByRole("heading", { level: 1, name: /Is a goal ever/ })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /Is A Goal Ever/ })).toBeVisible();
   for (const id of ["team-level", "rules", "seasons", "limits"]) {
     await expect(page.locator(`h2#${id}`)).toBeVisible();
   }
-  await expect(page.getByRole("heading", { name: "Responsible gambling" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Responsible Gambling" })).toBeVisible();
   await expect(page.locator(".recharts-surface").first()).toBeVisible();
-  await expect(page).toHaveTitle(/Is a goal ever/);
+  await expect(page).toHaveTitle(/Is A Goal Ever/);
   await expectNoA11yViolations(page);
 });
 
 test("the reports list opens a report", async ({ page }) => {
   // The e2e build (--mode e2e) lists the grounding check's fixture report as 2026-W50.
   await page.goto("./#/reports");
-  await expect(page.getByRole("heading", { level: 1, name: "Weekly reports" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Weekly Reports" })).toBeVisible();
   await expectNoA11yViolations(page);
   await page.getByRole("link", { name: /Week 50, 2026/ }).click();
   await expect(page).toHaveURL(/#\/reports\/2026-W50$/);
@@ -102,11 +108,11 @@ test("the reports list opens a report", async ({ page }) => {
   for (const league of ["Premier League", "La Liga", "Serie A", "Bundesliga"]) {
     await expect(page.getByRole("heading", { level: 2, name: league })).toBeVisible();
   }
-  await expect(page).toHaveTitle("Week 50, 2026 · Weekly reports · gg-tracker");
+  await expect(page).toHaveTitle("Week 50, 2026 · Weekly Reports · gg-tracker");
   await expectNoA11yViolations(page);
   // A link into the site stays in the app.
   await page.getByRole("link", { name: "findings page" }).first().click();
-  await expect(page.getByRole("heading", { level: 1, name: /Is a goal ever/ })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /Is A Goal Ever/ })).toBeVisible();
 });
 
 test("an unknown league shows a friendly message", async ({ page }) => {
@@ -117,8 +123,45 @@ test("an unknown league shows a friendly message", async ({ page }) => {
 
 test("an unknown team shows a friendly message", async ({ page }) => {
   await page.goto("./#/league/E0/team/not-a-team");
-  await expect(page.getByRole("heading", { level: 1, name: "Team not found" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Team Not Found" })).toBeVisible();
   await expect(page.getByRole("link", { name: "See every Premier League team" })).toBeVisible();
-  await expect(page).toHaveTitle(/Team not found/);
+  await expect(page).toHaveTitle(/Team Not Found/);
   await expectNoA11yViolations(page);
+});
+
+test.describe("the site header", () => {
+  test("works on a phone: no page overflow, the tabs scroll in their own strip", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("./#/league/E0");
+    await leagueSettled(page, "Premier League");
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(0);
+    const nav = page.getByRole("navigation", { name: "Site" });
+    // Keyboard: Weekly Reports is reachable and opens its page.
+    await nav.getByRole("link", { name: "Weekly Reports" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#\/reports$/);
+    await expect(nav.getByRole("link", { name: "Weekly Reports" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    await expectNoA11yViolations(page);
+  });
+
+  for (const width of [1280, 390]) {
+    test(`passes axe in dark mode at ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.emulateMedia({ colorScheme: "dark" });
+      await page.goto("./#/league/E0");
+      await leagueSettled(page, "Premier League");
+      // The dark header: its site name turns white.
+      const brand = page.locator("header").first().getByText("gg-tracker", { exact: true });
+      await expect(brand).toHaveCSS("color", "rgb(255, 255, 255)");
+      await expectNoA11yViolations(page);
+    });
+  }
 });

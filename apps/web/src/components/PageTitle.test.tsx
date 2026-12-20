@@ -14,8 +14,8 @@ describe("PageTitle", () => {
   });
 
   it("sets document.title", () => {
-    render(<PageTitle parts={["Serie A GG/NG stats"]} />);
-    expect(document.title).toBe("Serie A GG/NG stats · gg-tracker");
+    render(<PageTitle parts={["Serie A GG/NG Stats"]} />);
+    expect(document.title).toBe("Serie A GG/NG Stats · gg-tracker");
   });
 
   it("sets the meta description, and resets it to the default on pages without one", () => {

@@ -323,6 +323,25 @@ descriptive context only: no predictions, no "due" framing.
       with a completeness check against the ended window's fixtures. Shared concurrency
       group, separate failure issues ([ADR-0006](adr/0006-data-branch.md) amendment 2,
       [ADR-0015](adr/0015-upcoming-fixtures.md) amendment 1)
+- [x] **8.4 Site polish** (web only, three review rounds):
+      - **Icons and colours:** inline SVG flag icons for the leagues; NG chips in soft
+        rose.
+      - **Last 5 order:** each Last 5 header says its direction ("New ← Old",
+        "Old → New").
+      - **Tables:** column and header lines in every table.
+      - **League tables:** "Overall", "Home" and "Away" groups, each ending with a small
+        "without" above "Scoring" and "Conceding".
+      - **Title Case** in every label, heading, tab, nav item and page title.
+      - **Fixtures:**
+        - the table is centred, larger and one line per row, without date rows or Pos,
+          with "Matches";
+        - the kick-off time is in a tooltip (hover, focus, tap) and in the row's
+          accessible name;
+        - from 1280 px the table scrolls sideways inside its own box.
+      - **Header:** a sticky header with underline tabs, `aria-current`, and hover and
+        focus styles. It follows the system's dark mode; the pages stay light. Phones get
+        a sideways-scrolling tab strip.
+      - **Screenshots:** the README images were refreshed.
 
 **Done when:** the live site shows the current window's fixtures, refreshed by the
 pipeline, with both teams' figures and honest framing.

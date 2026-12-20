@@ -154,7 +154,6 @@ export type Last5Order = "oldest-first" | "newest-first";
 
 /** One stat cell of one side. `id` is unique within a side and names its header. */
 export type SideCell =
-  | { id: "pos"; kind: "pos" }
   | { id: "matches"; kind: "matches"; value: number | null }
   | { id: `${Scope}.for`; kind: "for"; scope: Scope; value: number | null }
   | { id: `${Scope}.against`; kind: "against"; scope: Scope; value: number | null }
@@ -195,8 +194,8 @@ function scopeCells(team: TeamStats | null, scope: Scope, order: Last5Order): Si
 /**
  * One side's cells in display order, mirrored around the centre:
  *
- *   home: Pos | M | Overall For Against Run Last5 | Home For Against Run Last5 | centre
- *   away: centre | Away Last5 Run Against For | Overall Last5 Run Against For | M | Pos
+ *   home: Matches | Overall For Against Run Last5 | Home For Against Run Last5 | centre
+ *   away: centre | Away Last5 Run Against For | Overall Last5 Run Against For | Matches
  *
  * Last 5 reads oldest to newest on the left and newest to oldest on the right, so the
  * newest result is always the chip nearest the centre. `team` null gives empty cells.
@@ -204,7 +203,6 @@ function scopeCells(team: TeamStats | null, scope: Scope, order: Last5Order): Si
 export function sideCells(team: TeamStats | null, side: Side): SideCell[] {
   const order: Last5Order = side === "home" ? "oldest-first" : "newest-first";
   const cells: SideCell[] = [
-    { id: "pos", kind: "pos" },
     { id: "matches", kind: "matches", value: team?.all.matches ?? null },
     ...scopeCells(team, "all", order),
     ...scopeCells(team, side, order),

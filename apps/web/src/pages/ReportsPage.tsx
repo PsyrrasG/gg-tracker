@@ -8,11 +8,11 @@ export function ReportsPage() {
   return (
     <div className="max-w-3xl space-y-6">
       <PageTitle
-        parts={["Weekly reports"]}
+        parts={["Weekly Reports"]}
         description="Weekly round-ups of GG/NG and goals figures in the top four leagues, written from the published data. Descriptive statistics, not betting advice."
       />
       <header className="space-y-3">
-        <h1 className="text-3xl font-semibold">Weekly reports</h1>
+        <h1 className="text-3xl font-semibold">Weekly Reports</h1>
         <p className="text-slate-700">
           A short round-up of each week's results in the four leagues. An AI agent drafts it from
           the published data. A script then checks every number, team name and link against that

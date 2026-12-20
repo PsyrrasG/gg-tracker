@@ -169,7 +169,6 @@ describe("sideCells (the mirror)", () => {
 
   it("lays the home side out left to right towards the centre", () => {
     expect(home.map((c) => c.id)).toEqual([
-      "pos",
       "matches",
       "all.for",
       "all.against",
@@ -193,7 +192,6 @@ describe("sideCells (the mirror)", () => {
       "all.against",
       "all.for",
       "matches",
-      "pos",
     ]);
     const shape = (id: string) => id.replace(/^(home|away)\./, "venue.");
     expect(away.map((c) => shape(c.id))).toEqual(home.map((c) => shape(c.id)).reverse());

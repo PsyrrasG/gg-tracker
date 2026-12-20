@@ -3,6 +3,7 @@
  * column labels, the team name and the kick-off line. Both layouts read the same
  * `sideCells`, so they always show the same figures in the same mirror order.
  */
+import { useState } from "react";
 import { Link } from "react-router";
 import { kickoffTime, type Scope, type Side, type SideCell } from "../../data/fixtures.ts";
 import { MISSING, perMatch } from "../../format.ts";
@@ -14,10 +15,8 @@ const SCOPE_NAME: Record<Scope, string> = { all: "overall", home: "at home", awa
 /** The short column name shown in headers and card labels. */
 export function shortLabel(cell: SideCell): string {
   switch (cell.kind) {
-    case "pos":
-      return "Pos";
     case "matches":
-      return "M";
+      return "Matches";
     case "for":
       return "For";
     case "against":
@@ -32,8 +31,6 @@ export function shortLabel(cell: SideCell): string {
 /** The full meaning of a column, for tooltips and screen readers. */
 export function longLabel(cell: SideCell): string {
   switch (cell.kind) {
-    case "pos":
-      return "League position (coming soon)";
     case "matches":
       return "Matches played";
     case "for":
@@ -58,13 +55,6 @@ export function isNumeric(cell: SideCell): boolean {
  */
 export function CellValue({ cell, compact = false }: { cell: SideCell; compact?: boolean }) {
   switch (cell.kind) {
-    case "pos":
-      return (
-        <span title="League position: coming soon">
-          {MISSING}
-          <span className="sr-only"> (not available yet)</span>
-        </span>
-      );
     case "matches":
       return <>{cell.value === null ? MISSING : cell.value}</>;
     case "for":
@@ -125,4 +115,79 @@ export function Kickoff({ fixture, timeZone }: { fixture: Fixture; timeZone?: st
 /** "home team" / "away team", for screen-reader context on repeated headers. */
 export function sideName(side: Side): string {
   return side === "home" ? "home team" : "away team";
+}
+
+/** "Saturday 19 December, 12:30 (provisional)": the match cell's date and time in words. */
+export function whenText(fixture: Fixture, day: string, timeZone?: string): string {
+  if (fixture.status === "postponed") return `${day}, postponed`;
+  const time = kickoffTime(fixture.kickoff, timeZone);
+  return `${day}, ${time}${fixture.time_confirmed ? "" : " (provisional)"}`;
+}
+
+/**
+ * The wide table's match cell: the two teams only. The date and kick-off time are in a
+ * tooltip that shows on hover, on keyboard focus (the cell or a team link in it) and on
+ * tap, and goes on Escape, on losing focus or when the pointer leaves (WCAG 1.4.13). Screen readers get the
+ * same words in the cell's own text, so the tooltip itself is hidden from them.
+ */
+export function MatchCell({
+  fixture,
+  home,
+  away,
+  day,
+  timeZone,
+}: {
+  fixture: Fixture;
+  home: TeamStats | null;
+  away: TeamStats | null;
+  /** The date group's heading, e.g. "Saturday 19 December". */
+  day: string;
+  timeZone?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const when = whenText(fixture, day, timeZone);
+  return (
+    // A row header that takes focus, so keyboard and touch users can open the tooltip;
+    // the links inside stay separately focusable.
+    <th
+      scope="row"
+      tabIndex={0}
+      data-tooltip-open={open ? "true" : undefined}
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onFocus={() => setOpen(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setOpen(false);
+      }}
+      onClick={() => setOpen(true)}
+      className="relative border-x-2 border-x-slate-300 px-2 py-1.5 text-center align-middle font-normal whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-600"
+    >
+      <span className="sr-only">{when}, </span>
+      {fixture.status === "postponed" && (
+        <span
+          className="mr-1.5 inline-block rounded-full bg-amber-100 px-1.5 align-middle text-[11px] font-semibold text-amber-900"
+          aria-hidden="true"
+        >
+          Postponed
+        </span>
+      )}
+      <span className="text-base">
+        <FixtureTeamName side={fixture.home} stats={home} />{" "}
+        <span className="text-slate-500">vs</span>{" "}
+        <FixtureTeamName side={fixture.away} stats={away} />
+      </span>
+      {open && (
+        <span
+          aria-hidden="true"
+          data-testid="kickoff-tooltip"
+          className="absolute inset-x-0 bottom-full z-20 mx-auto mb-1 w-max rounded-md bg-slate-900 px-2 py-1 text-xs font-medium whitespace-nowrap text-white"
+        >
+          {when}
+        </span>
+      )}
+    </th>
+  );
 }

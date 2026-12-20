@@ -1,4 +1,5 @@
 import { Link, useLoaderData } from "react-router";
+import { LeagueIcon, LeagueLabel } from "../components/LeagueIcon.tsx";
 import { PageTitle } from "../components/PageTitle.tsx";
 import { FiguresTable } from "../components/team-page/FiguresTable.tsx";
 import { ResultsTable } from "../components/team-page/ResultsTable.tsx";
@@ -15,26 +16,30 @@ export function TeamPage() {
   const code = league.league.code;
   const leagueName = league.league.name;
   const back = (
-    <Link to={`/league/${code}`} className={`text-sm text-slate-600 ${linkClass}`}>
-      <span aria-hidden="true">← </span>
-      {leagueName} table
+    <Link
+      to={`/league/${code}`}
+      className={`inline-flex items-center gap-1.5 text-sm text-slate-600 ${linkClass}`}
+    >
+      <span aria-hidden="true">←</span>
+      <LeagueIcon code={code} />
+      {leagueName} Table
     </Link>
   );
 
   if (team === null) {
     return (
       <section className="space-y-4">
-        <PageTitle parts={["Team not found", leagueName]} />
+        <PageTitle parts={["Team Not Found", leagueName]} />
         {back}
         <div className="max-w-2xl rounded-lg border border-slate-200 bg-white p-6">
-          <h1 className="text-xl font-semibold">Team not found</h1>
+          <h1 className="text-xl font-semibold">Team Not Found</h1>
           <p className="mt-2 text-slate-700">
             There&apos;s no team at &ldquo;{slug}&rdquo; in the {leagueName} {league.season}. It may
             have been renamed, or the link may be mistyped.
           </p>
           <p className="mt-4">
             <Link to={`/league/${code}`} className={linkClass}>
-              See every {leagueName} team
+              See Every {leagueName} Team
             </Link>
           </p>
         </div>
@@ -53,14 +58,14 @@ export function TeamPage() {
         {back}
         <h1 className="text-2xl font-semibold">{team.team}</h1>
         <p className="text-sm text-slate-600">
-          {leagueName} {league.season} · {team.all.matches} matches · data updated{" "}
-          {formatUpdated(index.generated_at)}
+          <LeagueLabel code={code} name={leagueName} /> {league.season} · {team.all.matches} matches
+          · data updated {formatUpdated(index.generated_at)}
         </p>
       </div>
 
       <section aria-labelledby="figures" className="space-y-2">
         <h2 id="figures" className="text-lg font-semibold">
-          This season
+          This Season
         </h2>
         <FiguresTable team={team} />
       </section>

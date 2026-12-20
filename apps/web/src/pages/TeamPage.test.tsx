@@ -21,7 +21,13 @@ describe("TeamPage", () => {
     expect(
       document.head.querySelector<HTMLMetaElement>('meta[name="description"]')?.content,
     ).toContain("Arsenal in the Premier League 2026-27");
-    expect(screen.getByText(/Premier League 2026-27 · 13 matches/)).toBeTruthy();
+    // The league line starts with the league's flag, so match the paragraph's text.
+    const line = screen.getByText((_, el) =>
+      el?.tagName === "P"
+        ? /^Premier League 2026-27 · 13 matches/.test(el.textContent ?? "")
+        : false,
+    );
+    expect(line.querySelector("svg")?.dataset.icon).toBe("eng");
 
     const figures = screen.getByRole("table", { name: /all, home and away figures/ });
     const headers = within(figures)
@@ -73,7 +79,7 @@ describe("TeamPage", () => {
     stubGoldenFetch();
     const router = renderAt("/league/D1/team/mgladbach");
     expect(await screen.findByRole("heading", { level: 1, name: "M'gladbach" })).toBeTruthy();
-    fireEvent.click(screen.getByRole("link", { name: /Bundesliga table/ }));
+    fireEvent.click(screen.getByRole("link", { name: /Bundesliga Table/ }));
     await screen.findByRole("table", { name: /teams, sorted by/ });
     expect(router.state.location.pathname).toBe("/league/D1");
   });
@@ -91,10 +97,10 @@ describe("TeamPage", () => {
   it("says so kindly when there's no such team", async () => {
     stubGoldenFetch();
     renderAt("/league/SP1/team/arsenal");
-    expect(await screen.findByRole("heading", { level: 1, name: "Team not found" })).toBeTruthy();
-    expect(document.title).toBe("Team not found · La Liga · gg-tracker");
+    expect(await screen.findByRole("heading", { level: 1, name: "Team Not Found" })).toBeTruthy();
+    expect(document.title).toBe("Team Not Found · La Liga · gg-tracker");
     expect(screen.getByText(/no team at “arsenal” in the La Liga 2026-27/)).toBeTruthy();
-    expect(screen.getByRole("link", { name: "See every La Liga team" }).getAttribute("href")).toBe(
+    expect(screen.getByRole("link", { name: "See Every La Liga Team" }).getAttribute("href")).toBe(
       "/league/SP1",
     );
   });

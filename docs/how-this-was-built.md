@@ -1499,6 +1499,79 @@ kick-off filter decide against `now`, so a normal run is unchanged. `generated_a
 always comes from the clock, and `update-fixtures.yml` takes an optional `now` input for
 manual runs, passed through `env` only. Tests pin both, and the golden file didn't move.
 
+### Step 8.4: site polish (2026-12-20)
+
+#### What was built
+
+Web only, in three rounds of review on one branch.
+
+1. **Round 1:**
+   - league flag icons: inline SVG, `aria-hidden`, one mapping with a `kind`, so a cup
+     can use a trophy later;
+   - "New ← Old" or "Old → New" under each Last 5 header;
+   - NG chips in soft rose;
+   - column and header lines in every table;
+   - left-aligned tables.
+2. **Round 2:**
+   - the fixtures table is centred, with larger text, and the kick-off time moves into
+     a tooltip that opens on hover, focus and tap and closes on Escape (WCAG 1.4.13);
+   - "Overall", "Home" and "Away" group headers;
+   - Title Case everywhere, with the CSS `uppercase` removed;
+   - a new site header.
+3. **Round 3:**
+   - a small "without" above "Scoring" and "Conceding";
+   - the fixtures table loses its date rows and Pos columns, reads "Matches", and keeps
+     every row one line high.
+
+#### How Claude Code was used
+
+- **Options before building.** The header was prototyped three ways behind a temporary
+  `?nav=` switch, never committed. Each was screenshotted at 1280 and 390 px, in light
+  and dark, and the owner picked A (underline tabs).
+- **Before and after screenshots** came from throwaway Playwright scripts with the
+  clock pinned to the golden fixtures' weekend (the Playwright MCP can't pin the clock
+  or emulate dark mode). Looking at the after shots caught a missed label ("League
+  overview").
+- **Measuring instead of guessing.** A script read the fixtures table's min-content
+  width at 1280 px after each change. When names on one line made it about 130 px too
+  wide, Claude stopped and asked rather than shrinking text further. The owner chose
+  sideways scrolling, and the fit test became a no-page-overflow test.
+- **README images** were taken, as in Stage 7, from a production build serving the
+  live `data` branch (staged by `stage_site_data.py`), then compressed with pngquant.
+  The fixtures image uses this morning's clock, so it shows what the live site shows.
+
+#### What went wrong
+
+1. **The fixtures table overflowed 1280 px** twice: by 12 px after the column lines,
+   and by 66 px after the larger fonts. Tighter cell padding fixed both, until round 3
+   gave up the fit on purpose.
+2. **Screen-reader text made the page 861 px wide.** An `sr-only` span is absolutely
+   positioned, so with no positioned ancestor it escaped the table's scroll box. The
+   scroll boxes are now `relative`, and an e2e test checks that the page never scrolls
+   sideways.
+3. **A stale `dist-e2e`** made one check look as if that fix had failed. Rebuilding
+   settled it.
+4. **The CSS went over budget** (6.4 kB against 6). The header's blur and gradient, the
+   tooltip's shadow and transform, and the word "blur" in a code comment, which
+   Tailwind's scanner turned into a class, added about 1.3 kB over `main`. Plainer
+   styles brought it to 5.4 kB without raising the budget.
+5. **A bulk test rename went too far.** It changed screen-reader summary sentences that
+   should stay sentence case, and those changes were reverted.
+6. **Brief flakiness:** two dark-mode e2e tests and five Vitest tests timed out once
+   each under load, then passed on several reruns.
+
+#### Decisions
+
+- **Last 5 order:** the league tables keep newest first, labelled "New ← Old".
+- **Dark mode:** the pages stay light; only the header follows the system theme.
+- **Labels:** the nav link reads "Findings"; header option A; a lowercase "without".
+- **Fixtures width:** the table may scroll sideways at 1280 px, so team names stay on
+  one line.
+
+#### My notes
+
+<!-- Your own reflections on step 8.4. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used

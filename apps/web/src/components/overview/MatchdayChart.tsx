@@ -14,6 +14,7 @@ import {
 import { leaguePct, wholePct } from "../../format.ts";
 import type { MatchdayStats } from "../../types/generated.ts";
 import { CHART_FOCUS } from "../charts/focus.ts";
+import { COL_LINE, HEAD_LINE } from "../tableLines.ts";
 import { chartSummary, tooltipLines } from "./text.ts";
 
 // The same emerald as the GG pills in the table.
@@ -68,21 +69,21 @@ function DataTable({ days }: { days: readonly MatchdayStats[] }) {
     <table className="mt-2 w-full text-xs tabular-nums">
       <caption className="sr-only">GG % by matchday</caption>
       <thead className="text-slate-500">
-        <tr>
+        <tr className={HEAD_LINE}>
           <th scope="col" className="px-1 py-1 text-left font-medium">
             Matchday
           </th>
-          <th scope="col" className="px-1 py-1 text-right font-medium">
+          <th scope="col" className={`px-1 py-1 text-left font-medium ${COL_LINE}`}>
             GG %
           </th>
-          <th scope="col" className="px-1 py-1 text-right font-medium">
+          <th scope="col" className={`px-1 py-1 text-left font-medium ${COL_LINE}`}>
             GG matches
           </th>
-          <th scope="col" className="px-1 py-1 text-right font-medium">
+          <th scope="col" className={`px-1 py-1 text-left font-medium ${COL_LINE}`}>
             Matches
           </th>
-          <th scope="col" className="px-1 py-1 text-right font-medium">
-            Teams played
+          <th scope="col" className={`px-1 py-1 text-left font-medium ${COL_LINE}`}>
+            Teams Played
           </th>
         </tr>
       </thead>
@@ -92,10 +93,10 @@ function DataTable({ days }: { days: readonly MatchdayStats[] }) {
             <th scope="row" className="px-1 py-1 text-left font-normal">
               {d.matchday}
             </th>
-            <td className="px-1 py-1 text-right">{wholePct(d.gg_pct)}%</td>
-            <td className="px-1 py-1 text-right">{d.gg}</td>
-            <td className="px-1 py-1 text-right">{d.matches}</td>
-            <td className="px-1 py-1 text-right">
+            <td className={`px-1 py-1 text-left ${COL_LINE}`}>{wholePct(d.gg_pct)}%</td>
+            <td className={`px-1 py-1 text-left ${COL_LINE}`}>{d.gg}</td>
+            <td className={`px-1 py-1 text-left ${COL_LINE}`}>{d.matches}</td>
+            <td className={`px-1 py-1 text-left ${COL_LINE}`}>
               {d.teams_done} of {d.teams}
               {d.complete ? "" : " (not complete)"}
             </td>
@@ -126,7 +127,7 @@ export function MatchdayChart({ days, seasonPct }: Props) {
       className="flex min-w-0 flex-col rounded-lg border border-slate-200 bg-white p-4"
     >
       <h2 id={headingId} className="text-sm font-semibold text-slate-900">
-        GG % by matchday
+        GG % By Matchday
       </h2>
       {days.length === 0 ? (
         <p className="mt-3 text-sm text-slate-600">No matches have been played yet.</p>
@@ -184,7 +185,7 @@ export function MatchdayChart({ days, seasonPct }: Props) {
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
             <li className="flex items-center gap-1.5">
               <Swatch fill={GG} />
-              Complete matchday
+              Complete Matchday
             </li>
             {hasIncomplete && (
               <li className="flex items-center gap-1.5">
@@ -213,7 +214,7 @@ export function MatchdayChart({ days, seasonPct }: Props) {
           </ul>
           <details className="mt-2 text-xs">
             <summary className="cursor-pointer text-slate-700 hover:text-slate-950">
-              Show data
+              Show Data
             </summary>
             <DataTable days={days} />
           </details>

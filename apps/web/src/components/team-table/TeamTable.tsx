@@ -1,5 +1,7 @@
 import { flexRender, type SortingState, type Updater, useTable } from "@tanstack/react-table";
 import type { League, TeamStats } from "../../types/generated.ts";
+import { COL_LINE, HEAD_LINE } from "../tableLines.ts";
+import { Last5Heading, StackedHeading } from "./cells.tsx";
 import { type ColumnMeta, columns, features } from "./columns.tsx";
 import { TeamLinkLeague } from "./TeamName.tsx";
 
@@ -14,10 +16,12 @@ type Props = {
 
 type AriaSort = "ascending" | "descending" | "none";
 
+/** One left border per cell: a group's, the dashed "w/o" one, or the light column line. */
 function borderClasses(meta: ColumnMeta | undefined): string {
   if (meta?.groupStart) return "border-l-2 border-l-slate-400";
   if (meta?.dashedStart) return "border-l border-dashed border-l-slate-400";
-  return "";
+  if (meta?.noLine) return "";
+  return COL_LINE;
 }
 
 /** Sticky first column: it needs its own background so scrolled cells don't show through. */
@@ -57,13 +61,13 @@ export function TeamTable({ leagueName, leagueCode, teams, sorting, onSortingCha
       // Focusable so keyboard users can scroll it sideways on narrow screens.
       // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be focusable
       tabIndex={0}
-      className="overflow-x-auto rounded-lg border border-slate-200 bg-white focus:outline-2 focus:outline-sky-600"
+      className="relative overflow-x-auto rounded-lg border border-slate-200 bg-white focus:outline-2 focus:outline-sky-600"
     >
       <table className="min-w-max border-collapse text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="bg-slate-50">
           {table.getHeaderGroups().map((group) => (
-            <tr key={group.id}>
+            <tr key={group.id} className={HEAD_LINE}>
               {group.headers.map((header) => {
                 // Team is shallower than the grouped columns: TanStack puts a
                 // placeholder above it with rowSpan 2 and gives the real header below
@@ -83,7 +87,7 @@ export function TeamTable({ leagueName, leagueCode, teams, sorting, onSortingCha
                       key={header.id}
                       scope="colgroup"
                       colSpan={header.colSpan}
-                      className={`px-2 py-2 text-center text-xs font-semibold tracking-wide text-slate-700 uppercase ${borderClasses(meta)}`}
+                      className={`px-2 py-2 text-left text-sm font-semibold text-slate-700 ${borderClasses(meta)}`}
                     >
                       {label}
                     </th>
@@ -100,9 +104,7 @@ export function TeamTable({ leagueName, leagueCode, teams, sorting, onSortingCha
                     scope="col"
                     rowSpan={rowSpan}
                     aria-sort={canSort ? ariaSort : undefined}
-                    className={`px-2 py-1.5 font-medium whitespace-nowrap text-slate-700 ${
-                      meta?.numeric ? "text-right" : "text-left"
-                    } ${borderClasses(meta)} ${isTeam ? `${STICKY} bg-slate-50` : ""}`}
+                    className={`px-2 py-1.5 text-left font-medium whitespace-nowrap text-slate-700 ${borderClasses(meta)} ${isTeam ? `${STICKY} bg-slate-50` : ""}`}
                   >
                     {canSort ? (
                       <button
@@ -114,11 +116,15 @@ export function TeamTable({ leagueName, leagueCode, teams, sorting, onSortingCha
                           sorted ? "font-semibold text-slate-950" : ""
                         }`}
                       >
-                        {label}
+                        {meta?.over ? <StackedHeading over={meta.over} label={label} /> : label}
                         <span aria-hidden="true" className="w-3 text-xs">
                           {sorted === "asc" ? "▲" : sorted === "desc" ? "▼" : ""}
                         </span>
                       </button>
+                    ) : meta?.last5Order ? (
+                      <span title={meta.label}>
+                        <Last5Heading label={label} order={meta.last5Order} />
+                      </span>
                     ) : (
                       <span title={meta?.label}>{label}</span>
                     )}
@@ -134,8 +140,9 @@ export function TeamTable({ leagueName, leagueCode, teams, sorting, onSortingCha
               <tr key={row.id} className="group border-t border-slate-200">
                 {row.getAllCells().map((cell) => {
                   const meta = cell.column.columnDef.meta;
-                  const base = `px-2 py-1.5 whitespace-nowrap group-hover:bg-sky-50 ${
-                    meta?.numeric ? "text-right tabular-nums" : "text-left"
+                  // Every column left-aligned; numbers in tabular figures so they line up.
+                  const base = `px-2 py-1.5 text-left whitespace-nowrap group-hover:bg-sky-50 ${
+                    meta?.numeric ? "tabular-nums" : ""
                   } ${borderClasses(meta)}`;
                   if (cell.column.id === "team") {
                     return (

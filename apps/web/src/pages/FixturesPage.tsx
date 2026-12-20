@@ -1,6 +1,7 @@
 import { useLoaderData } from "react-router";
 import { FixtureCards } from "../components/fixtures/FixtureCards.tsx";
 import { FixturesTable } from "../components/fixtures/FixturesTable.tsx";
+import { LeagueIcon } from "../components/LeagueIcon.tsx";
 import { LeagueTabs } from "../components/LeagueTabs.tsx";
 import { PageTitle } from "../components/PageTitle.tsx";
 import {
@@ -36,11 +37,14 @@ export function FixturesPage() {
   const header = (
     <>
       <PageTitle
-        parts={[`${name} fixtures`]}
+        parts={[`${name} Fixtures`]}
         description={`This window's ${name} fixtures with both teams' GG/NG, goals and recent results. Descriptive statistics, not betting advice.`}
       />
-      <h1 className="text-2xl font-semibold">
-        {name} fixtures <span className="text-slate-500">{league.season}</span>
+      <h1 className="flex items-center gap-2 text-2xl font-semibold">
+        <LeagueIcon code={league.league.code} size="lg" />
+        <span>
+          {name} Fixtures <span className="text-slate-500">{league.season}</span>
+        </span>
       </h1>
     </>
   );
@@ -65,8 +69,8 @@ export function FixturesPage() {
       {header}
       <div className="space-y-1 text-sm text-slate-600">
         <p>
-          <span className="capitalize">{window}</span> · kick-off times in your time zone (
-          {localTimeZone()})
+          {window.charAt(0).toUpperCase()}
+          {window.slice(1)} · kick-off times in your time zone ({localTimeZone()})
         </p>
         <p>
           Fixtures updated {formatUpdated(fixtures.generated_at)} · team figures updated{" "}
@@ -94,10 +98,11 @@ export function FixturesPage() {
       <div className="max-w-3xl space-y-2 text-sm text-slate-600">
         <p>
           For and Against are goals per match this season, Run is the current GG/NG run and Last 5
-          the latest five results. In the table, the newest result on each side is the one nearest
-          the fixture; each list also says its order. These describe matches already played, not
-          what will happen in this one. Our backtest found that streaks don&apos;t predict the next
-          result; season averages carry more signal.
+          the latest five results. The arrow in each Last 5 header points at the newest result; in
+          the table, that's the one nearest the fixture. In the table, hover over, tap or focus a
+          fixture to see its kick-off time. These describe matches already played, not what will
+          happen in this one. Our backtest found that streaks don&apos;t predict the next result;
+          season averages carry more signal.
         </p>
         <p>{fixtures.source?.freshness}</p>
       </div>

@@ -110,15 +110,15 @@ describe("summaries", () => {
     const averages = rules.find((r) => r.id === "season_averages");
     expect(averages && seasonsAbove(averages)).toEqual({ above: 14, total: 16 });
     expect(seasonSummary(rules, seasons)).toMatch(
-      /^GG rate by season, 2010-11 to 2025-26: Season averages was above the baseline in 14 of 16 seasons; After a blank was above the baseline in \d+ of 16 seasons\.$/,
+      /^GG rate by season, 2010-11 to 2025-26: Season Averages was above the baseline in 14 of 16 seasons; After A Blank was above the baseline in \d+ of 16 seasons\.$/,
     );
   });
 
   it("labels rule rows", () => {
     expect(ruleRows(goldenFindings().rules).map((r) => r.label)).toEqual([
-      "Every match",
-      "Season averages",
-      "After a blank",
+      "Every Match",
+      "Season Averages",
+      "After A Blank",
     ]);
   });
 

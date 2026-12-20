@@ -103,7 +103,7 @@ describe("TeamTable with the golden Premier League file", () => {
 
     const brighton = within(rowFor("Brighton")).getAllByRole("cell");
     expect(brighton.slice(0, 5).map(cellText)).toEqual(["13", "2.0", "0.8", "15", "NG 10"]);
-    // In a row without scoring / conceding: 3 and 1, both highlighted.
+    // In A Row Without Scoring / conceding: 3 and 1, both highlighted.
     expect(brighton.slice(6, 8).map(cellText)).toEqual(["3", "1"]);
     for (const cell of brighton.slice(6, 8)) {
       expect(cell.querySelector("[data-highlight]")).not.toBeNull();
@@ -118,19 +118,75 @@ describe("TeamTable with the golden Premier League file", () => {
     const groups = screen
       .getAllByRole("columnheader")
       .filter((th) => th.getAttribute("scope") === "colgroup");
-    expect(groups.map((th) => th.textContent)).toEqual([
-      "All matches + GG/NG",
-      "In a row without…",
-      "Home matches + GG/NG",
-      "Away matches + GG/NG",
-      "Last match",
+    expect(groups.map((th) => th.textContent)).toEqual(["Overall", "Home", "Away", "Last Match"]);
+    expect(groups.map((th) => th.getAttribute("colspan"))).toEqual(["8", "8", "8", "1"]);
+    // Every group's streak columns use the same short labels, after a dashed line.
+    const streaks = screen
+      .getAllByRole("columnheader")
+      .filter((th) => /^without (Scoring|Conceding)/.test(th.textContent ?? ""));
+    expect(streaks).toHaveLength(6);
+    const dashed = streaks.filter((th) => th.className.includes("border-dashed"));
+    expect(dashed.map((th) => th.textContent?.slice(0, 15))).toEqual([
+      "without Scoring",
+      "without Scoring",
+      "without Scoring",
     ]);
-    expect(groups.map((th) => th.getAttribute("colspan"))).toEqual(["6", "2", "8", "8", "1"]);
     const team = screen.getByRole("columnheader", { name: /Team/ });
     expect(team.getAttribute("scope")).toBe("col");
     expect(team.getAttribute("rowspan")).toBe("2");
     expect(screen.getAllByRole("rowheader")).toHaveLength(E0.teams.length);
     expect(screen.getByRole("region", { name: "Premier League team table" }).tabIndex).toBe(0);
+  });
+
+  it('shows a small "without" above Scoring and Conceding', () => {
+    render(<Harness teams={E0.teams} />);
+    const button = screen.getByRole("button", {
+      name: "Sort by without Scoring: matches in a row without scoring (all)",
+    });
+    const small = within(button).getByText("without");
+    expect(small.className).toContain("text-[10px]");
+    expect(small.className).toContain("text-slate-600");
+    expect(within(button).getByText("Scoring")).toBeTruthy();
+    expect(screen.queryByText(/W\/o/)).toBeNull();
+  });
+
+  it("labels each Last 5 header New ← Old: newest first, as the chips show", () => {
+    render(<Harness teams={E0.teams} />);
+    const last5 = screen
+      .getAllByRole("columnheader")
+      .filter((th) => th.textContent?.startsWith("Last 5"));
+    expect(last5).toHaveLength(3);
+    for (const th of last5) {
+      expect(th.querySelector('[aria-hidden="true"]')?.textContent).toBe("New ← Old");
+      expect(th.textContent).toBe("Last 5New ← Old, newest first");
+    }
+    const arsenal = within(rowFor("Arsenal")).getAllByRole("list")[0];
+    expect(arsenal?.getAttribute("aria-label")).toBe("Last 5, newest first: GG, GG, GG, NG, NG");
+  });
+
+  it("left-aligns every header and cell, numbers in tabular figures", () => {
+    render(<Harness teams={E0.teams} />);
+    for (const th of screen.getAllByRole("columnheader")) {
+      expect(th.className).toContain("text-left");
+      expect(th.className).not.toMatch(/text-(right|center)/);
+    }
+    const cells = within(rowFor("Arsenal")).getAllByRole("cell");
+    for (const td of cells) expect(td.className).toContain("text-left");
+    expect(cells[0]?.className).toContain("tabular-nums"); // M
+  });
+
+  it("draws a line between every column and under both header rows", () => {
+    render(<Harness teams={E0.teams} />);
+    const [first, ...rest] = within(rowFor("Arsenal")).getAllByRole("cell");
+    // The first cell sits against the sticky team column's own edge.
+    expect(first?.className).not.toMatch(/border-l/);
+    for (const td of rest) expect(td.className).toMatch(/border-l/);
+    const thead = screen.getByRole("table").querySelector("thead");
+    const headerRows = Array.from(thead?.querySelectorAll("tr") ?? []);
+    expect(headerRows).toHaveLength(2);
+    for (const tr of headerRows) expect(tr.className).toContain("border-b-slate-300");
+    // Group starts keep the stronger line.
+    expect(screen.getByRole("columnheader", { name: "Home" }).className).toContain("border-l-2");
   });
 
   it("keeps the team column sticky, with one edge before the first group", () => {
@@ -139,16 +195,16 @@ describe("TeamTable with the golden Premier League file", () => {
     expect(team.className).toMatch(/\bsticky\b/);
     expect(team.className).toMatch(/\bleft-0\b/);
     const cells = within(rowFor("Arsenal")).getAllByRole("cell");
-    // The sticky edge separates "All matches"; a border there too would double it.
+    // The sticky edge separates "Overall"; a border there too would double it.
     expect(cells[0]?.className).not.toMatch(/border-l-2/);
-    // Thick borders start the other groups; dashed ones come before home/away "w/o".
-    expect([6, 8, 16, 24].map((i) => cells[i]?.className.includes("border-l-2"))).toEqual([
-      true,
+    // Thick borders start Home, Away and Last match; dashed ones come before each "without Scoring".
+    expect([8, 16, 24].map((i) => cells[i]?.className.includes("border-l-2"))).toEqual([
       true,
       true,
       true,
     ]);
-    expect([14, 22].map((i) => cells[i]?.className.includes("border-dashed"))).toEqual([
+    expect([6, 14, 22].map((i) => cells[i]?.className.includes("border-dashed"))).toEqual([
+      true,
       true,
       true,
     ]);
@@ -188,7 +244,7 @@ describe("TeamTable with the golden Premier League file", () => {
     fireEvent.click(button);
     expect(th?.getAttribute("aria-sort")).toBe("ascending");
     // Last 5 can't be sorted: no button, no aria-sort.
-    const last5 = screen.getAllByRole("columnheader", { name: "Last 5" })[0];
+    const last5 = screen.getAllByRole("columnheader", { name: /^Last 5/ })[0];
     expect(last5?.hasAttribute("aria-sort")).toBe(false);
     expect(last5 && within(last5).queryByRole("button")).toBeNull();
   });
@@ -204,7 +260,7 @@ describe("TeamTable with the golden Premier League file", () => {
     expect(desc.at(-1)).toBe("NG 10");
     expect(desc.map(keyOf)).toEqual([...desc.map(keyOf)].sort((a, b) => b - a));
 
-    fireEvent.click(screen.getByRole("button", { name: "Sort by Current run (all)" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sort by Current Run (all)" }));
     const asc = columnTexts(4);
     expect(asc[0]).toBe("NG 10");
     expect(asc.at(-1)).toBe("GG 5");
@@ -252,7 +308,7 @@ describe("TeamTable sorting edge cases", () => {
   it("puts a missing run last both ways", () => {
     render(<Harness teams={teams} initial={[{ id: "home.current_run", desc: true }]} />);
     expect(teamOrder().at(-1)).toBe("Empty");
-    fireEvent.click(screen.getByRole("button", { name: "Sort by Current run (home)" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sort by Current Run (home)" }));
     expect(teamOrder().at(-1)).toBe("Empty");
   });
 });
