@@ -1620,6 +1620,42 @@ Web only, in three rounds of review on one branch.
 
 <!-- Your own reflections on step 8.6. -->
 
+### Step 8.7: blue matchday bars and the fixtures match cell (2026-12-20)
+
+#### What was built
+
+- **Matchday chart:** blue bars (`sky-600`) with the same hatching for incomplete
+  matchdays. The dashed season line is darker, because it crosses the bars.
+- **Fixtures match cell:** home name, "vs" and away name in a fixed-width, three-part grid,
+  so every "vs" lines up. Names are 13 px, without an underline; hover and focus change the
+  colours, and the focus ring stays. The tooltip now starts with both full names, and
+  "Postponed" sits under "vs". The phone cards didn't change.
+
+#### How Claude Code was used
+
+- **Checking the brief against git.** It asked for the blue used "before Stage 8". The
+  history and an old README screenshot showed that the bars had always been green, so Claude
+  said so in the plan and proposed the site's accent blue instead.
+- **Calculating contrast,** which axe doesn't check for chart fills: the old green was
+  2.5:1 on white, below the 3:1 that graphics need; the new blue is 4:1.
+- **An e2e test for the alignment** compares the centre of every "vs", with a very long team
+  name injected and a postponed fixture in the list.
+
+#### What went wrong
+
+1. **The tooltip was off centre.** Once its text was wider than the cell, it hung off to
+   the right. A screenshot showed it; the tests didn't.
+
+#### Decisions
+
+- **The fixtures table still scrolls** in its own box at 1280 px, as decided in 8.4. Fitting
+  it would leave about 123 px for both names.
+- **The findings charts stay green.**
+
+#### My notes
+
+<!-- Your own reflections on step 8.7. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used

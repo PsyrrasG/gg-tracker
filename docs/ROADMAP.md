@@ -349,6 +349,10 @@ descriptive context only: no predictions, no "due" framing.
       name. All groups scroll sideways in their own box; a switch (`?view=`) shows only
       Overall, Home or Away, which fits 1280 px. The README's table images were refreshed
       from the live data
+- [x] **8.7 Web polish:** the matchday chart's bars are blue (`sky-600`, 4:1 on white), with
+      the same hatching for incomplete matchdays. In the wide fixtures table the team names are
+      smaller and not underlined, and every "vs" sits on one centreline; a long name is
+      truncated and shown in full in the tooltip
 
 **Done when:** the live site shows the current window's fixtures, refreshed by the
 pipeline, with both teams' figures and honest framing.
