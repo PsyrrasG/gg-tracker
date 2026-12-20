@@ -92,13 +92,13 @@ function RowsTable({
             Rate
           </th>
           <th scope="col" className={`px-1 py-1 text-left font-medium ${COL_LINE}`}>
-            95% interval
+            95% Interval
           </th>
           <th scope="col" className={`px-1 py-1 text-left font-medium ${COL_LINE}`}>
             Hits
           </th>
           <th scope="col" className={`px-1 py-1 text-left font-medium ${COL_LINE}`}>
-            Out of
+            Out Of
           </th>
         </tr>
       </thead>
@@ -186,7 +186,7 @@ export function IntervalBarChart({
         </p>
       </figcaption>
       <details className="mt-2 text-xs">
-        <summary className="cursor-pointer text-slate-700 hover:text-slate-950">Show data</summary>
+        <summary className="cursor-pointer text-slate-700 hover:text-slate-950">Show Data</summary>
         <RowsTable rows={rows} caption={caption} labelHeader={labelHeader} />
       </details>
     </figure>
@@ -279,7 +279,7 @@ export function SeasonChart({ rules, summary }: { rules: RuleFinding[]; summary:
         years (10-11 is 2010-11).
       </figcaption>
       <details className="mt-2 text-xs">
-        <summary className="cursor-pointer text-slate-700 hover:text-slate-950">Show data</summary>
+        <summary className="cursor-pointer text-slate-700 hover:text-slate-950">Show Data</summary>
         <table className="mt-2 w-full text-xs tabular-nums" aria-describedby={tableId}>
           <caption id={tableId} className="sr-only">
             GG rate by season for each rule (matches picked in brackets)

@@ -43,12 +43,12 @@ export function Layout() {
               </li>
               <li>
                 <NavItem to="/findings" current={pathname === "/findings"}>
-                  Is a goal ever due?
+                  Findings
                 </NavItem>
               </li>
               <li>
                 <NavItem to="/reports" current={pathname.startsWith("/reports")}>
-                  Weekly reports
+                  Weekly Reports
                 </NavItem>
               </li>
             </ul>

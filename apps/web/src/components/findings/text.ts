@@ -35,9 +35,9 @@ export function tableRows(table: TeamRateTable): Row[] {
 
 /** Short labels for the three rules, in the file's order. */
 export const RULE_LABELS: Record<RuleFinding["id"], string> = {
-  baseline: "Every match",
-  season_averages: "Season averages",
-  after_a_blank: "After a blank",
+  baseline: "Every Match",
+  season_averages: "Season Averages",
+  after_a_blank: "After A Blank",
 };
 
 export function ruleRows(rules: readonly RuleFinding[]): Row[] {

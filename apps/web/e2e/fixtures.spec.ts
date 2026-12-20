@@ -19,12 +19,12 @@ const fixturesTable = (page: Page) => page.getByRole("table", { name: /Premier L
 test.describe("on a laptop (1280 px)", () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test("#/fixtures opens the Premier League table, which fits without scrolling", async ({
+  test("#/fixtures opens the Premier League Table, which fits without scrolling", async ({
     page,
   }) => {
     await page.goto("./#/fixtures");
     await expect(page).toHaveURL(/#\/fixtures\/E0$/);
-    await expect(page).toHaveTitle("Premier League fixtures · gg-tracker");
+    await expect(page).toHaveTitle("Premier League Fixtures · gg-tracker");
     const table = fixturesTable(page);
     await expect(table).toBeVisible();
     await expect(page.getByRole("article")).toHaveCount(0); // the cards are hidden

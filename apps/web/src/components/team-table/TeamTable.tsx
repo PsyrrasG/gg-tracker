@@ -87,7 +87,7 @@ export function TeamTable({ leagueName, leagueCode, teams, sorting, onSortingCha
                       key={header.id}
                       scope="colgroup"
                       colSpan={header.colSpan}
-                      className={`px-2 py-2 text-left text-xs font-semibold tracking-wide text-slate-700 uppercase ${borderClasses(meta)}`}
+                      className={`px-2 py-2 text-left text-sm font-semibold text-slate-700 ${borderClasses(meta)}`}
                     >
                       {label}
                     </th>

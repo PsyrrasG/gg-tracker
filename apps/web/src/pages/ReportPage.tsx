@@ -13,8 +13,8 @@ export function ReportPage() {
   if (report === null) {
     return (
       <div className="space-y-3">
-        <PageTitle parts={["Report not found", "Weekly reports"]} />
-        <h1 className="text-2xl font-semibold">Report not found</h1>
+        <PageTitle parts={["Report Not Found", "Weekly Reports"]} />
+        <h1 className="text-2xl font-semibold">Report Not Found</h1>
         <p>
           There's no report for that week.{" "}
           <Link to="/reports" className="underline">
@@ -28,7 +28,7 @@ export function ReportPage() {
   const { entry, markdown } = report;
   return (
     <div className="max-w-3xl">
-      <PageTitle parts={[weekLabel(entry), "Weekly reports"]} />
+      <PageTitle parts={[weekLabel(entry), "Weekly Reports"]} />
       <p className="text-sm text-slate-600">
         <Link to="/reports" className="underline">
           Weekly reports

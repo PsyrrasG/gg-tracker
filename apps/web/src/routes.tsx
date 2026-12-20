@@ -18,7 +18,7 @@ export const DEFAULT_LEAGUE = "E0";
 function NotFound() {
   return (
     <>
-      <PageTitle parts={["Page not found"]} />
+      <PageTitle parts={["Page Not Found"]} />
       <p>That page doesn&apos;t exist. Pick a league from the home page.</p>
     </>
   );

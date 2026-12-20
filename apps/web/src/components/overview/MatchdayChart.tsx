@@ -83,7 +83,7 @@ function DataTable({ days }: { days: readonly MatchdayStats[] }) {
             Matches
           </th>
           <th scope="col" className={`px-1 py-1 text-left font-medium ${COL_LINE}`}>
-            Teams played
+            Teams Played
           </th>
         </tr>
       </thead>
@@ -127,7 +127,7 @@ export function MatchdayChart({ days, seasonPct }: Props) {
       className="flex min-w-0 flex-col rounded-lg border border-slate-200 bg-white p-4"
     >
       <h2 id={headingId} className="text-sm font-semibold text-slate-900">
-        GG % by matchday
+        GG % By Matchday
       </h2>
       {days.length === 0 ? (
         <p className="mt-3 text-sm text-slate-600">No matches have been played yet.</p>
@@ -185,7 +185,7 @@ export function MatchdayChart({ days, seasonPct }: Props) {
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
             <li className="flex items-center gap-1.5">
               <Swatch fill={GG} />
-              Complete matchday
+              Complete Matchday
             </li>
             {hasIncomplete && (
               <li className="flex items-center gap-1.5">
@@ -214,7 +214,7 @@ export function MatchdayChart({ days, seasonPct }: Props) {
           </ul>
           <details className="mt-2 text-xs">
             <summary className="cursor-pointer text-slate-700 hover:text-slate-950">
-              Show data
+              Show Data
             </summary>
             <DataTable days={days} />
           </details>

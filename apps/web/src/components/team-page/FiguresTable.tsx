@@ -21,20 +21,20 @@ const ROWS: Row[] = [
   { label: "GG–NG", cell: (v) => `${v.gg}–${v.ng}` },
   { label: "GG %", cell: (v) => wholePct(v.gg_pct) },
   {
-    label: "Goals for (per match)",
+    label: "Goals For (Per Match)",
     cell: (v) => `${v.goals_for} (${perMatch(v.goals_for_per_match)})`,
   },
   {
-    label: "Goals against (per match)",
+    label: "Goals Against (Per Match)",
     cell: (v) => `${v.goals_against} (${perMatch(v.goals_against_per_match)})`,
   },
-  { label: "Current run", cell: (v) => <RunPill run={v.current_run} /> },
+  { label: "Current Run", cell: (v) => <RunPill run={v.current_run} /> },
   {
-    label: "In a row without scoring",
+    label: "In A Row Without Scoring",
     cell: (v) => <StreakValue value={v.no_score_streak} />,
   },
   {
-    label: "In a row without conceding",
+    label: "In A Row Without Conceding",
     cell: (v) => <StreakValue value={v.no_concede_streak} />,
   },
 ];

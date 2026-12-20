@@ -18,14 +18,14 @@ export function DataErrorView() {
   const revalidator = useRevalidator();
   let message = "Something went wrong while loading this page.";
   let detail: string | undefined;
-  let title = "Couldn't load the stats";
+  let title = "Couldn't Load The Stats";
   if (error instanceof DataError) {
     message = MESSAGES[error.kind];
     detail = error.message;
   } else if (isRouteErrorResponse(error)) {
     if (error.status === 404) {
       message = "There's no league with that code. Pick one of the leagues above.";
-      title = "League not found";
+      title = "League Not Found";
     }
     detail = `${error.status} ${error.statusText}`;
   } else if (error instanceof Error) {
@@ -34,7 +34,7 @@ export function DataErrorView() {
   return (
     <section role="alert" className="rounded-lg border border-amber-300 bg-amber-50 p-6">
       <PageTitle parts={[title]} />
-      <h2 className="text-lg font-semibold">Couldn&apos;t load the stats</h2>
+      <h2 className="text-lg font-semibold">Couldn&apos;t Load The Stats</h2>
       <p className="mt-2">{message}</p>
       <button
         type="button"

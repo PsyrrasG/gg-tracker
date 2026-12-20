@@ -58,7 +58,7 @@ function GroupHeaders({ side }: { side: Side }) {
       key={g.scope}
       scope="colgroup"
       colSpan={4}
-      className={`px-1 py-1.5 text-center align-middle text-sm font-semibold tracking-wide text-slate-700 uppercase ${GROUP_BORDER[side]} ${side === "away" ? COL_LINE : ""}`}
+      className={`px-1 py-1.5 text-center align-middle text-sm font-semibold text-slate-700 ${GROUP_BORDER[side]} ${side === "away" ? COL_LINE : ""}`}
     >
       <span className="sr-only">{sideName(side)}, </span>
       {g.label}

@@ -65,7 +65,7 @@ function matchColumns(venue: Venue, opts: { groupStart: boolean; noLine?: boolea
   const gf = stat(venue, "goals_for_per_match", "For", `Goals for per match (${name})`);
   const ga = stat(venue, "goals_against_per_match", "Against", `Goals against per match (${name})`);
   const gg = stat(venue, "gg_pct", "GG %", `GG % (${name})`);
-  const run = stat(venue, "current_run", "Current run", `Current run (${name})`);
+  const run = stat(venue, "current_run", "Current Run", `Current Run (${name})`);
   const last5 = stat(venue, "last5", "Last 5", `Last 5 (${name})`);
   return helper.columns([
     helper.accessor((t) => pick(t).matches, {
@@ -125,10 +125,10 @@ function streakColumns(venue: Venue) {
   return helper.columns([
     helper.accessor((t) => pick(t).no_score_streak, {
       id: `${venue}.no_score_streak`,
-      header: "w/o scoring",
+      header: "W/o Scoring",
       meta: {
         // The accessible name must contain the visible header (WCAG 2.5.3).
-        label: `w/o scoring: matches in a row without scoring (${name})`,
+        label: `W/o Scoring: matches in a row without scoring (${name})`,
         numeric: true,
         dashedStart: true,
       },
@@ -137,9 +137,9 @@ function streakColumns(venue: Venue) {
     }),
     helper.accessor((t) => pick(t).no_concede_streak, {
       id: `${venue}.no_concede_streak`,
-      header: "w/o conceding",
+      header: "W/o Conceding",
       meta: {
-        label: `w/o conceding: matches in a row without conceding (${name})`,
+        label: `W/o Conceding: matches in a row without conceding (${name})`,
         numeric: true,
       },
       cell: (ctx) => <StreakValue value={pick(ctx.row.original).no_concede_streak} />,
@@ -187,13 +187,13 @@ export const columns = helper.columns([
   }),
   helper.group({
     id: "last",
-    header: "Last match",
+    header: "Last Match",
     meta: { label: "Last match", groupStart: true },
     columns: helper.columns([
       helper.accessor((t) => t.last_match?.date, {
         id: "last_match",
-        header: "Opponent and score",
-        meta: { label: "Opponent and score of the last match (sorts by date)", groupStart: true },
+        header: "Opponent And Score",
+        meta: { label: "Opponent And Score of the last match (sorts by date)", groupStart: true },
         cell: (ctx) => {
           const match = ctx.row.original.last_match;
           if (!match) return "–";

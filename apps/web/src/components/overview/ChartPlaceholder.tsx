@@ -2,11 +2,11 @@
 export function ChartPlaceholder() {
   return (
     <section
-      aria-label="GG % by matchday (loading)"
+      aria-label="GG % By Matchday (loading)"
       aria-busy="true"
       className="flex min-h-72 flex-col rounded-lg border border-slate-200 bg-white p-4"
     >
-      <h2 className="text-sm font-semibold text-slate-900">GG % by matchday</h2>
+      <h2 className="text-sm font-semibold text-slate-900">GG % By Matchday</h2>
       <p className="mt-3 text-sm text-slate-500">Loading chart…</p>
     </section>
   );

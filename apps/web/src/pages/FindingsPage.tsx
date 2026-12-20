@@ -42,38 +42,38 @@ type TableCard = {
 const TABLES: TableCard[] = [
   {
     key: "score_after_blanks",
-    title: "Teams that usually score: did they score after a blank?",
+    title: "Teams That Usually Score: Did They Score After A Blank?",
     wording: {
       subject: "teams scored",
       afterNone: "after scoring in their last match",
       streakNoun: ["blank", "blanks"],
     },
-    labelHeader: "Blanks in a row",
+    labelHeader: "Blanks In A Row",
     xLabel: "Matches in a row without scoring (0: scored last time)",
     tooltipPrefix: "Blanks in a row: ",
   },
   {
     key: "concede_after_clean_sheets",
-    title: "Teams that usually concede: did they concede after a clean sheet?",
+    title: "Teams That Usually Concede: Did They Concede After A Clean Sheet?",
     wording: {
       subject: "teams conceded",
       afterNone: "after conceding in their last match",
       streakNoun: ["clean sheet", "clean sheets"],
       lessReason: "a team keeping clean sheets is probably defending well",
     },
-    labelHeader: "Clean sheets in a row",
+    labelHeader: "Clean Sheets In A Row",
     xLabel: "Matches in a row without conceding (0: conceded last time)",
     tooltipPrefix: "Clean sheets in a row: ",
   },
   {
     key: "gg_after_ng_runs",
-    title: "After a run of NG matches, was the next one GG?",
+    title: "After A Run Of NG Matches, Was The Next One GG?",
     wording: {
       subject: "the next match ended GG",
       afterNone: "when the team's last match was GG",
       streakNoun: ["NG match", "NG matches"],
     },
-    labelHeader: "NG matches in a row",
+    labelHeader: "NG Matches In A Row",
     xLabel: "The team's NG matches in a row (0: last match was GG)",
     tooltipPrefix: "NG matches in a row: ",
     note: "Each match counts once for each team, and both share one result, so these intervals are a little narrower than they should be.",
@@ -127,11 +127,11 @@ export function FindingsPage() {
   return (
     <article className="mx-auto max-w-5xl space-y-10">
       <PageTitle
-        parts={['Is a goal ever "due"?']}
+        parts={['Is A Goal Ever "Due"?']}
         description="Sixteen seasons of the top four leagues tested: a team going without a goal is not more likely to score next time, while season averages carry some signal."
       />
       <header className="space-y-3">
-        <h1 className="text-3xl font-semibold">Is a goal ever &quot;due&quot;?</h1>
+        <h1 className="text-3xl font-semibold">Is A Goal Ever &quot;Due&quot;?</h1>
         <p className="max-w-3xl text-slate-700">
           You often hear that a team that hasn&apos;t scored for a while is &quot;due&quot; a goal.
           We checked that idea against {seasons.length} completed seasons ({span}) of the{" "}
@@ -155,7 +155,7 @@ export function FindingsPage() {
 
       <section aria-labelledby="team-level" className="space-y-4">
         <h2 id="team-level" className="text-xl font-semibold">
-          Team by team: what happened after a streak
+          Team By Team: What Happened After A Streak
         </h2>
         <p className="max-w-3xl text-sm text-slate-700">
           For every team in every match, we looked at its streak going in and what it did next. If
@@ -170,7 +170,7 @@ export function FindingsPage() {
 
       <section aria-labelledby="rules" className="space-y-4">
         <h2 id="rules" className="text-xl font-semibold">
-          Picking matches: blanks against season averages
+          Picking Matches: Blanks Against Season Averages
         </h2>
         {baseline && averages && blank && (
           <p className="max-w-3xl text-sm text-slate-700">
@@ -198,7 +198,7 @@ export function FindingsPage() {
 
       <section aria-labelledby="seasons" className="space-y-4">
         <h2 id="seasons" className="text-xl font-semibold">
-          Season by season
+          Season By Season
         </h2>
         <p className="max-w-3xl text-sm text-slate-700">{seasonSummary(rules, seasons)}</p>
         <div className="rounded-lg border border-slate-200 bg-white p-4">
@@ -210,7 +210,7 @@ export function FindingsPage() {
 
       <section aria-labelledby="limits" className="max-w-3xl space-y-3">
         <h2 id="limits" className="text-xl font-semibold">
-          What this can&apos;t tell you
+          What This Can&apos;t Tell You
         </h2>
         <ul className="list-disc space-y-2 pl-5 text-sm text-slate-700">
           <li>
@@ -255,7 +255,7 @@ export function FindingsPage() {
       </section>
 
       <aside className="max-w-3xl rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-slate-800">
-        <h2 className="font-semibold">Responsible gambling</h2>
+        <h2 className="font-semibold">Responsible Gambling</h2>
         <p className="mt-1">
           This page is descriptive statistics, not betting advice. Past results, streaks and runs do
           not tell you what will happen next. If you bet, only stake what you can afford to lose.

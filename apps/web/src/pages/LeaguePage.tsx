@@ -38,7 +38,7 @@ export function LeaguePage() {
   return (
     <section className="space-y-4">
       <PageTitle
-        parts={[`${league.league.name} GG/NG stats`]}
+        parts={[`${league.league.name} GG/NG Stats`]}
         description={`${league.league.name} ${league.season}: GG/NG rates, goals, over 2.5, runs and recent results for every team. Descriptive statistics, not betting advice.`}
       />
       <div>

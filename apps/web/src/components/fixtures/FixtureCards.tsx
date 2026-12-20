@@ -43,9 +43,7 @@ function TeamBlock({
       </dl>
       {(["all", side] as const).map((scope) => (
         <div key={scope} className="mt-1.5">
-          <p className="text-[11px] font-semibold tracking-wide text-slate-700 uppercase">
-            {BLOCK_NAME[scope]}
-          </p>
+          <p className="text-xs font-semibold text-slate-700">{BLOCK_NAME[scope]}</p>
           <dl className={LIST}>
             {scoped(scope).map((cell) => (
               <Item key={cell.id} cell={cell} />

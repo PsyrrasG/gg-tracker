@@ -40,9 +40,9 @@ describe("MatchdayChart", () => {
     expect(hatched).toHaveLength(2);
   });
 
-  it("lists every matchday in the Show data table", () => {
+  it("lists every matchday in the Show Data table", () => {
     renderChart("SP1");
-    const details = screen.getByText("Show data").closest("details");
+    const details = screen.getByText("Show Data").closest("details");
     expect(details?.open).toBe(false);
     const rows = dataRows();
     expect(rows).toHaveLength(15);
@@ -70,6 +70,6 @@ describe("MatchdayChart", () => {
     render(<MatchdayChart days={[]} seasonPct={0} />);
     expect(screen.getByText("No matches have been played yet.")).toBeTruthy();
     expect(screen.queryByRole("img")).toBeNull();
-    expect(screen.queryByText("Show data")).toBeNull();
+    expect(screen.queryByText("Show Data")).toBeNull();
   });
 });

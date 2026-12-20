@@ -37,13 +37,13 @@ export function FixturesPage() {
   const header = (
     <>
       <PageTitle
-        parts={[`${name} fixtures`]}
+        parts={[`${name} Fixtures`]}
         description={`This window's ${name} fixtures with both teams' GG/NG, goals and recent results. Descriptive statistics, not betting advice.`}
       />
       <h1 className="flex items-center gap-2 text-2xl font-semibold">
         <LeagueIcon code={league.league.code} size="lg" />
         <span>
-          {name} fixtures <span className="text-slate-500">{league.season}</span>
+          {name} Fixtures <span className="text-slate-500">{league.season}</span>
         </span>
       </h1>
     </>
@@ -69,8 +69,8 @@ export function FixturesPage() {
       {header}
       <div className="space-y-1 text-sm text-slate-600">
         <p>
-          <span className="capitalize">{window}</span> · kick-off times in your time zone (
-          {localTimeZone()})
+          {window.charAt(0).toUpperCase()}
+          {window.slice(1)} · kick-off times in your time zone ({localTimeZone()})
         </p>
         <p>
           Fixtures updated {formatUpdated(fixtures.generated_at)} · team figures updated{" "}

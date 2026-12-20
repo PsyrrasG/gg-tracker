@@ -62,7 +62,7 @@ describe("FixturesPage", () => {
     await findTable();
     expect(router.state.location.pathname).toBe("/fixtures/E0");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
-      "Premier League fixtures 2026-27",
+      "Premier League Fixtures 2026-27",
     );
     const site = screen.getByRole("navigation", { name: "Site" });
     expect(within(site).getByRole("link", { name: "Fixtures" }).getAttribute("aria-current")).toBe(
@@ -78,7 +78,7 @@ describe("FixturesPage", () => {
     stubGoldenFetch();
     renderAt("/fixtures/E0");
     await findTable();
-    expect(document.title).toBe("Premier League fixtures · gg-tracker");
+    expect(document.title).toBe("Premier League Fixtures · gg-tracker");
     expect(document.head.querySelector<HTMLMetaElement>('meta[name="description"]')?.content).toBe(
       "This window's Premier League fixtures with both teams' GG/NG, goals and recent results. Descriptive statistics, not betting advice.",
     );
@@ -89,7 +89,7 @@ describe("FixturesPage", () => {
     renderAt("/fixtures/E0");
     await findTable();
     expect(
-      screen.getByText("weekend (Fri–Mon), Fri 18 – Mon 21 December", { selector: "span" }),
+      screen.getByText(/^Weekend \(Fri–Mon\), Fri 18 – Mon 21 December · kick-off times/),
     ).toBeTruthy();
     expect(screen.getByText(/kick-off times in your time zone \(Europe\/London\)/)).toBeTruthy();
     expect(screen.getByText(/publishes schedules with a delay/)).toBeTruthy();
@@ -364,7 +364,7 @@ describe("FixturesPage", () => {
     ).toBeTruthy();
     expect(screen.queryByRole("alert")).toBeNull();
     expect(screen.getByRole("navigation", { name: "Leagues" })).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("La Liga fixtures 2026-27");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("La Liga Fixtures 2026-27");
   });
 
   it("shows the error view for other failures", async () => {
@@ -378,6 +378,6 @@ describe("FixturesPage", () => {
     stubGoldenFetch();
     renderAt("/fixtures/XX");
     expect(await screen.findByRole("alert")).toBeTruthy();
-    expect(document.title).toBe("League not found · gg-tracker");
+    expect(document.title).toBe("League Not Found · gg-tracker");
   });
 });

@@ -103,7 +103,7 @@ describe("TeamTable with the golden Premier League file", () => {
 
     const brighton = within(rowFor("Brighton")).getAllByRole("cell");
     expect(brighton.slice(0, 5).map(cellText)).toEqual(["13", "2.0", "0.8", "15", "NG 10"]);
-    // In a row without scoring / conceding: 3 and 1, both highlighted.
+    // In A Row Without Scoring / conceding: 3 and 1, both highlighted.
     expect(brighton.slice(6, 8).map(cellText)).toEqual(["3", "1"]);
     for (const cell of brighton.slice(6, 8)) {
       expect(cell.querySelector("[data-highlight]")).not.toBeNull();
@@ -118,7 +118,7 @@ describe("TeamTable with the golden Premier League file", () => {
     const groups = screen
       .getAllByRole("columnheader")
       .filter((th) => th.getAttribute("scope") === "colgroup");
-    expect(groups.map((th) => th.textContent)).toEqual(["Overall", "Home", "Away", "Last match"]);
+    expect(groups.map((th) => th.textContent)).toEqual(["Overall", "Home", "Away", "Last Match"]);
     expect(groups.map((th) => th.getAttribute("colspan"))).toEqual(["8", "8", "8", "1"]);
     // Every group's streak columns use the same short labels, after a dashed line.
     const streaks = screen
@@ -248,7 +248,7 @@ describe("TeamTable with the golden Premier League file", () => {
     expect(desc.at(-1)).toBe("NG 10");
     expect(desc.map(keyOf)).toEqual([...desc.map(keyOf)].sort((a, b) => b - a));
 
-    fireEvent.click(screen.getByRole("button", { name: "Sort by Current run (all)" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sort by Current Run (all)" }));
     const asc = columnTexts(4);
     expect(asc[0]).toBe("NG 10");
     expect(asc.at(-1)).toBe("GG 5");
@@ -296,7 +296,7 @@ describe("TeamTable sorting edge cases", () => {
   it("puts a missing run last both ways", () => {
     render(<Harness teams={teams} initial={[{ id: "home.current_run", desc: true }]} />);
     expect(teamOrder().at(-1)).toBe("Empty");
-    fireEvent.click(screen.getByRole("button", { name: "Sort by Current run (home)" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sort by Current Run (home)" }));
     expect(teamOrder().at(-1)).toBe("Empty");
   });
 });
