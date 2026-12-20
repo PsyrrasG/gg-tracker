@@ -28,8 +28,10 @@ describe("LeaguePage", () => {
     const router = renderAt("/");
     expect(await findTeamTable()).toBeTruthy();
     expect(router.state.location.pathname).toBe("/league/E0");
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Premier League 2026-27");
-    expect(document.title).toBe("Premier League GG/NG Stats · gg-tracker");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+      "Premier League Table 2026-27",
+    );
+    expect(document.title).toBe("Premier League · League Tables · gg-tracker");
     expect(
       document.head.querySelector<HTMLMetaElement>('meta[name="description"]')?.content,
     ).toContain("Premier League 2026-27: GG/NG rates");

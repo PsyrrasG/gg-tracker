@@ -4,7 +4,7 @@ import type { RouteHandle } from "./components/Layout.tsx";
 import { Layout } from "./components/Layout.tsx";
 import { PageTitle } from "./components/PageTitle.tsx";
 import { loadFindings, loadFixturesPage, loadLeaguePage, loadTeamPage } from "./data/loader.ts";
-import { loadReport } from "./data/reports.ts";
+import { loadReportPage } from "./data/reports.ts";
 import { FindingsPage } from "./pages/FindingsPage.tsx";
 import { FixturesPage } from "./pages/FixturesPage.tsx";
 import { LeaguePage } from "./pages/LeaguePage.tsx";
@@ -73,7 +73,7 @@ export const routes: RouteObject[] = [
       {
         path: "reports/:week",
         element: <ReportPage />,
-        loader: ({ params }) => loadReport(params.week),
+        loader: ({ params, request }) => loadReportPage(params.week, request.signal),
         errorElement: <DataErrorView />,
         hydrateFallbackElement: <p className="text-slate-600">Loading…</p>,
       },

@@ -91,7 +91,9 @@ describe("TeamPage", () => {
     fireEvent.click(within(teamTable).getByRole("link", { name: "Nott'm Forest" }));
     expect(await screen.findByRole("heading", { level: 1, name: "Nott'm Forest" })).toBeTruthy();
     expect(router.state.location.pathname).toBe("/league/E0/team/nottm-forest");
-    expect(screen.getByRole("link", { name: "Leagues" }).getAttribute("aria-current")).toBe("page");
+    expect(screen.getByRole("link", { name: "League Tables" }).getAttribute("aria-current")).toBe(
+      "page",
+    );
   });
 
   it("says so kindly when there's no such team", async () => {
