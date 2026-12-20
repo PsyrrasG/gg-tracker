@@ -38,6 +38,14 @@ describe("MatchdayChart", () => {
       bar.getAttribute("fill")?.startsWith("url(#hatch"),
     );
     expect(hatched).toHaveLength(2);
+    // The rest are solid blue, and the stripes are the same blue.
+    const blue = "var(--color-sky-600)";
+    const solid = Array.from(bars).filter((bar) => bar.getAttribute("fill") === blue);
+    expect(solid).toHaveLength(13);
+    const stripes = Array.from(container.querySelectorAll("pattern"), (pattern) =>
+      pattern.lastElementChild?.getAttribute("fill"),
+    );
+    expect(stripes).toEqual([blue, blue]); // the chart and its legend
   });
 
   it("lists every matchday in the Show Data table", () => {
