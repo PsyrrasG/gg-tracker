@@ -106,15 +106,13 @@ describe("FixturesPage", () => {
     if (!groupRow || !columnRow) throw new Error("missing header rows");
     const groups = within(groupRow).getAllByRole("columnheader");
     expect(groups.map((th) => th.textContent)).toEqual([
-      "Pos, home team",
-      "M, home team",
+      "Matches, home team",
       "home team, Overall",
       "home team, Home",
       "Fixture, with its date and kick-off time",
       "away team, Away",
       "away team, Overall",
-      "M, away team",
-      "Pos, away team",
+      "Matches, away team",
     ]);
     const colgroups = groups.filter((th) => th.getAttribute("scope") === "colgroup");
     expect(colgroups.map((th) => th.getAttribute("colspan"))).toEqual(["4", "4", "4", "4"]);
@@ -155,7 +153,7 @@ describe("FixturesPage", () => {
     const table = await findTable();
     const centre = within(table).getByRole("rowheader", { name: /Man City vs Man United/ });
     const cells = Array.from(centre.parentElement?.querySelectorAll("td") ?? []);
-    expect(cells).toHaveLength(20);
+    expect(cells).toHaveLength(18);
     for (const el of [...cells, centre, ...within(table).getAllByRole("columnheader")]) {
       expect(el.className).toContain("text-center");
       expect(el.className).toContain("align-middle");
@@ -199,6 +197,20 @@ describe("FixturesPage", () => {
     expect(within(cell).getByText("Postponed")).toBeTruthy();
   });
 
+  it("keeps every fixture row one line high, with tight padding", async () => {
+    stubGoldenFetch();
+    renderAt("/fixtures/E0");
+    const rows = fixtureRows(await findTable());
+    expect(rows).toHaveLength(4);
+    for (const row of rows) {
+      expect(row.className).toContain("h-10");
+      for (const cell of within(row).getAllByRole("cell"))
+        expect(cell.className).toMatch(/py-1\.5.*whitespace-nowrap/);
+      const match = within(row).getAllByRole("rowheader")[0];
+      expect(match?.className).toContain("whitespace-nowrap");
+    }
+  });
+
   it("says each Last 5 direction, the arrow pointing at the newest result", async () => {
     stubGoldenFetch();
     renderAt("/fixtures/E0");
@@ -222,15 +234,18 @@ describe("FixturesPage", () => {
     ]);
   });
 
-  it("groups fixtures under local date headings, earliest first", async () => {
+  it("has no date rows: each fixture's row header names its date, earliest first", async () => {
     stubGoldenFetch();
     renderAt("/fixtures/E0");
     const table = await findTable();
-    const dates = within(table)
+    const groupHeaders = within(table)
       .getAllByRole("rowheader")
-      .filter((th) => th.getAttribute("scope") === "rowgroup")
-      .map((th) => th.textContent);
-    expect(dates).toEqual(["Saturday 19 December", "Sunday 20 December", "Monday 21 December"]);
+      .filter((th) => th.getAttribute("scope") === "rowgroup");
+    expect(groupHeaders).toHaveLength(0);
+    // One body per day, split by a line.
+    const bodies = table.querySelectorAll("tbody");
+    expect(bodies).toHaveLength(3);
+    for (const body of bodies) expect(body.className).toContain("border-t-2");
     const fixtures = fixtureRows(table).map(
       (row) => within(row).getAllByRole("rowheader")[0]?.textContent,
     );
@@ -250,13 +265,11 @@ describe("FixturesPage", () => {
     // Man City: all 13 matches, 2.0 for; home last 5 stored NG GG NG GG GG.
     // Man United: away last 5 stored GG NG NG GG GG.
     const cells = cellTexts(row);
-    expect(cells).toHaveLength(21);
-    expect(cells[0]).toBe("– (not available yet)");
-    expect(cells[1]).toBe("13");
-    expect(cells[2]).toBe("2.0");
-    expect(cells[10]).toBe("Saturday 19 December, 12:30, Man City vs Man United");
-    expect(cells[19]).toBe("13");
-    expect(cells[20]).toBe("– (not available yet)");
+    expect(cells).toHaveLength(19);
+    expect(cells[0]).toBe("13");
+    expect(cells[1]).toBe("2.0");
+    expect(cells[9]).toBe("Saturday 19 December, 12:30, Man City vs Man United");
+    expect(cells[18]).toBe("13");
 
     const lists = within(row).getAllByRole("list");
     const labels = lists.map((l) => l.getAttribute("aria-label"));
@@ -289,9 +302,9 @@ describe("FixturesPage", () => {
     const [row] = fixtureRows(await findTable());
     if (!row) throw new Error("no rows");
     const cells = cellTexts(row);
-    expect(cells.slice(11, 19)).toEqual(["–", "–", "–", "–", "–", "–", "–", "–"]);
-    expect(cells[19]).toBe("–");
-    expect(cells[1]).toBe("13"); // the home side is unaffected
+    expect(cells.slice(10, 18)).toEqual(["–", "–", "–", "–", "–", "–", "–", "–"]);
+    expect(cells[18]).toBe("–");
+    expect(cells[0]).toBe("13"); // the home side is unaffected
     expect(within(row).queryByRole("link", { name: "Promoted FC" })).toBeNull();
     expect(within(row).getByText("Promoted FC")).toBeTruthy();
   });
@@ -331,7 +344,13 @@ describe("FixturesPage", () => {
       .filter((dt) => dt.textContent?.startsWith("Last 5"))
       .map((dt) => dt.querySelector('[aria-hidden="true"]')?.textContent);
     expect(labels).toEqual([" · Old → New", " · Old → New", " · New ← Old", " · New ← Old"]);
+    // The cards keep their date headings, and show Matches but no Pos.
     expect(screen.getByRole("heading", { level: 2, name: "Saturday 19 December" })).toBeTruthy();
+    const terms = within(card)
+      .getAllByRole("term")
+      .map((dt) => dt.textContent);
+    expect(terms).toContain("Matches (Matches played)");
+    expect(terms.some((t) => t?.startsWith("Pos"))).toBe(false);
   });
 
   it("says when a league has no fixtures in the window, naming it", async () => {

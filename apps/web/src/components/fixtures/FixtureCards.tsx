@@ -9,7 +9,7 @@ const LIST = "grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs";
 const BLOCK_NAME: Record<"all" | Side, string> = { all: "Overall", home: "Home", away: "Away" };
 
 /**
- * One team's figures as a definition list: Pos and M, then Overall and the venue, each
+ * One team's figures as a definition list: Matches, then Overall and the venue, each
  * For, Against, Run, Last 5. The cells come from the same `sideCells` as the table (the
  * away side is turned back to reading order), so Last 5 keeps the mirror rule: oldest
  * first for the home team, newest first for the away team.
@@ -25,7 +25,7 @@ function TeamBlock({
 }) {
   const cells = sideCells(stats, side);
   const ordered = side === "home" ? cells : [...cells].reverse();
-  const top = ordered.filter((c) => c.kind === "pos" || c.kind === "matches");
+  const top = ordered.filter((c) => c.kind === "matches");
   const scoped = (scope: "all" | Side) =>
     ordered.filter(
       (c): c is Extract<SideCell, { scope: unknown }> => "scope" in c && c.scope === scope,

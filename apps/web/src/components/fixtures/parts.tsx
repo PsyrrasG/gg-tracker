@@ -15,10 +15,8 @@ const SCOPE_NAME: Record<Scope, string> = { all: "overall", home: "at home", awa
 /** The short column name shown in headers and card labels. */
 export function shortLabel(cell: SideCell): string {
   switch (cell.kind) {
-    case "pos":
-      return "Pos";
     case "matches":
-      return "M";
+      return "Matches";
     case "for":
       return "For";
     case "against":
@@ -33,8 +31,6 @@ export function shortLabel(cell: SideCell): string {
 /** The full meaning of a column, for tooltips and screen readers. */
 export function longLabel(cell: SideCell): string {
   switch (cell.kind) {
-    case "pos":
-      return "League position (coming soon)";
     case "matches":
       return "Matches played";
     case "for":
@@ -59,13 +55,6 @@ export function isNumeric(cell: SideCell): boolean {
  */
 export function CellValue({ cell, compact = false }: { cell: SideCell; compact?: boolean }) {
   switch (cell.kind) {
-    case "pos":
-      return (
-        <span title="League position: coming soon">
-          {MISSING}
-          <span className="sr-only"> (not available yet)</span>
-        </span>
-      );
     case "matches":
       return <>{cell.value === null ? MISSING : cell.value}</>;
     case "for":
@@ -174,15 +163,18 @@ export function MatchCell({
         if (event.key === "Escape") setOpen(false);
       }}
       onClick={() => setOpen(true)}
-      className="relative min-w-32 border-x-2 border-x-slate-300 px-2 py-2.5 text-center align-middle font-normal focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-600"
+      className="relative border-x-2 border-x-slate-300 px-2 py-1.5 text-center align-middle font-normal whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-600"
     >
       <span className="sr-only">{when}, </span>
       {fixture.status === "postponed" && (
-        <span className="mb-0.5 block text-xs font-semibold text-amber-800" aria-hidden="true">
+        <span
+          className="mr-1.5 inline-block rounded-full bg-amber-100 px-1.5 align-middle text-[11px] font-semibold text-amber-900"
+          aria-hidden="true"
+        >
           Postponed
         </span>
       )}
-      <span className="text-base leading-snug">
+      <span className="text-base">
         <FixtureTeamName side={fixture.home} stats={home} />{" "}
         <span className="text-slate-500">vs</span>{" "}
         <FixtureTeamName side={fixture.away} stats={away} />
