@@ -58,17 +58,19 @@ describe("LeaguePage", () => {
     };
     await click("Sort by GG % (home)", "?sort=home.gg_pct&dir=desc");
     await click("Sort by GG % (home)", "?sort=home.gg_pct&dir=asc");
-    // Team starts A→Z, which is the default: no params.
-    await click("Sort by Team", "");
+    await click("Sort by Team", "?sort=team&dir=asc");
     expect(firstTeams(1)).toEqual(["Arsenal"]);
     await click("Sort by Team", "?sort=team&dir=desc");
     expect(firstTeams(1)).toEqual(["Tottenham"]); // last A→Z in the snapshot
+    // Points, high to low, is the default: no params.
+    await click("Sort by P: Points", "");
+    expect(firstTeams(2)).toEqual(["Arsenal", "Man City"]);
     expect(fetchMock.mock.calls.length).toBe(fetches);
   });
 
   it("drops sort params it doesn't understand", async () => {
     stubGoldenFetch();
-    const router = renderAt("/league/E0?sort=bogus&dir=sideways");
+    const router = renderAt("/league/E0?sort=bogus&dir=sideways&view=left");
     await findTeamTable();
     await waitFor(() => expect(router.state.location.search).toBe(""));
   });
@@ -82,6 +84,55 @@ describe("LeaguePage", () => {
     expect(router.state.location.pathname).toBe("/league/SP1");
     expect(router.state.location.search).toBe("?sort=all.gg_pct&dir=desc");
     expect(screen.getByRole("link", { name: "La Liga" }).getAttribute("aria-current")).toBe("page");
+  });
+
+  it("switches between all groups and one, in the URL, keeping the sort", async () => {
+    stubGoldenFetch();
+    const router = renderAt("/league/E0?sort=all.wins&dir=desc");
+    await findTeamTable();
+    const button = (name: string) => screen.getByRole("button", { name });
+    expect(button("All Groups").getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(button("Home"));
+    await waitFor(() =>
+      expect(router.state.location.search).toBe("?sort=all.wins&dir=desc&view=home"),
+    );
+    expect(button("Home").getAttribute("aria-pressed")).toBe("true");
+    expect(button("All Groups").getAttribute("aria-pressed")).toBe("false");
+    expect(screen.queryByRole("columnheader", { name: "Away" })).toBeNull();
+    fireEvent.click(screen.getByRole("link", { name: "La Liga" }));
+    expect(await screen.findByRole("heading", { level: 1, name: /La Liga/ })).toBeTruthy();
+    expect(router.state.location.search).toBe("?sort=all.wins&dir=desc&view=home");
+    fireEvent.click(button("All Groups"));
+    await waitFor(() => expect(router.state.location.search).toBe("?sort=all.wins&dir=desc"));
+  });
+
+  it("explains the order under the table, only while it is sorted by points", async () => {
+    stubGoldenFetch();
+    renderAt("/league/E0");
+    await findTeamTable();
+    const note = screen.getByText(/Official tables may differ/);
+    expect(note.textContent).toBe(
+      "Sorted by points, then goal difference and goals scored. " +
+        "Official tables may differ (head-to-head tie-breaks, point deductions).",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Sort by Team" }));
+    await waitFor(() =>
+      expect(screen.getByText(/Official tables may differ/).textContent).toBe(
+        "Official tables may differ (head-to-head tie-breaks, point deductions).",
+      ),
+    );
+  });
+
+  it("has no points note for data from before points were added", async () => {
+    const { golden } = await import("../test-utils.ts");
+    const league = JSON.parse(golden("leagues/E0.json")) as {
+      teams: { all: Record<string, unknown> }[];
+    };
+    for (const team of league.teams) delete team.all.points;
+    stubGoldenFetch({ "leagues/E0.json": JSON.stringify(league) });
+    renderAt("/league/E0");
+    await findTeamTable();
+    expect(screen.queryByText(/Official tables may differ/)).toBeNull();
   });
 
   it("explains an unknown league, and keeps the footer", async () => {

@@ -46,7 +46,18 @@ def test_gg_plus_ng_equals_matches(season: list[Match]) -> None:
 @given(seasons)
 def test_home_plus_away_equals_all(season: list[Match]) -> None:
     for s in league_team_stats(season):
-        for field in ("matches", "gg", "ng", "goals_for", "goals_against"):
+        for field in (
+            "matches",
+            "gg",
+            "ng",
+            "goals_for",
+            "goals_against",
+            "wins",
+            "draws",
+            "losses",
+            "points",
+            "goal_difference",
+        ):
             assert getattr(s.home, field) + getattr(s.away, field) == getattr(s.all, field)
 
 
@@ -92,3 +103,17 @@ def test_goals_for_equal_opponents_goals_against(season: list[Match]) -> None:
     # And every team plays twice per match, once in each venue view.
     assert sum(s.all.matches for s in all_stats) == 2 * len(season)
     assert sum(s.home.matches for s in all_stats) == len(season)
+
+
+@given(seasons)
+def test_points_and_results_add_up(season: list[Match]) -> None:
+    all_stats = league_team_stats(season)
+    for stats in all_stats:
+        for view in views(stats):
+            assert view.points == 3 * view.wins + view.draws
+            assert view.wins + view.draws + view.losses == view.matches
+            assert view.goal_difference == view.goals_for - view.goals_against
+    # One team's win is another's loss, and a draw counts for both.
+    assert sum(s.all.wins for s in all_stats) == sum(s.all.losses for s in all_stats)
+    assert sum(s.all.draws for s in all_stats) % 2 == 0
+    assert sum(s.all.goal_difference for s in all_stats) == 0

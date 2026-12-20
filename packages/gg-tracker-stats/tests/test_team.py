@@ -63,6 +63,21 @@ def test_views_split_by_venue() -> None:
     assert stats.away.no_concede_streak == 1
 
 
+def test_results_points_and_goal_difference_by_venue() -> None:
+    matches = [
+        m(1, "A", "B", 2, 1),  # home win
+        m(8, "C", "A", 0, 0),  # away draw
+        m(15, "A", "C", 0, 3),  # home loss
+        m(22, "B", "A", 1, 4),  # away win
+    ]
+    stats = team_stats(matches, "A")
+    figures = [
+        (v.wins, v.draws, v.losses, v.points, v.goal_difference)
+        for v in (stats.all, stats.home, stats.away)
+    ]
+    assert figures == [(2, 1, 1, 7, 1), (1, 0, 1, 3, -2), (1, 1, 0, 4, 3)]
+
+
 def test_input_order_does_not_matter_date_then_kickoff() -> None:
     first = m(1, "A", "B", 1, 1, kickoff=time(12, 30))
     second = m(1, "C", "A", 2, 0, kickoff=time(17, 30))
@@ -96,6 +111,7 @@ def test_empty_view_has_no_averages_or_run() -> None:
     assert away.current_run is None
     assert away.last5 == []
     assert (away.no_score_streak, away.no_concede_streak) == (0, 0)
+    assert (away.wins, away.draws, away.losses, away.points, away.goal_difference) == (0,) * 5
 
 
 def test_full_float_precision_is_kept() -> None:

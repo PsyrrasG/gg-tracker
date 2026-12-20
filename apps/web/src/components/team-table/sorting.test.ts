@@ -21,7 +21,7 @@ describe("parseSort", () => {
     "sort=bogus&dir=desc",
     "sort=all.gg_pct&dir=up",
     "sort=all.last5&dir=desc", // Last 5 isn't sortable
-  ])("falls back to team A→Z for %j", (query) => {
+  ])("falls back to points, high to low, for %j", (query) => {
     expect(parseSort(params(query), SORTABLE_IDS)).toBe(DEFAULT_SORTING);
   });
 });
@@ -37,10 +37,15 @@ describe("sortToSearch", () => {
     expect(sortToSearch([], params("sort=all.gg_pct&dir=asc&x=1")).toString()).toBe("x=1");
   });
 
+  it("keeps Team A→Z in the URL, now that it isn't the default", () => {
+    const next = sortToSearch([{ id: "team", desc: false }], params(""));
+    expect(next.toString()).toBe("sort=team&dir=asc");
+  });
+
   it("round-trips every sortable column in both directions", () => {
     for (const id of SORTABLE_IDS) {
       for (const desc of [false, true]) {
-        if (id === "team" && !desc) continue; // the default: no params
+        if (id === "points" && desc) continue; // the default: no params
         const sorting = [{ id, desc }];
         expect(parseSort(sortToSearch(sorting, params("")), SORTABLE_IDS)).toEqual(sorting);
       }
@@ -51,6 +56,8 @@ describe("sortToSearch", () => {
 describe("helpers", () => {
   it("lists sortable columns with stable ids", () => {
     expect(SORTABLE_IDS).toContain("team");
+    expect(SORTABLE_IDS).toContain("points");
+    expect(SORTABLE_IDS).toContain("home.wins");
     expect(SORTABLE_IDS).toContain("all.current_run");
     expect(SORTABLE_IDS).toContain("away.no_concede_streak");
     expect(SORTABLE_IDS).toContain("last_match");

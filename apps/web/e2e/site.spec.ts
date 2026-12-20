@@ -43,6 +43,42 @@ test("sorting by current run puts the sort in the URL", async ({ page }) => {
   await expectNoA11yViolations(page);
 });
 
+/** How far an element's content is wider than its box, in px. */
+const overflowX = (page: Page, selector: string) =>
+  page.locator(selector).evaluate((el) => el.scrollWidth - el.clientWidth);
+
+const TABLE_BOX = 'section[aria-label$="team table"]';
+
+for (const width of [1280, 390]) {
+  test(`every table view keeps the page in place at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("./#/league/E0");
+    await leagueSettled(page, "Premier League");
+    await expectNoA11yViolations(page);
+    for (const name of ["Overall", "Home", "Away", "All Groups"]) {
+      await page.getByRole("button", { name, exact: true }).click();
+      await expect(page.getByRole("button", { name, exact: true })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      expect(await overflowX(page, "html"), name).toBe(0);
+      if (name === "Home") await expectNoA11yViolations(page);
+    }
+  });
+}
+
+for (const league of ["E0", "SP1", "I1", "D1"]) {
+  test(`one group of ${league} fits 1280 px without scrolling`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 844 });
+    for (const view of ["overall", "home", "away"]) {
+      await page.goto(`./#/league/${league}?view=${view}`);
+      await expect(page.locator(`${TABLE_BOX} tbody tr`).first()).toBeVisible();
+      await expect(page.locator(`${TABLE_BOX} th[scope=colgroup]`)).toHaveCount(4);
+      expect(await overflowX(page, TABLE_BOX), view).toBe(0);
+    }
+  });
+}
+
 test("switching league keeps the sort", async ({ page }) => {
   await page.goto("./#/league/E0");
   await leagueSettled(page, "Premier League");

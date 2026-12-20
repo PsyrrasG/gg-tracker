@@ -582,6 +582,17 @@ export interface VenueStats {
    * Latest consecutive matches without conceding.
    */
   no_concede_streak: number;
+  wins?: number | null;
+  draws?: number | null;
+  losses?: number | null;
+  /**
+   * 3 per win and 1 per draw; official deductions aren't included.
+   */
+  points?: number | null;
+  /**
+   * Goals for minus goals against.
+   */
+  goal_difference?: number | null;
 }
 /**
  * An unbroken stretch of matches with the same GG/NG outcome.

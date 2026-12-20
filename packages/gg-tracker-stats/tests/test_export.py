@@ -218,6 +218,19 @@ def test_league_file_layout_and_full_precision(tmp_path: Path) -> None:
     assert [t["slug"] for t in teams] == ["alpha", "bravo", "corum"]
 
 
+def test_new_venue_fields_are_optional_but_always_exported(tmp_path: Path) -> None:
+    """Optional in the contract (older files lack them), never null in what we write."""
+    _, league, _ = small_league(tmp_path)
+    new = {"wins", "draws", "losses", "points", "goal_difference"}
+    schema = load_json(SCHEMAS / "league.schema.json")
+    venue_schema = cast(dict[str, JsonObject], schema["$defs"])["VenueStats"]
+    assert not new & set(cast(list[str], venue_schema["required"]))
+    for team in cast(list[JsonObject], league["teams"]):
+        for view in ("all", "home", "away"):
+            figures = cast(JsonObject, team[view])
+            assert all(isinstance(figures[field], int) for field in new)
+
+
 def test_text_format(tmp_path: Path) -> None:
     _, _, text = small_league(tmp_path)
     raw = (tmp_path / "leagues/E0.json").read_bytes()

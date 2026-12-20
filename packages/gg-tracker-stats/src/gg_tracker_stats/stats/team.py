@@ -11,7 +11,7 @@ import datetime as dt
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from enum import StrEnum
-from typing import Annotated
+from typing import Annotated, Final
 
 from pydantic import BaseModel, Field
 
@@ -31,6 +31,8 @@ __all__ = [
 ]
 
 Count = Annotated[int, Field(ge=0)]
+
+POINTS_PER_WIN: Final = 3
 
 
 class Outcome(StrEnum):
@@ -71,6 +73,11 @@ class ViewStats(BaseModel, frozen=True, extra="forbid"):
     last5: list[Outcome] = Field(description="Up to five latest outcomes, newest first.")
     no_score_streak: Count = Field(description="Latest consecutive matches without scoring.")
     no_concede_streak: Count = Field(description="Latest consecutive matches without conceding.")
+    wins: Count
+    draws: Count
+    losses: Count
+    points: Count = Field(description="3 per win and 1 per draw; no official deductions.")
+    goal_difference: int = Field(description="Goals for minus goals against.")
 
 
 class LastMatch(BaseModel, frozen=True, extra="forbid"):
@@ -151,6 +158,8 @@ def _view_stats(results: Sequence[_Result]) -> ViewStats:
     goals_for = sum(r.goals_for for r in results)
     goals_against = sum(r.goals_against for r in results)
     all_runs = runs([r.outcome for r in results])
+    wins = sum(r.goals_for > r.goals_against for r in results)
+    draws = sum(r.goals_for == r.goals_against for r in results)
     return ViewStats(
         matches=played,
         gg=gg,
@@ -164,6 +173,11 @@ def _view_stats(results: Sequence[_Result]) -> ViewStats:
         last5=outcomes[:5],
         no_score_streak=_leading(newest_first, lambda r: r.goals_for == 0),
         no_concede_streak=_leading(newest_first, lambda r: r.goals_against == 0),
+        wins=wins,
+        draws=draws,
+        losses=played - wins - draws,
+        points=POINTS_PER_WIN * wins + draws,
+        goal_difference=goals_for - goals_against,
     )
 
 

@@ -164,7 +164,12 @@
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 1
+        "no_concede_streak": 1,
+        "wins": 4,
+        "draws": 3,
+        "losses": 4,
+        "points": 15,
+        "goal_difference": 6
       },
       "home": {
         "matches": 6,
@@ -187,7 +192,12 @@
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 2,
+        "draws": 3,
+        "losses": 1,
+        "points": 9,
+        "goal_difference": 4
       },
       "away": {
         "matches": 5,
@@ -210,7 +220,12 @@
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 1
+        "no_concede_streak": 1,
+        "wins": 2,
+        "draws": 0,
+        "losses": 3,
+        "points": 6,
+        "goal_difference": 2
       },
       "last_match": {
         "date": "2026-11-29",
@@ -244,7 +259,12 @@
           "GG"
         ],
         "no_score_streak": 1,
-        "no_concede_streak": 1
+        "no_concede_streak": 1,
+        "wins": 6,
+        "draws": 5,
+        "losses": 0,
+        "points": 23,
+        "goal_difference": 20
       },
       "home": {
         "matches": 5,
@@ -267,7 +287,12 @@
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 3,
+        "draws": 2,
+        "losses": 0,
+        "points": 11,
+        "goal_difference": 16
       },
       "away": {
         "matches": 6,
@@ -290,7 +315,12 @@
           "GG"
         ],
         "no_score_streak": 1,
-        "no_concede_streak": 1
+        "no_concede_streak": 1,
+        "wins": 3,
+        "draws": 3,
+        "losses": 0,
+        "points": 12,
+        "goal_difference": 4
       },
       "last_match": {
         "date": "2026-11-28",
@@ -324,7 +354,12 @@
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 7,
+        "draws": 3,
+        "losses": 1,
+        "points": 24,
+        "goal_difference": 9
       },
       "home": {
         "matches": 6,
@@ -347,7 +382,12 @@
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 4,
+        "draws": 1,
+        "losses": 1,
+        "points": 13,
+        "goal_difference": 6
       },
       "away": {
         "matches": 5,
@@ -370,7 +410,12 @@
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 1
+        "no_concede_streak": 1,
+        "wins": 3,
+        "draws": 2,
+        "losses": 0,
+        "points": 11,
+        "goal_difference": 3
       },
       "last_match": {
         "date": "2026-11-29",
@@ -404,7 +449,12 @@
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 4,
+        "draws": 4,
+        "losses": 3,
+        "points": 16,
+        "goal_difference": -4
       },
       "home": {
         "matches": 5,
@@ -427,7 +477,12 @@
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 1
+        "no_concede_streak": 1,
+        "wins": 3,
+        "draws": 1,
+        "losses": 1,
+        "points": 10,
+        "goal_difference": 1
       },
       "away": {
         "matches": 6,
@@ -450,7 +505,12 @@
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 1,
+        "draws": 3,
+        "losses": 2,
+        "points": 6,
+        "goal_difference": -5
       },
       "last_match": {
         "date": "2026-11-28",
@@ -484,7 +544,12 @@
           "NG"
         ],
         "no_score_streak": 2,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 4,
+        "draws": 1,
+        "losses": 6,
+        "points": 13,
+        "goal_difference": -7
       },
       "home": {
         "matches": 5,
@@ -507,7 +572,12 @@
           "GG"
         ],
         "no_score_streak": 1,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "points": 9,
+        "goal_difference": 3
       },
       "away": {
         "matches": 6,
@@ -530,7 +600,12 @@
           "NG"
         ],
         "no_score_streak": 1,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 1,
+        "draws": 1,
+        "losses": 4,
+        "points": 4,
+        "goal_difference": -10
       },
       "last_match": {
         "date": "2026-11-28",
@@ -564,7 +639,12 @@
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 1
+        "no_concede_streak": 1,
+        "wins": 3,
+        "draws": 4,
+        "losses": 4,
+        "points": 13,
+        "goal_difference": 1
       },
       "home": {
         "matches": 6,
@@ -587,7 +667,12 @@
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 1
+        "no_concede_streak": 1,
+        "wins": 3,
+        "draws": 2,
+        "losses": 1,
+        "points": 11,
+        "goal_difference": 6
       },
       "away": {
         "matches": 5,
@@ -610,7 +695,12 @@
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 0,
+        "draws": 2,
+        "losses": 3,
+        "points": 2,
+        "goal_difference": -5
       },
       "last_match": {
         "date": "2026-11-28",
@@ -644,7 +734,12 @@
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 7,
+        "draws": 2,
+        "losses": 2,
+        "points": 23,
+        "goal_difference": 11
       },
       "home": {
         "matches": 6,
@@ -667,7 +762,12 @@
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 4,
+        "draws": 1,
+        "losses": 1,
+        "points": 13,
+        "goal_difference": 9
       },
       "away": {
         "matches": 5,
@@ -690,7 +790,12 @@
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 1
+        "no_concede_streak": 1,
+        "wins": 3,
+        "draws": 1,
+        "losses": 1,
+        "points": 10,
+        "goal_difference": 2
       },
       "last_match": {
         "date": "2026-11-29",
@@ -724,7 +829,12 @@
           "NG"
         ],
         "no_score_streak": 2,
-        "no_concede_streak": 1
+        "no_concede_streak": 1,
+        "wins": 4,
+        "draws": 1,
+        "losses": 6,
+        "points": 13,
+        "goal_difference": -14
       },
       "home": {
         "matches": 5,
@@ -747,7 +857,12 @@
           "NG"
         ],
         "no_score_streak": 1,
-        "no_concede_streak": 1
+        "no_concede_streak": 1,
+        "wins": 3,
+        "draws": 1,
+        "losses": 1,
+        "points": 10,
+        "goal_difference": -1
       },
       "away": {
         "matches": 6,
@@ -770,7 +885,12 @@
           "NG"
         ],
         "no_score_streak": 1,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 1,
+        "draws": 0,
+        "losses": 5,
+        "points": 3,
+        "goal_difference": -13
       },
       "last_match": {
         "date": "2026-11-28",
@@ -804,7 +924,12 @@
           "NG"
         ],
         "no_score_streak": 2,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 4,
+        "draws": 0,
+        "losses": 7,
+        "points": 12,
+        "goal_difference": -6
       },
       "home": {
         "matches": 6,
@@ -827,7 +952,12 @@
           "GG"
         ],
         "no_score_streak": 1,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 3,
+        "draws": 0,
+        "losses": 3,
+        "points": 9,
+        "goal_difference": -1
       },
       "away": {
         "matches": 5,
@@ -850,7 +980,12 @@
           "GG"
         ],
         "no_score_streak": 2,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 1,
+        "draws": 0,
+        "losses": 4,
+        "points": 3,
+        "goal_difference": -5
       },
       "last_match": {
         "date": "2026-11-29",
@@ -884,7 +1019,12 @@
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 7,
+        "draws": 1,
+        "losses": 3,
+        "points": 22,
+        "goal_difference": 8
       },
       "home": {
         "matches": 5,
@@ -907,7 +1047,12 @@
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 1
+        "no_concede_streak": 1,
+        "wins": 4,
+        "draws": 0,
+        "losses": 1,
+        "points": 12,
+        "goal_difference": 9
       },
       "away": {
         "matches": 6,
@@ -930,7 +1075,12 @@
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 3,
+        "draws": 1,
+        "losses": 2,
+        "points": 10,
+        "goal_difference": -1
       },
       "last_match": {
         "date": "2026-11-29",
@@ -964,7 +1114,12 @@
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 1,
+        "draws": 2,
+        "losses": 8,
+        "points": 5,
+        "goal_difference": -14
       },
       "home": {
         "matches": 5,
@@ -987,7 +1142,12 @@
           "GG"
         ],
         "no_score_streak": 2,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 0,
+        "draws": 1,
+        "losses": 4,
+        "points": 1,
+        "goal_difference": -4
       },
       "away": {
         "matches": 6,
@@ -1010,7 +1170,12 @@
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 1,
+        "draws": 1,
+        "losses": 4,
+        "points": 4,
+        "goal_difference": -10
       },
       "last_match": {
         "date": "2026-11-27",
@@ -1044,7 +1209,12 @@
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 4,
+        "draws": 1,
+        "losses": 6,
+        "points": 13,
+        "goal_difference": -2
       },
       "home": {
         "matches": 6,
@@ -1067,7 +1237,12 @@
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 1,
+        "draws": 1,
+        "losses": 4,
+        "points": 4,
+        "goal_difference": -4
       },
       "away": {
         "matches": 5,
@@ -1090,7 +1265,12 @@
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 3,
+        "draws": 0,
+        "losses": 2,
+        "points": 9,
+        "goal_difference": 2
       },
       "last_match": {
         "date": "2026-11-28",
@@ -1124,7 +1304,12 @@
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 3,
+        "draws": 4,
+        "losses": 4,
+        "points": 13,
+        "goal_difference": 0
       },
       "home": {
         "matches": 6,
@@ -1147,7 +1332,12 @@
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 3,
+        "draws": 1,
+        "losses": 2,
+        "points": 10,
+        "goal_difference": 7
       },
       "away": {
         "matches": 5,
@@ -1170,7 +1360,12 @@
           "NG"
         ],
         "no_score_streak": 2,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 0,
+        "draws": 3,
+        "losses": 2,
+        "points": 3,
+        "goal_difference": -7
       },
       "last_match": {
         "date": "2026-11-28",
@@ -1204,7 +1399,12 @@
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 7,
+        "draws": 1,
+        "losses": 3,
+        "points": 22,
+        "goal_difference": 18
       },
       "home": {
         "matches": 5,
@@ -1227,7 +1427,12 @@
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 5,
+        "draws": 0,
+        "losses": 0,
+        "points": 15,
+        "goal_difference": 21
       },
       "away": {
         "matches": 6,
@@ -1250,7 +1455,12 @@
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 2,
+        "draws": 1,
+        "losses": 3,
+        "points": 7,
+        "goal_difference": -3
       },
       "last_match": {
         "date": "2026-11-29",
@@ -1284,7 +1494,12 @@
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 1,
+        "draws": 4,
+        "losses": 6,
+        "points": 7,
+        "goal_difference": -13
       },
       "home": {
         "matches": 5,
@@ -1307,7 +1522,12 @@
           "NG"
         ],
         "no_score_streak": 5,
-        "no_concede_streak": 1
+        "no_concede_streak": 1,
+        "wins": 0,
+        "draws": 3,
+        "losses": 2,
+        "points": 3,
+        "goal_difference": -3
       },
       "away": {
         "matches": 6,
@@ -1330,7 +1550,12 @@
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 1,
+        "draws": 1,
+        "losses": 4,
+        "points": 4,
+        "goal_difference": -10
       },
       "last_match": {
         "date": "2026-11-28",
@@ -1364,7 +1589,12 @@
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 4,
+        "draws": 2,
+        "losses": 5,
+        "points": 14,
+        "goal_difference": 0
       },
       "home": {
         "matches": 5,
@@ -1387,7 +1617,12 @@
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 2,
+        "draws": 1,
+        "losses": 2,
+        "points": 7,
+        "goal_difference": 2
       },
       "away": {
         "matches": 6,
@@ -1410,7 +1645,12 @@
           "GG"
         ],
         "no_score_streak": 1,
-        "no_concede_streak": 1
+        "no_concede_streak": 1,
+        "wins": 2,
+        "draws": 1,
+        "losses": 3,
+        "points": 7,
+        "goal_difference": -2
       },
       "last_match": {
         "date": "2026-11-28",
@@ -1444,7 +1684,12 @@
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 1,
+        "draws": 4,
+        "losses": 6,
+        "points": 7,
+        "goal_difference": -19
       },
       "home": {
         "matches": 6,
@@ -1467,7 +1712,12 @@
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 1,
+        "draws": 3,
+        "losses": 2,
+        "points": 6,
+        "goal_difference": -5
       },
       "away": {
         "matches": 5,
@@ -1490,7 +1740,12 @@
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 0,
+        "draws": 1,
+        "losses": 4,
+        "points": 1,
+        "goal_difference": -14
       },
       "last_match": {
         "date": "2026-11-28",
@@ -1524,7 +1779,12 @@
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 5,
+        "draws": 4,
+        "losses": 2,
+        "points": 19,
+        "goal_difference": 6
       },
       "home": {
         "matches": 6,
@@ -1547,7 +1807,12 @@
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 4,
+        "draws": 2,
+        "losses": 0,
+        "points": 14,
+        "goal_difference": 9
       },
       "away": {
         "matches": 5,
@@ -1570,7 +1835,12 @@
           "GG"
         ],
         "no_score_streak": 1,
-        "no_concede_streak": 0
+        "no_concede_streak": 0,
+        "wins": 1,
+        "draws": 2,
+        "losses": 2,
+        "points": 5,
+        "goal_difference": -3
       },
       "last_match": {
         "date": "2026-11-27",
