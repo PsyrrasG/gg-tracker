@@ -118,14 +118,19 @@ describe("TeamTable with the golden Premier League file", () => {
     const groups = screen
       .getAllByRole("columnheader")
       .filter((th) => th.getAttribute("scope") === "colgroup");
-    expect(groups.map((th) => th.textContent)).toEqual([
-      "All matches + GG/NG",
-      "In a row without…",
-      "Home matches + GG/NG",
-      "Away matches + GG/NG",
-      "Last match",
+    expect(groups.map((th) => th.textContent)).toEqual(["Overall", "Home", "Away", "Last match"]);
+    expect(groups.map((th) => th.getAttribute("colspan"))).toEqual(["8", "8", "8", "1"]);
+    // Every group's streak columns use the same short labels, after a dashed line.
+    const streaks = screen
+      .getAllByRole("columnheader")
+      .filter((th) => /^w\/o (scoring|conceding)/i.test(th.textContent ?? ""));
+    expect(streaks).toHaveLength(6);
+    const dashed = streaks.filter((th) => th.className.includes("border-dashed"));
+    expect(dashed.map((th) => th.textContent?.toLowerCase().slice(0, 11))).toEqual([
+      "w/o scoring",
+      "w/o scoring",
+      "w/o scoring",
     ]);
-    expect(groups.map((th) => th.getAttribute("colspan"))).toEqual(["6", "2", "8", "8", "1"]);
     const team = screen.getByRole("columnheader", { name: /Team/ });
     expect(team.getAttribute("scope")).toBe("col");
     expect(team.getAttribute("rowspan")).toBe("2");
@@ -169,9 +174,7 @@ describe("TeamTable with the golden Premier League file", () => {
     expect(headerRows).toHaveLength(2);
     for (const tr of headerRows) expect(tr.className).toContain("border-b-slate-300");
     // Group starts keep the stronger line.
-    expect(screen.getByRole("columnheader", { name: "Home matches + GG/NG" }).className).toContain(
-      "border-l-2",
-    );
+    expect(screen.getByRole("columnheader", { name: "Home" }).className).toContain("border-l-2");
   });
 
   it("keeps the team column sticky, with one edge before the first group", () => {
@@ -180,16 +183,16 @@ describe("TeamTable with the golden Premier League file", () => {
     expect(team.className).toMatch(/\bsticky\b/);
     expect(team.className).toMatch(/\bleft-0\b/);
     const cells = within(rowFor("Arsenal")).getAllByRole("cell");
-    // The sticky edge separates "All matches"; a border there too would double it.
+    // The sticky edge separates "Overall"; a border there too would double it.
     expect(cells[0]?.className).not.toMatch(/border-l-2/);
-    // Thick borders start the other groups; dashed ones come before home/away "w/o".
-    expect([6, 8, 16, 24].map((i) => cells[i]?.className.includes("border-l-2"))).toEqual([
-      true,
+    // Thick borders start Home, Away and Last match; dashed ones come before each "w/o".
+    expect([8, 16, 24].map((i) => cells[i]?.className.includes("border-l-2"))).toEqual([
       true,
       true,
       true,
     ]);
-    expect([14, 22].map((i) => cells[i]?.className.includes("border-dashed"))).toEqual([
+    expect([6, 14, 22].map((i) => cells[i]?.className.includes("border-dashed"))).toEqual([
+      true,
       true,
       true,
     ]);

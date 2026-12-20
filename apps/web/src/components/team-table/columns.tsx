@@ -1,8 +1,8 @@
 /**
  * The team table's columns, in the brief's order:
- * All matches + GG/NG | In a row without… | Home matches + GG/NG | Away matches + GG/NG
- * | Last match. Accessors return full-precision numbers (or undefined when missing);
- * cells format for display.
+ * Overall | Home | Away (each: M, For, Against, GG %, run, last 5, then w/o scoring
+ * and w/o conceding) | Last match. Accessors return full-precision numbers (or
+ * undefined when missing); cells format for display.
  */
 import {
   createColumnHelper,
@@ -118,29 +118,28 @@ function matchColumns(venue: Venue, opts: { groupStart: boolean; noLine?: boolea
   ]);
 }
 
-/** "W/o scoring" and "w/o conceding" counts for one venue. */
-function streakColumns(venue: Venue, opts: { first: "groupStart" | "dashedStart" }) {
+/** "W/o scoring" and "w/o conceding" counts for one venue, after a dashed separator. */
+function streakColumns(venue: Venue) {
   const pick = (t: TeamStats) => t[venue];
   const name = VENUE_NAME[venue];
-  const short = venue === "all";
   return helper.columns([
     helper.accessor((t) => pick(t).no_score_streak, {
       id: `${venue}.no_score_streak`,
-      header: short ? "scoring" : "w/o scoring",
+      header: "w/o scoring",
       meta: {
         // The accessible name must contain the visible header (WCAG 2.5.3).
-        label: `${short ? "" : "w/o scoring: "}Matches in a row without scoring (${name})`,
+        label: `w/o scoring: matches in a row without scoring (${name})`,
         numeric: true,
-        [opts.first]: true,
+        dashedStart: true,
       },
       cell: (ctx) => <StreakValue value={pick(ctx.row.original).no_score_streak} />,
       ...numberSort,
     }),
     helper.accessor((t) => pick(t).no_concede_streak, {
       id: `${venue}.no_concede_streak`,
-      header: short ? "conceding" : "w/o conceding",
+      header: "w/o conceding",
       meta: {
-        label: `${short ? "" : "w/o conceding: "}Matches in a row without conceding (${name})`,
+        label: `w/o conceding: matches in a row without conceding (${name})`,
         numeric: true,
       },
       cell: (ctx) => <StreakValue value={pick(ctx.row.original).no_concede_streak} />,
@@ -160,33 +159,30 @@ export const columns = helper.columns([
   }),
   helper.group({
     id: "all",
-    header: "All matches + GG/NG",
+    header: "Overall",
     // No groupStart: the sticky team column's own edge separates this group.
     meta: { label: "All matches", noLine: true },
-    columns: matchColumns("all", { groupStart: false, noLine: true }),
-  }),
-  helper.group({
-    id: "streaks",
-    header: "In a row without…",
-    meta: { label: "In a row without", groupStart: true },
-    columns: streakColumns("all", { first: "groupStart" }),
+    columns: helper.columns([
+      ...matchColumns("all", { groupStart: false, noLine: true }),
+      ...streakColumns("all"),
+    ]),
   }),
   helper.group({
     id: "home",
-    header: "Home matches + GG/NG",
+    header: "Home",
     meta: { label: "Home matches", groupStart: true },
     columns: helper.columns([
       ...matchColumns("home", { groupStart: true }),
-      ...streakColumns("home", { first: "dashedStart" }),
+      ...streakColumns("home"),
     ]),
   }),
   helper.group({
     id: "away",
-    header: "Away matches + GG/NG",
+    header: "Away",
     meta: { label: "Away matches", groupStart: true },
     columns: helper.columns([
       ...matchColumns("away", { groupStart: true }),
-      ...streakColumns("away", { first: "dashedStart" }),
+      ...streakColumns("away"),
     ]),
   }),
   helper.group({
