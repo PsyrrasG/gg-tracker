@@ -3,6 +3,7 @@
  * column labels, the team name and the kick-off line. Both layouts read the same
  * `sideCells`, so they always show the same figures in the same mirror order.
  */
+import { useState } from "react";
 import { Link } from "react-router";
 import { kickoffTime, type Scope, type Side, type SideCell } from "../../data/fixtures.ts";
 import { MISSING, perMatch } from "../../format.ts";
@@ -125,4 +126,76 @@ export function Kickoff({ fixture, timeZone }: { fixture: Fixture; timeZone?: st
 /** "home team" / "away team", for screen-reader context on repeated headers. */
 export function sideName(side: Side): string {
   return side === "home" ? "home team" : "away team";
+}
+
+/** "Saturday 19 December, 12:30 (provisional)": the match cell's date and time in words. */
+export function whenText(fixture: Fixture, day: string, timeZone?: string): string {
+  if (fixture.status === "postponed") return `${day}, postponed`;
+  const time = kickoffTime(fixture.kickoff, timeZone);
+  return `${day}, ${time}${fixture.time_confirmed ? "" : " (provisional)"}`;
+}
+
+/**
+ * The wide table's match cell: the two teams only. The date and kick-off time are in a
+ * tooltip that shows on hover, on keyboard focus (the cell or a team link in it) and on
+ * tap, and goes on Escape, blur or pointer leave (WCAG 1.4.13). Screen readers get the
+ * same words in the cell's own text, so the tooltip itself is hidden from them.
+ */
+export function MatchCell({
+  fixture,
+  home,
+  away,
+  day,
+  timeZone,
+}: {
+  fixture: Fixture;
+  home: TeamStats | null;
+  away: TeamStats | null;
+  /** The date group's heading, e.g. "Saturday 19 December". */
+  day: string;
+  timeZone?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const when = whenText(fixture, day, timeZone);
+  return (
+    // A row header that takes focus, so keyboard and touch users can open the tooltip;
+    // the links inside stay separately focusable.
+    <th
+      scope="row"
+      tabIndex={0}
+      data-tooltip-open={open ? "true" : undefined}
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onFocus={() => setOpen(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setOpen(false);
+      }}
+      onClick={() => setOpen(true)}
+      className="relative min-w-32 border-x-2 border-x-slate-300 px-2 py-2.5 text-center align-middle font-normal focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-600"
+    >
+      <span className="sr-only">{when}, </span>
+      {fixture.status === "postponed" && (
+        <span className="mb-0.5 block text-xs font-semibold text-amber-800" aria-hidden="true">
+          Postponed
+        </span>
+      )}
+      <span className="text-base leading-snug">
+        <FixtureTeamName side={fixture.home} stats={home} />{" "}
+        <span className="text-slate-500">vs</span>{" "}
+        <FixtureTeamName side={fixture.away} stats={away} />
+      </span>
+      {open && (
+        <span
+          aria-hidden="true"
+          data-testid="kickoff-tooltip"
+          className="absolute bottom-full left-1/2 z-20 mb-1 -translate-x-1/2 rounded-md bg-slate-900 px-2 py-1 text-xs font-medium whitespace-nowrap text-white shadow-lg"
+        >
+          {when}
+        </span>
+      )}
+    </th>
+  );
 }

@@ -55,7 +55,9 @@ test.describe("on a laptop (1280 px)", () => {
       "Monday 21 December",
     ]);
     const first = table.locator("tbody tr").nth(1); // after the first date row
-    await expect(first.locator('th[scope="row"]')).toHaveText(/12:30\s*Man City vs Man United/);
+    // The time is not shown in the cell (it's in a tooltip and in screen-reader text).
+    await expect(first.locator('th[scope="row"]')).toHaveText(/12:30,\s*Man City vs Man United/);
+    await expect(first.locator('th[scope="row"] time')).toHaveCount(0);
     const cells = first.locator("td, th");
     await expect(cells).toHaveCount(21);
     // Pos, M at the outer edges on both sides.
@@ -71,8 +73,26 @@ test.describe("on a laptop (1280 px)", () => {
       "aria-label",
       "Last 5, newest first: GG, NG, NG, GG, GG",
     );
-    await expect(table.getByText("Postponed")).toBeVisible();
-    await expect(table.getByText("(provisional)")).toBeVisible();
+    await expect(table.getByText("Postponed", { exact: true })).toBeVisible();
+  });
+
+  test("the match cell shows the kick-off in a tooltip on hover and keyboard focus", async ({
+    page,
+  }) => {
+    await page.goto("./#/fixtures/E0");
+    const table = fixturesTable(page);
+    const cell = table.getByRole("rowheader", { name: /Nott'm Forest\s+vs\s+Brighton/ });
+    const tooltip = page.getByTestId("kickoff-tooltip");
+    await expect(tooltip).toHaveCount(0);
+    await cell.hover();
+    await expect(tooltip).toHaveText("Sunday 20 December, 14:00 (provisional)");
+    await page.mouse.move(0, 0);
+    await expect(tooltip).toHaveCount(0);
+    await cell.focus();
+    await expect(tooltip).toBeVisible();
+    await expectNoA11yViolations(page); // scanned with the tooltip open
+    await page.keyboard.press("Escape");
+    await expect(tooltip).toHaveCount(0);
   });
 
   test("a team name opens its team page", async ({ page }) => {
@@ -105,6 +125,19 @@ test.describe("on a laptop (1280 px)", () => {
     await expect(page.getByText("No fixtures published yet.", { exact: false })).toBeVisible();
     await expect(page.getByRole("alert")).toHaveCount(0);
     await expectNoA11yViolations(page);
+  });
+});
+
+test.describe("on a touch screen wide enough for the table", () => {
+  test.use({ viewport: { width: 1280, height: 800 }, hasTouch: true });
+
+  test("tapping a match cell shows its kick-off", async ({ page }) => {
+    await page.goto("./#/fixtures/E0");
+    const cell = fixturesTable(page).getByRole("rowheader", { name: /Liverpool\s+vs\s+Tottenham/ });
+    // Tap the cell's edge, away from the team links.
+    await cell.tap({ position: { x: 4, y: 4 } });
+    await expect(page.getByTestId("kickoff-tooltip")).toHaveText("Saturday 19 December, 15:00");
+    await expect(page).toHaveURL(/#\/fixtures\/E0$/);
   });
 });
 

@@ -99,9 +99,10 @@ export function FixturesPage() {
         <p>
           For and Against are goals per match this season, Run is the current GG/NG run and Last 5
           the latest five results. The arrow in each Last 5 header points at the newest result; in
-          the table, that's the one nearest the fixture. These describe matches already played, not
-          what will happen in this one. Our backtest found that streaks don&apos;t predict the next
-          result; season averages carry more signal.
+          the table, that's the one nearest the fixture. In the table, hover over, tap or focus a
+          fixture to see its kick-off time. These describe matches already played, not what will
+          happen in this one. Our backtest found that streaks don&apos;t predict the next result;
+          season averages carry more signal.
         </p>
         <p>{fixtures.source?.freshness}</p>
       </div>

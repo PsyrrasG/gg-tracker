@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { routes } from "../routes.tsx";
@@ -110,7 +110,7 @@ describe("FixturesPage", () => {
       "M, home team",
       "home team, Overall",
       "home team, Home",
-      "Kick-off and fixture",
+      "Fixture, with its date and kick-off time",
       "away team, Away",
       "away team, Overall",
       "M, away team",
@@ -149,17 +149,54 @@ describe("FixturesPage", () => {
     for (const td of rest) expect(td.className).toMatch(/border-[lr]/);
   });
 
-  it("aligns the home side right, the fixture centred and the away side left", async () => {
+  it("centres every header and cell, horizontally and vertically", async () => {
     stubGoldenFetch();
     renderAt("/fixtures/E0");
     const table = await findTable();
     const centre = within(table).getByRole("rowheader", { name: /Man City vs Man United/ });
     const cells = Array.from(centre.parentElement?.querySelectorAll("td") ?? []);
     expect(cells).toHaveLength(20);
-    for (const td of cells.slice(0, 10)) expect(td.className).toContain("text-right");
-    for (const td of cells.slice(10)) expect(td.className).toContain("text-left");
+    for (const el of [...cells, centre, ...within(table).getAllByRole("columnheader")]) {
+      expect(el.className).toContain("text-center");
+      expect(el.className).toContain("align-middle");
+    }
     for (const td of cells) expect(td.className).toContain("tabular-nums");
-    expect(centre.className).toContain("text-center");
+  });
+
+  it("puts the kick-off in a tooltip and in the match cell's accessible name", async () => {
+    stubGoldenFetch();
+    renderAt("/fixtures/E0");
+    const table = await findTable();
+    const cell = within(table).getByRole("rowheader", {
+      name: /^Saturday 19 December, 12:30,\s*Man City\s+vs\s+Man United$/,
+    });
+    // No visible time: only the sr-only text carries it.
+    expect(cell.querySelector("time")).toBeNull();
+    expect(screen.queryByTestId("kickoff-tooltip")).toBeNull();
+
+    fireEvent.focus(cell);
+    const tooltip = screen.getByTestId("kickoff-tooltip");
+    expect(tooltip.textContent).toBe("Saturday 19 December, 12:30");
+    expect(tooltip.getAttribute("aria-hidden")).toBe("true");
+    fireEvent.keyDown(cell, { key: "Escape" });
+    expect(screen.queryByTestId("kickoff-tooltip")).toBeNull();
+
+    fireEvent.mouseEnter(cell);
+    expect(screen.getByTestId("kickoff-tooltip")).toBeTruthy();
+    fireEvent.mouseLeave(cell);
+    expect(screen.queryByTestId("kickoff-tooltip")).toBeNull();
+
+    fireEvent.click(cell); // a tap
+    expect(screen.getByTestId("kickoff-tooltip")).toBeTruthy();
+    expect(cell.tabIndex).toBe(0);
+  });
+
+  it("keeps a postponed fixture's status visible", async () => {
+    stubGoldenFetch();
+    renderAt("/fixtures/E0");
+    const table = await findTable();
+    const cell = within(table).getByRole("rowheader", { name: /Everton vs Fulham/ });
+    expect(within(cell).getByText("Postponed")).toBeTruthy();
   });
 
   it("says each Last 5 direction, the arrow pointing at the newest result", async () => {
@@ -198,10 +235,10 @@ describe("FixturesPage", () => {
       (row) => within(row).getAllByRole("rowheader")[0]?.textContent,
     );
     expect(fixtures).toEqual([
-      "12:30Man City vs Man United",
-      "15:00Liverpool vs Tottenham",
-      "14:00 (provisional)Nott'm Forest vs Brighton",
-      "PostponedEverton vs Fulham",
+      "Saturday 19 December, 12:30, Man City vs Man United",
+      "Saturday 19 December, 15:00, Liverpool vs Tottenham",
+      "Sunday 20 December, 14:00 (provisional), Nott'm Forest vs Brighton",
+      "Monday 21 December, postponed, PostponedEverton vs Fulham",
     ]);
   });
 
@@ -217,7 +254,7 @@ describe("FixturesPage", () => {
     expect(cells[0]).toBe("– (not available yet)");
     expect(cells[1]).toBe("13");
     expect(cells[2]).toBe("2.0");
-    expect(cells[10]).toBe("12:30Man City vs Man United");
+    expect(cells[10]).toBe("Saturday 19 December, 12:30, Man City vs Man United");
     expect(cells[19]).toBe("13");
     expect(cells[20]).toBe("– (not available yet)");
 
@@ -265,9 +302,9 @@ describe("FixturesPage", () => {
     renderAt("/fixtures/E0");
     const rows = fixtureRows(await findTable());
     expect(rows.map((r) => within(r).getAllByRole("rowheader")[0]?.textContent)).toEqual([
-      "15:00Liverpool vs Tottenham",
-      "14:00 (provisional)Nott'm Forest vs Brighton",
-      "PostponedEverton vs Fulham",
+      "Saturday 19 December, 15:00, Liverpool vs Tottenham",
+      "Sunday 20 December, 14:00 (provisional), Nott'm Forest vs Brighton",
+      "Monday 21 December, postponed, PostponedEverton vs Fulham",
     ]);
   });
 
