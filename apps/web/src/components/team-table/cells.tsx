@@ -113,3 +113,16 @@ export function Last5Heading({ label, order }: { label: ReactNode; order: Last5O
     </span>
   );
 }
+
+/**
+ * A header with a small, light word above it, styled like the Last 5 direction line,
+ * e.g. "without" over "Scoring". The space keeps the accessible text "without Scoring".
+ */
+export function StackedHeading({ over, label }: { over: string; label: ReactNode }) {
+  return (
+    <span className="inline-flex flex-col leading-tight">
+      <span className="text-[10px] font-normal whitespace-nowrap text-slate-600">{over}</span>{" "}
+      <span>{label}</span>
+    </span>
+  );
+}

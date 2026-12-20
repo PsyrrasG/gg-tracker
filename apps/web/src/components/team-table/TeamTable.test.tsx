@@ -123,19 +123,31 @@ describe("TeamTable with the golden Premier League file", () => {
     // Every group's streak columns use the same short labels, after a dashed line.
     const streaks = screen
       .getAllByRole("columnheader")
-      .filter((th) => /^w\/o (scoring|conceding)/i.test(th.textContent ?? ""));
+      .filter((th) => /^without (Scoring|Conceding)/.test(th.textContent ?? ""));
     expect(streaks).toHaveLength(6);
     const dashed = streaks.filter((th) => th.className.includes("border-dashed"));
-    expect(dashed.map((th) => th.textContent?.toLowerCase().slice(0, 11))).toEqual([
-      "w/o scoring",
-      "w/o scoring",
-      "w/o scoring",
+    expect(dashed.map((th) => th.textContent?.slice(0, 15))).toEqual([
+      "without Scoring",
+      "without Scoring",
+      "without Scoring",
     ]);
     const team = screen.getByRole("columnheader", { name: /Team/ });
     expect(team.getAttribute("scope")).toBe("col");
     expect(team.getAttribute("rowspan")).toBe("2");
     expect(screen.getAllByRole("rowheader")).toHaveLength(E0.teams.length);
     expect(screen.getByRole("region", { name: "Premier League team table" }).tabIndex).toBe(0);
+  });
+
+  it('shows a small "without" above Scoring and Conceding', () => {
+    render(<Harness teams={E0.teams} />);
+    const button = screen.getByRole("button", {
+      name: "Sort by without Scoring: matches in a row without scoring (all)",
+    });
+    const small = within(button).getByText("without");
+    expect(small.className).toContain("text-[10px]");
+    expect(small.className).toContain("text-slate-600");
+    expect(within(button).getByText("Scoring")).toBeTruthy();
+    expect(screen.queryByText(/W\/o/)).toBeNull();
   });
 
   it("labels each Last 5 header New ← Old: newest first, as the chips show", () => {
@@ -185,7 +197,7 @@ describe("TeamTable with the golden Premier League file", () => {
     const cells = within(rowFor("Arsenal")).getAllByRole("cell");
     // The sticky edge separates "Overall"; a border there too would double it.
     expect(cells[0]?.className).not.toMatch(/border-l-2/);
-    // Thick borders start Home, Away and Last match; dashed ones come before each "w/o".
+    // Thick borders start Home, Away and Last match; dashed ones come before each "without Scoring".
     expect([8, 16, 24].map((i) => cells[i]?.className.includes("border-l-2"))).toEqual([
       true,
       true,

@@ -1,7 +1,7 @@
 import { flexRender, type SortingState, type Updater, useTable } from "@tanstack/react-table";
 import type { League, TeamStats } from "../../types/generated.ts";
 import { COL_LINE, HEAD_LINE } from "../tableLines.ts";
-import { Last5Heading } from "./cells.tsx";
+import { Last5Heading, StackedHeading } from "./cells.tsx";
 import { type ColumnMeta, columns, features } from "./columns.tsx";
 import { TeamLinkLeague } from "./TeamName.tsx";
 
@@ -116,7 +116,7 @@ export function TeamTable({ leagueName, leagueCode, teams, sorting, onSortingCha
                           sorted ? "font-semibold text-slate-950" : ""
                         }`}
                       >
-                        {label}
+                        {meta?.over ? <StackedHeading over={meta.over} label={label} /> : label}
                         <span aria-hidden="true" className="w-3 text-xs">
                           {sorted === "asc" ? "▲" : sorted === "desc" ? "▼" : ""}
                         </span>

@@ -30,6 +30,8 @@ export type ColumnMeta = {
   label: string;
   /** A Last 5 column: the header shows this order's direction under its label. */
   last5Order?: Last5Order;
+  /** A small word shown above the header, e.g. "without" over "Scoring". */
+  over?: string;
 };
 
 export const features = tableFeatures({
@@ -118,17 +120,18 @@ function matchColumns(venue: Venue, opts: { groupStart: boolean; noLine?: boolea
   ]);
 }
 
-/** "W/o scoring" and "w/o conceding" counts for one venue, after a dashed separator. */
+/** "without Scoring" and "without Conceding" counts for one venue, after a dashed separator. */
 function streakColumns(venue: Venue) {
   const pick = (t: TeamStats) => t[venue];
   const name = VENUE_NAME[venue];
   return helper.columns([
     helper.accessor((t) => pick(t).no_score_streak, {
       id: `${venue}.no_score_streak`,
-      header: "W/o Scoring",
+      header: "Scoring",
       meta: {
         // The accessible name must contain the visible header (WCAG 2.5.3).
-        label: `W/o Scoring: matches in a row without scoring (${name})`,
+        over: "without",
+        label: `without Scoring: matches in a row without scoring (${name})`,
         numeric: true,
         dashedStart: true,
       },
@@ -137,9 +140,10 @@ function streakColumns(venue: Venue) {
     }),
     helper.accessor((t) => pick(t).no_concede_streak, {
       id: `${venue}.no_concede_streak`,
-      header: "W/o Conceding",
+      header: "Conceding",
       meta: {
-        label: `W/o Conceding: matches in a row without conceding (${name})`,
+        over: "without",
+        label: `without Conceding: matches in a row without conceding (${name})`,
         numeric: true,
       },
       cell: (ctx) => <StreakValue value={pick(ctx.row.original).no_concede_streak} />,
