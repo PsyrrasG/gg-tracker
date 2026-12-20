@@ -1656,6 +1656,44 @@ Web only, in three rounds of review on one branch.
 
 <!-- Your own reflections on step 8.7. -->
 
+### Step 8.8: navigation and report cards (2026-12-20)
+
+#### What was built
+
+- **Navigation:** League Tables, Fixtures, Weekly Reports, Findings. The URLs are the same.
+  League pages are headed "Premier League Table", and the findings page's title is
+  "Findings".
+- **Report cards:** each `##` section of a weekly report is a card with the league's flag,
+  two to a row from 1024 px. The headline stays above the cards and the
+  responsible-gambling note below them.
+
+#### How Claude Code was used
+
+- **Grouping the parsed report, not the text.** A small rehype plugin wraps the sections
+  after the Markdown is parsed, so the reports, the skill and the grounding check stay as
+  they were. The wrapper elements can't come from a report, because raw HTML is dropped; a
+  test checks that.
+- **The closing note** has no heading, so in Markdown it belongs to the last league. The
+  plugin recognises it by its BeGambleAware link, or by being entirely in italics.
+- **Flags are decoration.** They need the league names in `index.json`; if that can't be
+  loaded, the report still shows, without flags.
+
+#### What went wrong
+
+1. **The work stopped halfway,** with the tests written but never run. On resuming, Claude
+   read the whole uncommitted diff against the approved plan before running anything.
+
+#### Decisions
+
+- **Phones:** the longer label pushes part of "Findings" off a 390 px screen. The strip
+  scrolls, the page doesn't.
+- **Link previews are unchanged.** They are static and describe the whole site, since every
+  route shares one URL (ADR-0007).
+
+#### My notes
+
+<!-- Your own reflections on step 8.8. -->
+
 ---
 
 *Match data comes from [football-data.co.uk](https://www.football-data.co.uk/), used
