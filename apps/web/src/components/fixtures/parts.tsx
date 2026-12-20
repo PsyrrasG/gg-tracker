@@ -138,7 +138,7 @@ export function whenText(fixture: Fixture, day: string, timeZone?: string): stri
 /**
  * The wide table's match cell: the two teams only. The date and kick-off time are in a
  * tooltip that shows on hover, on keyboard focus (the cell or a team link in it) and on
- * tap, and goes on Escape, blur or pointer leave (WCAG 1.4.13). Screen readers get the
+ * tap, and goes on Escape, on losing focus or when the pointer leaves (WCAG 1.4.13). Screen readers get the
  * same words in the cell's own text, so the tooltip itself is hidden from them.
  */
 export function MatchCell({
@@ -191,7 +191,7 @@ export function MatchCell({
         <span
           aria-hidden="true"
           data-testid="kickoff-tooltip"
-          className="absolute bottom-full left-1/2 z-20 mb-1 -translate-x-1/2 rounded-md bg-slate-900 px-2 py-1 text-xs font-medium whitespace-nowrap text-white shadow-lg"
+          className="absolute inset-x-0 bottom-full z-20 mx-auto mb-1 w-max rounded-md bg-slate-900 px-2 py-1 text-xs font-medium whitespace-nowrap text-white"
         >
           {when}
         </span>

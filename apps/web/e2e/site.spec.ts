@@ -128,3 +128,40 @@ test("an unknown team shows a friendly message", async ({ page }) => {
   await expect(page).toHaveTitle(/Team Not Found/);
   await expectNoA11yViolations(page);
 });
+
+test.describe("the site header", () => {
+  test("works on a phone: no page overflow, the tabs scroll in their own strip", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("./#/league/E0");
+    await leagueSettled(page, "Premier League");
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(0);
+    const nav = page.getByRole("navigation", { name: "Site" });
+    // Keyboard: Weekly Reports is reachable and opens its page.
+    await nav.getByRole("link", { name: "Weekly Reports" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#\/reports$/);
+    await expect(nav.getByRole("link", { name: "Weekly Reports" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    await expectNoA11yViolations(page);
+  });
+
+  for (const width of [1280, 390]) {
+    test(`passes axe in dark mode at ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.emulateMedia({ colorScheme: "dark" });
+      await page.goto("./#/league/E0");
+      await leagueSettled(page, "Premier League");
+      // The dark header: its site name turns white.
+      const brand = page.locator("header").first().getByText("gg-tracker", { exact: true });
+      await expect(brand).toHaveCSS("color", "rgb(255, 255, 255)");
+      await expectNoA11yViolations(page);
+    });
+  }
+});
