@@ -174,7 +174,7 @@ describe("FixturesPage", () => {
 
     fireEvent.focus(cell);
     const tooltip = screen.getByTestId("kickoff-tooltip");
-    expect(tooltip.textContent).toBe("Saturday 19 December, 12:30");
+    expect(tooltip.textContent).toBe("Man City vs Man United Saturday 19 December, 12:30");
     expect(tooltip.getAttribute("aria-hidden")).toBe("true");
     fireEvent.keyDown(cell, { key: "Escape" });
     expect(screen.queryByTestId("kickoff-tooltip")).toBeNull();
@@ -187,6 +187,18 @@ describe("FixturesPage", () => {
     fireEvent.click(cell); // a tap
     expect(screen.getByTestId("kickoff-tooltip")).toBeTruthy();
     expect(cell.tabIndex).toBe(0);
+  });
+
+  it("links team names without an underline in the table, with one in the cards", async () => {
+    stubGoldenFetch();
+    renderAt("/fixtures/E0");
+    const table = await findTable();
+    const inTable = within(table).getByRole("link", { name: "Man City" });
+    expect(inTable.className).not.toContain("underline");
+    expect(inTable.className).toContain("truncate");
+    expect(inTable.className).toContain("focus-visible:outline-2");
+    const card = screen.getByRole("article", { name: /^Man City vs Man United/ });
+    expect(within(card).getByRole("link", { name: "Man City" }).className).toContain("underline");
   });
 
   it("keeps a postponed fixture's status visible", async () => {
@@ -253,7 +265,7 @@ describe("FixturesPage", () => {
       "Saturday 19 December, 12:30, Man City vs Man United",
       "Saturday 19 December, 15:00, Liverpool vs Tottenham",
       "Sunday 20 December, 14:00 (provisional), Nott'm Forest vs Brighton",
-      "Monday 21 December, postponed, PostponedEverton vs Fulham",
+      "Monday 21 December, postponed, Everton vs FulhamPostponed",
     ]);
   });
 
@@ -317,7 +329,7 @@ describe("FixturesPage", () => {
     expect(rows.map((r) => within(r).getAllByRole("rowheader")[0]?.textContent)).toEqual([
       "Saturday 19 December, 15:00, Liverpool vs Tottenham",
       "Sunday 20 December, 14:00 (provisional), Nott'm Forest vs Brighton",
-      "Monday 21 December, postponed, PostponedEverton vs Fulham",
+      "Monday 21 December, postponed, Everton vs FulhamPostponed",
     ]);
   });
 

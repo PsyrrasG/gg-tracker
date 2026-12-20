@@ -17,10 +17,11 @@ import { CHART_FOCUS } from "../charts/focus.ts";
 import { COL_LINE, HEAD_LINE } from "../tableLines.ts";
 import { chartSummary, tooltipLines } from "./text.ts";
 
-// The same emerald as the GG pills in the table.
-const GG = "var(--color-emerald-500)";
-const GG_DARK = "var(--color-emerald-700)";
-const AVERAGE = "var(--color-slate-700)";
+// The site's accent blue: 4:1 on white, above the 3:1 that graphics need (WCAG 1.4.11).
+const BAR = "var(--color-sky-600)";
+const BAR_EDGE = "var(--color-sky-800)";
+// Darker than the text around it, because the line also crosses the bars.
+const AVERAGE = "var(--color-slate-900)";
 
 /** Diagonal stripes for a matchday not every team has played yet. */
 function Hatch({ id }: { id: string }) {
@@ -33,7 +34,7 @@ function Hatch({ id }: { id: string }) {
       patternTransform="rotate(45)"
     >
       <rect width="6" height="6" fill="white" />
-      <rect width="3" height="6" fill={GG} />
+      <rect width="3" height="6" fill={BAR} />
     </pattern>
   );
 }
@@ -59,7 +60,7 @@ function Swatch({ fill, children }: { fill: string; children?: React.ReactNode }
   return (
     <svg width="14" height="14" aria-hidden="true" className="shrink-0">
       {children}
-      <rect x="0.5" y="0.5" width="13" height="13" fill={fill} stroke={GG_DARK} />
+      <rect x="0.5" y="0.5" width="13" height="13" fill={fill} stroke={BAR_EDGE} />
     </svg>
   );
 }
@@ -168,8 +169,8 @@ export function MatchdayChart({ days, seasonPct }: Props) {
                   return (
                     <Rectangle
                       {...props}
-                      fill={day.complete ? GG : `url(#${hatchId})`}
-                      stroke={day.complete ? "none" : GG_DARK}
+                      fill={day.complete ? BAR : `url(#${hatchId})`}
+                      stroke={day.complete ? "none" : BAR_EDGE}
                     />
                   );
                 }}
@@ -184,7 +185,7 @@ export function MatchdayChart({ days, seasonPct }: Props) {
           </div>
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
             <li className="flex items-center gap-1.5">
-              <Swatch fill={GG} />
+              <Swatch fill={BAR} />
               Complete Matchday
             </li>
             {hasIncomplete && (

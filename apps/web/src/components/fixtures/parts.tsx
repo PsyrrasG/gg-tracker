@@ -71,22 +71,33 @@ export function CellValue({ cell, compact = false }: { cell: SideCell; compact?:
   }
 }
 
+const NAME_LINK =
+  "font-medium underline decoration-slate-300 underline-offset-2 hover:decoration-slate-900 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-sky-600";
+
+// In the wide table: no underline, and a long name ends in an ellipsis. The classes are on
+// the link itself, so nothing clips its focus ring.
+const TABLE_NAME = "max-w-full truncate rounded-sm px-0.5 font-medium";
+const TABLE_LINK = `${TABLE_NAME} hover:bg-sky-100 hover:text-sky-800 focus-visible:bg-sky-100 focus-visible:text-sky-800 focus-visible:outline-2 focus-visible:outline-sky-600`;
+
 /**
  * A team's name, linked to its team page when the league file has it. A team missing
- * from the file has no page to link to, so its name is plain text.
+ * from the file has no page to link to, so its name is plain text. `inTable` is the wide
+ * table's style.
  */
 export function FixtureTeamName({
   side,
   stats,
+  inTable = false,
 }: {
   side: Fixture["home"];
   stats: TeamStats | null;
+  inTable?: boolean;
 }) {
-  if (stats === null) return <span>{side.name}</span>;
+  if (stats === null) return <span className={inTable ? TABLE_NAME : ""}>{side.name}</span>;
   return (
     <Link
       to={`/league/${side.league}/team/${side.slug}`}
-      className="font-medium underline decoration-slate-300 underline-offset-2 hover:decoration-slate-900 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-sky-600"
+      className={inTable ? TABLE_LINK : NAME_LINK}
     >
       {side.name}
     </Link>
@@ -125,8 +136,9 @@ export function whenText(fixture: Fixture, day: string, timeZone?: string): stri
 }
 
 /**
- * The wide table's match cell: the two teams only. The date and kick-off time are in a
- * tooltip that shows on hover, on keyboard focus (the cell or a team link in it) and on
+ * The wide table's match cell: home name | "vs" | away name. The width is fixed and the
+ * sides are equal, so every "vs" sits on the same centreline; a name too long for its side
+ * is truncated. The full names, the date and the kick-off time are in a tooltip that shows on hover, on keyboard focus (the cell or a team link in it) and on
  * tap, and goes on Escape, on losing focus or when the pointer leaves (WCAG 1.4.13). Screen readers get the
  * same words in the cell's own text, so the tooltip itself is hidden from them.
  */
@@ -163,29 +175,36 @@ export function MatchCell({
         if (event.key === "Escape") setOpen(false);
       }}
       onClick={() => setOpen(true)}
-      className="relative border-x-2 border-x-slate-300 px-2 py-1.5 text-center align-middle font-normal whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-600"
+      className="relative border-x-2 border-x-slate-300 px-2 py-0.5 text-center align-middle font-normal whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-600"
     >
       <span className="sr-only">{when}, </span>
-      {fixture.status === "postponed" && (
-        <span
-          className="mr-1.5 inline-block rounded-full bg-amber-100 px-1.5 align-middle text-[11px] font-semibold text-amber-900"
-          aria-hidden="true"
-        >
-          Postponed
-        </span>
-      )}
-      <span className="text-base">
-        <FixtureTeamName side={fixture.home} stats={home} />{" "}
+      <span className="mx-auto grid w-56 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-1 text-[13px]">
+        <span className="flex min-w-0 justify-end">
+          <FixtureTeamName side={fixture.home} stats={home} inTable />
+        </span>{" "}
         <span className="text-slate-500">vs</span>{" "}
-        <FixtureTeamName side={fixture.away} stats={away} />
+        <span className="flex min-w-0 justify-start">
+          <FixtureTeamName side={fixture.away} stats={away} inTable />
+        </span>
+        {fixture.status === "postponed" && (
+          <span
+            className="col-span-3 justify-self-center rounded-full bg-amber-100 px-1.5 text-[11px] leading-3.5 font-semibold text-amber-900"
+            aria-hidden="true"
+          >
+            Postponed
+          </span>
+        )}
       </span>
       {open && (
         <span
           aria-hidden="true"
           data-testid="kickoff-tooltip"
-          className="absolute inset-x-0 bottom-full z-20 mx-auto mb-1 w-max rounded-md bg-slate-900 px-2 py-1 text-xs font-medium whitespace-nowrap text-white"
+          className="absolute -inset-x-24 bottom-full z-20 mx-auto mb-1 w-max rounded-md bg-slate-900 px-2 py-1 text-xs font-medium whitespace-nowrap text-white"
         >
-          {when}
+          <span className="block">
+            {fixture.home.name} vs {fixture.away.name}
+          </span>{" "}
+          <span className="block font-normal">{when}</span>
         </span>
       )}
     </th>
