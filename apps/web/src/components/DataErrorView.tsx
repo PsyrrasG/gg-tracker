@@ -44,7 +44,7 @@ export function DataErrorView() {
           void revalidator.revalidate();
         }}
       >
-        Try again
+        Try Again
       </button>
       {detail && (
         <details className="mt-4 text-sm text-slate-600">

@@ -97,7 +97,7 @@ describe("LeaguePage", () => {
     stubGoldenFetch();
     renderAt("/league/SP1");
     const table = await findTeamTable();
-    const overview = screen.getByRole("region", { name: "League overview" });
+    const overview = screen.getByRole("region", { name: "League Overview" });
     // The chart is lazy-loaded, so wait for it.
     const chart = await screen.findByRole("region", { name: "GG % By Matchday" });
     const precedes = (a: Node, b: Node) =>

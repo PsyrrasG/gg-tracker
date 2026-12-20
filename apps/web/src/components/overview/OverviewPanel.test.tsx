@@ -5,7 +5,7 @@ import { OverviewPanel } from "./OverviewPanel.tsx";
 
 /** The value shown for a label in the overview's <dl>. */
 function stat(label: string): string {
-  const panel = screen.getByRole("region", { name: "League overview" });
+  const panel = screen.getByRole("region", { name: "League Overview" });
   const term = within(panel).getByText(label, { selector: "dt" });
   return term.nextElementSibling?.textContent ?? "";
 }

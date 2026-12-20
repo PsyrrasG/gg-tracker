@@ -32,7 +32,7 @@ export function OverviewPanel({ overview }: { overview: LeagueOverview }) {
       className="rounded-lg border border-slate-200 bg-white p-4"
     >
       <h2 id={headingId} className="text-sm font-semibold text-slate-900">
-        League overview
+        League Overview
       </h2>
       <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
         <Stat label="GG Matches">{leaguePct(overview.gg_pct)}%</Stat>

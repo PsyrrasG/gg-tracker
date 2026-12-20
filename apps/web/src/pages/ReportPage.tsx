@@ -31,7 +31,7 @@ export function ReportPage() {
       <PageTitle parts={[weekLabel(entry), "Weekly Reports"]} />
       <p className="text-sm text-slate-600">
         <Link to="/reports" className="underline">
-          Weekly reports
+          Weekly Reports
         </Link>{" "}
         · {weekLabel(entry)} · {weekRange(entry)}
       </p>
