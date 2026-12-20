@@ -347,8 +347,8 @@ descriptive context only: no predictions, no "due" framing.
       stays 1). The league tables get a P column and three header rows (group, then Results and
       Goals, then column), and sort by points by default, then goal difference, goals for and
       name. All groups scroll sideways in their own box; a switch (`?view=`) shows only
-      Overall, Home or Away, which fits 1280 px. The README's table images still need
-      refreshing once the new data is live
+      Overall, Home or Away, which fits 1280 px. The README's table images were refreshed
+      from the live data
 
 **Done when:** the live site shows the current window's fixtures, refreshed by the
 pipeline, with both teams' figures and honest framing.
