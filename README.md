@@ -25,10 +25,10 @@ carried some signal. The full results, with their limits, are on
 ## Features
 
 - **The site.** For each league: GG %, goals per match, over 2.5 %, the results split,
-  the longest and average GG and NG runs, and GG % by matchday. For each team: home and
-  away goals for and against, current runs, the last 5 results, matches in a row
-  without scoring or conceding, and every result of the season. Results are updated twice a
-  week, the morning after each round's window closes (Tuesday and Friday), and a
+  the longest and average GG and NG runs, and GG % by matchday. For each team: points,
+  wins, draws and losses, home and away goals for and against, current runs, the last 5
+  results, matches in a row without scoring or conceding, and every result of the
+  season. Results are updated twice a week, the morning after each round's window closes (Tuesday and Friday), and a
   Fixtures page shows the coming window's matches next to both teams' figures.
 - **A weekly report, written by Claude.** Every Tuesday a GitHub Actions job drafts a
   short round-up of the week's results. Every number, team name and link is checked
@@ -41,7 +41,7 @@ Everything is descriptive: it shows what happened, not what will happen.
 
 <table>
   <tr>
-    <td width="50%"><a href="docs/images/league-table.png"><img src="docs/images/league-table.png" alt="The Premier League team table: goals for and against, GG %, current runs, last 5 results and matches without scoring or conceding"></a></td>
+    <td width="50%"><a href="docs/images/league-table.png"><img src="docs/images/league-table.png" alt="The Premier League team table, sorted by points: matches, wins, draws and losses, then goals for and against, GG %, current runs, last 5 results and matches without scoring or conceding"></a></td>
     <td width="50%"><a href="docs/images/team.png"><img src="docs/images/team.png" alt="Arsenal's team page: the season's figures split into all, home and away, and the results list"></a></td>
   </tr>
   <tr>
