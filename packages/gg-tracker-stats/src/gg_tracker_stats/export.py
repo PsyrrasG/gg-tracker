@@ -209,6 +209,14 @@ class VenueStats(_ExportModel):
     last5: list[Outcome] = Field(description="Up to five latest outcomes, newest first.")
     no_score_streak: Count = Field(description="Latest consecutive matches without scoring.")
     no_concede_streak: Count = Field(description="Latest consecutive matches without conceding.")
+    # Added later, so optional in the contract (ADR-0005); the exporter always fills them.
+    wins: Count | None = None
+    draws: Count | None = None
+    losses: Count | None = None
+    points: Count | None = Field(
+        default=None, description="3 per win and 1 per draw; official deductions aren't included."
+    )
+    goal_difference: int | None = Field(default=None, description="Goals for minus goals against.")
 
 
 class LastMatch(_ExportModel):
