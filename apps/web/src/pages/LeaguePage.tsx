@@ -7,8 +7,10 @@ import { ChartPlaceholder } from "../components/overview/ChartPlaceholder.tsx";
 import { OverviewPanel } from "../components/overview/OverviewPanel.tsx";
 import { PageTitle } from "../components/PageTitle.tsx";
 import { SORTABLE_IDS } from "../components/team-table/columns.tsx";
-import { parseSort, sortToSearch } from "../components/team-table/sorting.ts";
+import { isDefaultSort, parseSort, sortToSearch } from "../components/team-table/sorting.ts";
 import { TeamTable } from "../components/team-table/TeamTable.tsx";
+import { ViewSwitch } from "../components/team-table/ViewSwitch.tsx";
+import { parseView, type TableView, viewToSearch } from "../components/team-table/view.ts";
 import type { LeaguePageData } from "../data/loader.ts";
 import { formatUpdated } from "../format.ts";
 
@@ -17,22 +19,29 @@ const MatchdayChart = lazy(() =>
   import("../components/overview/MatchdayChart.tsx").then((m) => ({ default: m.MatchdayChart })),
 );
 
-/** A league's team table, with the sort kept in the URL (?sort=…&dir=…). */
+/** A league's team table; the sort and the shown groups are in the URL (?sort=…&dir=…&view=…). */
 export function LeaguePage() {
   const { index, league } = useLoaderData<LeaguePageData>();
   const [searchParams, setSearchParams] = useSearchParams();
   const sorting = parseSort(searchParams, SORTABLE_IDS);
+  const view = parseView(searchParams);
+  // Data published before points were added has none, and the table falls back to A→Z.
+  const hasPoints = league.teams.some((team) => team.all.points != null);
 
-  // Drop sort params the table doesn't understand, so the URL matches what's shown.
+  // Drop sort and view params the table doesn't understand, so the URL matches what's shown.
   useEffect(() => {
-    const cleaned = sortToSearch(sorting, searchParams);
+    const cleaned = viewToSearch(view, sortToSearch(sorting, searchParams));
     if (cleaned.toString() !== searchParams.toString()) {
       setSearchParams(cleaned, { replace: true });
     }
-  }, [sorting, searchParams, setSearchParams]);
+  }, [sorting, view, searchParams, setSearchParams]);
 
   const onSortingChange = (next: SortingState) => {
     setSearchParams(sortToSearch(next, searchParams), { replace: true });
+  };
+
+  const onViewChange = (next: TableView) => {
+    setSearchParams(viewToSearch(next, searchParams), { replace: true });
   };
 
   return (
@@ -65,13 +74,21 @@ export function LeaguePage() {
           />
         </Suspense>
       </div>
+      <ViewSwitch view={view} onChange={onViewChange} />
       <TeamTable
         leagueName={league.league.name}
         leagueCode={league.league.code}
         teams={league.teams}
+        view={view}
         sorting={sorting}
         onSortingChange={onSortingChange}
       />
+      {hasPoints && (
+        <p className="max-w-3xl text-sm text-slate-600">
+          {isDefaultSort(sorting) && "Sorted by points, then goal difference and goals scored. "}
+          Official tables may differ (head-to-head tie-breaks, point deductions).
+        </p>
+      )}
       <p className="max-w-3xl text-sm text-slate-600">
         GG means both teams scored. Current runs and the &quot;in a row without&quot; counts
         describe what has already happened. Our backtest found that a team going without a goal does

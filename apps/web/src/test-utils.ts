@@ -21,13 +21,18 @@ export function stubFetch(body: string, status = 200) {
   return mock;
 }
 
-/** Make `fetch` serve the golden files by path (".../data/leagues/E0.json"), 404 otherwise. */
-export function stubGoldenFetch() {
+/**
+ * Make `fetch` serve the golden files by path (".../data/leagues/E0.json"), 404 otherwise.
+ * `overrides` replaces some files' text, e.g. to serve older data.
+ */
+export function stubGoldenFetch(overrides: Record<string, string> = {}) {
   const mock = vi.fn(async (url: string, _init?: RequestInit) => {
     const file = url.split("/data/")[1];
     try {
       if (!file) throw new Error("not a data URL");
-      return new Response(golden(file), { headers: { "Content-Type": "application/json" } });
+      return new Response(overrides[file] ?? golden(file), {
+        headers: { "Content-Type": "application/json" },
+      });
     } catch {
       return new Response("Not found", { status: 404 });
     }
