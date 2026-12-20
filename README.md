@@ -46,7 +46,7 @@ Everything is descriptive: it shows what happened, not what will happen.
   </tr>
   <tr>
     <td><a href="docs/images/findings.png"><img src="docs/images/findings.png" alt="The findings page: after a blank, teams scored about as often as after scoring, with overlapping 95% intervals"></a></td>
-    <td><a href="docs/images/report.png"><img src="docs/images/report.png" alt="The weekly report for week 50 of 2026, one section per league"></a></td>
+    <td><a href="docs/images/report.png"><img src="docs/images/report.png" alt="The weekly report for week 51 of 2026, one card per league"></a></td>
   </tr>
 </table>
 

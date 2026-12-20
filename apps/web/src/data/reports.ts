@@ -13,6 +13,9 @@
  * The text is written by an AI agent: render it only with ReportMarkdown (no raw HTML).
  */
 
+import type { LeagueIndexEntry } from "../types/generated.ts";
+import { loadIndex } from "./loader.ts";
+
 /** Loads one report's Markdown, by week. */
 export type ReportSources = Record<string, () => Promise<string>>;
 
@@ -126,4 +129,28 @@ export async function loadReport(
   const load = entry ? sources[entry.week] : undefined;
   if (!entry || !load) return null;
   return { entry, markdown: await load() };
+}
+
+export type ReportPageData = {
+  /** null: there's no report for that week. */
+  report: Awaited<ReturnType<typeof loadReport>>;
+  leagues: LeagueIndexEntry[];
+};
+
+/**
+ * Data for a report page: the report, and index.json's leagues for the flags. The flags
+ * are decoration, so a report still shows when index.json can't be loaded.
+ */
+export async function loadReportPage(
+  week: string | undefined,
+  signal?: AbortSignal,
+): Promise<ReportPageData> {
+  const [report, leagues] = await Promise.all([
+    loadReport(week),
+    loadIndex(signal).then(
+      (index) => index.leagues,
+      () => [],
+    ),
+  ]);
+  return { report, leagues };
 }

@@ -129,7 +129,7 @@ test("the findings page renders its sections", async ({ page }) => {
   }
   await expect(page.getByRole("heading", { name: "Responsible Gambling" })).toBeVisible();
   await expect(page.locator(".recharts-surface").first()).toBeVisible();
-  await expect(page).toHaveTitle(/Is A Goal Ever/);
+  await expect(page).toHaveTitle("Findings · gg-tracker");
   await expectNoA11yViolations(page);
 });
 
@@ -150,6 +150,30 @@ test("the reports list opens a report", async ({ page }) => {
   await page.getByRole("link", { name: "findings page" }).first().click();
   await expect(page.getByRole("heading", { level: 1, name: /Is A Goal Ever/ })).toBeVisible();
 });
+
+for (const [width, columns] of [
+  [1280, 2],
+  [390, 1],
+] as const) {
+  test(`a report shows a card per league, ${columns} to a row at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("./#/reports/2026-W50");
+    const article = page.getByRole("article");
+    const cards = article.locator("section");
+    await expect(cards).toHaveCount(4);
+    await expect(cards.locator("h2 svg[data-icon]")).toHaveCount(4);
+    const boxes = await Promise.all((await cards.all()).map((card) => card.boundingBox()));
+    expect(new Set(boxes.map((box) => Math.round(box?.x ?? 0))).size).toBe(columns);
+    expect(new Set(boxes.map((box) => Math.round(box?.y ?? 0))).size).toBe(4 / columns);
+    // The responsible-gambling note is below the cards, not in the last one.
+    await expect(cards.getByRole("link", { name: "BeGambleAware" })).toHaveCount(0);
+    const note = await article.getByRole("link", { name: "BeGambleAware" }).boundingBox();
+    const last = boxes.at(-1);
+    expect(note?.y).toBeGreaterThan((last?.y ?? 0) + (last?.height ?? 0));
+    expect(await overflowX(page, "html")).toBe(0);
+    await expectNoA11yViolations(page);
+  });
+}
 
 test("an unknown league shows a friendly message", async ({ page }) => {
   await page.goto("./#/league/XX");
@@ -177,6 +201,12 @@ test.describe("the site header", () => {
     );
     expect(overflow).toBe(0);
     const nav = page.getByRole("navigation", { name: "Site" });
+    await expect(nav.getByRole("link")).toHaveText([
+      "League Tables",
+      "Fixtures",
+      "Weekly Reports",
+      "Findings",
+    ]);
     // Keyboard: Weekly Reports is reachable and opens its page.
     await nav.getByRole("link", { name: "Weekly Reports" }).focus();
     await page.keyboard.press("Enter");

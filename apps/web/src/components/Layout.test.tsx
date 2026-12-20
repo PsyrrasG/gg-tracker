@@ -16,10 +16,10 @@ describe("site header", () => {
     const nav = await screen.findByRole("navigation", { name: "Site" });
     const links = within(nav).getAllByRole("link");
     expect(links.map((a) => a.textContent)).toEqual([
-      "Leagues",
+      "League Tables",
       "Fixtures",
-      "Findings",
       "Weekly Reports",
+      "Findings",
     ]);
     expect(screen.getByRole("link", { name: "gg-tracker" }).getAttribute("href")).toBe("/");
   });
@@ -35,9 +35,9 @@ describe("site header", () => {
     expect(current[0]?.className).toContain("border-sky-600");
   });
 
-  it("counts team pages under Leagues", () => {
+  it("counts team pages under League Tables", () => {
     const current = NAV_ITEMS.filter((item) => item.current("/league/E0/team/arsenal"));
-    expect(current.map((item) => item.label)).toEqual(["Leagues"]);
+    expect(current.map((item) => item.label)).toEqual(["League Tables"]);
     expect(
       NAV_ITEMS.filter((item) => item.current("/reports/2026-W50")).map((i) => i.label),
     ).toEqual(["Weekly Reports"]);

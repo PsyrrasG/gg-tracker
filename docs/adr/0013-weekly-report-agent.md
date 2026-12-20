@@ -123,3 +123,10 @@ and off the hour.
 - **Changing the action:** it's pinned to a commit (v1.0.296), and Dependabot proposes
   updates. Its permission and option handling (`--setting-sources`, `--tools`,
   `--max-turns`) was checked against that commit's source. Re-check it when upgrading.
+
+## Amendment 1 (2026-12-20): league cards on the site
+
+The site groups a report's `##` sections into cards when it renders them, with the league's
+flag where the heading is a league name from `index.json`. The Markdown, the skill and the
+grounding check are unchanged, and so are the safety rules in decision 6: the renderer adds
+only its own wrapper elements, which a report can't write because raw HTML is dropped.

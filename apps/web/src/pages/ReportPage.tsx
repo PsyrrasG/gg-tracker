@@ -1,7 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Link, useLoaderData } from "react-router";
 import { PageTitle } from "../components/PageTitle.tsx";
-import type { loadReport } from "../data/reports.ts";
+import type { ReportPageData } from "../data/reports.ts";
 import { weekLabel, weekRange } from "../data/reports.ts";
 
 /** The Markdown renderer is its own chunk: only report pages need it. */
@@ -9,7 +9,7 @@ const ReportMarkdown = lazy(() => import("../components/reports/ReportMarkdown.t
 
 /** #/reports/:week: one weekly report. */
 export function ReportPage() {
-  const report = useLoaderData<Awaited<ReturnType<typeof loadReport>>>();
+  const { report, leagues } = useLoaderData<ReportPageData>();
   if (report === null) {
     return (
       <div className="space-y-3">
@@ -27,7 +27,7 @@ export function ReportPage() {
   }
   const { entry, markdown } = report;
   return (
-    <div className="max-w-3xl">
+    <div>
       <PageTitle parts={[weekLabel(entry), "Weekly Reports"]} />
       <p className="text-sm text-slate-600">
         <Link to="/reports" className="underline">
@@ -37,10 +37,10 @@ export function ReportPage() {
       </p>
       <article className="mt-4">
         <Suspense fallback={<p className="text-slate-600">Loading…</p>}>
-          <ReportMarkdown markdown={markdown} />
+          <ReportMarkdown markdown={markdown} leagues={leagues} />
         </Suspense>
       </article>
-      <p className="mt-8 border-t border-slate-200 pt-4 text-sm text-slate-600">
+      <p className="mt-8 max-w-3xl border-t border-slate-200 pt-4 text-sm text-slate-600">
         Drafted by an AI agent from the published data and checked by a script: every number, bold
         team name and link matches the data. A person reviewed it before publishing.
       </p>

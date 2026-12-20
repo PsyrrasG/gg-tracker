@@ -64,11 +64,11 @@ export function Layout() {
 
 /** The site's sections, in header order, and when each counts as the current page. */
 export const NAV_ITEMS: { to: string; label: string; current: (pathname: string) => boolean }[] = [
-  // "Leagues" points at /league/E0 but is current on every league and team page.
-  { to: "/league/E0", label: "Leagues", current: (p) => p.startsWith("/league/") },
+  // "League Tables" points at /league/E0 but is current on every league and team page.
+  { to: "/league/E0", label: "League Tables", current: (p) => p.startsWith("/league/") },
   { to: "/fixtures/E0", label: "Fixtures", current: (p) => p.startsWith("/fixtures") },
-  { to: "/findings", label: "Findings", current: (p) => p === "/findings" },
   { to: "/reports", label: "Weekly Reports", current: (p) => p.startsWith("/reports") },
+  { to: "/findings", label: "Findings", current: (p) => p === "/findings" },
 ];
 
 /**

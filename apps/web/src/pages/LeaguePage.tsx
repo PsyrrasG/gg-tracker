@@ -47,14 +47,14 @@ export function LeaguePage() {
   return (
     <section className="space-y-4">
       <PageTitle
-        parts={[`${league.league.name} GG/NG Stats`]}
+        parts={[league.league.name, "League Tables"]}
         description={`${league.league.name} ${league.season}: GG/NG rates, goals, over 2.5, runs and recent results for every team. Descriptive statistics, not betting advice.`}
       />
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-semibold">
           <LeagueIcon code={league.league.code} size="lg" />
           <span>
-            {league.league.name} <span className="text-slate-500">{league.season}</span>
+            {league.league.name} Table <span className="text-slate-500">{league.season}</span>
           </span>
         </h1>
         <p className="mt-1 text-sm text-slate-600">

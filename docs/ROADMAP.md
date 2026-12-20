@@ -353,6 +353,10 @@ descriptive context only: no predictions, no "due" framing.
       the same hatching for incomplete matchdays. In the wide fixtures table the team names are
       smaller and not underlined, and every "vs" sits on one centreline; a long name is
       truncated and shown in full in the tooltip
+- [x] **8.8 Navigation and reports:** the header reads League Tables, Fixtures, Weekly
+      Reports, Findings (URLs unchanged), with matching page titles. A weekly report shows
+      each league in its own card with its flag, two to a row on wide screens, and the
+      responsible-gambling note below them. The reports' Markdown didn't change
 
 **Done when:** the live site shows the current window's fixtures, refreshed by the
 pipeline, with both teams' figures and honest framing.

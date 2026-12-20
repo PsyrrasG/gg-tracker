@@ -17,7 +17,7 @@ describe("FindingsPage", () => {
     expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe(
       'Is A Goal Ever "Due"?',
     );
-    expect(document.title).toBe('Is A Goal Ever "Due"? · gg-tracker');
+    expect(document.title).toBe("Findings · gg-tracker");
     for (const name of [
       "Team By Team: What Happened After A Streak",
       "Picking Matches: Blanks Against Season Averages",
@@ -66,14 +66,16 @@ describe("FindingsPage", () => {
   it("is linked from the header and marks itself current", async () => {
     stubGoldenFetch();
     renderAt("/league/SP1");
-    const leagues = await screen.findByRole("link", { name: "Leagues" });
+    const leagues = await screen.findByRole("link", { name: "League Tables" });
     expect(leagues.getAttribute("aria-current")).toBe("page");
     fireEvent.click(screen.getByRole("link", { name: "Findings" }));
     await screen.findByRole("heading", { level: 1, name: 'Is A Goal Ever "Due"?' });
     expect(screen.getByRole("link", { name: "Findings" }).getAttribute("aria-current")).toBe(
       "page",
     );
-    expect(screen.getByRole("link", { name: "Leagues" }).getAttribute("aria-current")).toBeNull();
+    expect(
+      screen.getByRole("link", { name: "League Tables" }).getAttribute("aria-current"),
+    ).toBeNull();
   });
 
   it("says so kindly when findings.json isn't published yet", async () => {
