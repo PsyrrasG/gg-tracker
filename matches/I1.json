@@ -2405,6 +2405,166 @@
       "home_goals": 1,
       "away_goals": 2,
       "is_gg": true
+    },
+    {
+      "date": "2026-12-18",
+      "kickoff": "17:30",
+      "matchday": 16,
+      "home": {
+        "slug": "frosinone",
+        "name": "Frosinone"
+      },
+      "away": {
+        "slug": "lazio",
+        "name": "Lazio"
+      },
+      "home_goals": 2,
+      "away_goals": 6,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-18",
+      "kickoff": "19:45",
+      "matchday": 16,
+      "home": {
+        "slug": "lecce",
+        "name": "Lecce"
+      },
+      "away": {
+        "slug": "inter",
+        "name": "Inter"
+      },
+      "home_goals": 1,
+      "away_goals": 5,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-19",
+      "kickoff": "14:00",
+      "matchday": 16,
+      "home": {
+        "slug": "sassuolo",
+        "name": "Sassuolo"
+      },
+      "away": {
+        "slug": "parma",
+        "name": "Parma"
+      },
+      "home_goals": 4,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-19",
+      "kickoff": "17:00",
+      "matchday": 16,
+      "home": {
+        "slug": "milan",
+        "name": "Milan"
+      },
+      "away": {
+        "slug": "como",
+        "name": "Como"
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-19",
+      "kickoff": "19:45",
+      "matchday": 16,
+      "home": {
+        "slug": "roma",
+        "name": "Roma"
+      },
+      "away": {
+        "slug": "juventus",
+        "name": "Juventus"
+      },
+      "home_goals": 0,
+      "away_goals": 3,
+      "is_gg": false
+    },
+    {
+      "date": "2026-12-20",
+      "kickoff": "11:30",
+      "matchday": 16,
+      "home": {
+        "slug": "fiorentina",
+        "name": "Fiorentina"
+      },
+      "away": {
+        "slug": "bologna",
+        "name": "Bologna"
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-20",
+      "kickoff": "14:00",
+      "matchday": 16,
+      "home": {
+        "slug": "torino",
+        "name": "Torino"
+      },
+      "away": {
+        "slug": "cagliari",
+        "name": "Cagliari"
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "is_gg": false
+    },
+    {
+      "date": "2026-12-20",
+      "kickoff": "14:00",
+      "matchday": 16,
+      "home": {
+        "slug": "venezia",
+        "name": "Venezia"
+      },
+      "away": {
+        "slug": "monza",
+        "name": "Monza"
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "is_gg": true
+    },
+    {
+      "date": "2026-12-20",
+      "kickoff": "17:00",
+      "matchday": 16,
+      "home": {
+        "slug": "genoa",
+        "name": "Genoa"
+      },
+      "away": {
+        "slug": "udinese",
+        "name": "Udinese"
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "is_gg": false
+    },
+    {
+      "date": "2026-12-20",
+      "kickoff": "19:45",
+      "matchday": 16,
+      "home": {
+        "slug": "atalanta",
+        "name": "Atalanta"
+      },
+      "away": {
+        "slug": "napoli",
+        "name": "Napoli"
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "is_gg": true
     }
   ]
 }

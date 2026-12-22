@@ -6,21 +6,21 @@
   },
   "season": "2026-27",
   "overview": {
-    "matches": 117,
-    "last_date": "2026-12-13",
-    "gg_pct": 61.53846153846154,
-    "goals_per_match": 3.4957264957264957,
-    "over25_pct": 70.94017094017094,
-    "home_win_pct": 48.717948717948715,
-    "draw_pct": 21.367521367521366,
-    "away_win_pct": 29.914529914529915,
+    "matches": 126,
+    "last_date": "2026-12-20",
+    "gg_pct": 62.698412698412696,
+    "goals_per_match": 3.5,
+    "over25_pct": 70.63492063492063,
+    "home_win_pct": 50.0,
+    "draw_pct": 21.428571428571427,
+    "away_win_pct": 28.571428571428573,
     "gg_runs": {
       "kind": "GG",
       "longest": 9,
       "holders": [
         "Augsburg"
       ],
-      "average": 2.2857142857142856
+      "average": 2.46875
     },
     "ng_runs": {
       "kind": "NG",
@@ -35,7 +35,7 @@
         "Union Berlin",
         "Werder Bremen"
       ],
-      "average": 1.6363636363636365
+      "average": 1.6206896551724137
     }
   },
   "gg_by_matchday": [
@@ -155,6 +155,15 @@
       "teams_done": 18,
       "teams": 18,
       "complete": true
+    },
+    {
+      "matchday": 14,
+      "matches": 9,
+      "gg": 7,
+      "gg_pct": 77.77777777777777,
+      "teams_done": 18,
+      "teams": 18,
+      "complete": true
     }
   ],
   "teams": [
@@ -162,14 +171,42 @@
       "team": "Augsburg",
       "slug": "augsburg",
       "all": {
-        "matches": 13,
-        "gg": 10,
+        "matches": 14,
+        "gg": 11,
         "ng": 3,
-        "goals_for": 31,
-        "goals_against": 25,
-        "goals_for_per_match": 2.3846153846153846,
-        "goals_against_per_match": 1.9230769230769231,
-        "gg_pct": 76.92307692307692,
+        "goals_for": 34,
+        "goals_against": 27,
+        "goals_for_per_match": 2.4285714285714284,
+        "goals_against_per_match": 1.9285714285714286,
+        "gg_pct": 78.57142857142857,
+        "current_run": {
+          "kind": "GG",
+          "length": 2
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "NG",
+          "NG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0,
+        "wins": 6,
+        "draws": 3,
+        "losses": 5,
+        "points": 21,
+        "goal_difference": 7
+      },
+      "home": {
+        "matches": 8,
+        "gg": 6,
+        "ng": 2,
+        "goals_for": 17,
+        "goals_against": 10,
+        "goals_for_per_match": 2.125,
+        "goals_against_per_match": 1.25,
+        "gg_pct": 75.0,
         "current_run": {
           "kind": "GG",
           "length": 1
@@ -177,45 +214,17 @@
         "last5": [
           "GG",
           "NG",
-          "NG",
+          "GG",
           "GG",
           "GG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0,
-        "wins": 5,
-        "draws": 3,
-        "losses": 5,
-        "points": 18,
-        "goal_difference": 6
-      },
-      "home": {
-        "matches": 7,
-        "gg": 5,
-        "ng": 2,
-        "goals_for": 14,
-        "goals_against": 8,
-        "goals_for_per_match": 2.0,
-        "goals_against_per_match": 1.1428571428571428,
-        "gg_pct": 71.42857142857143,
-        "current_run": {
-          "kind": "NG",
-          "length": 1
-        },
-        "last5": [
-          "NG",
-          "GG",
-          "GG",
-          "GG",
-          "GG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 1,
-        "wins": 3,
+        "wins": 4,
         "draws": 3,
         "losses": 1,
-        "points": 12,
-        "goal_difference": 6
+        "points": 15,
+        "goal_difference": 7
       },
       "away": {
         "matches": 6,
@@ -246,53 +255,25 @@
         "goal_difference": 0
       },
       "last_match": {
-        "date": "2026-12-12",
-        "opponent": "Dortmund",
-        "venue": "away",
-        "goals_for": 2,
-        "goals_against": 4
+        "date": "2026-12-19",
+        "opponent": "Paderborn",
+        "venue": "home",
+        "goals_for": 3,
+        "goals_against": 2
       }
     },
     {
       "team": "Bayern Munich",
       "slug": "bayern-munich",
       "all": {
-        "matches": 13,
+        "matches": 14,
         "gg": 9,
-        "ng": 4,
-        "goals_for": 32,
+        "ng": 5,
+        "goals_for": 34,
         "goals_against": 13,
-        "goals_for_per_match": 2.4615384615384617,
-        "goals_against_per_match": 1.0,
-        "gg_pct": 69.23076923076923,
-        "current_run": {
-          "kind": "GG",
-          "length": 1
-        },
-        "last5": [
-          "GG",
-          "NG",
-          "NG",
-          "GG",
-          "GG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0,
-        "wins": 7,
-        "draws": 5,
-        "losses": 1,
-        "points": 26,
-        "goal_difference": 19
-      },
-      "home": {
-        "matches": 6,
-        "gg": 4,
-        "ng": 2,
-        "goals_for": 22,
-        "goals_against": 5,
-        "goals_for_per_match": 3.6666666666666665,
-        "goals_against_per_match": 0.8333333333333334,
-        "gg_pct": 66.66666666666667,
+        "goals_for_per_match": 2.4285714285714284,
+        "goals_against_per_match": 0.9285714285714286,
+        "gg_pct": 64.28571428571429,
         "current_run": {
           "kind": "NG",
           "length": 1
@@ -300,17 +281,45 @@
         "last5": [
           "NG",
           "GG",
-          "GG",
-          "GG",
-          "NG"
+          "NG",
+          "NG",
+          "GG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 1,
-        "wins": 4,
+        "wins": 8,
+        "draws": 5,
+        "losses": 1,
+        "points": 29,
+        "goal_difference": 21
+      },
+      "home": {
+        "matches": 7,
+        "gg": 4,
+        "ng": 3,
+        "goals_for": 24,
+        "goals_against": 5,
+        "goals_for_per_match": 3.4285714285714284,
+        "goals_against_per_match": 0.7142857142857143,
+        "gg_pct": 57.142857142857146,
+        "current_run": {
+          "kind": "NG",
+          "length": 2
+        },
+        "last5": [
+          "NG",
+          "NG",
+          "GG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 2,
+        "wins": 5,
         "draws": 2,
         "losses": 0,
-        "points": 14,
-        "goal_difference": 17
+        "points": 17,
+        "goal_difference": 19
       },
       "away": {
         "matches": 7,
@@ -341,43 +350,43 @@
         "goal_difference": 2
       },
       "last_match": {
-        "date": "2026-12-13",
-        "opponent": "Hoffenheim",
-        "venue": "away",
-        "goals_for": 1,
-        "goals_against": 3
+        "date": "2026-12-18",
+        "opponent": "Werder Bremen",
+        "venue": "home",
+        "goals_for": 2,
+        "goals_against": 0
       }
     },
     {
       "team": "Dortmund",
       "slug": "dortmund",
       "all": {
-        "matches": 13,
+        "matches": 14,
         "gg": 6,
-        "ng": 7,
+        "ng": 8,
         "goals_for": 23,
-        "goals_against": 11,
-        "goals_for_per_match": 1.7692307692307692,
-        "goals_against_per_match": 0.8461538461538461,
-        "gg_pct": 46.15384615384615,
+        "goals_against": 13,
+        "goals_for_per_match": 1.6428571428571428,
+        "goals_against_per_match": 0.9285714285714286,
+        "gg_pct": 42.857142857142854,
         "current_run": {
-          "kind": "GG",
+          "kind": "NG",
           "length": 1
         },
         "last5": [
-          "GG",
           "NG",
           "GG",
           "NG",
-          "GG"
+          "GG",
+          "NG"
         ],
-        "no_score_streak": 0,
+        "no_score_streak": 1,
         "no_concede_streak": 0,
         "wins": 9,
         "draws": 3,
-        "losses": 1,
+        "losses": 2,
         "points": 30,
-        "goal_difference": 12
+        "goal_difference": 10
       },
       "home": {
         "matches": 7,
@@ -408,38 +417,38 @@
         "goal_difference": 8
       },
       "away": {
-        "matches": 6,
+        "matches": 7,
         "gg": 2,
-        "ng": 4,
+        "ng": 5,
         "goals_for": 8,
-        "goals_against": 4,
-        "goals_for_per_match": 1.3333333333333333,
-        "goals_against_per_match": 0.6666666666666666,
-        "gg_pct": 33.333333333333336,
+        "goals_against": 6,
+        "goals_for_per_match": 1.1428571428571428,
+        "goals_against_per_match": 0.8571428571428571,
+        "gg_pct": 28.571428571428573,
         "current_run": {
           "kind": "NG",
-          "length": 2
+          "length": 3
         },
         "last5": [
           "NG",
           "NG",
-          "GG",
           "NG",
+          "GG",
           "NG"
         ],
-        "no_score_streak": 0,
-        "no_concede_streak": 2,
+        "no_score_streak": 1,
+        "no_concede_streak": 0,
         "wins": 4,
         "draws": 2,
-        "losses": 0,
+        "losses": 1,
         "points": 14,
-        "goal_difference": 4
+        "goal_difference": 2
       },
       "last_match": {
-        "date": "2026-12-12",
-        "opponent": "Augsburg",
-        "venue": "home",
-        "goals_for": 4,
+        "date": "2026-12-19",
+        "opponent": "RB Leipzig",
+        "venue": "away",
+        "goals_for": 0,
         "goals_against": 2
       }
     },
@@ -447,32 +456,32 @@
       "team": "Ein Frankfurt",
       "slug": "ein-frankfurt",
       "all": {
-        "matches": 13,
-        "gg": 9,
+        "matches": 14,
+        "gg": 10,
         "ng": 4,
-        "goals_for": 22,
-        "goals_against": 25,
-        "goals_for_per_match": 1.6923076923076923,
-        "goals_against_per_match": 1.9230769230769231,
-        "gg_pct": 69.23076923076923,
+        "goals_for": 23,
+        "goals_against": 29,
+        "goals_for_per_match": 1.6428571428571428,
+        "goals_against_per_match": 2.0714285714285716,
+        "gg_pct": 71.42857142857143,
         "current_run": {
           "kind": "GG",
-          "length": 3
+          "length": 4
         },
         "last5": [
           "GG",
           "GG",
           "GG",
-          "NG",
-          "GG"
+          "GG",
+          "NG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0,
         "wins": 5,
         "draws": 5,
-        "losses": 3,
+        "losses": 4,
         "points": 20,
-        "goal_difference": -3
+        "goal_difference": -6
       },
       "home": {
         "matches": 6,
@@ -503,14 +512,53 @@
         "goal_difference": 2
       },
       "away": {
-        "matches": 7,
-        "gg": 5,
+        "matches": 8,
+        "gg": 6,
         "ng": 2,
-        "goals_for": 12,
-        "goals_against": 17,
-        "goals_for_per_match": 1.7142857142857142,
-        "goals_against_per_match": 2.4285714285714284,
-        "gg_pct": 71.42857142857143,
+        "goals_for": 13,
+        "goals_against": 21,
+        "goals_for_per_match": 1.625,
+        "goals_against_per_match": 2.625,
+        "gg_pct": 75.0,
+        "current_run": {
+          "kind": "GG",
+          "length": 4
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "GG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0,
+        "wins": 1,
+        "draws": 4,
+        "losses": 3,
+        "points": 7,
+        "goal_difference": -8
+      },
+      "last_match": {
+        "date": "2026-12-19",
+        "opponent": "Leverkusen",
+        "venue": "away",
+        "goals_for": 1,
+        "goals_against": 4
+      }
+    },
+    {
+      "team": "Elversberg",
+      "slug": "elversberg",
+      "all": {
+        "matches": 14,
+        "gg": 9,
+        "ng": 5,
+        "goals_for": 27,
+        "goals_against": 28,
+        "goals_for_per_match": 1.9285714285714286,
+        "goals_against_per_match": 2.0,
+        "gg_pct": 64.28571428571429,
         "current_run": {
           "kind": "GG",
           "length": 3
@@ -524,32 +572,21 @@
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0,
-        "wins": 1,
-        "draws": 4,
-        "losses": 2,
-        "points": 7,
-        "goal_difference": -5
+        "wins": 6,
+        "draws": 2,
+        "losses": 6,
+        "points": 20,
+        "goal_difference": -1
       },
-      "last_match": {
-        "date": "2026-12-12",
-        "opponent": "M'gladbach",
-        "venue": "away",
-        "goals_for": 2,
-        "goals_against": 2
-      }
-    },
-    {
-      "team": "Elversberg",
-      "slug": "elversberg",
-      "all": {
-        "matches": 13,
-        "gg": 8,
-        "ng": 5,
-        "goals_for": 26,
-        "goals_against": 27,
-        "goals_for_per_match": 2.0,
-        "goals_against_per_match": 2.076923076923077,
-        "gg_pct": 61.53846153846154,
+      "home": {
+        "matches": 7,
+        "gg": 6,
+        "ng": 1,
+        "goals_for": 18,
+        "goals_against": 12,
+        "goals_for_per_match": 2.5714285714285716,
+        "goals_against_per_match": 1.7142857142857142,
+        "gg_pct": 85.71428571428571,
         "current_run": {
           "kind": "GG",
           "length": 2
@@ -558,43 +595,15 @@
           "GG",
           "GG",
           "NG",
-          "NG",
-          "GG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0,
-        "wins": 6,
-        "draws": 1,
-        "losses": 6,
-        "points": 19,
-        "goal_difference": -1
-      },
-      "home": {
-        "matches": 6,
-        "gg": 5,
-        "ng": 1,
-        "goals_for": 17,
-        "goals_against": 11,
-        "goals_for_per_match": 2.8333333333333335,
-        "goals_against_per_match": 1.8333333333333333,
-        "gg_pct": 83.33333333333333,
-        "current_run": {
-          "kind": "GG",
-          "length": 1
-        },
-        "last5": [
-          "GG",
-          "NG",
-          "GG",
           "GG",
           "GG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0,
         "wins": 4,
-        "draws": 0,
+        "draws": 1,
         "losses": 2,
-        "points": 12,
+        "points": 13,
         "goal_difference": 6
       },
       "away": {
@@ -626,10 +635,10 @@
         "goal_difference": -7
       },
       "last_match": {
-        "date": "2026-12-12",
-        "opponent": "Paderborn",
-        "venue": "away",
-        "goals_for": 4,
+        "date": "2026-12-19",
+        "opponent": "Hamburg",
+        "venue": "home",
+        "goals_for": 1,
         "goals_against": 1
       }
     },
@@ -637,31 +646,31 @@
       "team": "FC Koln",
       "slug": "fc-koln",
       "all": {
-        "matches": 13,
-        "gg": 9,
+        "matches": 14,
+        "gg": 10,
         "ng": 4,
-        "goals_for": 20,
-        "goals_against": 18,
-        "goals_for_per_match": 1.5384615384615385,
-        "goals_against_per_match": 1.3846153846153846,
-        "gg_pct": 69.23076923076923,
+        "goals_for": 22,
+        "goals_against": 20,
+        "goals_for_per_match": 1.5714285714285714,
+        "goals_against_per_match": 1.4285714285714286,
+        "gg_pct": 71.42857142857143,
         "current_run": {
           "kind": "GG",
-          "length": 1
+          "length": 2
         },
         "last5": [
           "GG",
-          "NG",
-          "NG",
           "GG",
+          "NG",
+          "NG",
           "GG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0,
         "wins": 4,
-        "draws": 4,
+        "draws": 5,
         "losses": 5,
-        "points": 16,
+        "points": 17,
         "goal_difference": 2
       },
       "home": {
@@ -693,53 +702,81 @@
         "goal_difference": 9
       },
       "away": {
-        "matches": 6,
-        "gg": 4,
+        "matches": 7,
+        "gg": 5,
         "ng": 2,
-        "goals_for": 4,
-        "goals_against": 11,
-        "goals_for_per_match": 0.6666666666666666,
-        "goals_against_per_match": 1.8333333333333333,
-        "gg_pct": 66.66666666666667,
+        "goals_for": 6,
+        "goals_against": 13,
+        "goals_for_per_match": 0.8571428571428571,
+        "goals_against_per_match": 1.8571428571428572,
+        "gg_pct": 71.42857142857143,
         "current_run": {
-          "kind": "NG",
+          "kind": "GG",
           "length": 1
         },
         "last5": [
+          "GG",
           "NG",
           "GG",
           "GG",
-          "NG",
-          "GG"
+          "NG"
         ],
-        "no_score_streak": 1,
+        "no_score_streak": 0,
         "no_concede_streak": 0,
         "wins": 0,
-        "draws": 2,
+        "draws": 3,
         "losses": 4,
-        "points": 2,
+        "points": 3,
         "goal_difference": -7
       },
       "last_match": {
-        "date": "2026-12-12",
-        "opponent": "RB Leipzig",
-        "venue": "home",
-        "goals_for": 4,
-        "goals_against": 1
+        "date": "2026-12-19",
+        "opponent": "Mainz",
+        "venue": "away",
+        "goals_for": 2,
+        "goals_against": 2
       }
     },
     {
       "team": "Freiburg",
       "slug": "freiburg",
       "all": {
-        "matches": 13,
-        "gg": 9,
+        "matches": 14,
+        "gg": 10,
         "ng": 4,
-        "goals_for": 28,
-        "goals_against": 14,
-        "goals_for_per_match": 2.1538461538461537,
-        "goals_against_per_match": 1.0769230769230769,
-        "gg_pct": 69.23076923076923,
+        "goals_for": 30,
+        "goals_against": 15,
+        "goals_for_per_match": 2.142857142857143,
+        "goals_against_per_match": 1.0714285714285714,
+        "gg_pct": 71.42857142857143,
+        "current_run": {
+          "kind": "GG",
+          "length": 4
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "GG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0,
+        "wins": 9,
+        "draws": 3,
+        "losses": 2,
+        "points": 30,
+        "goal_difference": 15
+      },
+      "home": {
+        "matches": 8,
+        "gg": 6,
+        "ng": 2,
+        "goals_for": 19,
+        "goals_against": 9,
+        "goals_for_per_match": 2.375,
+        "goals_against_per_match": 1.125,
+        "gg_pct": 75.0,
         "current_run": {
           "kind": "GG",
           "length": 3
@@ -749,43 +786,15 @@
           "GG",
           "GG",
           "NG",
-          "NG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0,
-        "wins": 8,
-        "draws": 3,
-        "losses": 2,
-        "points": 27,
-        "goal_difference": 14
-      },
-      "home": {
-        "matches": 7,
-        "gg": 5,
-        "ng": 2,
-        "goals_for": 17,
-        "goals_against": 8,
-        "goals_for_per_match": 2.4285714285714284,
-        "goals_against_per_match": 1.1428571428571428,
-        "gg_pct": 71.42857142857143,
-        "current_run": {
-          "kind": "GG",
-          "length": 2
-        },
-        "last5": [
-          "GG",
-          "GG",
-          "NG",
-          "GG",
           "GG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0,
-        "wins": 4,
+        "wins": 5,
         "draws": 2,
         "losses": 1,
-        "points": 14,
-        "goal_difference": 9
+        "points": 17,
+        "goal_difference": 10
       },
       "away": {
         "matches": 6,
@@ -816,10 +825,10 @@
         "goal_difference": 5
       },
       "last_match": {
-        "date": "2026-12-13",
-        "opponent": "Mainz",
-        "venue": "away",
-        "goals_for": 4,
+        "date": "2026-12-20",
+        "opponent": "Stuttgart",
+        "venue": "home",
+        "goals_for": 2,
         "goals_against": 1
       }
     },
@@ -827,31 +836,31 @@
       "team": "Hamburg",
       "slug": "hamburg",
       "all": {
-        "matches": 13,
-        "gg": 6,
+        "matches": 14,
+        "gg": 7,
         "ng": 7,
-        "goals_for": 13,
-        "goals_against": 28,
+        "goals_for": 14,
+        "goals_against": 29,
         "goals_for_per_match": 1.0,
-        "goals_against_per_match": 2.1538461538461537,
-        "gg_pct": 46.15384615384615,
+        "goals_against_per_match": 2.0714285714285716,
+        "gg_pct": 50.0,
         "current_run": {
           "kind": "GG",
-          "length": 2
+          "length": 3
         },
         "last5": [
           "GG",
           "GG",
+          "GG",
           "NG",
-          "NG",
-          "GG"
+          "NG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0,
         "wins": 5,
-        "draws": 1,
+        "draws": 2,
         "losses": 7,
-        "points": 16,
+        "points": 17,
         "goal_difference": -15
       },
       "home": {
@@ -883,53 +892,14 @@
         "goal_difference": -3
       },
       "away": {
-        "matches": 7,
-        "gg": 3,
+        "matches": 8,
+        "gg": 4,
         "ng": 4,
-        "goals_for": 6,
-        "goals_against": 18,
-        "goals_for_per_match": 0.8571428571428571,
-        "goals_against_per_match": 2.5714285714285716,
-        "gg_pct": 42.857142857142854,
-        "current_run": {
-          "kind": "GG",
-          "length": 1
-        },
-        "last5": [
-          "GG",
-          "NG",
-          "GG",
-          "NG",
-          "GG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0,
-        "wins": 2,
-        "draws": 0,
-        "losses": 5,
-        "points": 6,
-        "goal_difference": -12
-      },
-      "last_match": {
-        "date": "2026-12-11",
-        "opponent": "Schalke 04",
-        "venue": "home",
-        "goals_for": 1,
-        "goals_against": 3
-      }
-    },
-    {
-      "team": "Hoffenheim",
-      "slug": "hoffenheim",
-      "all": {
-        "matches": 13,
-        "gg": 9,
-        "ng": 4,
-        "goals_for": 20,
-        "goals_against": 24,
-        "goals_for_per_match": 1.5384615384615385,
-        "goals_against_per_match": 1.8461538461538463,
-        "gg_pct": 69.23076923076923,
+        "goals_for": 7,
+        "goals_against": 19,
+        "goals_for_per_match": 0.875,
+        "goals_against_per_match": 2.375,
+        "gg_pct": 50.0,
         "current_run": {
           "kind": "GG",
           "length": 2
@@ -938,16 +908,55 @@
           "GG",
           "GG",
           "NG",
-          "NG",
-          "GG"
+          "GG",
+          "NG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0,
-        "wins": 5,
+        "wins": 2,
+        "draws": 1,
+        "losses": 5,
+        "points": 7,
+        "goal_difference": -12
+      },
+      "last_match": {
+        "date": "2026-12-19",
+        "opponent": "Elversberg",
+        "venue": "away",
+        "goals_for": 1,
+        "goals_against": 1
+      }
+    },
+    {
+      "team": "Hoffenheim",
+      "slug": "hoffenheim",
+      "all": {
+        "matches": 14,
+        "gg": 10,
+        "ng": 4,
+        "goals_for": 25,
+        "goals_against": 25,
+        "goals_for_per_match": 1.7857142857142858,
+        "goals_against_per_match": 1.7857142857142858,
+        "gg_pct": 71.42857142857143,
+        "current_run": {
+          "kind": "GG",
+          "length": 3
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "GG",
+          "NG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0,
+        "wins": 6,
         "draws": 1,
         "losses": 7,
-        "points": 16,
-        "goal_difference": -4
+        "points": 19,
+        "goal_difference": 0
       },
       "home": {
         "matches": 7,
@@ -978,38 +987,38 @@
         "goal_difference": 1
       },
       "away": {
-        "matches": 6,
-        "gg": 4,
+        "matches": 7,
+        "gg": 5,
         "ng": 2,
-        "goals_for": 6,
-        "goals_against": 11,
-        "goals_for_per_match": 1.0,
-        "goals_against_per_match": 1.8333333333333333,
-        "gg_pct": 66.66666666666667,
+        "goals_for": 11,
+        "goals_against": 12,
+        "goals_for_per_match": 1.5714285714285714,
+        "goals_against_per_match": 1.7142857142857142,
+        "gg_pct": 71.42857142857143,
         "current_run": {
           "kind": "GG",
-          "length": 1
+          "length": 2
         },
         "last5": [
           "GG",
-          "NG",
-          "NG",
           "GG",
+          "NG",
+          "NG",
           "GG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0,
-        "wins": 1,
+        "wins": 2,
         "draws": 1,
         "losses": 4,
-        "points": 4,
-        "goal_difference": -5
+        "points": 7,
+        "goal_difference": -1
       },
       "last_match": {
-        "date": "2026-12-13",
-        "opponent": "Bayern Munich",
-        "venue": "home",
-        "goals_for": 3,
+        "date": "2026-12-20",
+        "opponent": "Union Berlin",
+        "venue": "away",
+        "goals_for": 5,
         "goals_against": 1
       }
     },
@@ -1017,42 +1026,14 @@
       "team": "Leverkusen",
       "slug": "leverkusen",
       "all": {
-        "matches": 13,
-        "gg": 8,
+        "matches": 14,
+        "gg": 9,
         "ng": 5,
-        "goals_for": 32,
-        "goals_against": 19,
-        "goals_for_per_match": 2.4615384615384617,
-        "goals_against_per_match": 1.4615384615384615,
-        "gg_pct": 61.53846153846154,
-        "current_run": {
-          "kind": "NG",
-          "length": 1
-        },
-        "last5": [
-          "NG",
-          "GG",
-          "GG",
-          "NG",
-          "GG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 1,
-        "wins": 9,
-        "draws": 1,
-        "losses": 3,
-        "points": 28,
-        "goal_difference": 13
-      },
-      "home": {
-        "matches": 6,
-        "gg": 3,
-        "ng": 3,
-        "goals_for": 17,
-        "goals_against": 6,
-        "goals_for_per_match": 2.8333333333333335,
-        "goals_against_per_match": 1.0,
-        "gg_pct": 50.0,
+        "goals_for": 36,
+        "goals_against": 20,
+        "goals_for_per_match": 2.5714285714285716,
+        "goals_against_per_match": 1.4285714285714286,
+        "gg_pct": 64.28571428571429,
         "current_run": {
           "kind": "GG",
           "length": 1
@@ -1066,11 +1047,39 @@
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0,
-        "wins": 5,
+        "wins": 10,
+        "draws": 1,
+        "losses": 3,
+        "points": 31,
+        "goal_difference": 16
+      },
+      "home": {
+        "matches": 7,
+        "gg": 4,
+        "ng": 3,
+        "goals_for": 21,
+        "goals_against": 7,
+        "goals_for_per_match": 3.0,
+        "goals_against_per_match": 1.0,
+        "gg_pct": 57.142857142857146,
+        "current_run": {
+          "kind": "GG",
+          "length": 2
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "NG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0,
+        "wins": 6,
         "draws": 0,
         "losses": 1,
-        "points": 15,
-        "goal_difference": 11
+        "points": 18,
+        "goal_difference": 14
       },
       "away": {
         "matches": 7,
@@ -1101,43 +1110,43 @@
         "goal_difference": 2
       },
       "last_match": {
-        "date": "2026-12-13",
-        "opponent": "Werder Bremen",
-        "venue": "away",
-        "goals_for": 3,
-        "goals_against": 0
+        "date": "2026-12-19",
+        "opponent": "Ein Frankfurt",
+        "venue": "home",
+        "goals_for": 4,
+        "goals_against": 1
       }
     },
     {
       "team": "M'gladbach",
       "slug": "mgladbach",
       "all": {
-        "matches": 13,
-        "gg": 9,
+        "matches": 14,
+        "gg": 10,
         "ng": 4,
-        "goals_for": 18,
-        "goals_against": 34,
-        "goals_for_per_match": 1.3846153846153846,
-        "goals_against_per_match": 2.6153846153846154,
-        "gg_pct": 69.23076923076923,
+        "goals_for": 19,
+        "goals_against": 36,
+        "goals_for_per_match": 1.3571428571428572,
+        "goals_against_per_match": 2.5714285714285716,
+        "gg_pct": 71.42857142857143,
         "current_run": {
           "kind": "GG",
-          "length": 3
+          "length": 4
         },
         "last5": [
           "GG",
           "GG",
           "GG",
-          "NG",
-          "GG"
+          "GG",
+          "NG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0,
         "wins": 1,
         "draws": 3,
-        "losses": 9,
+        "losses": 10,
         "points": 6,
-        "goal_difference": -16
+        "goal_difference": -17
       },
       "home": {
         "matches": 6,
@@ -1168,81 +1177,14 @@
         "goal_difference": -4
       },
       "away": {
-        "matches": 7,
-        "gg": 5,
-        "ng": 2,
-        "goals_for": 9,
-        "goals_against": 21,
-        "goals_for_per_match": 1.2857142857142858,
-        "goals_against_per_match": 3.0,
-        "gg_pct": 71.42857142857143,
-        "current_run": {
-          "kind": "GG",
-          "length": 5
-        },
-        "last5": [
-          "GG",
-          "GG",
-          "GG",
-          "GG",
-          "GG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0,
-        "wins": 1,
-        "draws": 1,
-        "losses": 5,
-        "points": 4,
-        "goal_difference": -12
-      },
-      "last_match": {
-        "date": "2026-12-12",
-        "opponent": "Ein Frankfurt",
-        "venue": "home",
-        "goals_for": 2,
-        "goals_against": 2
-      }
-    },
-    {
-      "team": "Mainz",
-      "slug": "mainz",
-      "all": {
-        "matches": 13,
-        "gg": 10,
-        "ng": 3,
-        "goals_for": 25,
-        "goals_against": 28,
-        "goals_for_per_match": 1.9230769230769231,
-        "goals_against_per_match": 2.1538461538461537,
-        "gg_pct": 76.92307692307692,
-        "current_run": {
-          "kind": "GG",
-          "length": 7
-        },
-        "last5": [
-          "GG",
-          "GG",
-          "GG",
-          "GG",
-          "GG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0,
-        "wins": 5,
-        "draws": 1,
-        "losses": 7,
-        "points": 16,
-        "goal_difference": -3
-      },
-      "home": {
-        "matches": 7,
+        "matches": 8,
         "gg": 6,
-        "ng": 1,
+        "ng": 2,
         "goals_for": 10,
-        "goals_against": 17,
-        "goals_for_per_match": 1.4285714285714286,
-        "goals_against_per_match": 2.4285714285714284,
-        "gg_pct": 85.71428571428571,
+        "goals_against": 23,
+        "goals_for_per_match": 1.25,
+        "goals_against_per_match": 2.875,
+        "gg_pct": 75.0,
         "current_run": {
           "kind": "GG",
           "length": 6
@@ -1258,8 +1200,75 @@
         "no_concede_streak": 0,
         "wins": 1,
         "draws": 1,
-        "losses": 5,
+        "losses": 6,
         "points": 4,
+        "goal_difference": -13
+      },
+      "last_match": {
+        "date": "2026-12-20",
+        "opponent": "Schalke 04",
+        "venue": "away",
+        "goals_for": 1,
+        "goals_against": 2
+      }
+    },
+    {
+      "team": "Mainz",
+      "slug": "mainz",
+      "all": {
+        "matches": 14,
+        "gg": 11,
+        "ng": 3,
+        "goals_for": 27,
+        "goals_against": 30,
+        "goals_for_per_match": 1.9285714285714286,
+        "goals_against_per_match": 2.142857142857143,
+        "gg_pct": 78.57142857142857,
+        "current_run": {
+          "kind": "GG",
+          "length": 8
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "GG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0,
+        "wins": 5,
+        "draws": 2,
+        "losses": 7,
+        "points": 17,
+        "goal_difference": -3
+      },
+      "home": {
+        "matches": 8,
+        "gg": 7,
+        "ng": 1,
+        "goals_for": 12,
+        "goals_against": 19,
+        "goals_for_per_match": 1.5,
+        "goals_against_per_match": 2.375,
+        "gg_pct": 87.5,
+        "current_run": {
+          "kind": "GG",
+          "length": 7
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "GG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0,
+        "wins": 1,
+        "draws": 2,
+        "losses": 5,
+        "points": 5,
         "goal_difference": -7
       },
       "away": {
@@ -1291,43 +1300,43 @@
         "goal_difference": 4
       },
       "last_match": {
-        "date": "2026-12-13",
-        "opponent": "Freiburg",
+        "date": "2026-12-19",
+        "opponent": "FC Koln",
         "venue": "home",
-        "goals_for": 1,
-        "goals_against": 4
+        "goals_for": 2,
+        "goals_against": 2
       }
     },
     {
       "team": "Paderborn",
       "slug": "paderborn",
       "all": {
-        "matches": 13,
-        "gg": 5,
+        "matches": 14,
+        "gg": 6,
         "ng": 8,
-        "goals_for": 17,
-        "goals_against": 21,
-        "goals_for_per_match": 1.3076923076923077,
-        "goals_against_per_match": 1.6153846153846154,
-        "gg_pct": 38.46153846153846,
+        "goals_for": 19,
+        "goals_against": 24,
+        "goals_for_per_match": 1.3571428571428572,
+        "goals_against_per_match": 1.7142857142857142,
+        "gg_pct": 42.857142857142854,
         "current_run": {
           "kind": "GG",
-          "length": 1
+          "length": 2
         },
         "last5": [
           "GG",
-          "NG",
           "GG",
           "NG",
-          "GG"
+          "GG",
+          "NG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0,
         "wins": 3,
         "draws": 4,
-        "losses": 6,
+        "losses": 7,
         "points": 13,
-        "goal_difference": -4
+        "goal_difference": -5
       },
       "home": {
         "matches": 7,
@@ -1358,99 +1367,99 @@
         "goal_difference": 4
       },
       "away": {
-        "matches": 6,
-        "gg": 1,
+        "matches": 7,
+        "gg": 2,
         "ng": 5,
-        "goals_for": 2,
-        "goals_against": 10,
-        "goals_for_per_match": 0.3333333333333333,
-        "goals_against_per_match": 1.6666666666666667,
-        "gg_pct": 16.666666666666668,
+        "goals_for": 4,
+        "goals_against": 13,
+        "goals_for_per_match": 0.5714285714285714,
+        "goals_against_per_match": 1.8571428571428572,
+        "gg_pct": 28.571428571428573,
         "current_run": {
-          "kind": "NG",
-          "length": 3
+          "kind": "GG",
+          "length": 1
         },
         "last5": [
-          "NG",
-          "NG",
-          "NG",
           "GG",
-          "NG"
+          "NG",
+          "NG",
+          "NG",
+          "GG"
         ],
-        "no_score_streak": 3,
+        "no_score_streak": 0,
         "no_concede_streak": 0,
         "wins": 0,
         "draws": 3,
-        "losses": 3,
+        "losses": 4,
         "points": 3,
-        "goal_difference": -8
+        "goal_difference": -9
       },
       "last_match": {
-        "date": "2026-12-12",
-        "opponent": "Elversberg",
-        "venue": "home",
-        "goals_for": 1,
-        "goals_against": 4
+        "date": "2026-12-19",
+        "opponent": "Augsburg",
+        "venue": "away",
+        "goals_for": 2,
+        "goals_against": 3
       }
     },
     {
       "team": "RB Leipzig",
       "slug": "rb-leipzig",
       "all": {
-        "matches": 13,
+        "matches": 14,
         "gg": 7,
-        "ng": 6,
-        "goals_for": 36,
+        "ng": 7,
+        "goals_for": 38,
         "goals_against": 23,
-        "goals_for_per_match": 2.769230769230769,
-        "goals_against_per_match": 1.7692307692307692,
-        "gg_pct": 53.84615384615385,
+        "goals_for_per_match": 2.7142857142857144,
+        "goals_against_per_match": 1.6428571428571428,
+        "gg_pct": 50.0,
         "current_run": {
-          "kind": "GG",
-          "length": 5
+          "kind": "NG",
+          "length": 1
         },
         "last5": [
-          "GG",
+          "NG",
           "GG",
           "GG",
           "GG",
           "GG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0,
-        "wins": 7,
+        "no_concede_streak": 1,
+        "wins": 8,
         "draws": 1,
         "losses": 5,
-        "points": 22,
-        "goal_difference": 13
+        "points": 25,
+        "goal_difference": 15
       },
       "home": {
-        "matches": 6,
+        "matches": 7,
         "gg": 2,
-        "ng": 4,
-        "goals_for": 24,
+        "ng": 5,
+        "goals_for": 26,
         "goals_against": 5,
-        "goals_for_per_match": 4.0,
-        "goals_against_per_match": 0.8333333333333334,
-        "gg_pct": 33.333333333333336,
+        "goals_for_per_match": 3.7142857142857144,
+        "goals_against_per_match": 0.7142857142857143,
+        "gg_pct": 28.571428571428573,
         "current_run": {
-          "kind": "GG",
-          "length": 2
+          "kind": "NG",
+          "length": 1
         },
         "last5": [
-          "GG",
-          "GG",
           "NG",
+          "GG",
+          "GG",
           "NG",
           "NG"
         ],
         "no_score_streak": 0,
-        "no_concede_streak": 0,
-        "wins": 5,
+        "no_concede_streak": 1,
+        "wins": 6,
         "draws": 0,
         "losses": 1,
-        "points": 15,
-        "goal_difference": 19
+        "points": 18,
+        "goal_difference": 21
       },
       "away": {
         "matches": 7,
@@ -1481,25 +1490,53 @@
         "goal_difference": -6
       },
       "last_match": {
-        "date": "2026-12-12",
-        "opponent": "FC Koln",
-        "venue": "away",
-        "goals_for": 1,
-        "goals_against": 4
+        "date": "2026-12-19",
+        "opponent": "Dortmund",
+        "venue": "home",
+        "goals_for": 2,
+        "goals_against": 0
       }
     },
     {
       "team": "Schalke 04",
       "slug": "schalke-04",
       "all": {
-        "matches": 13,
-        "gg": 5,
+        "matches": 14,
+        "gg": 6,
         "ng": 8,
-        "goals_for": 9,
-        "goals_against": 21,
-        "goals_for_per_match": 0.6923076923076923,
-        "goals_against_per_match": 1.6153846153846154,
-        "gg_pct": 38.46153846153846,
+        "goals_for": 11,
+        "goals_against": 22,
+        "goals_for_per_match": 0.7857142857142857,
+        "goals_against_per_match": 1.5714285714285714,
+        "gg_pct": 42.857142857142854,
+        "current_run": {
+          "kind": "GG",
+          "length": 2
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "NG",
+          "GG",
+          "NG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0,
+        "wins": 3,
+        "draws": 4,
+        "losses": 7,
+        "points": 13,
+        "goal_difference": -11
+      },
+      "home": {
+        "matches": 7,
+        "gg": 1,
+        "ng": 6,
+        "goals_for": 2,
+        "goals_against": 5,
+        "goals_for_per_match": 0.2857142857142857,
+        "goals_against_per_match": 0.7142857142857143,
+        "gg_pct": 14.285714285714286,
         "current_run": {
           "kind": "GG",
           "length": 1
@@ -1507,45 +1544,17 @@
         "last5": [
           "GG",
           "NG",
-          "GG",
-          "NG",
-          "GG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0,
-        "wins": 2,
-        "draws": 4,
-        "losses": 7,
-        "points": 10,
-        "goal_difference": -12
-      },
-      "home": {
-        "matches": 6,
-        "gg": 0,
-        "ng": 6,
-        "goals_for": 0,
-        "goals_against": 4,
-        "goals_for_per_match": 0.0,
-        "goals_against_per_match": 0.6666666666666666,
-        "gg_pct": 0.0,
-        "current_run": {
-          "kind": "NG",
-          "length": 6
-        },
-        "last5": [
-          "NG",
-          "NG",
           "NG",
           "NG",
           "NG"
         ],
-        "no_score_streak": 6,
+        "no_score_streak": 0,
         "no_concede_streak": 0,
-        "wins": 0,
+        "wins": 1,
         "draws": 3,
         "losses": 3,
-        "points": 3,
-        "goal_difference": -4
+        "points": 6,
+        "goal_difference": -3
       },
       "away": {
         "matches": 7,
@@ -1576,10 +1585,10 @@
         "goal_difference": -8
       },
       "last_match": {
-        "date": "2026-12-11",
-        "opponent": "Hamburg",
-        "venue": "away",
-        "goals_for": 3,
+        "date": "2026-12-20",
+        "opponent": "M'gladbach",
+        "venue": "home",
+        "goals_for": 2,
         "goals_against": 1
       }
     },
@@ -1587,32 +1596,32 @@
       "team": "Stuttgart",
       "slug": "stuttgart",
       "all": {
-        "matches": 13,
-        "gg": 8,
+        "matches": 14,
+        "gg": 9,
         "ng": 5,
-        "goals_for": 21,
-        "goals_against": 23,
-        "goals_for_per_match": 1.6153846153846154,
-        "goals_against_per_match": 1.7692307692307692,
-        "gg_pct": 61.53846153846154,
+        "goals_for": 22,
+        "goals_against": 25,
+        "goals_for_per_match": 1.5714285714285714,
+        "goals_against_per_match": 1.7857142857142858,
+        "gg_pct": 64.28571428571429,
         "current_run": {
           "kind": "GG",
-          "length": 3
+          "length": 4
         },
         "last5": [
           "GG",
           "GG",
           "GG",
-          "NG",
+          "GG",
           "NG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0,
         "wins": 5,
         "draws": 2,
-        "losses": 6,
+        "losses": 7,
         "points": 17,
-        "goal_difference": -2
+        "goal_difference": -3
       },
       "home": {
         "matches": 6,
@@ -1643,53 +1652,81 @@
         "goal_difference": 3
       },
       "away": {
-        "matches": 7,
-        "gg": 4,
+        "matches": 8,
+        "gg": 5,
         "ng": 3,
-        "goals_for": 10,
-        "goals_against": 15,
-        "goals_for_per_match": 1.4285714285714286,
-        "goals_against_per_match": 2.142857142857143,
-        "gg_pct": 57.142857142857146,
+        "goals_for": 11,
+        "goals_against": 17,
+        "goals_for_per_match": 1.375,
+        "goals_against_per_match": 2.125,
+        "gg_pct": 62.5,
         "current_run": {
           "kind": "GG",
-          "length": 1
+          "length": 2
         },
         "last5": [
           "GG",
-          "NG",
           "GG",
           "NG",
+          "GG",
           "NG"
         ],
         "no_score_streak": 0,
         "no_concede_streak": 0,
         "wins": 2,
         "draws": 1,
-        "losses": 4,
+        "losses": 5,
         "points": 7,
-        "goal_difference": -5
+        "goal_difference": -6
       },
       "last_match": {
-        "date": "2026-12-12",
-        "opponent": "Union Berlin",
-        "venue": "home",
-        "goals_for": 2,
-        "goals_against": 1
+        "date": "2026-12-20",
+        "opponent": "Freiburg",
+        "venue": "away",
+        "goals_for": 1,
+        "goals_against": 2
       }
     },
     {
       "team": "Union Berlin",
       "slug": "union-berlin",
       "all": {
-        "matches": 13,
-        "gg": 8,
+        "matches": 14,
+        "gg": 9,
         "ng": 5,
-        "goals_for": 11,
-        "goals_against": 32,
-        "goals_for_per_match": 0.8461538461538461,
-        "goals_against_per_match": 2.4615384615384617,
-        "gg_pct": 61.53846153846154,
+        "goals_for": 12,
+        "goals_against": 37,
+        "goals_for_per_match": 0.8571428571428571,
+        "goals_against_per_match": 2.642857142857143,
+        "gg_pct": 64.28571428571429,
+        "current_run": {
+          "kind": "GG",
+          "length": 5
+        },
+        "last5": [
+          "GG",
+          "GG",
+          "GG",
+          "GG",
+          "GG"
+        ],
+        "no_score_streak": 0,
+        "no_concede_streak": 0,
+        "wins": 1,
+        "draws": 4,
+        "losses": 9,
+        "points": 7,
+        "goal_difference": -25
+      },
+      "home": {
+        "matches": 8,
+        "gg": 6,
+        "ng": 2,
+        "goals_for": 9,
+        "goals_against": 19,
+        "goals_for_per_match": 1.125,
+        "goals_against_per_match": 2.375,
+        "gg_pct": 75.0,
         "current_run": {
           "kind": "GG",
           "length": 4
@@ -1704,38 +1741,10 @@
         "no_score_streak": 0,
         "no_concede_streak": 0,
         "wins": 1,
-        "draws": 4,
-        "losses": 8,
-        "points": 7,
-        "goal_difference": -21
-      },
-      "home": {
-        "matches": 7,
-        "gg": 5,
-        "ng": 2,
-        "goals_for": 8,
-        "goals_against": 14,
-        "goals_for_per_match": 1.1428571428571428,
-        "goals_against_per_match": 2.0,
-        "gg_pct": 71.42857142857143,
-        "current_run": {
-          "kind": "GG",
-          "length": 3
-        },
-        "last5": [
-          "GG",
-          "GG",
-          "GG",
-          "NG",
-          "NG"
-        ],
-        "no_score_streak": 0,
-        "no_concede_streak": 0,
-        "wins": 1,
         "draws": 3,
-        "losses": 3,
+        "losses": 4,
         "points": 6,
-        "goal_difference": -6
+        "goal_difference": -10
       },
       "away": {
         "matches": 6,
@@ -1766,43 +1775,43 @@
         "goal_difference": -15
       },
       "last_match": {
-        "date": "2026-12-12",
-        "opponent": "Stuttgart",
-        "venue": "away",
+        "date": "2026-12-20",
+        "opponent": "Hoffenheim",
+        "venue": "home",
         "goals_for": 1,
-        "goals_against": 2
+        "goals_against": 5
       }
     },
     {
       "team": "Werder Bremen",
       "slug": "werder-bremen",
       "all": {
-        "matches": 13,
+        "matches": 14,
         "gg": 9,
-        "ng": 4,
+        "ng": 5,
         "goals_for": 25,
-        "goals_against": 23,
-        "goals_for_per_match": 1.9230769230769231,
-        "goals_against_per_match": 1.7692307692307692,
-        "gg_pct": 69.23076923076923,
+        "goals_against": 25,
+        "goals_for_per_match": 1.7857142857142858,
+        "goals_against_per_match": 1.7857142857142858,
+        "gg_pct": 64.28571428571429,
         "current_run": {
           "kind": "NG",
-          "length": 1
+          "length": 2
         },
         "last5": [
           "NG",
-          "GG",
-          "GG",
           "NG",
+          "GG",
+          "GG",
           "NG"
         ],
-        "no_score_streak": 1,
+        "no_score_streak": 2,
         "no_concede_streak": 0,
         "wins": 5,
         "draws": 4,
-        "losses": 4,
+        "losses": 5,
         "points": 19,
-        "goal_difference": 2
+        "goal_difference": 0
       },
       "home": {
         "matches": 7,
@@ -1833,39 +1842,39 @@
         "goal_difference": 6
       },
       "away": {
-        "matches": 6,
+        "matches": 7,
         "gg": 5,
-        "ng": 1,
+        "ng": 2,
         "goals_for": 8,
-        "goals_against": 12,
-        "goals_for_per_match": 1.3333333333333333,
+        "goals_against": 14,
+        "goals_for_per_match": 1.1428571428571428,
         "goals_against_per_match": 2.0,
-        "gg_pct": 83.33333333333333,
+        "gg_pct": 71.42857142857143,
         "current_run": {
-          "kind": "GG",
+          "kind": "NG",
           "length": 1
         },
         "last5": [
+          "NG",
           "GG",
           "NG",
           "GG",
-          "GG",
           "GG"
         ],
-        "no_score_streak": 0,
+        "no_score_streak": 1,
         "no_concede_streak": 0,
         "wins": 1,
         "draws": 2,
-        "losses": 3,
+        "losses": 4,
         "points": 5,
-        "goal_difference": -4
+        "goal_difference": -6
       },
       "last_match": {
-        "date": "2026-12-13",
-        "opponent": "Leverkusen",
-        "venue": "home",
+        "date": "2026-12-18",
+        "opponent": "Bayern Munich",
+        "venue": "away",
         "goals_for": 0,
-        "goals_against": 3
+        "goals_against": 2
       }
     }
   ]
