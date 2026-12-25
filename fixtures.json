@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T15:20:17.464905Z",
+  "generated_at": "2026-12-25T15:15:42.182590Z",
   "source": {
     "name": "football-data.org",
     "url": "https://www.football-data.org/",
@@ -9,9 +9,9 @@
     "note": "This is descriptive statistics, not betting advice. Past results, streaks and runs do not tell you what will happen next. If you bet, only stake what you can afford to lose. For help, visit BeGambleAware: https://www.begambleaware.org/"
   },
   "window": {
-    "kind": "midweek",
-    "start": "2026-12-22T00:00:00Z",
-    "end": "2026-12-25T00:00:00Z",
+    "kind": "weekend",
+    "start": "2026-12-25T00:00:00Z",
+    "end": "2026-12-29T00:00:00Z",
     "timezone": "Europe/London"
   },
   "competitions": [
@@ -19,7 +19,168 @@
       "code": "E0",
       "name": "Premier League",
       "kind": "league",
-      "fixtures": []
+      "fixtures": [
+        {
+          "kickoff": "2026-12-26T12:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "E0",
+            "slug": "aston-villa",
+            "name": "Aston Villa"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "leeds",
+            "name": "Leeds"
+          }
+        },
+        {
+          "kickoff": "2026-12-26T15:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "E0",
+            "slug": "everton",
+            "name": "Everton"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "sunderland",
+            "name": "Sunderland"
+          }
+        },
+        {
+          "kickoff": "2026-12-26T15:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "E0",
+            "slug": "fulham",
+            "name": "Fulham"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "brighton",
+            "name": "Brighton"
+          }
+        },
+        {
+          "kickoff": "2026-12-26T15:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "E0",
+            "slug": "ipswich",
+            "name": "Ipswich"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "brentford",
+            "name": "Brentford"
+          }
+        },
+        {
+          "kickoff": "2026-12-26T15:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "E0",
+            "slug": "tottenham",
+            "name": "Tottenham"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "bournemouth",
+            "name": "Bournemouth"
+          }
+        },
+        {
+          "kickoff": "2026-12-26T17:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "E0",
+            "slug": "hull",
+            "name": "Hull"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "liverpool",
+            "name": "Liverpool"
+          }
+        },
+        {
+          "kickoff": "2026-12-26T20:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "E0",
+            "slug": "newcastle",
+            "name": "Newcastle"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "man-city",
+            "name": "Man City"
+          }
+        },
+        {
+          "kickoff": "2026-12-27T14:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "E0",
+            "slug": "coventry",
+            "name": "Coventry"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "chelsea",
+            "name": "Chelsea"
+          }
+        },
+        {
+          "kickoff": "2026-12-27T16:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "E0",
+            "slug": "man-united",
+            "name": "Man United"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "nottm-forest",
+            "name": "Nott'm Forest"
+          }
+        },
+        {
+          "kickoff": "2026-12-27T19:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "E0",
+            "slug": "crystal-palace",
+            "name": "Crystal Palace"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "arsenal",
+            "name": "Arsenal"
+          }
+        }
+      ]
     },
     {
       "code": "SP1",
