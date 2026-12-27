@@ -18,7 +18,7 @@ WORKFLOW = Path(__file__).resolve().parents[2] / ".github" / "workflows" / "clau
 TEXT = WORKFLOW.read_text(encoding="utf-8")
 DOC: dict[Any, Any] = yaml.safe_load(TEXT)
 JOBS: dict[str, dict[str, Any]] = DOC["jobs"]
-ACTION = "anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f"
+ACTION = "anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23"
 ALLOWED_BASH = [
     "Bash(uv run pytest:*)",
     "Bash(uv run ruff:*)",

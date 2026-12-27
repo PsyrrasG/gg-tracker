@@ -120,7 +120,7 @@ and off the hour.
   requests". If that's off, the job pushes the branch and prints a compare link.
 - **Cost.** One Haiku session a week of at most 12 turns, on the Pro plan. The job
   summary records turns, tokens and duration, so usage is visible on every run.
-- **Changing the action:** it's pinned to a commit (v1.0.296), and Dependabot proposes
+- **Changing the action:** it's pinned to a commit (v1.0.298), and Dependabot proposes
   updates. Its permission and option handling (`--setting-sources`, `--tools`,
   `--max-turns`) was checked against that commit's source. Re-check it when upgrading.
 
