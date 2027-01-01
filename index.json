@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "season": "2026-27",
-  "generated_at": "2026-12-29T15:06:48.998641Z",
+  "generated_at": "2027-01-01T15:01:55.037329Z",
   "source": {
     "name": "football-data.co.uk",
     "url": "https://www.football-data.co.uk/",
@@ -12,8 +12,8 @@
     {
       "code": "E0",
       "name": "Premier League",
-      "matches": 170,
-      "last_date": "2026-12-27",
+      "matches": 180,
+      "last_date": "2026-12-30",
       "file": "leagues/E0.json",
       "matches_file": "matches/E0.json"
     },
