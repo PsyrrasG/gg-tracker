@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T15:58:52.580583Z",
+  "generated_at": "2027-01-01T16:07:48.153712Z",
   "source": {
     "name": "football-data.org",
     "url": "https://www.football-data.org/",
@@ -9,9 +9,9 @@
     "note": "This is descriptive statistics, not betting advice. Past results, streaks and runs do not tell you what will happen next. If you bet, only stake what you can afford to lose. For help, visit BeGambleAware: https://www.begambleaware.org/"
   },
   "window": {
-    "kind": "midweek",
-    "start": "2026-12-29T00:00:00Z",
-    "end": "2027-01-01T00:00:00Z",
+    "kind": "weekend",
+    "start": "2027-01-01T00:00:00Z",
+    "end": "2027-01-05T00:00:00Z",
     "timezone": "Europe/London"
   },
   "competitions": [
@@ -21,163 +21,163 @@
       "kind": "league",
       "fixtures": [
         {
-          "kickoff": "2026-12-29T19:30:00Z",
+          "kickoff": "2027-01-01T20:00:00Z",
           "status": "scheduled",
           "time_confirmed": true,
-          "matchday": 18,
+          "matchday": 19,
           "home": {
-            "league": "E0",
-            "slug": "hull",
-            "name": "Hull"
-          },
-          "away": {
             "league": "E0",
             "slug": "leeds",
             "name": "Leeds"
-          }
-        },
-        {
-          "kickoff": "2026-12-29T19:30:00Z",
-          "status": "scheduled",
-          "time_confirmed": true,
-          "matchday": 18,
-          "home": {
-            "league": "E0",
-            "slug": "tottenham",
-            "name": "Tottenham"
           },
           "away": {
-            "league": "E0",
-            "slug": "brighton",
-            "name": "Brighton"
-          }
-        },
-        {
-          "kickoff": "2026-12-29T20:15:00Z",
-          "status": "scheduled",
-          "time_confirmed": true,
-          "matchday": 18,
-          "home": {
             "league": "E0",
             "slug": "everton",
             "name": "Everton"
-          },
-          "away": {
-            "league": "E0",
-            "slug": "man-city",
-            "name": "Man City"
           }
         },
         {
-          "kickoff": "2026-12-30T19:30:00Z",
+          "kickoff": "2027-01-02T12:30:00Z",
           "status": "scheduled",
           "time_confirmed": true,
-          "matchday": 18,
+          "matchday": 19,
           "home": {
             "league": "E0",
-            "slug": "coventry",
-            "name": "Coventry"
+            "slug": "brighton",
+            "name": "Brighton"
           },
           "away": {
-            "league": "E0",
-            "slug": "brentford",
-            "name": "Brentford"
-          }
-        },
-        {
-          "kickoff": "2026-12-30T19:30:00Z",
-          "status": "scheduled",
-          "time_confirmed": true,
-          "matchday": 18,
-          "home": {
-            "league": "E0",
-            "slug": "crystal-palace",
-            "name": "Crystal Palace"
-          },
-          "away": {
-            "league": "E0",
-            "slug": "bournemouth",
-            "name": "Bournemouth"
-          }
-        },
-        {
-          "kickoff": "2026-12-30T19:30:00Z",
-          "status": "scheduled",
-          "time_confirmed": true,
-          "matchday": 18,
-          "home": {
-            "league": "E0",
-            "slug": "fulham",
-            "name": "Fulham"
-          },
-          "away": {
-            "league": "E0",
-            "slug": "arsenal",
-            "name": "Arsenal"
-          }
-        },
-        {
-          "kickoff": "2026-12-30T19:30:00Z",
-          "status": "scheduled",
-          "time_confirmed": true,
-          "matchday": 18,
-          "home": {
             "league": "E0",
             "slug": "man-united",
             "name": "Man United"
-          },
-          "away": {
-            "league": "E0",
-            "slug": "sunderland",
-            "name": "Sunderland"
           }
         },
         {
-          "kickoff": "2026-12-30T19:30:00Z",
+          "kickoff": "2027-01-02T15:00:00Z",
           "status": "scheduled",
           "time_confirmed": true,
-          "matchday": 18,
+          "matchday": 19,
           "home": {
             "league": "E0",
-            "slug": "newcastle",
-            "name": "Newcastle"
+            "slug": "arsenal",
+            "name": "Arsenal"
           },
           "away": {
-            "league": "E0",
-            "slug": "nottm-forest",
-            "name": "Nott'm Forest"
-          }
-        },
-        {
-          "kickoff": "2026-12-30T20:15:00Z",
-          "status": "scheduled",
-          "time_confirmed": true,
-          "matchday": 18,
-          "home": {
-            "league": "E0",
-            "slug": "aston-villa",
-            "name": "Aston Villa"
-          },
-          "away": {
-            "league": "E0",
-            "slug": "liverpool",
-            "name": "Liverpool"
-          }
-        },
-        {
-          "kickoff": "2026-12-30T20:15:00Z",
-          "status": "scheduled",
-          "time_confirmed": true,
-          "matchday": 18,
-          "home": {
             "league": "E0",
             "slug": "ipswich",
             "name": "Ipswich"
+          }
+        },
+        {
+          "kickoff": "2027-01-02T15:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 19,
+          "home": {
+            "league": "E0",
+            "slug": "brentford",
+            "name": "Brentford"
           },
           "away": {
             "league": "E0",
+            "slug": "crystal-palace",
+            "name": "Crystal Palace"
+          }
+        },
+        {
+          "kickoff": "2027-01-02T15:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 19,
+          "home": {
+            "league": "E0",
+            "slug": "liverpool",
+            "name": "Liverpool"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "coventry",
+            "name": "Coventry"
+          }
+        },
+        {
+          "kickoff": "2027-01-02T15:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 19,
+          "home": {
+            "league": "E0",
+            "slug": "nottm-forest",
+            "name": "Nott'm Forest"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "fulham",
+            "name": "Fulham"
+          }
+        },
+        {
+          "kickoff": "2027-01-02T15:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 19,
+          "home": {
+            "league": "E0",
+            "slug": "sunderland",
+            "name": "Sunderland"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "hull",
+            "name": "Hull"
+          }
+        },
+        {
+          "kickoff": "2027-01-02T17:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 19,
+          "home": {
+            "league": "E0",
+            "slug": "bournemouth",
+            "name": "Bournemouth"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "aston-villa",
+            "name": "Aston Villa"
+          }
+        },
+        {
+          "kickoff": "2027-01-03T14:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 19,
+          "home": {
+            "league": "E0",
             "slug": "chelsea",
             "name": "Chelsea"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "newcastle",
+            "name": "Newcastle"
+          }
+        },
+        {
+          "kickoff": "2027-01-03T16:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 19,
+          "home": {
+            "league": "E0",
+            "slug": "man-city",
+            "name": "Man City"
+          },
+          "away": {
+            "league": "E0",
+            "slug": "tottenham",
+            "name": "Tottenham"
           }
         }
       ]
@@ -186,13 +186,335 @@
       "code": "SP1",
       "name": "La Liga",
       "kind": "league",
-      "fixtures": []
+      "fixtures": [
+        {
+          "kickoff": "2027-01-02T13:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 18,
+          "home": {
+            "league": "SP1",
+            "slug": "vallecano",
+            "name": "Vallecano"
+          },
+          "away": {
+            "league": "SP1",
+            "slug": "ath-madrid",
+            "name": "Ath Madrid"
+          }
+        },
+        {
+          "kickoff": "2027-01-02T15:15:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 18,
+          "home": {
+            "league": "SP1",
+            "slug": "levante",
+            "name": "Levante"
+          },
+          "away": {
+            "league": "SP1",
+            "slug": "valencia",
+            "name": "Valencia"
+          }
+        },
+        {
+          "kickoff": "2027-01-02T17:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 18,
+          "home": {
+            "league": "SP1",
+            "slug": "sociedad",
+            "name": "Sociedad"
+          },
+          "away": {
+            "league": "SP1",
+            "slug": "osasuna",
+            "name": "Osasuna"
+          }
+        },
+        {
+          "kickoff": "2027-01-02T20:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 18,
+          "home": {
+            "league": "SP1",
+            "slug": "espanol",
+            "name": "Espanol"
+          },
+          "away": {
+            "league": "SP1",
+            "slug": "barcelona",
+            "name": "Barcelona"
+          }
+        },
+        {
+          "kickoff": "2027-01-03T13:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 18,
+          "home": {
+            "league": "SP1",
+            "slug": "villarreal",
+            "name": "Villarreal"
+          },
+          "away": {
+            "league": "SP1",
+            "slug": "sevilla",
+            "name": "Sevilla"
+          }
+        },
+        {
+          "kickoff": "2027-01-03T15:15:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 18,
+          "home": {
+            "league": "SP1",
+            "slug": "real-madrid",
+            "name": "Real Madrid"
+          },
+          "away": {
+            "league": "SP1",
+            "slug": "getafe",
+            "name": "Getafe"
+          }
+        },
+        {
+          "kickoff": "2027-01-03T17:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 18,
+          "home": {
+            "league": "SP1",
+            "slug": "malaga",
+            "name": "Malaga"
+          },
+          "away": {
+            "league": "SP1",
+            "slug": "elche",
+            "name": "Elche"
+          }
+        },
+        {
+          "kickoff": "2027-01-03T17:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 18,
+          "home": {
+            "league": "SP1",
+            "slug": "santander",
+            "name": "Santander"
+          },
+          "away": {
+            "league": "SP1",
+            "slug": "ath-bilbao",
+            "name": "Ath Bilbao"
+          }
+        },
+        {
+          "kickoff": "2027-01-03T20:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 18,
+          "home": {
+            "league": "SP1",
+            "slug": "celta",
+            "name": "Celta"
+          },
+          "away": {
+            "league": "SP1",
+            "slug": "la-coruna",
+            "name": "La Coruna"
+          }
+        },
+        {
+          "kickoff": "2027-01-04T20:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 18,
+          "home": {
+            "league": "SP1",
+            "slug": "betis",
+            "name": "Betis"
+          },
+          "away": {
+            "league": "SP1",
+            "slug": "alaves",
+            "name": "Alaves"
+          }
+        }
+      ]
     },
     {
       "code": "I1",
       "name": "Serie A",
       "kind": "league",
-      "fixtures": []
+      "fixtures": [
+        {
+          "kickoff": "2027-01-02T11:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "I1",
+            "slug": "cagliari",
+            "name": "Cagliari"
+          },
+          "away": {
+            "league": "I1",
+            "slug": "genoa",
+            "name": "Genoa"
+          }
+        },
+        {
+          "kickoff": "2027-01-02T14:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "I1",
+            "slug": "fiorentina",
+            "name": "Fiorentina"
+          },
+          "away": {
+            "league": "I1",
+            "slug": "lazio",
+            "name": "Lazio"
+          }
+        },
+        {
+          "kickoff": "2027-01-02T14:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "I1",
+            "slug": "torino",
+            "name": "Torino"
+          },
+          "away": {
+            "league": "I1",
+            "slug": "venezia",
+            "name": "Venezia"
+          }
+        },
+        {
+          "kickoff": "2027-01-02T17:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "I1",
+            "slug": "roma",
+            "name": "Roma"
+          },
+          "away": {
+            "league": "I1",
+            "slug": "frosinone",
+            "name": "Frosinone"
+          }
+        },
+        {
+          "kickoff": "2027-01-02T19:45:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "I1",
+            "slug": "monza",
+            "name": "Monza"
+          },
+          "away": {
+            "league": "I1",
+            "slug": "milan",
+            "name": "Milan"
+          }
+        },
+        {
+          "kickoff": "2027-01-03T11:30:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "I1",
+            "slug": "inter",
+            "name": "Inter"
+          },
+          "away": {
+            "league": "I1",
+            "slug": "sassuolo",
+            "name": "Sassuolo"
+          }
+        },
+        {
+          "kickoff": "2027-01-03T14:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "I1",
+            "slug": "como",
+            "name": "Como"
+          },
+          "away": {
+            "league": "I1",
+            "slug": "lecce",
+            "name": "Lecce"
+          }
+        },
+        {
+          "kickoff": "2027-01-03T14:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "I1",
+            "slug": "udinese",
+            "name": "Udinese"
+          },
+          "away": {
+            "league": "I1",
+            "slug": "atalanta",
+            "name": "Atalanta"
+          }
+        },
+        {
+          "kickoff": "2027-01-03T17:00:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "I1",
+            "slug": "parma",
+            "name": "Parma"
+          },
+          "away": {
+            "league": "I1",
+            "slug": "napoli",
+            "name": "Napoli"
+          }
+        },
+        {
+          "kickoff": "2027-01-03T19:45:00Z",
+          "status": "scheduled",
+          "time_confirmed": true,
+          "matchday": 17,
+          "home": {
+            "league": "I1",
+            "slug": "bologna",
+            "name": "Bologna"
+          },
+          "away": {
+            "league": "I1",
+            "slug": "juventus",
+            "name": "Juventus"
+          }
+        }
+      ]
     },
     {
       "code": "D1",
